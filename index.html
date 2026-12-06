@@ -664,7 +664,7 @@
     </section>
 
     <div class="sub-actions">
-      <button class="sub-action-btn" data-brand="drops" type="button">📦 한정 드롭 직접 업로드</button>
+      <button class="sub-action-btn" data-brand="drops" type="button">🔥 한정판 상품</button>
       <button class="sub-action-btn" data-brand="event" type="button">🎟️ 쿠폰 · 상품 신청 이벤트</button>
     </div>
 
@@ -733,19 +733,11 @@
 
     <!-- LIMITED DROP UPLOAD PANEL -->
     <section id="panel-drops" class="panel">
-      <div class="upload-box">
-        <h2 style="margin:0 0 4px;font-size:18px;font-weight:800;">+ 한정 드롭 직접 업로드</h2>
-        <p style="margin:0;font-size:13px;color:var(--muted);">사진과 가격을 올리면 바로 스토어에 등록됩니다.</p>
-        <div class="upload-grid">
-          <input id="dropName" class="field-input" type="text" placeholder="상품명 (예: 크롬하츠 후드집업)" />
-          <input id="dropPrice" class="field-input" type="number" placeholder="가격 (원, 예: 65000)" />
-          <input id="dropNote" class="field-input" type="text" placeholder="기간/메모 (예: 오늘만 한정)" />
-          <label class="file-label">
-            <span id="dropFileLabel">사진 선택 / 촬영</span>
-            <input id="dropFile" type="file" accept="image/*" />
-          </label>
+      <div class="detail-header">
+        <div>
+          <h1 class="detail-title">한정판 상품</h1>
+          <p class="detail-sub">ARCHIVE 99 한정 수량 드롭 (등록·수정은 관리자 전용)</p>
         </div>
-        <button id="dropAddBtn" class="btn-lime" style="width:100%;" type="button">한정 드롭 등록하기</button>
       </div>
       <div class="grid" id="dropsGrid"></div>
     </section>
@@ -761,7 +753,6 @@
           </p>
         </div>
         <div class="event-box">
-          <img src="assets/voucher-5000.jpg" alt="ARCHIVE 99 5,000원 할인권" />
           <h3 class="card-title">원하는 상품 직접 신청하기</h3>
           <input id="reqInput" class="field-input" style="margin:10px 0;" type="text" placeholder="예: OOO 후드집업 추가해주세요" />
           <button id="reqSubmitBtn" class="btn-lime" style="width:100%;" type="button">신청 등록하기</button>
@@ -1035,7 +1026,7 @@
 
     // Limited Drop Upload
     let pendingDropImg = "";
-    document.getElementById("dropFile").addEventListener("change", (e) => {
+    document.getElementById("dropFile") && document.getElementById("dropFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       document.getElementById("dropFileLabel").textContent = file.name;
@@ -1079,7 +1070,7 @@
       const drops = getDrops();
       const grid = document.getElementById("dropsGrid");
       if (!drops.length) {
-        grid.innerHTML = `<p style="color:var(--muted);font-size:14px;grid-column:1/-1;text-align:center;padding:28px 0;">아직 업로드된 한정 드롭이 없어요. 위에서 사진과 가격을 올려 등록해 보세요.</p>`;
+        grid.innerHTML = `<p style="color:var(--muted);font-size:14px;grid-column:1/-1;text-align:center;padding:28px 0;">현재 등록된 한정판 상품이 없어요.</p>`;
         return;
       }
       grid.innerHTML = drops.map((d) => `
@@ -1087,7 +1078,6 @@
           <div class="card-media">
             ${d.img ? `<img src="${d.img}" alt="${d.name}" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">NO IMAGE</div>`}
             <span class="badge-top">LIMITED DROP</span>
-            <button class="badge-del" type="button" onclick="removeDrop('${d.key}')">삭제</button>
           </div>
           <div class="card-body">
             <h3 class="card-title">${d.name}</h3>
@@ -1099,7 +1089,7 @@
       `).join("");
     }
 
-    document.getElementById("dropAddBtn").addEventListener("click", () => {
+    document.getElementById("dropAddBtn") && document.getElementById("dropAddBtn").addEventListener("click", () => {
       const name = document.getElementById("dropName").value.trim();
       const price = Number(document.getElementById("dropPrice").value.trim());
       const note = document.getElementById("dropNote").value.trim();
