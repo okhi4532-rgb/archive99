@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ARCHIVE 99</title>
+  <style>
+    :root {
+      --bg: #101012;
+      --surface: #18181c;
+      --surface-2: #222228;
+      --border: #2e2e36;
+      --text: #f5f5f7;
+      --muted: #9a9aa6;
+      --lime: #b4eb3c;
+      --lime-dark: #94c825;
+      --danger: #ff5c5c;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(16, 16, 18, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      margin: 0 -16px 18px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .brand-badge {
+      background: var(--lime);
+      color: #101012;
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-count {
+      background: var(--lime);
+      color: #101012;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Main Brand Menu */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.08em;
+      margin: 0 0 10px;
+    }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+    .brand-card:active { transform: scale(0.985); }
+    .brand-card.active {
+      border-color: var(--lime);
+      background: linear-gradient(135deg, rgba(180,235,60,0.12), var(--surface));
+    }
+    .brand-logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #101012;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 52px;
+      color: var(--text);
+    }
+    .brand-card.active .brand-logo-wrap {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+    .brand-info { min-width: 0; flex: 1; }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+    .brand-price-tag {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Secondary nav */
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .sub-action-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .sub-action-btn.active {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Brand Detail Panel */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .detail-title { font-size: 20px; font-weight: 800; margin: 0 0 3px; }
+    .detail-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .price-pill {
+      background: rgba(180,235,60,0.14);
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    /* Bape / CH sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sub-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #101012;
+    }
+
+    /* Chart display */
+    .chart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .chart-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* Number Lookup Box */
+    .lookup-box {
+      background: var(--surface);
+      border: 1px solid var(--lime);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .lookup-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--lime);
+    }
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+    }
+    .field-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .btn-lime {
+      background: var(--lime);
+      color: #101012;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-lime:active { background: var(--lime-dark); }
+
+    .zoom-result {
+      margin-top: 16px;
+      background: #101012;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .zoom-result.show { display: flex; }
+    .zoom-img {
+      width: 240px;
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+    .zoom-info {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zoom-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: #101012;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+    .zoom-name { font-size: 20px; font-weight: 800; margin: 0; }
+    .zoom-price {
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--lime);
+    }
+
+    /* Product cards for extra CH items & uploaded drops */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #131316;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .card-price {
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(180,235,60,0.1);
+    }
+
+    /* Upload Drop Box */
+    .upload-box {
+      background: var(--surface);
+      border: 1px dashed rgba(180,235,60,0.55);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-label input { display: none; }
+    .badge-top {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--lime); color: #101012;
+      font-size: 11px; font-weight: 800;
+      padding: 4px 8px; border-radius: 8px;
+    }
+    .badge-del {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(16,16,18,0.85);
+      border: 1px solid var(--border);
+      color: var(--danger);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Event */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .event-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .event-box img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .req-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 16px; overflow-y: auto; }
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 14px 0 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--lime);
+      color: #101012;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="homeLogoBtn">
+        <span class="brand-badge">ARCHIVE 99</span>
+        <span class="brand-sub">SELECT BRAND · ONLINE STORE</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="cart-btn" id="openAdminBtn" type="button">⚙️ 관리자</button>
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <span>장바구니</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <p class="section-label">BRANDS · 브랜드를 선택하세요</p>
+    <section class="brand-grid">
+      <!-- 1. 데님티어스 (Cotton Wreath Logo) -->
+      <button class="brand-card active" data-brand="denim" type="button">
+        <div class="brand-logo-wrap">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="16" cy="16" r="10.5" stroke-dasharray="2 2"/>
+            <circle cx="16" cy="5.5" r="2.2" fill="currentColor"/>
+            <circle cx="24" cy="9.5" r="2.2" fill="currentColor"/>
+            <circle cx="26.5" cy="18" r="2.2" fill="currentColor"/>
+            <circle cx="21" cy="25" r="2.2" fill="currentColor"/>
+            <circle cx="11" cy="25" r="2.2" fill="currentColor"/>
+            <circle cx="5.5" cy="18" r="2.2" fill="currentColor"/>
+            <circle cx="8" cy="9.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2 class="brand-name">데님티어스</h2>
+          <p class="brand-price-tag">16종 · 65,000원 통합</p>
+        </div>
+      </button>
+
+      <!-- 2. 베이프 (Ape Head Logo) -->
+      <button class="brand-card" data-brand="bape" type="button">
+        <div class="brand-logo-wrap">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16 4c-4.5 0-8 3-8.8 7-1.6.5-2.7 2-2.7 3.7 0 1.6 1 3 2.4 3.6.9 4.5 4.6 8.2 9.1 8.2s8.2-3.7 9.1-8.2c1.4-.6 2.4-2 2.4-3.6 0-1.7-1.1-3.2-2.7-3.7C24 7 20.5 4 16 4zm-3.2 9.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm6.4 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM11.5 20.5c1.3 1.4 2.8 2 4.5 2s3.2-.6 4.5-2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2 class="brand-name">베이프</h2>
+          <p class="brand-price-tag">싱글 65,000 · 더블 70,000</p>
+        </div>
+      </button>
+
+      <!-- 3. 크롬하츠 의류 (Gothic Cross Logo) -->
+      <button class="brand-card" data-brand="ch_apparel" type="button">
+        <div class="brand-logo-wrap">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M13 3h6l-1.2 10.2L28 12v8l-10.2-1.2L19 29h-6l1.2-10.2L4 20v-8l10.2 1.2L13 3z"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2 class="brand-name">크롬하츠 의류</h2>
+          <p class="brand-price-tag">후드 65,000 · 스카이 59,000</p>
+        </div>
+      </button>
+
+      <!-- 4. 톰브라운 (4-Bar Tricolor Logo) -->
+      <button class="brand-card" data-brand="thom" type="button">
+        <div class="brand-logo-wrap">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="24" height="3.5" rx="1" fill="#e63946"/>
+            <rect x="4" y="11.5" width="24" height="3.5" rx="1" fill="#ffffff"/>
+            <rect x="4" y="17" width="24" height="3.5" rx="1" fill="#1d3557"/>
+            <rect x="4" y="22.5" width="24" height="3.5" rx="1" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2 class="brand-name">톰브라운</h2>
+          <p class="brand-price-tag">6종 · 65,000원 통합</p>
+        </div>
+      </button>
+
+      <!-- 5. 크롬하츠 주얼리 (Cross + Ring Logo) -->
+      <button class="brand-card" data-brand="ch_jewelry" type="button">
+        <div class="brand-logo-wrap">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="16" cy="17" r="9.5"/>
+            <path d="M16 4v7M12.5 7.5h7" stroke-linecap="round"/>
+            <path d="M16 13.5v7M12.5 17h7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2 class="brand-name">크롬하츠 주얼리</h2>
+          <p class="brand-price-tag">반지 39종 · 35,000원 통합</p>
+        </div>
+      </button>
+    </section>
+
+    <div class="sub-actions">
+      <button class="sub-action-btn" data-brand="drops" type="button">📦 한정 드롭 직접 업로드</button>
+      <button class="sub-action-btn" data-brand="event" type="button">🎟️ 쿠폰 · 상품 신청 이벤트</button>
+    </div>
+
+    <!-- BRAND CATALOG VIEW -->
+    <section id="panel-catalog" class="panel active">
+      <div class="detail-header">
+        <div>
+          <h1 class="detail-title" id="catTitle">데님티어스</h1>
+          <p class="detail-sub" id="catSub">후드티 16종 전체 색상표</p>
+        </div>
+        <span class="price-pill" id="catPricePill">65,000원</span>
+      </div>
+
+      <!-- Sub-tabs for BAPE or CH Apparel -->
+      <div class="sub-tabs" id="subTabs" style="display:none;"></div>
+
+      <!-- Full chart image -->
+      <div class="chart-wrap" id="chartWrap">
+        <img id="catChartImg" src="assets/chart-denim.jpg" alt="색상표" />
+      </div>
+
+      <!-- Number Lookup Box -->
+      <div class="lookup-box" id="lookupBox">
+        <p class="lookup-title" id="lookupPrompt">원하는 번호를 입력하세요 (01 ~ 16)</p>
+        <div class="lookup-row">
+          <input id="numInput" class="field-input" type="number" min="1" max="39" placeholder="번호 입력 (예: 01, 05, 12)" />
+          <button id="numLookupBtn" class="btn-lime" type="button">색상 자세히 보기</button>
+        </div>
+
+        <div class="zoom-result" id="zoomResult">
+          <canvas id="zoomCanvas" class="zoom-img"></canvas>
+          <div class="zoom-info">
+            <span class="zoom-badge" id="zoomBadge">01번</span>
+            <h3 class="zoom-name" id="zoomName">데님티어스 01번</h3>
+            <div class="zoom-price" id="zoomPrice">65,000원</div>
+            <button id="zoomAddCartBtn" class="btn-lime" type="button">이 상품 장바구니 담기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra items for Chrome Hearts Apparel (Sky Blue Hoodie + Cap) -->
+      <div class="grid" id="extraChGrid" style="display:none;">
+        <article class="card">
+          <div class="card-media"><img src="assets/sky-hoodie.jpg" alt="크롬하츠 스카이블루 십자가 무늬 후드집업" /></div>
+          <div class="card-body">
+            <h3 class="card-title">크롬하츠 스카이블루 십자가 무늬 후드집업</h3>
+            <div class="card-price">59,000원</div>
+            <button class="btn-lime" type="button" onclick="addToCart('sky-hoodie','크롬하츠 스카이블루 십자가 무늬 후드집업',59000)">장바구니 담기</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img id="capPreviewImg" src="assets/cap-black.jpg" alt="크롬하츠 모자" /></div>
+          <div class="card-body">
+            <h3 class="card-title">크롬하츠 모자 (3컬러)</h3>
+            <div class="chips" id="capChips">
+              <button class="chip active" type="button" data-color="블랙" data-img="assets/cap-black.jpg">01 블랙</button>
+              <button class="chip" type="button" data-color="화이트/블랙" data-img="assets/cap-white.jpg">02 화이트/블랙</button>
+              <button class="chip" type="button" data-color="카모" data-img="assets/cap-camo.jpg">03 카모</button>
+            </div>
+            <div class="card-price">39,000원</div>
+            <button class="btn-lime" id="addCapBtn" type="button">장바구니 담기</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LIMITED DROP UPLOAD PANEL -->
+    <section id="panel-drops" class="panel">
+      <div class="upload-box">
+        <h2 style="margin:0 0 4px;font-size:18px;font-weight:800;">+ 한정 드롭 직접 업로드</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">사진과 가격을 올리면 바로 스토어에 등록됩니다.</p>
+        <div class="upload-grid">
+          <input id="dropName" class="field-input" type="text" placeholder="상품명 (예: 크롬하츠 후드집업)" />
+          <input id="dropPrice" class="field-input" type="number" placeholder="가격 (원, 예: 65000)" />
+          <input id="dropNote" class="field-input" type="text" placeholder="기간/메모 (예: 오늘만 한정)" />
+          <label class="file-label">
+            <span id="dropFileLabel">사진 선택 / 촬영</span>
+            <input id="dropFile" type="file" accept="image/*" />
+          </label>
+        </div>
+        <button id="dropAddBtn" class="btn-lime" style="width:100%;" type="button">한정 드롭 등록하기</button>
+      </div>
+      <div class="grid" id="dropsGrid"></div>
+    </section>
+
+    <!-- EVENT PANEL -->
+    <section id="panel-event" class="panel">
+      <div class="event-grid">
+        <div class="event-box">
+          <img src="assets/event-poster.jpg" alt="상품 신청 이벤트 포스터" />
+          <h3 class="card-title">상품 신청하고 5,000원 쿠폰 받아가자!</h3>
+          <p style="color:var(--muted);font-size:13px;margin:6px 0 0;">
+            이벤트 기간: ~ 2027.01.20 · 상품 신청 후 확인을 거쳐 추후 쿠폰을 발송해 드립니다.
+          </p>
+        </div>
+        <div class="event-box">
+          <img src="assets/voucher-5000.jpg" alt="ARCHIVE 99 5,000원 할인권" />
+          <h3 class="card-title">원하는 상품 직접 신청하기</h3>
+          <input id="reqInput" class="field-input" style="margin:10px 0;" type="text" placeholder="예: OOO 후드집업 추가해주세요" />
+          <button id="reqSubmitBtn" class="btn-lime" style="width:100%;" type="button">신청 등록하기</button>
+          <div id="reqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:16px;font-weight:800;">장바구니</h3>
+        <button class="close-btn" id="closeCartModal" type="button">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="cart-total">
+          <span>합계</span>
+          <span id="cartTotal">0원</span>
+        </div>
+        <input id="orderBuyer" class="field-input" style="margin-bottom:8px;" type="text" placeholder="주문자 성함 / 연락처 (예: 홍길동 010-1234-5678)" />
+        <button id="submitOrderBtn" class="btn-lime" style="width:100%;" type="button">주문 접수하기</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-sheet" style="max-width:680px;">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:16px;font-weight:800;">⚙️ ARCHIVE 99 관리자</h3>
+        <button class="close-btn" id="closeAdminModal" type="button">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div id="adminLockView">
+          <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">관리자 비밀번호를 입력하세요.</p>
+          <div style="display:flex;gap:8px;">
+            <input id="adminPwInput" class="field-input" type="password" inputmode="numeric" placeholder="비밀번호 6자리" />
+            <button id="adminUnlockBtn" class="btn-lime" type="button">확인</button>
+          </div>
+        </div>
+
+        <div id="adminDashView" style="display:none;">
+          <div class="sub-tabs" style="margin-bottom:14px;">
+            <button class="sub-tab active" data-admintab="orders" type="button">주문 접수 내역</button>
+            <button class="sub-tab" data-admintab="reqs" type="button">상품 신청 내역</button>
+            <button class="sub-tab" data-admintab="drops" type="button">한정 드롭 관리</button>
+          </div>
+          <div id="adminOrdersPane"></div>
+          <div id="adminReqsPane" style="display:none;"></div>
+          <div id="adminDropsPane" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BRANDS = {
+      denim: {
+        title: "데님티어스",
+        sub: "데님티어스 후드티 16종 전체 색상표",
+        price: 65000,
+        priceLabel: "65,000원 통합",
+        chart: "assets/chart-denim.jpg",
+        itemDir: "denim",
+        max: 16,
+      },
+      bape: {
+        title: "베이프",
+        sub: "싱글 후드집업 (35종) · 더블 후드집업 (29종)",
+        priceLabel: "싱글 65,000원 · 더블 70,000원",
+        variants: [
+          { key: "bape1", label: "싱글 후드집업 (35종 · 65,000원)", price: 65000, chart: "assets/chart-bape.jpg", itemDir: "bape1", max: 35 },
+          { key: "bape2", label: "더블 후드집업 (29종 · 70,000원)", price: 70000, chart: "assets/chart-bape-double.jpg", itemDir: "bape2", max: 29 },
+        ]
+      },
+      ch_apparel: {
+        title: "크롬하츠 의류",
+        sub: "크롬하츠 후드집업 2종 · 스카이블루 후드집업 · 트러커 캡",
+        price: 65000,
+        priceLabel: "후드 65,000원",
+        chart: "assets/chart-ch-hoodie.jpg",
+        itemDir: "ch_hoodie",
+        max: 2,
+        extraCh: true,
+      },
+      thom: {
+        title: "톰브라운",
+        sub: "톰브라운 후드집업 6종 전체 색상표",
+        price: 65000,
+        priceLabel: "65,000원 통합",
+        chart: "assets/chart-thombrowne.jpg",
+        itemDir: "thom",
+        max: 6,
+      },
+      ch_jewelry: {
+        title: "크롬하츠 주얼리",
+        sub: "크롬하츠 반지 39종 전체 종류표",
+        price: 35000,
+        priceLabel: "35,000원 통합",
+        chart: "assets/chart-ch-rings.jpg",
+        itemDir: "ch_ring",
+        max: 39,
+      }
+    };
+
+    let currentBrand = "denim";
+    let currentVariantIdx = 0;
+    let activeZoomItem = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function getActiveConfig() {
+      const b = BRANDS[currentBrand];
+      if (b.variants) return { ...b, ...b.variants[currentVariantIdx] };
+      return b;
+    }
+
+    function selectBrand(key) {
+      document.querySelectorAll(".brand-card, .sub-action-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.brand === key);
+      });
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+
+      if (key === "drops") {
+        document.getElementById("panel-drops").classList.add("active");
+        renderDrops();
+        return;
+      }
+      if (key === "event") {
+        document.getElementById("panel-event").classList.add("active");
+        renderRequests();
+        return;
+      }
+
+      currentBrand = key;
+      currentVariantIdx = 0;
+      document.getElementById("panel-catalog").classList.add("active");
+      renderBrandCatalog();
+    }
+
+    function renderBrandCatalog() {
+      const b = BRANDS[currentBrand];
+      const subTabsEl = document.getElementById("subTabs");
+      if (b.variants) {
+        subTabsEl.style.display = "flex";
+        subTabsEl.innerHTML = b.variants.map((v, i) => `
+          <button class="sub-tab ${i === currentVariantIdx ? "active" : ""}" type="button" onclick="switchVariant(${i})">${v.label}</button>
+        `).join("");
+      } else {
+        subTabsEl.style.display = "none";
+      }
+
+      const cfg = getActiveConfig();
+      document.getElementById("catTitle").textContent = b.title;
+      document.getElementById("catSub").textContent = b.sub;
+      document.getElementById("catPricePill").textContent = cfg.priceLabel || (cfg.price.toLocaleString("ko-KR") + "원");
+      document.getElementById("catChartImg").src = cfg.chart;
+      document.getElementById("lookupPrompt").textContent = `원하는 번호를 입력하세요 (01 ~ ${String(cfg.max).padStart(2, "0")})`;
+      document.getElementById("numInput").value = "";
+      document.getElementById("numInput").max = cfg.max;
+      document.getElementById("zoomResult").classList.remove("show");
+      document.getElementById("extraChGrid").style.display = b.extraCh ? "grid" : "none";
+    }
+
+    window.switchVariant = function(idx) {
+      currentVariantIdx = idx;
+      renderBrandCatalog();
+    };
+
+    document.querySelectorAll(".brand-card, .sub-action-btn").forEach((el) => {
+      el.addEventListener("click", () => selectBrand(el.dataset.brand));
+    });
+
+    function lookupNumber() {
+      const cfg = getActiveConfig();
+      const n = parseInt(document.getElementById("numInput").value.trim(), 10);
+      if (!n || n < 1 || n > cfg.max) {
+        showToast(`01부터 ${String(cfg.max).padStart(2, "0")} 사이의 번호를 입력해 주세요`);
+        return;
+      }
+      const ITEM_BOXES = {"bape1": [[43, 174, 229, 196], [289, 174, 229, 196], [536, 174, 229, 196], [791, 174, 221, 196], [1029, 174, 229, 196], [43, 475, 229, 193], [298, 475, 221, 193], [536, 475, 229, 193], [782, 475, 229, 193], [1029, 475, 229, 193], [43, 791, 229, 164], [289, 791, 229, 164], [544, 791, 221, 164], [782, 791, 229, 164], [1029, 791, 220, 164], [51, 1068, 221, 193], [289, 1068, 229, 193], [536, 1068, 229, 193], [791, 1068, 221, 193], [1029, 1068, 229, 193], [43, 1362, 229, 272], [289, 1362, 229, 272], [536, 1362, 229, 272], [782, 1362, 229, 272], [1029, 1362, 229, 272], [43, 1668, 229, 199], [289, 1668, 229, 199], [544, 1668, 221, 199], [782, 1668, 229, 199], [1029, 1668, 229, 199], [51, 1991, 221, 160], [298, 1991, 221, 160], [536, 1991, 229, 160], [791, 1991, 221, 160], [1029, 1991, 229, 160]], "bape2": [[43, 193, 229, 179], [289, 193, 229, 179], [536, 193, 229, 179], [782, 193, 229, 179], [1029, 193, 229, 179], [43, 467, 229, 190], [289, 467, 229, 190], [536, 467, 229, 190], [782, 467, 229, 190], [1029, 467, 229, 190], [43, 751, 229, 202], [289, 751, 229, 202], [536, 751, 229, 202], [782, 751, 229, 202], [1029, 751, 229, 202], [43, 1039, 229, 203], [289, 1039, 229, 203], [536, 1039, 229, 203], [782, 1039, 229, 203], [1029, 1039, 229, 203], [43, 1329, 229, 196], [289, 1329, 229, 196], [536, 1329, 229, 196], [782, 1329, 229, 196], [1029, 1329, 229, 196], [43, 1602, 229, 271], [289, 1602, 229, 271], [536, 1602, 229, 271], [782, 1602, 229, 271]], "denim": [[50, 242, 284, 186], [356, 242, 284, 186], [661, 242, 284, 186], [967, 242, 284, 186], [50, 601, 284, 186], [356, 601, 284, 186], [661, 601, 284, 186], [967, 601, 284, 186], [50, 957, 284, 188], [356, 957, 284, 188], [661, 957, 284, 188], [967, 957, 284, 188], [50, 1313, 284, 191], [356, 1313, 284, 191], [661, 1313, 284, 191], [967, 1313, 284, 191]], "thom": [[56, 233, 341, 295], [424, 233, 341, 295], [792, 233, 341, 295], [56, 676, 341, 294], [424, 676, 341, 294], [792, 676, 341, 294]], "ch_hoodie": [[56, 210, 401, 461], [488, 210, 401, 461]], "ch_ring": [[49, 182, 226, 252], [293, 182, 226, 252], [537, 182, 226, 252], [782, 182, 226, 252], [1026, 182, 226, 252], [49, 452, 226, 252], [293, 452, 226, 252], [537, 452, 226, 252], [782, 452, 226, 252], [1026, 452, 226, 252], [49, 723, 226, 252], [293, 723, 226, 252], [537, 723, 226, 252], [782, 723, 226, 252], [1026, 723, 226, 252], [49, 993, 226, 252], [293, 993, 226, 252], [537, 993, 226, 252], [782, 993, 226, 252], [1026, 993, 226, 252], [49, 1264, 226, 252], [293, 1264, 226, 252], [537, 1264, 226, 252], [782, 1264, 226, 252], [1026, 1264, 226, 252], [49, 1534, 226, 252], [293, 1534, 226, 252], [537, 1534, 226, 252], [782, 1534, 226, 252], [1026, 1534, 226, 252], [49, 1805, 226, 252], [293, 1805, 226, 252], [537, 1805, 226, 252], [782, 1805, 226, 252], [1026, 1805, 226, 252], [49, 2075, 226, 252], [293, 2075, 226, 252], [537, 2075, 226, 252], [782, 2075, 226, 252]]};
+      const pad = String(n).padStart(2, "0");
+      const box = ITEM_BOXES[cfg.itemDir] && ITEM_BOXES[cfg.itemDir][n - 1];
+      const titlePrefix = cfg.label ? `${BRANDS[currentBrand].title} ${cfg.label.split(" (")[0]}` : BRANDS[currentBrand].title;
+      const itemName = `${titlePrefix} ${pad}번`;
+
+      const chartEl = document.getElementById("catChartImg");
+      const canvas = document.getElementById("zoomCanvas");
+      if (box && chartEl.complete && chartEl.naturalWidth) {
+        const [bx, by, bw, bh] = box;
+        canvas.width = bw * 2;
+        canvas.height = bh * 2;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(chartEl, bx, by, bw, bh, 0, 0, canvas.width, canvas.height);
+      }
+      document.getElementById("zoomBadge").textContent = `${pad}번 상세`;
+      document.getElementById("zoomName").textContent = itemName;
+      document.getElementById("zoomPrice").textContent = cfg.price.toLocaleString("ko-KR") + "원";
+      document.getElementById("zoomResult").classList.add("show");
+
+      activeZoomItem = { id: `${cfg.itemDir}-${pad}`, name: itemName, price: cfg.price };
+    }
+
+    document.getElementById("numLookupBtn").addEventListener("click", lookupNumber);
+    document.getElementById("numInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") lookupNumber();
+    });
+
+    document.getElementById("zoomAddCartBtn").addEventListener("click", () => {
+      if (activeZoomItem) addToCart(activeZoomItem.id, activeZoomItem.name, activeZoomItem.price);
+    });
+
+    // Cap color selector
+    let selectedCapColor = "블랙";
+    document.querySelectorAll("#capChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#capChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedCapColor = chip.dataset.color;
+        document.getElementById("capPreviewImg").src = chip.dataset.img;
+      });
+    });
+    document.getElementById("addCapBtn").addEventListener("click", () => {
+      addToCart("cap-" + selectedCapColor, `크롬하츠 모자 (${selectedCapColor})`, 39000);
+    });
+
+    // Limited Drop Upload
+    let pendingDropImg = "";
+    document.getElementById("dropFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("dropFileLabel").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          pendingDropImg = c.toDataURL("image/jpeg", 0.82);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function getDrops() {
+      const list = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("drop_")) {
+          try { list.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+        }
+      }
+      return list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    window.removeDrop = function(key) {
+      localStorage.removeItem(key);
+      renderDrops();
+    };
+
+    function renderDrops() {
+      const drops = getDrops();
+      const grid = document.getElementById("dropsGrid");
+      if (!drops.length) {
+        grid.innerHTML = `<p style="color:var(--muted);font-size:14px;grid-column:1/-1;text-align:center;padding:28px 0;">아직 업로드된 한정 드롭이 없어요. 위에서 사진과 가격을 올려 등록해 보세요.</p>`;
+        return;
+      }
+      grid.innerHTML = drops.map((d) => `
+        <article class="card">
+          <div class="card-media">
+            ${d.img ? `<img src="${d.img}" alt="${d.name}" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">NO IMAGE</div>`}
+            <span class="badge-top">LIMITED DROP</span>
+            <button class="badge-del" type="button" onclick="removeDrop('${d.key}')">삭제</button>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${d.name}</h3>
+            ${d.note ? `<p style="margin:0;font-size:12px;color:var(--muted);">${d.note}</p>` : ""}
+            <div class="card-price">${Number(d.price).toLocaleString("ko-KR")}원</div>
+            <button class="btn-lime" type="button" onclick="addToCart('${d.key}', '${d.name.replace(/'/g, "\\'")}', ${Number(d.price)})">장바구니 담기</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("dropAddBtn").addEventListener("click", () => {
+      const name = document.getElementById("dropName").value.trim();
+      const price = Number(document.getElementById("dropPrice").value.trim());
+      const note = document.getElementById("dropNote").value.trim();
+      if (!name || !price) { showToast("상품명과 가격을 입력해 주세요"); return; }
+      localStorage.setItem("drop_" + Date.now(), JSON.stringify({ name, price, note, img: pendingDropImg, ts: Date.now() }));
+      document.getElementById("dropName").value = "";
+      document.getElementById("dropPrice").value = "";
+      document.getElementById("dropNote").value = "";
+      document.getElementById("dropFile").value = "";
+      document.getElementById("dropFileLabel").textContent = "사진 선택 / 촬영";
+      pendingDropImg = "";
+      renderDrops();
+      showToast("한정 드롭이 등록되었어요");
+    });
+
+    // Cart
+    function getCartItems() {
+      const items = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("cart_")) {
+          try { items.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+        }
+      }
+      return items;
+    }
+
+    function renderCart() {
+      const items = getCartItems();
+      const totalQty = items.reduce((a, b) => a + (b.qty || 1), 0);
+      const totalAmt = items.reduce((a, b) => a + b.price * (b.qty || 1), 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = totalAmt.toLocaleString("ko-KR") + "원";
+      const box = document.getElementById("cartItems");
+      if (!items.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">장바구니가 비어 있어요.</p>`;
+        return;
+      }
+      box.innerHTML = items.map((it) => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${it.name}</div>
+            <div style="color:var(--muted);font-size:12px;margin-top:2px;">${it.price.toLocaleString("ko-KR")}원 × ${it.qty}</div>
+          </div>
+          <button class="close-btn" type="button" onclick="removeCart('${it.key}')">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeCart = function(key) {
+      localStorage.removeItem(key);
+      renderCart();
+    };
+
+    window.addToCart = function(id, name, price) {
+      const key = "cart_" + id;
+      let cur = { name, price, qty: 0 };
+      try {
+        const existing = localStorage.getItem(key);
+        if (existing) cur = JSON.parse(existing);
+      } catch {}
+      cur.qty = (cur.qty || 0) + 1;
+      localStorage.setItem(key, JSON.stringify(cur));
+      renderCart();
+      showToast(`${name} 담았어요`);
+    };
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      document.getElementById("cartModal").classList.add("open");
+    });
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    // Product requests
+    function renderRequests() {
+      const list = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("req_")) list.push({ key: k, text: localStorage.getItem(k) });
+      }
+      document.getElementById("reqList").innerHTML = list.map((r) => `
+        <div class="req-item"><span>${r.text}</span><span style="color:var(--lime);font-weight:700;">접수됨</span></div>
+      `).join("");
+    }
+
+    document.getElementById("reqSubmitBtn").addEventListener("click", () => {
+      const inp = document.getElementById("reqInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      localStorage.setItem("req_" + Date.now(), val);
+      inp.value = "";
+      renderRequests();
+      showToast("상품 신청이 등록되었어요");
+    });
+
+    renderBrandCatalog();
+    renderCart();
+
+    // Submit Order -> save to order_<timestamp>
+    document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      const items = getCartItems();
+      if (!items.length) { showToast("장바구니가 비어 있어요"); return; }
+      const buyer = document.getElementById("orderBuyer").value.trim() || "미입력";
+      const total = items.reduce((a, b) => a + b.price * (b.qty || 1), 0);
+      const orderId = "order_" + Date.now();
+      localStorage.setItem(orderId, JSON.stringify({
+        buyer,
+        items: items.map(i => ({ name: i.name, price: i.price, qty: i.qty || 1 })),
+        total,
+        status: "대기중",
+        ts: Date.now()
+      }));
+      items.forEach(i => localStorage.removeItem(i.key));
+      document.getElementById("orderBuyer").value = "";
+      renderCart();
+      document.getElementById("cartModal").classList.remove("open");
+      showToast("주문이 접수되었어요!");
+    });
+
+    // Admin Modal & Auth (password: 141514)
+    let adminUnlocked = false;
+    function fmtTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+    }
+
+    window.toggleOrderStatus = function(key) {
+      try {
+        const o = JSON.parse(localStorage.getItem(key));
+        o.status = o.status === "대기중" ? "확인완료" : "대기중";
+        localStorage.setItem(key, JSON.stringify(o));
+        renderAdminDash();
+      } catch {}
+    };
+    window.deleteAdminKey = function(key) {
+      localStorage.removeItem(key);
+      renderAdminDash();
+      renderDrops();
+      renderRequests();
+    };
+
+    function renderAdminDash() {
+      // Orders
+      const orders = [];
+      const reqs = [];
+      const drops = getDrops();
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        if (k.startsWith("order_")) {
+          try { orders.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+        } else if (k.startsWith("req_")) {
+          reqs.push({ key: k, text: localStorage.getItem(k), ts: Number(k.replace("req_", "")) || 0 });
+        }
+      }
+      orders.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      reqs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      const oPane = document.getElementById("adminOrdersPane");
+      oPane.innerHTML = orders.length ? orders.map(o => `
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:14px;">${o.buyer}</strong>
+            <span style="font-size:12px;color:var(--muted);">${fmtTime(o.ts)}</span>
+          </div>
+          <div style="font-size:13px;color:var(--text);margin-bottom:6px;">
+            ${(o.items || []).map(it => `• ${it.name} × ${it.qty} (${(it.price * it.qty).toLocaleString("ko-KR")}원)`).join("<br>")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+            <span style="color:var(--lime);font-weight:800;font-size:14px;">합계 ${Number(o.total).toLocaleString("ko-KR")}원</span>
+            <div style="display:flex;gap:6px;">
+              <button class="close-btn" type="button" onclick="toggleOrderStatus('${o.key}')" style="color:${o.status==='확인완료'?'var(--lime)':'var(--text)'}">${o.status || '대기중'}</button>
+              <button class="close-btn" type="button" onclick="deleteAdminKey('${o.key}')" style="color:var(--danger);">삭제</button>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">접수된 주문이 아직 없어요.</p>`;
+
+      const rPane = document.getElementById("adminReqsPane");
+      rPane.innerHTML = reqs.length ? reqs.map(r => `
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;">${r.text}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${fmtTime(r.ts)}</div>
+          </div>
+          <button class="close-btn" type="button" onclick="deleteAdminKey('${r.key}')" style="color:var(--danger);">삭제</button>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">접수된 상품 신청이 아직 없어요.</p>`;
+
+      const dPane = document.getElementById("adminDropsPane");
+      dPane.innerHTML = drops.length ? drops.map(d => `
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;">${d.name} · ${Number(d.price).toLocaleString("ko-KR")}원</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${d.note || "메모 없음"}</div>
+          </div>
+          <button class="close-btn" type="button" onclick="deleteAdminKey('${d.key}')" style="color:var(--danger);">삭제</button>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">업로드된 한정 드롭이 없어요.</p>`;
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminPwInput").value = "";
+      document.getElementById("adminLockView").style.display = adminUnlocked ? "none" : "block";
+      document.getElementById("adminDashView").style.display = adminUnlocked ? "block" : "none";
+      if (adminUnlocked) renderAdminDash();
+      document.getElementById("adminModal").classList.add("open");
+    });
+
+    document.getElementById("closeAdminModal").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
+
+    function tryUnlockAdmin() {
+      const pw = document.getElementById("adminPwInput").value.trim();
+      if (pw === "141514") {
+        adminUnlocked = true;
+        document.getElementById("adminLockView").style.display = "none";
+        document.getElementById("adminDashView").style.display = "block";
+        renderAdminDash();
+      } else {
+        showToast("비밀번호가 틀렸어요");
+      }
+    }
+    document.getElementById("adminUnlockBtn").addEventListener("click", tryUnlockAdmin);
+    document.getElementById("adminPwInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlockAdmin();
+    });
+
+    document.querySelectorAll("[data-admintab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-admintab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.admintab;
+        document.getElementById("adminOrdersPane").style.display = t === "orders" ? "block" : "none";
+        document.getElementById("adminReqsPane").style.display = t === "reqs" ? "block" : "none";
+        document.getElementById("adminDropsPane").style.display = t === "drops" ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
