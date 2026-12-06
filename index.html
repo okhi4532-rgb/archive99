@@ -782,7 +782,7 @@
         </div>
         <input id="orderName" class="field-input" style="margin-bottom:8px;" type="text" placeholder="이름" />
         <input id="orderPhone" class="field-input" style="margin-bottom:8px;" type="tel" placeholder="전화번호 (예: 010-1234-5678)" />
-        <input id="orderInsta" class="field-input" style="margin-bottom:10px;" type="text" placeholder="인스타 아이디 (예: @archive99)" />
+        <input id="orderInsta" class="field-input" style="margin-bottom:10px;" type="text" placeholder="인스타 / 틱톡 아이디 (틱톡일 경우 '틱톡' 표시)" />
         <button id="submitOrderBtn" class="btn-lime" style="width:100%;" type="button">주문 접수하기</button>
       </div>
     </div>
@@ -1190,10 +1190,10 @@
       const phone = document.getElementById("orderPhone").value.trim();
       const insta = document.getElementById("orderInsta").value.trim();
       if (!name || !phone || !insta) {
-        showToast("이름, 전화번호, 인스타 아이디를 모두 입력해 주세요");
+        showToast("이름, 전화번호, 인스타/틱톡 아이디를 모두 입력해 주세요");
         return;
       }
-      const buyer = `${name} / ${phone} / 인스타: ${insta}`;
+      const buyer = `${name} / ${phone} / 아이디: ${insta}`;
       const total = items.reduce((a, b) => a + b.price * (b.qty || 1), 0);
       const orderId = "order_" + Date.now();
       localStorage.setItem(orderId, JSON.stringify({
