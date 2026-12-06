@@ -754,7 +754,8 @@
         </div>
         <div class="event-box">
           <h3 class="card-title">원하는 상품 직접 신청하기</h3>
-          <input id="reqInput" class="field-input" style="margin:10px 0;" type="text" placeholder="예: OOO 후드집업 추가해주세요" />
+          <input id="reqInput" class="field-input" style="margin:10px 0 8px;" type="text" placeholder="신청하실 상품명 (예: OOO 후드집업 추가해주세요)" />
+          <input id="reqPhone" class="field-input" style="margin:0 0 10px;" type="tel" placeholder="전화번호를 같이 적어주세요 (예: 010-1234-5678)" />
           <button id="reqSubmitBtn" class="btn-lime" style="width:100%;" type="button">신청 등록하기</button>
           <div id="reqList"></div>
         </div>
@@ -1180,10 +1181,14 @@
 
     document.getElementById("reqSubmitBtn").addEventListener("click", () => {
       const inp = document.getElementById("reqInput");
+      const phoneInp = document.getElementById("reqPhone");
       const val = inp.value.trim();
-      if (!val) return;
-      localStorage.setItem("req_" + Date.now(), val);
+      const phone = phoneInp.value.trim();
+      if (!val) { showToast("신청하실 상품명을 입력해 주세요"); return; }
+      if (!phone) { showToast("전화번호도 같이 적어 주세요"); return; }
+      localStorage.setItem("req_" + Date.now(), `${val} (연락처: ${phone})`);
       inp.value = "";
+      phoneInp.value = "";
       renderRequests();
       showToast("상품 신청이 등록되었어요");
     });
