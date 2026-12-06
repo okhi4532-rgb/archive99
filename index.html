@@ -568,7 +568,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -578,7 +577,6 @@
         <span class="brand-sub">SELECT BRAND · ONLINE STORE</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button class="cart-btn" id="googleAuthBtn" type="button">G 로그인</button>
         <button class="cart-btn" id="openAdminBtn" type="button">⚙️ 관리자</button>
         <button class="cart-btn" id="openCartBtn" type="button">
           <span>장바구니</span>
@@ -782,7 +780,9 @@
           <span>합계</span>
           <span id="cartTotal">0원</span>
         </div>
-        <input id="orderBuyer" class="field-input" style="margin-bottom:8px;" type="text" placeholder="주문자 성함 / 연락처 (예: 홍길동 010-1234-5678)" />
+        <input id="orderName" class="field-input" style="margin-bottom:8px;" type="text" placeholder="이름" />
+        <input id="orderPhone" class="field-input" style="margin-bottom:8px;" type="tel" placeholder="전화번호 (예: 010-1234-5678)" />
+        <input id="orderInsta" class="field-input" style="margin-bottom:10px;" type="text" placeholder="인스타 아이디 (예: @archive99)" />
         <button id="submitOrderBtn" class="btn-lime" style="width:100%;" type="button">주문 접수하기</button>
       </div>
     </div>
@@ -830,25 +830,6 @@
             <div id="adminDropsList"></div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-    <!-- Google Login Required Modal -->
-  <div class="modal-backdrop" id="googleLoginModal">
-    <div class="modal-sheet" style="max-width:420px;">
-      <div class="modal-head">
-        <h3 style="margin:0;font-size:16px;font-weight:800;">Google 로그인 필요</h3>
-        <button class="close-btn" id="closeGoogleModal" type="button">닫기</button>
-      </div>
-      <div class="modal-body" style="text-align:center;">
-        <p style="margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5;">
-          장바구니 담기 및 주문 접수는<br><strong style="color:var(--text);">Google 계정 로그인</strong> 후 이용할 수 있습니다.
-        </p>
-        <div id="gsiBtnSlot" style="display:flex;justify-content:center;min-height:44px;margin-bottom:10px;"></div>
-        <p id="gsiSetupHint" style="display:none;font-size:12px;color:var(--lime);margin:8px 0 0;line-height:1.45;">
-          관리자가 Google OAuth 클라이언트 ID를 설정하면 실제 구글 로그인 버튼이 활성화됩니다.
-        </p>
       </div>
     </div>
   </div>
@@ -1152,7 +1133,6 @@
     };
 
     window.addToCart = function(id, name, price) {
-      if (!requireGoogleLogin()) return;
       const key = "cart_" + id;
       let cur = { name, price, qty: 0 };
       try {
@@ -1204,21 +1184,32 @@
 
     // Submit Order -> save to order_<timestamp>
     document.getElementById("submitOrderBtn").addEventListener("click", () => {
-      if (!requireGoogleLogin()) return;
       const items = getCartItems();
       if (!items.length) { showToast("장바구니가 비어 있어요"); return; }
-      const buyer = document.getElementById("orderBuyer").value.trim() || "미입력";
+      const name = document.getElementById("orderName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const insta = document.getElementById("orderInsta").value.trim();
+      if (!name || !phone || !insta) {
+        showToast("이름, 전화번호, 인스타 아이디를 모두 입력해 주세요");
+        return;
+      }
+      const buyer = `${name} / ${phone} / 인스타: ${insta}`;
       const total = items.reduce((a, b) => a + b.price * (b.qty || 1), 0);
       const orderId = "order_" + Date.now();
       localStorage.setItem(orderId, JSON.stringify({
         buyer,
+        name,
+        phone,
+        insta,
         items: items.map(i => ({ name: i.name, price: i.price, qty: i.qty || 1 })),
         total,
         status: "대기중",
         ts: Date.now()
       }));
       items.forEach(i => localStorage.removeItem(i.key));
-      document.getElementById("orderBuyer").value = "";
+      document.getElementById("orderName").value = "";
+      document.getElementById("orderPhone").value = "";
+      document.getElementById("orderInsta").value = "";
       renderCart();
       document.getElementById("cartModal").classList.remove("open");
       showToast("주문이 접수되었어요!");
@@ -1426,86 +1417,6 @@
       renderDrops();
       showToast(wasEdit ? "한정판 상품이 수정되었어요" : "한정판 상품이 등록되었어요");
     });
-
-    // Google Login Gate (set GOOGLE_CLIENT_ID when created in Google Cloud Console)
-    const GOOGLE_CLIENT_ID = "";
-    let currentGoogleUser = null;
-    try {
-      const savedUser = localStorage.getItem("archive99_google_user");
-      if (savedUser) currentGoogleUser = JSON.parse(savedUser);
-    } catch {}
-
-    function updateGoogleAuthUI() {
-      const btn = document.getElementById("googleAuthBtn");
-      if (currentGoogleUser && currentGoogleUser.email) {
-        const shortName = currentGoogleUser.name || currentGoogleUser.email.split("@")[0];
-        btn.textContent = `G ${shortName}`;
-        btn.style.borderColor = "var(--lime)";
-        btn.style.color = "var(--lime)";
-      } else {
-        btn.textContent = "G 로그인";
-        btn.style.borderColor = "var(--border)";
-        btn.style.color = "var(--text)";
-      }
-    }
-
-    function decodeJwtPayload(token) {
-      const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-      const json = decodeURIComponent(atob(base64).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join(""));
-      return JSON.parse(json);
-    }
-
-    function openGoogleLoginModal() {
-      document.getElementById("googleLoginModal").classList.add("open");
-      const slot = document.getElementById("gsiBtnSlot");
-      const hint = document.getElementById("gsiSetupHint");
-      if (GOOGLE_CLIENT_ID && window.google && google.accounts && google.accounts.id) {
-        hint.style.display = "none";
-        slot.innerHTML = "";
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: (resp) => {
-            try {
-              const p = decodeJwtPayload(resp.credential);
-              currentGoogleUser = { name: p.name, email: p.email };
-              localStorage.setItem("archive99_google_user", JSON.stringify(currentGoogleUser));
-              updateGoogleAuthUI();
-              document.getElementById("googleLoginModal").classList.remove("open");
-              showToast(`${p.name || p.email}님 로그인 완료!`);
-            } catch {
-              showToast("로그인 처리 중 오류가 발생했어요");
-            }
-          }
-        });
-        google.accounts.id.renderButton(slot, { theme: "filled_black", size: "large", shape: "pill", text: "signin_with" });
-      } else {
-        slot.innerHTML = `<button class="btn-lime" type="button" style="width:100%;" onclick="showToast('Google OAuth 클라이언트 ID 설정이 필요합니다')">Google로 계속하기 (설정 대기)</button>`;
-        hint.style.display = "block";
-      }
-    }
-
-    document.getElementById("googleAuthBtn").addEventListener("click", () => {
-      if (currentGoogleUser) {
-        currentGoogleUser = null;
-        localStorage.removeItem("archive99_google_user");
-        updateGoogleAuthUI();
-        showToast("로그아웃 되었어요");
-      } else {
-        openGoogleLoginModal();
-      }
-    });
-    document.getElementById("closeGoogleModal").addEventListener("click", () => {
-      document.getElementById("googleLoginModal").classList.remove("open");
-    });
-
-    function requireGoogleLogin() {
-      if (currentGoogleUser && currentGoogleUser.email) return true;
-      openGoogleLoginModal();
-      showToast("Google 로그인 후 이용할 수 있어요");
-      return false;
-    }
-
-    updateGoogleAuthUI();
 
   </script>
 </body>
