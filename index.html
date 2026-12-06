@@ -812,7 +812,23 @@
           </div>
           <div id="adminOrdersPane"></div>
           <div id="adminReqsPane" style="display:none;"></div>
-          <div id="adminDropsPane" style="display:none;"></div>
+          <div id="adminDropsPane" style="display:none;">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong id="admDropFormTitle" style="font-size:14px;color:var(--lime);">+ 한정판 상품 추가</strong>
+                <button id="admDropCancelEdit" class="close-btn" type="button" style="display:none;">수정 취소</button>
+              </div>
+              <input id="admDropName" class="field-input" style="margin-bottom:8px;" type="text" placeholder="상품명" />
+              <input id="admDropPrice" class="field-input" style="margin-bottom:8px;" type="number" placeholder="가격 (원)" />
+              <input id="admDropNote" class="field-input" style="margin-bottom:8px;" type="text" placeholder="기간 / 메모 (선택)" />
+              <label class="file-label" style="margin-bottom:10px;">
+                <span id="admDropFileLabel">사진 선택 / 변경</span>
+                <input id="admDropFile" type="file" accept="image/*" />
+              </label>
+              <button id="admDropSaveBtn" class="btn-lime" style="width:100%;" type="button">한정판 상품 등록</button>
+            </div>
+            <div id="adminDropsList"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1255,16 +1271,19 @@
         </div>
       `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">접수된 상품 신청이 아직 없어요.</p>`;
 
-      const dPane = document.getElementById("adminDropsPane");
-      dPane.innerHTML = drops.length ? drops.map(d => `
+      const dList = document.getElementById("adminDropsList");
+      dList.innerHTML = drops.length ? drops.map(d => `
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
+          <div style="min-width:0;flex:1;">
             <div style="font-size:14px;font-weight:700;">${d.name} · ${Number(d.price).toLocaleString("ko-KR")}원</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">${d.note || "메모 없음"}</div>
           </div>
-          <button class="close-btn" type="button" onclick="deleteAdminKey('${d.key}')" style="color:var(--danger);">삭제</button>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="close-btn" type="button" onclick="startEditDrop('${d.key}')" style="color:var(--lime);">수정</button>
+            <button class="close-btn" type="button" onclick="deleteAdminKey('${d.key}')" style="color:var(--danger);">삭제</button>
+          </div>
         </div>
-      `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">업로드된 한정 드롭이 없어요.</p>`;
+      `).join("") : `<p style="color:var(--muted);font-size:14px;text-align:center;padding:24px 0;">등록된 한정판 상품이 없어요.</p>`;
     }
 
     document.getElementById("openAdminBtn").addEventListener("click", () => {
@@ -1304,6 +1323,84 @@
         document.getElementById("adminReqsPane").style.display = t === "reqs" ? "block" : "none";
         document.getElementById("adminDropsPane").style.display = t === "drops" ? "block" : "none";
       });
+    });
+
+    // Admin Limited Drop Add / Edit
+    let editingDropKey = null;
+    let admDropImgData = "";
+
+    document.getElementById("admDropFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("admDropFileLabel").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          admDropImgData = c.toDataURL("image/jpeg", 0.82);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetAdmDropForm() {
+      editingDropKey = null;
+      admDropImgData = "";
+      document.getElementById("admDropFormTitle").textContent = "+ 한정판 상품 추가";
+      document.getElementById("admDropSaveBtn").textContent = "한정판 상품 등록";
+      document.getElementById("admDropCancelEdit").style.display = "none";
+      document.getElementById("admDropName").value = "";
+      document.getElementById("admDropPrice").value = "";
+      document.getElementById("admDropNote").value = "";
+      document.getElementById("admDropFile").value = "";
+      document.getElementById("admDropFileLabel").textContent = "사진 선택 / 변경";
+    }
+
+    window.startEditDrop = function(key) {
+      try {
+        const d = JSON.parse(localStorage.getItem(key));
+        editingDropKey = key;
+        admDropImgData = d.img || "";
+        document.getElementById("admDropFormTitle").textContent = "✏️ 한정판 상품 수정";
+        document.getElementById("admDropSaveBtn").textContent = "수정 내용 저장";
+        document.getElementById("admDropCancelEdit").style.display = "inline-block";
+        document.getElementById("admDropName").value = d.name || "";
+        document.getElementById("admDropPrice").value = d.price || "";
+        document.getElementById("admDropNote").value = d.note || "";
+        document.getElementById("admDropFileLabel").textContent = d.img ? "기존 사진 유지 (변경 시 선택)" : "사진 선택 / 변경";
+      } catch {}
+    };
+
+    document.getElementById("admDropCancelEdit").addEventListener("click", resetAdmDropForm);
+
+    document.getElementById("admDropSaveBtn").addEventListener("click", () => {
+      const name = document.getElementById("admDropName").value.trim();
+      const price = Number(document.getElementById("admDropPrice").value.trim());
+      const note = document.getElementById("admDropNote").value.trim();
+      if (!name || !price) { showToast("상품명과 가격을 입력해 주세요"); return; }
+      const key = editingDropKey || ("drop_" + Date.now());
+      localStorage.setItem(key, JSON.stringify({
+        name,
+        price,
+        note,
+        img: admDropImgData,
+        ts: editingDropKey ? (JSON.parse(localStorage.getItem(editingDropKey) || "{}").ts || Date.now()) : Date.now()
+      }));
+      const wasEdit = Boolean(editingDropKey);
+      resetAdmDropForm();
+      renderAdminDash();
+      renderDrops();
+      showToast(wasEdit ? "한정판 상품이 수정되었어요" : "한정판 상품이 등록되었어요");
     });
   </script>
 </body>
