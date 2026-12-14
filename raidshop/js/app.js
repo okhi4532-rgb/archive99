@@ -73,18 +73,18 @@
   function markBape() {
     return '<svg class="logo-bape" viewBox="0 0 120 124" aria-label="BAPE">' +
       '<g fill="currentColor">' +
-      '<ellipse cx="60" cy="60" rx="44" ry="46"/>' +
-      '<circle cx="13" cy="54" r="12"/><circle cx="107" cy="54" r="12"/>' +
+      '<ellipse cx="60" cy="58" rx="43" ry="47"/>' +
+      '<circle cx="12" cy="52" r="13"/><circle cx="108" cy="52" r="13"/>' +
       '</g>' +
       '<g fill="#101013">' +
-      '<ellipse cx="43" cy="55" rx="9.5" ry="7.5" transform="rotate(-7 43 55)"/>' +
-      '<ellipse cx="77" cy="55" rx="9.5" ry="7.5" transform="rotate(7 77 55)"/>' +
-      '<path d="M34 69 h52 a13 13 0 0 1 13 13 v7 a13 13 0 0 1 -13 13 h-52 a13 13 0 0 1 -13 -13 v-7 a13 13 0 0 1 13 -13 z"/>' +
-      '<rect x="41" y="80" width="38" height="13" rx="2.5" fill="currentColor"/>' +
-      '<path d="M48.5 80 v13 M56 80 v13 M63.5 80 v13 M71 80 v13" stroke="#101013" stroke-width="2.2"/>' +
-      '</g>' +
-      '<path d="M60 60 l6.5 9.5 h-13 z" fill="currentColor"/>' +
-      '</svg>';
+      '<rect x="24" y="41" width="72" height="4" rx="2"/>' +
+      '<ellipse cx="42" cy="52" rx="8.5" ry="5.6" transform="rotate(-8 42 52)"/>' +
+      '<ellipse cx="78" cy="52" rx="8.5" ry="5.6" transform="rotate(8 78 52)"/>' +
+      '<path d="M60 58 l6 10 h-12 z"/>' +
+      '<path d="M31 70 h58 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 h-58 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 z"/>' +
+      '<rect x="36" y="76" width="48" height="12" rx="2" fill="currentColor"/>' +
+      '<path d="M44 76 v12 M52 76 v12 M60 76 v12 M68 76 v12 M76 76 v12" stroke="#101013" stroke-width="2.1"/>' +
+      '</g></svg>';
   }
   function markDenim() {
     var bolls = '';
