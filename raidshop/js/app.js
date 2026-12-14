@@ -73,51 +73,56 @@
   function markBape() {
     return '<svg class="logo-bape" viewBox="0 0 120 124" aria-label="BAPE">' +
       '<g fill="currentColor">' +
-      '<ellipse cx="60" cy="64" rx="41" ry="46"/>' +
-      '<circle cx="17" cy="58" r="11.5"/><circle cx="103" cy="58" r="11.5"/>' +
+      '<ellipse cx="60" cy="60" rx="44" ry="46"/>' +
+      '<circle cx="13" cy="54" r="12"/><circle cx="107" cy="54" r="12"/>' +
       '</g>' +
       '<g fill="#101013">' +
-      '<ellipse cx="43" cy="58" rx="9.5" ry="7"/><ellipse cx="77" cy="58" rx="9.5" ry="7"/>' +
-      '<rect x="27" y="44" width="66" height="5.5" rx="2.7" fill="currentColor"/>' +
-      '<path d="M60 68 V76" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>' +
-      '<rect x="33" y="76" width="54" height="30" rx="14"/>' +
-      '<rect x="44" y="90" width="32" height="9" rx="4.5" fill="currentColor"/>' +
-      '<path d="M52 90 V99 M60 90 V99 M68 90 V99" stroke="#101013" stroke-width="2"/>' +
-      '</g></svg>';
+      '<ellipse cx="43" cy="55" rx="9.5" ry="7.5" transform="rotate(-7 43 55)"/>' +
+      '<ellipse cx="77" cy="55" rx="9.5" ry="7.5" transform="rotate(7 77 55)"/>' +
+      '<path d="M34 69 h52 a13 13 0 0 1 13 13 v7 a13 13 0 0 1 -13 13 h-52 a13 13 0 0 1 -13 -13 v-7 a13 13 0 0 1 13 -13 z"/>' +
+      '<rect x="41" y="80" width="38" height="13" rx="2.5" fill="currentColor"/>' +
+      '<path d="M48.5 80 v13 M56 80 v13 M63.5 80 v13 M71 80 v13" stroke="#101013" stroke-width="2.2"/>' +
+      '</g>' +
+      '<path d="M60 60 l6.5 9.5 h-13 z" fill="currentColor"/>' +
+      '</svg>';
   }
   function markDenim() {
     var bolls = '';
-    for (var i = 0; i < 8; i++) {
-      bolls += '<g transform="rotate(' + (i * 45) + ' 60 60)">' +
-        '<circle cx="60" cy="12.5" r="5.4"/><circle cx="60" cy="21" r="5.4"/>' +
-        '<circle cx="55.6" cy="16.8" r="5.4"/><circle cx="64.4" cy="16.8" r="5.4"/>' +
-        '<path d="M60 25 V34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+    for (var i = 0; i < 10; i++) {
+      bolls += '<g transform="rotate(' + (i * 36) + ' 60 60)">' +
+        '<circle cx="60" cy="8" r="6.2"/><circle cx="60" cy="19" r="6.2"/>' +
+        '<circle cx="54.2" cy="13.5" r="6.2"/><circle cx="65.8" cy="13.5" r="6.2"/>' +
+        '<path d="M60 24 V37" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
+        '<path d="M60 32 q-8 -1 -10 -8 q8 0 10 8 z"/>' +
+        '<path d="M60 32 q8 -1 10 -8 q-8 0 -10 8 z"/>' +
         '</g>';
     }
     return '<svg class="logo-dt" viewBox="0 0 120 120" aria-label="Denim Tears">' +
-      '<g fill="currentColor">' + bolls + '</g></svg>';
+      '<g fill="currentColor">' + bolls + '</g>' +
+      '<circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/>' +
+      '</svg>';
   }
   function markChrome() {
-    return '<svg class="logo-ch" viewBox="0 0 230 96" aria-label="Chrome Hearts">' +
+    return '<svg class="logo-ch" viewBox="0 0 260 100" aria-label="Chrome Hearts">' +
       '<g fill="currentColor" font-family="UnifrakturMaguntia, &quot;Times New Roman&quot;, serif" text-anchor="middle">' +
-      '<text x="115" y="44" font-size="41" letter-spacing="1.5">CHROME</text>' +
-      '<text x="115" y="84" font-size="41" letter-spacing="1.5">HEARTS</text>' +
+      '<text x="130" y="42" font-size="37" textLength="228" lengthAdjust="spacingAndGlyphs">CHROME</text>' +
+      '<text x="130" y="82" font-size="37" textLength="228" lengthAdjust="spacingAndGlyphs">HEARTS</text>' +
       '</g>' +
-      '<g stroke="currentColor" stroke-width="2" fill="none">' +
-      '<path d="M18 34 v16 M10 42 h16"/><path d="M212 34 v16 M204 42 h16"/>' +
-      '<path d="M20 66 l6 -6 M204 66 l6 -6"/>' +
+      '<g stroke="currentColor" stroke-width="1.8" fill="none" opacity=".9">' +
+      '<path d="M9 30 v14 M2 37 h14"/><path d="M251 30 v14 M244 37 h14"/>' +
+      '<path d="M12 68 l7 -7 M248 68 l-7 -7"/>' +
       '</g></svg>';
   }
   function markThom() {
     return '<svg class="logo-tb" viewBox="0 0 210 78" aria-label="Thom Browne">' +
-      '<g fill="currentColor" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700">' +
-      '<text x="105" y="26" font-size="24" letter-spacing="4.5" text-anchor="middle">THOM BROWNE</text>' +
-      '<text x="105" y="40" font-size="7.5" letter-spacing="7.5" text-anchor="middle" opacity=".72">NEW YORK</text>' +
+      '<g fill="currentColor" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" text-anchor="middle">' +
+      '<text x="105" y="27" font-size="23" textLength="196" lengthAdjust="spacingAndGlyphs">THOM BROWNE</text>' +
+      '<text x="105" y="41" font-size="7" textLength="96" lengthAdjust="spacingAndGlyphs" opacity=".7">NEW YORK</text>' +
       '</g>' +
       '<g fill="currentColor">' +
-      '<rect x="60" y="50" width="90" height="4"/>' +
-      '<rect x="60" y="58" width="90" height="4"/>' +
-      '<rect x="60" y="66" width="90" height="4"/>' +
+      '<rect x="65" y="52" width="80" height="4"/>' +
+      '<rect x="65" y="60" width="80" height="4"/>' +
+      '<rect x="65" y="68" width="80" height="4"/>' +
       '</g></svg>';
   }
   var MARKS = { bape: markBape, denimtears: markDenim, chromehearts: markChrome, thombrowne: markThom };

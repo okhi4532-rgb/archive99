@@ -156,9 +156,10 @@ p { margin: 0; }
   min-height: 118px; color: #fff;
 }
 .brand-card__logo svg { max-height: 100%; }
-.brand-card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
-.brand-card__name { font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.brand-card__kr { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.brand-card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.brand-card__foot > span:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.brand-card__name { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.brand-card__kr { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .brand-card__go {
   flex: none; width: 30px; height: 30px; border-radius: 999px;
   border: 1px solid var(--line-2); display: grid; place-items: center;
@@ -167,10 +168,10 @@ p { margin: 0; }
 .brand-card:hover .brand-card__go { background: var(--acid); border-color: var(--acid); color: #0a0a0b; }
 
 /* logo marks */
-.logo-bape { width: 128px; height: 128px; }
-.logo-dt { width: 132px; height: 132px; }
-.logo-ch { width: 176px; }
-.logo-tb { width: 168px; }
+.logo-bape { width: 130px; height: 130px; }
+.logo-dt { width: 136px; height: 136px; }
+.logo-ch { width: 186px; }
+.logo-tb { width: 176px; }
 
 /* ---------------------------------------------------------------- usp strip */
 .usp {
