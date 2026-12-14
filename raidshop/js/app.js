@@ -73,17 +73,18 @@
   function markBape() {
     return '<svg class="logo-bape" viewBox="0 0 120 124" aria-label="BAPE">' +
       '<g fill="currentColor">' +
-      '<ellipse cx="60" cy="58" rx="43" ry="47"/>' +
-      '<circle cx="12" cy="52" r="13"/><circle cx="108" cy="52" r="13"/>' +
+      '<ellipse cx="60" cy="58" rx="42" ry="46"/>' +
+      '<circle cx="9" cy="50" r="15"/><circle cx="111" cy="50" r="15"/>' +
       '</g>' +
       '<g fill="#101013">' +
-      '<rect x="24" y="41" width="72" height="4" rx="2"/>' +
-      '<ellipse cx="42" cy="52" rx="8.5" ry="5.6" transform="rotate(-8 42 52)"/>' +
-      '<ellipse cx="78" cy="52" rx="8.5" ry="5.6" transform="rotate(8 78 52)"/>' +
-      '<path d="M60 58 l6 10 h-12 z"/>' +
-      '<path d="M31 70 h58 a12 12 0 0 1 12 12 v4 a12 12 0 0 1 -12 12 h-58 a12 12 0 0 1 -12 -12 v-4 a12 12 0 0 1 12 -12 z"/>' +
-      '<rect x="36" y="76" width="48" height="12" rx="2" fill="currentColor"/>' +
-      '<path d="M44 76 v12 M52 76 v12 M60 76 v12 M68 76 v12 M76 76 v12" stroke="#101013" stroke-width="2.1"/>' +
+      '<rect x="26" y="39" width="68" height="4.5" rx="2.2"/>' +
+      '<ellipse cx="42" cy="52" rx="7.6" ry="5" transform="rotate(-8 42 52)"/>' +
+      '<ellipse cx="78" cy="52" rx="7.6" ry="5" transform="rotate(8 78 52)"/>' +
+      '<path d="M51 63 q9 -5 18 0 q-3 8 -9 8 q-6 0 -9 -8 z"/>' +
+      '<path d="M37 77 h46 a5 5 0 0 1 5 5 v1 a5 5 0 0 1 -5 5 h-46 a5 5 0 0 1 -5 -5 v-1 a5 5 0 0 1 5 -5 z"/>' +
+      '<rect x="38" y="79.5" width="44" height="7" rx="1.5" fill="currentColor"/>' +
+      '<path d="M44 79.5 v7 M50 79.5 v7 M56 79.5 v7 M62 79.5 v7 M68 79.5 v7 M74 79.5 v7" stroke="#101013" stroke-width="1.9"/>' +
+      '<path d="M42 101 q18 7 36 0" stroke="#101013" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '</g></svg>';
   }
   function markDenim() {
@@ -311,7 +312,7 @@
         '</section>' : '') +
       '<section class="section">' +
       '<div class="usp">' +
-      '<div class="usp__item"><p class="usp__k">PRICE</p><p class="usp__v">후드 65,000원 · 더블후드 70,000원<span>주얼리(반지) 35,000원</span></p></div>' +
+      '<div class="usp__item"><p class="usp__k">PRICE</p><p class="usp__v">후드 75,000원 · 더블후드 85,000원<span>데님티어스·톰브라운 80,000원 · 반지 35,000원</span></p></div>' +
       '<div class="usp__item"><p class="usp__k">ORDER</p><p class="usp__v">이름 · 연락처 · 주소만 입력<span>확인 후 순차 연락드립니다</span></p></div>' +
       '<div class="usp__item"><p class="usp__k">CONTACT</p><p class="usp__v">궁금한 점은 문의하기로<span>전화번호만 남겨 주시면 연락드려요</span></p></div>' +
       '</div></section>';
