@@ -475,6 +475,14 @@ tbody tr:hover { background: rgba(255, 255, 255, .018); }
 .status-badge[data-s="배송중"] { border-color: var(--acid); color: var(--acid); }
 .status-badge[data-s="완료"] { border-color: #3ecf8e; color: #6ee7b7; }
 .status-badge[data-s="취소"] { border-color: rgba(255, 83, 71, .5); color: var(--red); }
+.status-badge[data-s="입금확인"] { border-color: #7aa2ff; color: #a9c0ff; }
+
+.sync-line { margin-top: 7px; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sync-line .dim { color: var(--dim); }
+.sync-dot { width: 7px; height: 7px; border-radius: 999px; background: #4b4b52; display: inline-block; }
+.sync-dot.is-ok { background: #3ecf8e; }
+.sync-dot.is-saving { background: var(--acid); }
+.sync-dot.is-err { background: var(--red); }
 .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
 

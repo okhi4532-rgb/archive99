@@ -47,6 +47,127 @@
     var d = new Date();
     return prefix + pad(d.getFullYear() % 100, 2) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + pad(nextSeq(), 4);
   }
+
+  /* ------------------------------------------------------------ firebase
+     Realtime Database over REST. localStorage stays as the offline cache. */
+  var FB = 'https://raidshop-store-default-rtdb.firebaseio.com';
+  var STATUSES = ['접수', '입금확인', '배송중', '완료', '취소'];
+  var sync = { state: 'idle', at: '', err: '' };
+
+  function fbUrl(path) { return FB + '/' + path + '.json'; }
+  function fbReq(path, method, body) {
+    var opts = { method: method || 'GET', cache: 'no-store' };
+    if (body !== undefined) {
+      opts.headers = { 'Content-Type': 'application/json' };
+      opts.body = JSON.stringify(body);
+    }
+    return fetch(fbUrl(path), opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var t = r.text();
+      return t;
+    }).then(function (t) { return t ? JSON.parse(t) : null; });
+  }
+  function setSync(state, msg) {
+    sync.state = state; sync.at = nowStamp(); sync.err = msg || '';
+    var el = document.getElementById('sync-state');
+    if (el) el.innerHTML = syncLabel();
+  }
+  function syncLabel() {
+    if (sync.state === 'ok') return '<span class="sync-dot is-ok"></span>서버 동기화됨 <span class="dim">' + esc(sync.at) + '</span>';
+    if (sync.state === 'saving') return '<span class="sync-dot is-saving"></span>서버에 저장 중…';
+    if (sync.state === 'error') return '<span class="sync-dot is-err"></span>서버 연결 실패 · 이 브라우저에만 저장됩니다';
+    return '<span class="sync-dot"></span>서버 연결 대기';
+  }
+  function toList(obj, key) {
+    if (!obj) return [];
+    if (Array.isArray(obj)) return obj;
+    return Object.keys(obj).map(function (k) {
+      var v = obj[k];
+      if (!v || typeof v !== 'object') return null;
+      if (!v.id) v.id = k;
+      return v;
+    }).filter(Boolean);
+  }
+  function byNewest(a, b) { return String(b.at || '').localeCompare(String(a.at || '')); }
+
+  function pushOrder(order) {
+    setSync('saving');
+    return fbReq('orders/' + encodeURIComponent(order.id || order.no), 'PUT', order)
+      .then(function () { setSync('ok'); markSynced('orders', order.id || order.no, true); })
+      .catch(function (e) { setSync('error', e.message); markSynced('orders', order.id || order.no, false); });
+  }
+  function pushInquiry(q) {
+    setSync('saving');
+    return fbReq('inquiries/' + encodeURIComponent(q.id || q.no), 'PUT', q)
+      .then(function () { setSync('ok'); markSynced('inquiries', q.id || q.no, true); })
+      .catch(function (e) { setSync('error', e.message); });
+  }
+  function patchOrder(id, data) {
+    setSync('saving');
+    return fbReq('orders/' + encodeURIComponent(id), 'PATCH', data)
+      .then(function () { setSync('ok'); })
+      .catch(function (e) { setSync('error', e.message); toast('서버 반영 실패 · 이 브라우저에만 저장했어요'); });
+  }
+  function patchInquiry(id, data) {
+    setSync('saving');
+    return fbReq('inquiries/' + encodeURIComponent(id), 'PATCH', data)
+      .then(function () { setSync('ok'); })
+      .catch(function (e) { setSync('error', e.message); toast('서버 반영 실패 · 이 브라우저에만 저장했어요'); });
+  }
+  function delRemote(path) {
+    setSync('saving');
+    return fbReq(path, 'DELETE')
+      .then(function () { setSync('ok'); })
+      .catch(function (e) { setSync('error', e.message); toast('서버 삭제 실패 · 이 브라우저에서만 지웠어요'); });
+  }
+  function markSynced(kind, id, ok) {
+    if (kind !== 'orders') return;
+    var oo = orders.filter(function (x) { return (x.id || x.no) === id; })[0];
+    if (oo) { oo.synced = ok; if (ok) delete oo.syncError; persist(); }
+  }
+
+  function loadLimitedRemote(silent) {
+    return fbReq('limitedProducts', 'GET').then(function (obj) {
+      var arr = toList(obj, 'id').filter(function (p) { return p.name && p.price; });
+      arr.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      var remoteIds = {};
+      arr.forEach(function (p) { remoteIds[p.id] = 1; });
+      var keepLocal = limited.filter(function (p) {
+        return String(p.id).indexOf('limited-') === 0 && !remoteIds[p.id] && p.pending;
+      });
+      limited = arr.concat(keepLocal);
+      persist();
+      setSync('ok');
+      var r = parseHash();
+      if (!silent && (r.name === 'home' || r.name === 'limited') && $('#modal').hidden) render();
+    }).catch(function (e) { setSync('error', e.message); });
+  }
+  function loadOrdersRemote() {
+    return fbReq('orders', 'GET').then(function (obj) {
+      var arr = toList(obj, 'id').map(function (o) { if (!o.no) o.no = o.id; return o; });
+      var remote = {};
+      arr.forEach(function (o) { remote[o.id || o.no] = 1; });
+      var pending = orders.filter(function (o) { return !remote[o.id || o.no] && o.synced === false; });
+      orders = arr.sort(byNewest).concat(pending);
+      persist(); setSync('ok');
+    }).catch(function (e) { setSync('error', e.message); });
+  }
+  function loadInquiriesRemote() {
+    return fbReq('inquiries', 'GET').then(function (obj) {
+      var arr = toList(obj, 'id').map(function (q) { if (!q.no) q.no = q.id; return q; });
+      var remote = {};
+      arr.forEach(function (q) { remote[q.id || q.no] = 1; });
+      var pending = inquiries.filter(function (q) { return !remote[q.id || q.no] && q.synced === false; });
+      inquiries = arr.sort(byNewest).concat(pending);
+      persist(); setSync('ok');
+    }).catch(function (e) { setSync('error', e.message); });
+  }
+  function refreshAdmin() {
+    var btn = document.querySelector('[data-refresh-admin]');
+    if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+    return Promise.all([loadOrdersRemote(), loadInquiriesRemote(), loadLimitedRemote(true)])
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = '↻ 새로고침'; } render(); toast('서버에서 최신 내역을 불러왔어요'); });
+  }
   var toastTimer = null;
   function toast(msg) {
     var t = $('#toast');
@@ -134,9 +255,16 @@
 
   /* ------------------------------------------------------------ state */
   var cart = load(K.cart, []);
-  var orders = load(K.orders, []);
-  var inquiries = load(K.inq, []);
-  var limited = load(K.limited, []);
+  var orders = normalize(load(K.orders, []));
+  var inquiries = normalize(load(K.inq, []));
+  var limited = normalize(load(K.limited, []));
+
+  function normalize(list) {
+    return (Array.isArray(list) ? list : []).map(function (x) {
+      if (!x.id) x.id = x.no || ('local-' + Math.random().toString(36).slice(2, 9));
+      return x;
+    });
+  }
   var adminTab = 'orders';
   var orderFilter = '전체';
   var inqFilter = '전체';
@@ -444,8 +572,11 @@
     var pending = orders.filter(function (o) { return o.status === '접수'; }).length;
     var newInq = inquiries.filter(function (q) { return !q.done; }).length;
     return '<div class="admin-head">' +
-      '<h1>관리자 <span class="muted" style="font-size:13px;font-weight:600">RAID SHOP®</span></h1>' +
-      '<div class="row-actions"><a class="btn btn--sm" href="#/">사이트로</a>' +
+      '<div><h1>관리자 <span class="muted" style="font-size:13px;font-weight:600">RAID SHOP®</span></h1>' +
+      '<p class="sync-line" id="sync-state">' + syncLabel() + '</p></div>' +
+      '<div class="row-actions">' +
+      '<button class="btn btn--sm" type="button" data-refresh-admin>↻ 새로고침</button>' +
+      '<a class="btn btn--sm" href="#/">사이트로</a>' +
       '<button class="btn btn--sm btn--danger" type="button" data-admin-logout>로그아웃</button></div></div>' +
       '<div class="admin-tabs">' +
       '<button class="admin-tab' + (adminTab === 'orders' ? ' is-active' : '') + '" data-atab="orders">주문 관리 <em>' + orders.length + '</em></button>' +
@@ -454,7 +585,8 @@
       '<button class="admin-tab' + (adminTab === 'data' ? ' is-active' : '') + '" data-atab="data">데이터</button>' +
       '</div>' +
       '<div class="admin-body">' +
-      '<div class="notice"><b>저장 방식 안내</b> — 주문·문의·한정판 데이터는 이 브라우저의 <b>localStorage</b>에만 저장됩니다. 다른 기기나 다른 브라우저에서는 보이지 않으니, 고객 주문은 인스타 DM·전화 등으로도 함께 받아 주세요. (사이트는 정적 호스팅이라 서버 DB가 없습니다.)</div>' +
+      '<div class="notice"><b>실시간 저장</b> — 주문·문의·한정판 상품 데이터는 <b>Firebase Realtime Database</b>에 저장되어 다른 기기에서도 그대로 보입니다. 이 브라우저의 localStorage는 오프라인 보관용으로만 쓰입니다.<br>' +
+      '<span class="dim">Firebase 콘솔에서 규칙(보안 규칙)을 테스트 모드로 둔 상태이므로, 운영 전에는 관리자만 쓰기할 수 있도록 규칙을 잠가 주세요.</span></div>' +
       '<div id="admin-pane" style="margin-top:18px">' + adminPane(pending) + '</div>' +
       '</div>';
   }
@@ -477,7 +609,7 @@
         '<td class="td-items">' + esc(o.items.map(function (i) { return i.name + ' / ' + i.size + ' / ' + i.qty + '개'; }).join('\n')) + '</td>' +
         '<td class="td-main nowrap">' + won(o.total) + '</td>' +
         '<td><select class="select status-sel" data-status="' + esc(o.no) + '">' +
-        ['접수', '배송중', '완료', '취소'].map(function (s) {
+        STATUSES.map(function (s) {
           return '<option' + (o.status === s ? ' selected' : '') + '>' + s + '</option>';
         }).join('') + '</select></td>' +
         '<td><div class="row-actions"><button class="btn btn--sm" data-view-order="' + esc(o.no) + '">상세</button>' +
@@ -491,7 +623,7 @@
       '<div class="stat"><p class="stat__k">주문 금액 합계</p><p class="stat__v" style="font-size:17px">' + won(sum) + '</p></div>' +
       '</div>' +
       '<div class="admin-toolbar">' +
-      ['전체', '접수', '배송중', '완료', '취소'].map(function (s) {
+      ['전체'].concat(STATUSES).map(function (s) {
         return '<button class="tab' + (f === s ? ' is-active' : '') + '" data-ofilter="' + s + '" type="button">' + s + '</button>';
       }).join('') +
       '<span class="spacer"></span>' +
@@ -626,8 +758,9 @@
     if (!agree) { toast('주문 내용 확인에 동의해 주세요'); return; }
     if (!cart.length) { toast('주문할 상품이 없습니다'); return; }
 
+    var orderNo = newNo('RS');
     var order = {
-      no: newNo('RS'), at: nowStamp(), name: name, phone: phone, addr: addr, memo: memo,
+      id: orderNo, no: orderNo, at: nowStamp(), name: name, phone: phone, addr: addr, memo: memo,
       items: cart.map(function (i) { return { name: i.name, size: i.size, qty: i.qty, price: i.price, brand: i.brand }; }),
       total: cartTotal(), status: '접수'
     };
@@ -635,6 +768,7 @@
     cart = [];
     persist(); syncCart();
     showOrderDone(order);
+    pushOrder(order);
   }
 
   function showOrderDone(order) {
@@ -670,9 +804,11 @@
         if (!t[1]) ok = false;
       });
     if (!ok) { toast('전화번호와 문의내용을 확인해 주세요'); return; }
-    var q = { no: newNo('Q'), at: nowStamp(), name: name, phone: phone, body: body, done: false, reply: '' };
+    var inquiryNo = newNo('Q');
+    var q = { id: inquiryNo, no: inquiryNo, at: nowStamp(), name: name, phone: phone, body: body, done: false, reply: '' };
     inquiries.unshift(q);
     persist();
+    pushInquiry(q);
     openModal('<div class="done-box">' +
       '<div class="done-box__icon">✓</div>' +
       '<h3>문의가 접수되었습니다</h3>' +
@@ -916,6 +1052,7 @@
 
     /* admin */
     if (t.closest('[data-admin-login]')) { openAdminLogin(); return; }
+    if (t.closest('[data-refresh-admin]')) { refreshAdmin(); return; }
     if (t.closest('[data-admin-logout]')) {
       isAdmin = false; sessionStorage.removeItem('rs.admin');
       location.hash = '#/'; render(); toast('로그아웃했어요');
@@ -927,42 +1064,61 @@
     if ((el = t.closest('[data-view-order]'))) { openAdminOrder(el.dataset.viewOrder); return; }
     if ((el = t.closest('[data-del-order]'))) {
       if (!confirm('이 주문을 삭제할까요?')) return;
-      orders = orders.filter(function (o) { return o.no !== el.dataset.delOrder; });
-      persist(); render(); toast('삭제했어요'); return;
+      var delId = el.dataset.delOrder;
+      orders = orders.filter(function (o) { return (o.id || o.no) !== delId; });
+      persist(); render(); toast('삭제했어요');
+      delRemote('orders/' + encodeURIComponent(delId));
+      return;
     }
     if (t.closest('[data-reset-orders]')) {
       if (!orders.length) { toast('주문 내역이 없습니다'); return; }
       if (!confirm('주문 내역 ' + orders.length + '건을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
-      orders = []; persist(); render(); toast('주문 내역을 초기화했어요'); return;
+      orders = []; persist(); render(); toast('주문 내역을 초기화했어요');
+      delRemote('orders'); return;
     }
     if ((el = t.closest('[data-inq-del]'))) {
       if (!confirm('이 문의를 삭제할까요?')) return;
-      inquiries = inquiries.filter(function (q) { return q.no !== el.dataset.inqDel; });
-      persist(); render(); toast('삭제했어요'); return;
+      var delQ = el.dataset.inqDel;
+      inquiries = inquiries.filter(function (q) { return (q.id || q.no) !== delQ; });
+      persist(); render(); toast('삭제했어요');
+      delRemote('inquiries/' + encodeURIComponent(delQ));
+      return;
     }
     if (t.closest('[data-reset-inq]')) {
       if (!inquiries.length) { toast('문의가 없습니다'); return; }
       if (!confirm('문의 ' + inquiries.length + '건을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
-      inquiries = []; persist(); render(); toast('문의를 초기화했어요'); return;
+      inquiries = []; persist(); render(); toast('문의를 초기화했어요');
+      delRemote('inquiries'); return;
     }
     if ((el = t.closest('[data-inq-call]'))) { copyText(el.dataset.inqCall); return; }
     if ((el = t.closest('[data-inq-reply]'))) {
-      var qq = inquiries.filter(function (x) { return x.no === el.dataset.inqReply; })[0];
+      var qq = inquiries.filter(function (x) { return (x.id || x.no) === el.dataset.inqReply; })[0];
       if (!qq) return;
       var reply = prompt('답변 메모 (고객에게는 보이지 않습니다)', qq.reply || '');
       if (reply === null) return;
-      qq.reply = reply.trim(); persist(); render(); return;
+      qq.reply = reply.trim(); persist(); render();
+      patchInquiry(qq.id || qq.no, { reply: qq.reply });
+      return;
     }
 
     /* limited admin */
     if ((el = t.closest('[data-lim-del]'))) {
       if (!confirm('이 한정판 상품을 삭제할까요?')) return;
-      limited = limited.filter(function (p) { return p.id !== el.dataset.limDel; });
-      persist(); render(); toast('삭제했어요'); return;
+      var limId = el.dataset.limDel;
+      limited = limited.filter(function (p) { return p.id !== limId; });
+      persist(); render(); toast('삭제했어요');
+      delRemote('limitedProducts/' + encodeURIComponent(limId));
+      return;
     }
     if ((el = t.closest('[data-lim-visible]'))) {
       var lp = limited.filter(function (p) { return p.id === el.dataset.limVisible; })[0];
-      if (lp) { lp.visible = lp.visible === false; persist(); render(); }
+      if (lp) {
+        lp.visible = lp.visible === false; persist(); render();
+        setSync('saving');
+        fbReq('limitedProducts/' + encodeURIComponent(lp.id), 'PATCH', { visible: lp.visible })
+          .then(function () { setSync('ok'); })
+          .catch(function (e) { setSync('error', e.message); toast('서버 반영 실패 · 이 브라우저에만 저장했어요'); });
+      }
       return;
     }
     if ((el = t.closest('[data-lim-edit]'))) {
@@ -974,7 +1130,13 @@
       ep.name = nm.trim() || ep.name;
       ep.price = Number(String(prc).replace(/[^0-9]/g, '')) || ep.price;
       ep.sizes = szs.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-      persist(); render(); toast('수정했어요'); return;
+      persist(); render(); toast('수정했어요');
+      setSync('saving');
+      fbReq('limitedProducts/' + encodeURIComponent(ep.id), 'PATCH',
+        { name: ep.name, price: ep.price, sizes: ep.sizes })
+        .then(function () { setSync('ok'); })
+        .catch(function (e) { setSync('error', e.message); toast('서버 반영 실패 · 이 브라우저에만 저장했어요'); });
+      return;
     }
 
     /* export */
@@ -997,13 +1159,21 @@
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t.matches('[data-status]')) {
-      var o = orders.filter(function (x) { return x.no === t.dataset.status; })[0];
-      if (o) { o.status = t.value; persist(); toast('상태를 "' + t.value + '"(으)로 바꿨어요'); render(); }
+      var o = orders.filter(function (x) { return (x.id || x.no) === t.dataset.status; })[0];
+      if (o) {
+        o.status = t.value; persist();
+        toast('상태를 "' + t.value + '"(으)로 바꿨어요');
+        render();
+        patchOrder(o.id || o.no, { status: o.status });
+      }
       return;
     }
     if (t.matches('[data-inq-done]')) {
-      var q = inquiries.filter(function (x) { return x.no === t.dataset.inqDone; })[0];
-      if (q) { q.done = t.checked; persist(); render(); }
+      var q = inquiries.filter(function (x) { return (x.id || x.no) === t.dataset.inqDone; })[0];
+      if (q) {
+        q.done = t.checked; persist(); render();
+        patchInquiry(q.id || q.no, { done: q.done });
+      }
       return;
     }
     if (t.id === 'lim-img-file' && t.files && t.files[0]) {
@@ -1012,12 +1182,12 @@
       rd.onload = function () {
         var img = new Image();
         img.onload = function () {
-          var max = 900;
+          var max = 800;
           var sc = Math.min(1, max / Math.max(img.width, img.height));
           var cv = document.createElement('canvas');
           cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
           cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          var data = cv.toDataURL('image/jpeg', 0.86);
+          var data = cv.toDataURL('image/jpeg', 0.8);
           $('#lim-img-url').value = '';
           $('#lim-preview').dataset.data = data;
           $('#lim-preview').innerHTML = '<img src="' + data + '" style="max-width:180px;border-radius:6px;border:1px solid var(--line)">';
@@ -1038,6 +1208,7 @@
       if (pw === ADMIN_PW) {
         isAdmin = true; sessionStorage.setItem('rs.admin', '1');
         closeModal(); location.hash = '#/admin'; render(); toast('관리자로 들어왔어요');
+        refreshAdmin();
       } else {
         var wrap = $('#admin-pw').closest('.field');
         wrap.classList.add('is-error'); toast('비밀번호가 맞지 않습니다');
@@ -1057,12 +1228,22 @@
       if (!name) { toast('상품명을 입력해 주세요'); return; }
       if (!price) { toast('가격을 입력해 주세요'); return; }
       if (!img) { toast('상품 사진을 올리거나 주소를 입력해 주세요'); return; }
-      limited.unshift({
+      var newLim = {
         id: 'limited-' + Date.now(), brand: 'limited', brandLabel: brand, no: 0,
         name: name, price: price, sizes: sizes.length ? sizes : ['S', 'M', 'L', 'XL', '2XL'],
-        desc: desc || '한정판 상품', img: img, visible: true
-      });
-      persist(); render(); toast('한정판 상품을 추가했어요 · 메인과 한정판 탭에 바로 반영됩니다');
+        desc: desc || '한정판 상품', img: img, visible: true,
+        createdAt: Date.now(), at: nowStamp()
+      };
+      limited.unshift(newLim);
+      persist(); render();
+      toast('한정판 상품을 추가했어요 · 메인과 한정판 탭에 바로 반영됩니다');
+      setSync('saving');
+      fbReq('limitedProducts/' + encodeURIComponent(newLim.id), 'PUT', newLim)
+        .then(function () { setSync('ok'); toast('서버에 저장했어요 · 다른 기기에서도 보입니다'); })
+        .catch(function (e) {
+          newLim.pending = true; persist(); setSync('error', e.message);
+          toast('서버 저장 실패 · 이 브라우저에만 저장했어요');
+        });
       return;
     }
   });
@@ -1079,4 +1260,6 @@
   /* ------------------------------------------------------------ boot */
   render();
   syncCart();
+  loadLimitedRemote(true);
+  if (isAdmin) refreshAdmin();
 })();
