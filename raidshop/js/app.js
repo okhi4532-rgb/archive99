@@ -56,12 +56,15 @@
 
   function fbUrl(path) { return FB + '/' + path + '.json'; }
   function fbReq(path, method, body) {
-    var opts = { method: method || 'GET', cache: 'no-store' };
+    var m = method || 'GET';
+    var opts = { method: m, cache: 'no-store' };
     if (body !== undefined) {
       opts.headers = { 'Content-Type': 'application/json' };
       opts.body = JSON.stringify(body);
     }
-    return fetch(fbUrl(path), opts).then(function (r) {
+    var url = fbUrl(path);
+    if (m === 'GET') url += '?ts=' + Date.now();
+    return fetch(url, opts).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       var t = r.text();
       return t;
