@@ -1260,6 +1260,6 @@
   /* ------------------------------------------------------------ boot */
   render();
   syncCart();
-  loadLimitedRemote(true);
+  loadLimitedRemote(false);
   if (isAdmin) refreshAdmin();
 })();
