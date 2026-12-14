@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RAID SHOP® | 스트릿 · 명품옷 최저가</title>
+<meta name="description" content="RAID SHOP® - BAPE, DENIM TEARS, CHROME HEARTS, THOM BROWNE 병행수입 스트릿웨어. 색상별 실물 사진으로 주문하세요." />
+<meta name="theme-color" content="#0a0a0b" />
+<meta property="og:title" content="RAID SHOP®" />
+<meta property="og:description" content="고객님! 어떤 상품을 원하세요? - BAPE · DENIM TEARS · CHROME HEARTS · THOM BROWNE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' fill='%23d8ff3e' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="hdr__inner">
+    <a class="brandmark" href="#/" aria-label="RAID SHOP 홈">
+      <span class="brandmark__word">RAID SHOP</span><span class="brandmark__r">®</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#/" data-nav="home">SHOP</a>
+      <a href="#/limited" data-nav="limited">한정판</a>
+      <a href="#/inquiry" data-nav="inquiry">문의하기</a>
+    </nav>
+    <div class="hdr__actions">
+      <button class="hdr__btn" id="btn-admin" type="button" aria-label="관리자">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5v-6L12 2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 16.4c.9-1.5 2.1-2.2 3.5-2.2s2.6.7 3.5 2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>관리자</span>
+      </button>
+      <button class="hdr__btn hdr__btn--cart" id="btn-cart" type="button" aria-label="장바구니">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h2.4l2.2 11.2h10.2L20 7.5H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.6" cy="19.2" r="1.5" fill="currentColor"/><circle cx="17.4" cy="19.2" r="1.5" fill="currentColor"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<footer class="ftr">
+  <div class="ftr__inner">
+    <div class="ftr__brand">
+      <div class="brandmark brandmark--sm"><span class="brandmark__word">RAID SHOP</span><span class="brandmark__r">®</span></div>
+      <p>스트릿 · 명품옷 최저가<br />BAPE · DENIM TEARS · CHROME HEARTS · THOM BROWNE</p>
+    </div>
+    <div class="ftr__cols">
+      <div>
+        <h4>주문 안내</h4>
+        <p>전 상품 병행수입<br />검수 후 발송<br />배송비는 주문 확인 후 안내</p>
+      </div>
+      <div>
+        <h4>고객센터</h4>
+        <p><a href="#/inquiry">문의하기</a><br />주문 확인 후 순차 연락<br />교환·반품은 수령 후 7일 이내</p>
+      </div>
+      <div>
+        <h4>운영</h4>
+        <p>RAID SHOP®<br />평일 10:00 – 22:00<br />주말·공휴일 문의 가능</p>
+      </div>
+    </div>
+  </div>
+  <p class="ftr__copy">© 2026 RAID SHOP®. All rights reserved.</p>
+</footer>
+
+<!-- 장바구니 드로어 -->
+<aside class="drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+  <div class="drawer__head">
+    <h2 id="cart-title">장바구니 <span id="cart-drawer-count" class="muted"></span></h2>
+    <button class="icon-btn" type="button" data-close-drawer aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer__body" id="cart-body"></div>
+  <div class="drawer__foot" id="cart-foot"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- 모달 -->
+<div class="modal" id="modal" hidden aria-hidden="true">
+  <div class="modal__panel" id="modal-panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
