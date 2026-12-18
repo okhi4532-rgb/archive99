@@ -6,7 +6,7 @@ PAGES = [
     {
         "part": "front",
         "level": "item",
-        "kicker": "BOOKMONT",
+        "kicker": "여는 글",
         "title": "브랜드의 탄생",
         "toc": "출판 정보",
         "body": """

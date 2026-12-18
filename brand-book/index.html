@@ -248,7 +248,7 @@ body.on-cover .progress{ opacity:0; }
 .book-toc .toc-part-line:first-child{ margin-top:0; }
 .book-toc .toc-row{ display:flex; align-items:baseline; gap:8px; padding:7px 0; }
 .book-toc .toc-row-ch{ flex:none; width:66px; font-size:11px; letter-spacing:.1em; color:#8f8f8f; }
-.book-toc .toc-row-title{ flex:none; max-width:76%; font-size:14.5px; line-height:1.5; color:#222; }
+.book-toc .toc-row-title{ flex:0 1 auto; min-width:0; max-width:76%; font-size:14.5px; line-height:1.5; color:#222; }
 .book-toc .toc-row .leader{ flex:1; min-width:10px; border-bottom:1px dotted #c4c4c4; transform:translateY(-4px); }
 .book-toc .toc-row-page{ flex:none; font-size:12.5px; color:#6f6f6f; font-variant-numeric:tabular-nums; }
 
@@ -530,7 +530,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
     <!-- ===== 1쪽 ===== -->
     <section class="page sheet" id="page-1" data-label="1 / 150" data-part="front" data-toc-level="item" data-toc="출판 정보" aria-label="1쪽 · 브랜드의 탄생">
       <div class="page-content">
-        <p class="kicker">BOOKMONT</p>
+        <p class="kicker">여는 글</p>
         <h2 class="page-title">브랜드의 탄생</h2>
         <div class="title-rule" aria-hidden="true"></div>
         <p>THE BIRTH OF A BRAND</p>
@@ -3651,7 +3651,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
       <div class="toc-body" id="tocList">
 <div class="toc-group">
   <button type="button" class="toc-group-head" data-jump="1"><small>여는 글</small><b>출판 정보 · 머리말 · 프롤로그 · 목차</b></button>
-  <button type="button" class="toc-item" data-jump="1"><span class="toc-item-kicker">BOOKMONT</span><span class="toc-item-title">출판 정보</span><span class="toc-item-page">1</span></button>
+  <button type="button" class="toc-item" data-jump="1"><span class="toc-item-kicker">여는 글</span><span class="toc-item-title">출판 정보</span><span class="toc-item-page">1</span></button>
   <button type="button" class="toc-item" data-jump="2"><span class="toc-item-kicker">여는 글</span><span class="toc-item-title">출판사의 머리말</span><span class="toc-item-page">2</span></button>
   <button type="button" class="toc-item" data-jump="3"><span class="toc-item-kicker">프롤로그</span><span class="toc-item-title">프롤로그 — 브랜드는 어떻게 세상에 태어나는가</span><span class="toc-item-page">3</span></button>
   <button type="button" class="toc-item" data-jump="5"><span class="toc-item-kicker">CONTENTS</span><span class="toc-item-title">목차</span><span class="toc-item-page">5</span></button>
