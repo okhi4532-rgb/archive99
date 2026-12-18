@@ -638,6 +638,16 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
 (function(){
   'use strict';
 
+  /* 페이지에서 발생한 스크립트 오류를 모아 둔다 (검증용, 화면에는 영향 없음) */
+  window.__mbErrors = [];
+  window.addEventListener('error', function(e){
+    try {
+      if (e && e.target && e.target !== window && (e.target.src || e.target.href)) window.__mbErrors.push('resource: ' + (e.target.src || e.target.href));
+      else window.__mbErrors.push(String(e && (e.message || e.error) || 'error'));
+    } catch(x){}
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){ try { window.__mbErrors.push('unhandledrejection: ' + e.reason); } catch(x){} });
+
   var $  = function(sel, root){ return (root || document).querySelector(sel); };
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
