@@ -265,10 +265,18 @@ body.on-cover .spine-shade{ opacity:0; }
   padding-left:.34em;
   white-space:nowrap;
 }
+.cover-authors{
+  margin:14px 0 0;
+  font-family:var(--serif); font-weight:500; font-size:13px;
+  letter-spacing:.13em; color:#ecd7a4; text-shadow:0 1px 1px rgba(0,0,0,.55);
+  white-space:nowrap;
+}
+.cover-authors i{ font-style:normal; color:#c9a25a; margin:0 4px; }
+.cover-authors b{ font-weight:600; color:#f4e3b8; }
 .cover-read{
   position:relative; z-index:6;
   display:flex; align-items:center; justify-content:center; gap:9px;
-  margin:26px auto 0; padding:0 32px; min-height:54px;
+  margin:22px auto 0; padding:0 32px; min-height:54px;
   border-radius:8px; cursor:pointer;
   background:linear-gradient(135deg,#f3d996 0%,#cda55d 48%,#e3c17c 100%);
   color:#1b1510; border:1px solid rgba(255,240,200,.7);
@@ -896,6 +904,98 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
 @media (prefers-reduced-motion:reduce){
   .modal-backdrop, .modal-card{ animation:none; }
 }
+
+/* ============================================================
+   본문 페이지 — 깔끔한 순백 종이 + 인쇄 책 명조체
+   표지·비밀번호 모달·후기 모달·관리자 화면은 기존 스타일 유지.
+   ============================================================ */
+.page.sheet{
+  --paper:#ffffff;
+  --paper-hi:#ffffff;
+  --ink:#1a1a1a;
+  --ink-soft:#4a4a4a;
+  --ink-faint:#7a7a7a;
+  --batang:"Noto Serif KR","Gowun Batang",serif;
+  --latin:"Noto Serif KR","Gowun Batang",serif;
+  --sans:"Noto Serif KR","Gowun Batang",serif;
+  background-color:#ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17,24,39,.045) 0px, rgba(17,24,39,.018) 8px, rgba(17,24,39,0) 32px),
+    linear-gradient(to left, rgba(17,24,39,.018) 0px, rgba(17,24,39,0) 16px);
+  background-size:auto, auto;
+  font-family:var(--serif);
+  color:var(--ink);
+}
+/* 책등 음영 — 흰 종이에 맞춘 아주 연한 회색 */
+.spine-shade{
+  background:linear-gradient(90deg, rgba(17,24,39,.075) 0%, rgba(17,24,39,.03) 42%, rgba(17,24,39,0) 100%);
+}
+/* 상단·하단 바 — 흰 본문 위에 크림빛 띠가 남지 않도록 (표지의 on-cover 색은 그대로) */
+.topbar::before{
+  background:linear-gradient(to bottom, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 62%, rgba(255,255,255,0) 100%);
+}
+.topbar-title{ color:#4a4a4a; }
+.page-indicator{ color:#1a1a1a; border-color:rgba(26,26,26,.18); background:rgba(255,255,255,.82); }
+.progress{ background:rgba(26,26,26,.12); }
+.nav{
+  background:linear-gradient(to top, rgba(255,255,255,.985) 48%, rgba(255,255,255,.88) 76%, rgba(255,255,255,0) 100%);
+}
+#btnPrev{
+  background:rgba(255,255,255,.8); color:#1a1a1a; border-color:rgba(26,26,26,.2);
+}
+
+/* 본문 활자 — 진한 먹색으로 정리 */
+.page.sheet .lesson-title,
+.page.sheet .lead,
+.page.sheet .callout,
+.page.sheet .formula-title,
+.page.sheet .formula-note,
+.page.sheet .factor-name,
+.page.sheet .term,
+.page.sheet .receipt-title,
+.page.sheet .receipt-row.total .label,
+.page.sheet .type-name,
+.page.sheet .key-name,
+.page.sheet .farewell-lead,
+.page.sheet .quiz-sub,
+.page.sheet .quiz-sheet-head h3,
+.page.sheet .q-title,
+.page.sheet .test-question,
+.page.sheet .score-msg{ color:#1a1a1a; }
+
+/* 구분선·테두리 — 흰 종이에 어울리는 연한 회색/금빛 */
+.page.sheet .terms li{ border-color:rgba(26,26,26,.14); }
+.page.sheet .terms li:first-child{ border-top-color:rgba(26,26,26,.14); }
+.page.sheet .steps li::before{ background:#ffffff; border-color:rgba(154,118,57,.55); }
+.page.sheet .callout{ background:linear-gradient(90deg, rgba(200,163,91,.12), rgba(200,163,91,.015)); }
+.page.sheet .formula{
+  background:linear-gradient(180deg,#ffffff,#fafafa);
+  border-color:rgba(154,118,57,.42);
+  box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(154,118,57,.12), 0 10px 22px rgba(17,24,39,.06);
+}
+.page.sheet .factor{ background:#ffffff; border-color:rgba(154,118,57,.3); }
+.page.sheet .receipt{
+  background:#ffffff; border-color:rgba(26,26,26,.14);
+  box-shadow:0 10px 24px rgba(17,24,39,.06), inset 0 1px 0 #ffffff;
+}
+.page.sheet .receipt-title{ border-bottom-color:rgba(26,26,26,.10); }
+.page.sheet .receipt-row.total{ border-top-color:rgba(26,26,26,.30); }
+.page.sheet .type-card{ background:#fbfbfb; border-color:rgba(26,26,26,.12); }
+.page.sheet .keys li{ border-color:rgba(26,26,26,.10); }
+.page.sheet .keys li:first-child{ border-top-color:rgba(26,26,26,.10); }
+.page.sheet .quiz-sheet{
+  background:#ffffff; border-color:rgba(26,26,26,.14);
+  box-shadow:0 12px 26px rgba(17,24,39,.06), inset 0 1px 0 #ffffff;
+}
+.page.sheet .quiz-sheet-head{ border-bottom-color:rgba(26,26,26,.10); }
+.page.sheet .q + .q{ border-top-color:rgba(26,26,26,.10); }
+.page.sheet .opt-mark{ border-color:rgba(26,26,26,.4); }
+.page.sheet .opt.is-selected .opt-mark::after,
+.page.sheet .opt.is-chosen-wrong .opt-mark::after{ background:#ffffff; }
+.page.sheet .badge{ background:rgba(26,26,26,.05); border-color:rgba(26,26,26,.12); color:#1a1a1a; }
+.page.sheet .fb{ background:rgba(26,26,26,.035); }
+.page.sheet .btn-no{ background:rgba(255,255,255,.85); border-color:rgba(26,26,26,.24); }
+.page.sheet .btn-outline{ background:rgba(255,255,255,.8); border-color:rgba(26,26,26,.26); }
 </style>
 </head>
 <body>
@@ -963,6 +1063,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
 
             <p class="cover-subtitle">제1강 · 사업의 기초부터 배우기</p>
             <p class="cover-latin" aria-hidden="true">THE ARCHITECTURE OF WEALTH</p>
+            <p class="cover-authors">저자: <b>박건우</b><i aria-hidden="true">·</i>기획: <b>박건우</b></p>
 
             <button class="cover-read" id="btnRead" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 Q7.5 4 12 6.5 Q16.5 4 21 5.5 V18.5 Q16.5 17 12 19.5 Q7.5 17 3 18.5 Z"/><path d="M12 6.5 V19.5"/></svg>
