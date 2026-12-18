@@ -359,7 +359,7 @@ a{ color:var(--gold-hi); }
 .chart-box{ margin-top:14px; padding:12px; border-radius:15px; background:rgba(4,14,11,.5); border:1px solid rgba(214,181,116,.1); position:relative; }
 .chart-title{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:8px; }
 .chart{ display:flex; align-items:flex-end; gap:3px; height:88px; }
-.chart .bar{ flex:1; border-radius:4px 4px 2px 2px; min-height:2px; background:linear-gradient(180deg, var(--gold-hi), var(--gold)); }
+.chart .bar{ flex:1; max-width:46px; border-radius:4px 4px 2px 2px; min-height:2px; background:linear-gradient(180deg, var(--gold-hi), var(--gold)); }
 .chart .bar.neg{ background:linear-gradient(180deg, #ff9e93, #c2564c); }
 .chart-zero{ display:flex; gap:3px; height:88px; align-items:flex-end; }
 .diag{ margin-top:14px; text-align:left; padding:13px; border-radius:15px; background:rgba(255,123,110,.07); border:1px solid rgba(255,123,110,.28); position:relative; }
@@ -386,7 +386,7 @@ a{ color:var(--gold-hi); }
   .game-grid .col-main > *{ margin-top:12px; }
   .game-grid .col-side > *{ margin-top:12px; }
   .game-grid .card + .card{ margin-top:12px; }
-  .kpi-grid{ margin-top:12px; }
+  .kpi-grid{ margin-top:12px; grid-template-columns:repeat(4, 1fr); }
   .biz-list{ grid-template-columns:repeat(2, 1fr); }
   .kpi.kpi-5{ grid-column:span 1; }
   .log-list{ max-height:640px; }
@@ -936,7 +936,9 @@ function confirmBuy(){
   const b = biz(); const q = buyQty; const cost = buyCost(q);
   if(cost > state.cash || q < 1) return;
   state.cash -= cost; state.stock += q; state.stockValue += cost; state.ap--;
-  addLog('🛒', `${b.buyName} ${q}${b.stockUnit} — <em>현금 -${won(cost)}</em> · 재고 ${state.stock}${b.stockUnit}`);
+  addLog('🛒', cost === 0
+    ? `${b.buyName} ${q}${b.stockUnit} — <em>제작비 0원 (무료)</em> · 재고 ${state.stock}${b.stockUnit}`
+    : `${b.buyName} ${q}${b.stockUnit} — <em>현금 -${won(cost)}</em> · 재고 ${state.stock}${b.stockUnit}`);
   toast(`🛒 ${b.unitName} ${q}${b.stockUnit} 확보! (${cost === 0 ? '무료' : '-' + won(cost)})`);
   closeModal(); save(); render();
 }
@@ -1160,8 +1162,9 @@ function showSettlement(res){
   const rows = [];
   rows.push(`<div class="stl-row"><span>판매 수량</span><b>${res.sold}${b.stockUnit} × ${won(res.price)}</b></div>`);
   rows.push(`<div class="stl-row"><span>매출</span><b class="plus">${wonSigned(res.revenue)}</b></div>`);
-  rows.push(`<div class="stl-row"><span>매입 원가</span><b class="minus">-${won(res.cogs)}</b></div>`);
-  rows.push(`<div class="stl-row"><span>고정비</span><b class="minus">-${won(res.fixed)}</b></div>`);
+  const negWon = v => v > 0 ? '-' + won(v) : won(0);
+  rows.push(`<div class="stl-row"><span>매입 원가</span><b class="${res.cogs > 0 ? 'minus' : 'zero'}">${negWon(res.cogs)}</b></div>`);
+  rows.push(`<div class="stl-row"><span>고정비</span><b class="${res.fixed > 0 ? 'minus' : 'zero'}">${negWon(res.fixed)}</b></div>`);
   if(res.adSpent > 0) rows.push(`<div class="stl-row"><span>광고·마케팅비</span><b class="minus">-${won(res.adSpent)}</b></div>`);
   if(res.invSpent > 0) rows.push(`<div class="stl-row"><span>특별 투자</span><b class="minus">-${won(res.invSpent)}</b></div>`);
   if(res.spoilLoss > 0) rows.push(`<div class="stl-row"><span>폐기 손실 (${res.spoiled}${b.stockUnit})</span><b class="minus">-${won(res.spoilLoss)}</b></div>`);
@@ -1200,7 +1203,7 @@ function showAchievement(){
   modal(`<div class="ev-head"><span class="ev-tag">목표 달성</span><span class="ev-day">Day ${state.day}</span></div>
    <div class="ev-icon">🏆</div>
    <h3 class="ev-title">목표 자산 1,000만 원 달성!</h3>
-   <p class="ev-text">총 자산 <b class="gold">${won(assets)}</b>을(를) 만들었습니다.<br>무한 모드이므로 계속 운영하거나 여기서 성적표를 볼 수 있어요.</p>
+   <p class="ev-text">총 자산 <b class="gold">${won(assets)}</b>을 만들었습니다.<br>무한 모드이므로 계속 운영하거나 여기서 성적표를 볼 수 있어요.</p>
    <div class="ev-choices">
      <button class="choice" onclick="continueAfterGoal()"><span class="choice-label">계속 플레이하기</span><small>더 큰 자산에 도전</small></button>
      <button class="choice" onclick="endAfterGoal()"><span class="choice-label">성적표 보기</span><small>여기서 마무리</small></button>
