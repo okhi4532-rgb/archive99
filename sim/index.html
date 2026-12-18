@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06110e">
+<title>사업 시뮬레이터 — 부를 설계하는 법</title>
+<meta name="description" content="온라인 시계샵부터 마케팅 대행사까지 — 5가지 사업을 30일간 운영하며 매출·원가·신뢰도를 관리해 1,000만 원의 자산을 만들어 보는 실전 경영 시뮬레이션.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1e21'/%3E%3Cpath d='M14 44 L26 32 L34 38 L50 20' stroke='%23d6b574' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#050f0c; --bg-2:#0a1b17; --panel:#0d211c; --panel-2:#12302a;
+  --line:rgba(214,181,116,.17); --line-2:rgba(214,181,116,.34);
+  --gold:#d6b574; --gold-hi:#f3e0ad; --gold-deep:#a8813f;
+  --cream:#f7f2e6; --white:#fffdf8; --muted:#93a9a0; --muted-2:#6f877e;
+  --green:#4fd1a0; --red:#ff7b6e; --blue:#8fc1ff;
+  --radius:18px;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.07'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--sans);
+  color:var(--cream);
+  background:
+    radial-gradient(900px 520px at 50% -8%, #15473c 0%, rgba(21,71,60,0) 62%),
+    radial-gradient(700px 500px at 100% 30%, rgba(201,162,90,.10) 0%, rgba(201,162,90,0) 60%),
+    linear-gradient(180deg, #07140f 0%, #05100c 55%, #040c09 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.45;
+  word-break:keep-all;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{ content:""; position:fixed; inset:0; background:var(--grain); pointer-events:none; z-index:0; opacity:.9; }
+button{ font-family:inherit; color:inherit; cursor:pointer; }
+button:disabled{ cursor:not-allowed; }
+em{ font-style:normal; }
+b{ font-weight:700; }
+a{ color:var(--gold-hi); }
+
+/* ---------- Header ---------- */
+#appHeader{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg, rgba(6,18,14,.96), rgba(6,18,14,.86));
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hd-inner{ max-width:920px; margin:0 auto; padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; }
+.hd-left{ display:flex; align-items:center; gap:9px; min-width:0; }
+.hd-logo{ width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:grid; place-items:center; font-size:17px;
+  background:radial-gradient(circle at 30% 25%, #1c4a40, #0b201b 70%); border:1px solid var(--line-2); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+.hd-txt{ min-width:0; }
+.hd-sub{ font-size:10px; letter-spacing:.14em; color:var(--gold); font-weight:700; text-transform:uppercase; line-height:1.2; }
+.hd-title{ font-size:15px; font-weight:800; color:var(--white); letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px; }
+.btn-switch{
+  flex:0 0 auto; min-height:44px; padding:0 12px; border-radius:12px; font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  color:#20180a; background:linear-gradient(180deg, var(--gold-hi), var(--gold) 70%, #bd9650);
+  border:1px solid rgba(255,255,255,.25); box-shadow:0 4px 14px rgba(201,162,90,.25), inset 0 1px 0 rgba(255,255,255,.4);
+  white-space:nowrap;
+}
+.btn-switch:active{ transform:translateY(1px); }
+
+/* ---------- Layout ---------- */
+.screen{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:14px 14px 24px; }
+#screenGame{ padding-bottom:118px; }
+@media (min-width:860px){ .screen{ padding:20px 20px 30px; } }
+
+.card{
+  background:linear-gradient(165deg, rgba(23,56,48,.82), rgba(9,25,21,.92));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 10px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.045);
+  padding:14px;
+}
+.card + .card, .card + .kpi-grid, .kpi-grid + .card, .card + .game-grid { margin-top:12px; }
+.card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.card-head h3{ margin:0; font-size:14.5px; font-weight:800; color:var(--white); letter-spacing:-.02em; }
+.hint{ font-size:11px; color:var(--muted); }
+.gold{ color:var(--gold-hi); }
+.plus{ color:var(--green) !important; }
+.minus{ color:var(--red) !important; }
+.zero{ color:var(--muted); }
+
+/* ---------- Start screen ---------- */
+.start-hero{ text-align:center; padding:18px 6px 10px; position:relative; }
+.hero-badge{ width:64px; height:64px; margin:0 auto 12px; border-radius:20px; display:grid; place-items:center; font-size:30px;
+  background:radial-gradient(circle at 30% 25%, #245a4c, #0b201b 72%);
+  border:1px solid var(--line-2);
+  box-shadow:0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 6px rgba(214,181,116,.06); }
+.hero-eyebrow{ font-size:11px; letter-spacing:.22em; color:var(--gold); font-weight:700; }
+.start-hero h1{ margin:6px 0 8px; font-size:30px; font-weight:900; letter-spacing:-.03em; line-height:1.15;
+  background:linear-gradient(180deg, #fff7e2 10%, var(--gold-hi) 45%, var(--gold) 75%, #a8813f 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.start-hero p{ margin:0 auto; max-width:380px; font-size:13.5px; color:#c8d6cf; line-height:1.6; }
+.mode-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 4px; padding:10px 12px; border-radius:14px;
+  background:rgba(10,28,23,.66); border:1px solid var(--line); }
+.mode-label{ font-size:12.5px; font-weight:700; color:var(--cream); }
+.seg{ display:flex; gap:4px; padding:4px; border-radius:12px; background:rgba(4,14,11,.7); border:1px solid rgba(214,181,116,.12); }
+.seg button{ border:0; background:transparent; border-radius:9px; padding:8px 12px; font-size:12px; font-weight:700; color:var(--muted); min-height:38px; transition:.15s; }
+.seg button.on{ background:linear-gradient(180deg, rgba(214,181,116,.95), rgba(190,155,85,.95)); color:#1d1608; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+.sec-title{ display:flex; align-items:center; gap:8px; margin:20px 0 4px; font-size:18px; font-weight:900; letter-spacing:-.02em; color:var(--white); }
+.sec-title span{ width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:900; color:#1d1608; background:linear-gradient(180deg,var(--gold-hi),var(--gold)); }
+.sec-sub{ margin:0 0 12px; font-size:12.5px; color:var(--muted); }
+.biz-list{ display:grid; gap:11px; }
+.biz-card{
+  display:block; width:100%; text-align:left; border-radius:20px; padding:14px; position:relative; overflow:hidden;
+  background:linear-gradient(160deg, rgba(24,58,50,.86), rgba(9,25,21,.94));
+  border:1px solid var(--line); box-shadow:0 8px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .15s, border-color .15s, box-shadow .15s;
+}
+.biz-card::after{ content:""; position:absolute; right:-40px; top:-40px; width:130px; height:130px; border-radius:50%;
+  background:radial-gradient(circle, rgba(214,181,116,.16), rgba(214,181,116,0) 70%); pointer-events:none; }
+.biz-card:hover{ border-color:var(--line-2); }
+.biz-card:active{ transform:scale(.985); }
+.biz-top{ display:flex; align-items:center; gap:11px; }
+.biz-icon{ width:46px; height:46px; flex:0 0 46px; border-radius:14px; display:grid; place-items:center; font-size:23px;
+  background:radial-gradient(circle at 30% 25%, #235648, #0b201b 75%); border:1px solid var(--line-2); }
+.biz-head{ flex:1; min-width:0; }
+.biz-name{ font-size:17px; font-weight:900; color:var(--white); letter-spacing:-.02em; }
+.biz-cat{ font-size:11.5px; color:var(--gold); font-weight:700; margin-top:1px; letter-spacing:.02em; }
+.biz-go{ font-size:12px; font-weight:800; color:var(--gold-hi); padding:7px 10px; border-radius:10px; border:1px solid var(--line-2); background:rgba(214,181,116,.08); white-space:nowrap; }
+.biz-desc{ margin:10px 0 10px; font-size:12.5px; color:#c3d2cb; line-height:1.55; }
+.biz-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+.biz-stats > div{ background:rgba(4,14,11,.56); border:1px solid rgba(214,181,116,.10); border-radius:11px; padding:8px 8px; }
+.biz-stats span{ display:block; font-size:10.5px; color:var(--muted); margin-bottom:2px; }
+.biz-stats b{ font-size:13.5px; color:var(--gold-hi); font-weight:800; letter-spacing:-.01em; }
+.biz-stats b.stars{ color:var(--gold); letter-spacing:1px; font-size:12px; }
+.biz-stats em{ display:block; font-size:10.5px; color:var(--cream); margin-top:1px; }
+.biz-traits{ display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+.biz-traits span{ font-size:11px; font-weight:700; color:#cfe0d8; padding:4px 8px; border-radius:999px; background:rgba(79,209,160,.10); border:1px solid rgba(79,209,160,.22); }
+.start-foot{ text-align:center; font-size:11.5px; color:var(--muted-2); margin-top:18px; line-height:1.8; }
+.start-foot a{ text-decoration:none; }
+
+/* ---------- Game screen ---------- */
+.hero-card{ position:relative; overflow:hidden;
+  background:linear-gradient(150deg, rgba(26,66,56,.9) 0%, rgba(10,30,25,.95) 62%, rgba(20,40,32,.95) 100%); }
+.hero-card::before{ content:""; position:absolute; right:-60px; top:-70px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(214,181,116,.20), rgba(214,181,116,0) 68%); pointer-events:none; }
+.hero-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; position:relative; }
+.k-label{ font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.04em; }
+.cash-big{ font-size:30px; font-weight:900; letter-spacing:-.03em; line-height:1.18; margin-top:2px;
+  background:linear-gradient(180deg, #fff8e6 0%, var(--gold-hi) 40%, var(--gold) 75%, #b9904a 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-side{ text-align:right; }
+.asset-val{ font-size:15px; font-weight:800; color:var(--white); margin-top:3px; }
+.hero-meta{ display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; position:relative; }
+.chip{ font-size:11.5px; font-weight:800; padding:5px 9px; border-radius:999px; background:rgba(4,14,11,.6); border:1px solid var(--line); color:var(--cream); white-space:nowrap; }
+.chip em{ color:var(--gold-hi); font-weight:800; margin-left:2px; }
+.chip.trend.up{ border-color:rgba(79,209,160,.4); color:#bff3de; }
+.chip.trend.up em{ color:var(--green); }
+.chip.trend.down{ border-color:rgba(255,123,110,.4); color:#ffc4bc; }
+.chip.trend.down em{ color:var(--red); }
+.prog{ height:5px; border-radius:999px; background:rgba(4,14,11,.7); margin-top:12px; overflow:hidden; position:relative; }
+.prog-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg, var(--gold-deep), var(--gold-hi)); transition:width .5s; width:0; }
+.mod-strip{ display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; }
+.mod-chip{ font-size:10.5px; font-weight:700; padding:3px 7px; border-radius:8px; background:rgba(255,123,110,.12); border:1px solid rgba(255,123,110,.3); color:#ffc9c1; }
+.mod-chip.good{ background:rgba(79,209,160,.12); border-color:rgba(79,209,160,.35); color:#bff3de; }
+
+.kpi-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+.kpi{ padding:12px 12px 11px; position:relative; overflow:hidden; }
+.k-ico{ position:absolute; right:10px; top:9px; font-size:16px; opacity:.75; }
+.k-val{ font-size:18px; font-weight:900; color:var(--white); letter-spacing:-.02em; margin-top:3px; line-height:1.25; }
+.k-sub{ font-size:10.5px; color:var(--muted); margin-top:2px; }
+.trust-bar, .energy-bar{ height:6px; border-radius:999px; background:rgba(4,14,11,.72); margin-top:7px; overflow:hidden; }
+.trust-bar i, .energy-bar i{ display:block; height:100%; border-radius:999px; width:0; transition:width .4s; }
+.energy-card{ padding:12px 14px; }
+.energy-card .row{ display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:700; }
+.energy-card small{ display:block; font-size:11px; color:var(--muted); margin-top:5px; }
+
+/* Price seg */
+.seg-price{ display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; padding:5px; }
+.seg-price button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:9px 4px; min-height:56px; }
+.seg-price button b{ font-size:12.5px; font-weight:800; }
+.seg-price button span{ font-size:10px; font-weight:600; opacity:.85; line-height:1.25; }
+.price-note{ font-size:11.5px; color:var(--muted); margin-top:9px; line-height:1.5; }
+.price-note b{ color:var(--gold-hi); }
+
+/* Actions */
+.ap{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:var(--gold-hi); }
+.ap .dots{ letter-spacing:2px; font-size:13px; }
+.act-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+.act{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:12px 12px; min-height:66px; border-radius:14px; text-align:left;
+  background:linear-gradient(170deg, rgba(30,70,60,.75), rgba(10,28,23,.92)); border:1px solid var(--line); color:var(--cream);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05); transition:.12s; font-size:12px; }
+.act b{ font-size:13.5px; font-weight:800; color:var(--white); }
+.act span{ font-size:10.5px; color:var(--muted); }
+.act:active{ transform:scale(.98); }
+.act.used{ opacity:.45; }
+.act-wide{ grid-column:1 / -1; flex-direction:row; align-items:center; gap:8px; }
+.today-strip{ font-size:11px; color:var(--muted); margin-top:10px; padding-top:9px; border-top:1px dashed rgba(214,181,116,.16); line-height:1.5; }
+.today-strip b{ color:var(--gold-hi); }
+
+/* Log */
+.log-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; max-height:420px; overflow-y:auto; }
+.log-item{ display:flex; gap:8px; font-size:12px; line-height:1.5; color:#cbd8d2; padding:8px 9px; border-radius:11px; background:rgba(4,14,11,.42); border:1px solid rgba(214,181,116,.08); }
+.log-day{ flex:0 0 auto; font-size:10px; font-weight:800; color:var(--gold); background:rgba(214,181,116,.12); border-radius:6px; padding:1px 5px; height:fit-content; margin-top:1px; }
+.log-ico{ flex:0 0 auto; font-size:13px; }
+.log-txt{ min-width:0; }
+.log-txt em{ font-weight:800; color:var(--gold-hi); }
+.log-txt em.plus{ color:var(--green); }
+.log-txt em.minus{ color:var(--red); }
+.log-empty{ font-size:12px; color:var(--muted); padding:8px; }
+
+/* Bottom bar */
+.bottombar{ position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; justify-content:center; pointer-events:none;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(4,12,9,0), rgba(4,12,9,.92) 45%); }
+.bb-inner{ pointer-events:auto; width:100%; max-width:920px; display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:18px;
+  background:linear-gradient(170deg, rgba(18,46,39,.95), rgba(8,22,18,.97)); border:1px solid var(--line-2); box-shadow:0 12px 30px rgba(0,0,0,.5); }
+.bb-info{ flex:0 0 auto; line-height:1.2; }
+.bb-info span{ display:block; font-size:12.5px; font-weight:800; color:var(--white); }
+.bb-info small{ font-size:10.5px; color:var(--muted); }
+.btn-close-day{ flex:1; min-height:48px; border-radius:13px; border:1px solid rgba(255,255,255,.28); font-size:14.5px; font-weight:900; letter-spacing:-.01em; color:#1d1607;
+  background:linear-gradient(180deg, #fbecc2 0%, var(--gold-hi) 25%, var(--gold) 70%, #b68d47 100%);
+  box-shadow:0 6px 16px rgba(201,162,90,.3), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn-close-day:active{ transform:translateY(1px); }
+
+/* ---------- Buttons ---------- */
+.btn-gold, .btn-ghost{ min-height:48px; padding:0 18px; border-radius:13px; font-size:14px; font-weight:900; letter-spacing:-.01em; }
+.btn-gold{ color:#1d1607; border:1px solid rgba(255,255,255,.28); background:linear-gradient(180deg, #fbecc2 0%, var(--gold-hi) 25%, var(--gold) 70%, #b68d47 100%);
+  box-shadow:0 6px 16px rgba(201,162,90,.25), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn-gold:disabled{ opacity:.4; filter:grayscale(.4); }
+.btn-ghost{ color:var(--cream); border:1px solid var(--line-2); background:rgba(214,181,116,.06); }
+.btn-block{ display:block; width:100%; }
+
+/* ---------- Modal ---------- */
+#overlay{ position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center; background:rgba(2,8,6,.72);
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); opacity:0; transition:opacity .18s; }
+#overlay.show{ opacity:1; }
+@media (min-width:600px){ #overlay{ align-items:center; padding:20px; } }
+.modal-card{ width:100%; max-width:480px; max-height:88vh; overflow-y:auto; padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(175deg, #12302a 0%, #0a1d18 55%, #081813 100%);
+  border:1px solid var(--line-2); border-bottom:0; border-radius:24px 24px 0 0;
+  box-shadow:0 -10px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  transform:translateY(18px); transition:transform .22s; animation:none; }
+#overlay.show .modal-card{ transform:translateY(0); }
+@media (min-width:600px){ .modal-card{ border-radius:22px; border-bottom:1px solid var(--line-2); } }
+.modal-title{ font-size:17px; font-weight:900; color:var(--white); letter-spacing:-.02em; margin-bottom:6px; }
+.modal-desc{ font-size:12.5px; color:#bccfc7; line-height:1.55; margin:0 0 12px; }
+.modal-desc b{ color:var(--gold-hi); }
+
+/* Buy modal */
+.buy-box{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; border-radius:16px; background:rgba(4,14,11,.55); border:1px solid var(--line); }
+.step{ width:52px; height:52px; border-radius:14px; font-size:24px; font-weight:700; color:var(--gold-hi); background:linear-gradient(170deg, rgba(30,70,60,.8), rgba(10,28,23,.9)); border:1px solid var(--line-2); }
+.step:active{ transform:scale(.95); }
+.buy-qty{ text-align:center; line-height:1.25; }
+.buy-qty b{ display:block; font-size:24px; font-weight:900; color:var(--white); }
+.buy-qty span{ font-size:11.5px; color:var(--gold); font-weight:700; }
+.quick-row{ display:flex; gap:6px; margin-top:10px; }
+.quick{ flex:1; min-height:44px; border-radius:12px; font-size:12.5px; font-weight:800; color:var(--cream); background:rgba(4,14,11,.5); border:1px solid var(--line); }
+.quick.on{ color:#1d1608; background:linear-gradient(180deg, var(--gold-hi), var(--gold)); border-color:transparent; }
+.bill{ margin-top:12px; padding:12px; border-radius:14px; background:rgba(4,14,11,.5); border:1px solid rgba(214,181,116,.12); display:flex; flex-direction:column; gap:7px; }
+.bill > div{ display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--muted); }
+.bill b{ color:var(--white); font-size:13.5px; }
+.bill .warn-line{ display:block; color:#ffc4bc; font-size:11.5px; font-weight:700; margin-top:2px; }
+.confirm-actions{ display:flex; gap:8px; margin-top:14px; }
+.confirm-actions > *{ flex:1; }
+
+/* Ad modal */
+.ad-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.ad-opt{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:12px 13px; min-height:60px; border-radius:15px; text-align:left;
+  background:linear-gradient(170deg, rgba(30,70,60,.75), rgba(10,28,23,.92)); border:1px solid var(--line); }
+.ad-opt:disabled{ opacity:.42; }
+.ad-amt b{ display:block; font-size:15px; font-weight:900; color:var(--white); }
+.ad-amt small{ display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+.ad-go{ font-size:11.5px; font-weight:800; color:var(--gold-hi); white-space:nowrap; }
+
+/* Invest modal */
+.inv-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.inv-item{ display:flex; align-items:center; gap:10px; width:100%; padding:12px; min-height:70px; border-radius:15px; text-align:left;
+  background:linear-gradient(170deg, rgba(30,70,60,.75), rgba(10,28,23,.92)); border:1px solid var(--line); }
+.inv-item:disabled{ opacity:.45; }
+.inv-ico{ flex:0 0 38px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:rgba(4,14,11,.6); border:1px solid var(--line); }
+.inv-info{ flex:1; min-width:0; }
+.inv-info b{ display:block; font-size:13.5px; font-weight:800; color:var(--white); line-height:1.35; }
+.inv-info small{ display:block; font-size:11px; color:var(--muted); margin-top:2px; line-height:1.4; }
+.inv-cost{ flex:0 0 auto; font-size:12.5px; font-weight:900; color:var(--gold-hi); }
+.tag-loss{ font-size:10px; font-weight:800; color:#1d1607; background:var(--gold-hi); border-radius:6px; padding:1px 5px; margin-left:4px; vertical-align:middle; }
+
+/* Settlement modal */
+.stl-head{ font-size:17px; font-weight:900; color:var(--white); margin-bottom:2px; letter-spacing:-.02em; }
+.stl-sub{ font-size:11.5px; color:var(--gold); font-weight:700; margin-bottom:12px; }
+.stl-table{ border-radius:15px; background:rgba(4,14,11,.55); border:1px solid rgba(214,181,116,.13); padding:4px 12px; }
+.stl-row{ display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed rgba(214,181,116,.13); font-size:13px; color:#c4d4cd; }
+.stl-row:last-child{ border-bottom:0; }
+.stl-row b{ font-size:13.5px; color:var(--white); }
+.stl-row.total{ border-top:1px solid rgba(214,181,116,.3); margin-top:2px; padding-top:12px; }
+.stl-net{ margin-top:12px; display:flex; justify-content:space-between; align-items:center; padding:13px 14px; border-radius:15px; background:rgba(214,181,116,.09); border:1px solid var(--line-2); font-size:13.5px; font-weight:800; color:var(--cream); }
+.stl-net b{ font-size:21px; font-weight:900; letter-spacing:-.02em; }
+.stl-cash{ display:flex; justify-content:space-between; align-items:center; padding:8px 4px 0; font-size:12.5px; color:var(--muted); }
+.stl-cash b{ color:var(--white); font-size:14px; }
+.stl-notes{ margin:11px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; }
+.stl-notes li{ font-size:11.5px; color:#c3d4cc; padding:7px 9px; border-radius:10px; background:rgba(4,14,11,.45); border:1px solid rgba(214,181,116,.1); line-height:1.45; }
+.stl-notes li.warn{ color:#ffc9c1; border-color:rgba(255,123,110,.3); }
+.modal-card .btn-gold.btn-block{ margin-top:14px; }
+
+/* Event modal */
+.ev-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.ev-tag{ font-size:11px; font-weight:800; color:#1d1607; padding:3px 9px; border-radius:999px; background:linear-gradient(180deg, var(--gold-hi), var(--gold)); }
+.ev-day{ font-size:11px; color:var(--muted); font-weight:700; }
+.ev-icon{ font-size:36px; text-align:center; margin:4px 0 2px; }
+.ev-title{ text-align:center; margin:0 0 8px; font-size:18px; font-weight:900; color:var(--white); letter-spacing:-.02em; }
+.ev-text{ margin:0 0 14px; font-size:13px; color:#c4d4cd; line-height:1.65; text-align:center; }
+.ev-choices{ display:flex; flex-direction:column; gap:8px; }
+.choice{ display:flex; flex-direction:column; gap:2px; width:100%; text-align:left; padding:12px 13px; min-height:58px; border-radius:15px;
+  background:linear-gradient(170deg, rgba(30,70,60,.78), rgba(10,28,23,.94)); border:1px solid var(--line); transition:.12s; }
+.choice:active{ transform:scale(.99); }
+.choice:disabled{ opacity:.42; }
+.choice-label{ font-size:13.5px; font-weight:800; color:var(--white); line-height:1.4; }
+.choice small{ font-size:11px; color:var(--gold); font-weight:700; }
+.res-changes{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:6px 0 12px; }
+.chg{ font-size:11.5px; font-weight:800; padding:5px 9px; border-radius:999px; background:rgba(4,14,11,.6); border:1px solid var(--line); color:var(--gold-hi); }
+.chg.plus{ color:#bff3de !important; border-color:rgba(79,209,160,.4); }
+.chg.minus{ color:#ffc4bc !important; border-color:rgba(255,123,110,.4); }
+.ev-result{ font-size:13px; color:#d3e0da; line-height:1.65; margin:0 0 12px; }
+.lesson{ padding:12px 13px; border-radius:15px; background:rgba(214,181,116,.08); border:1px solid var(--line-2); }
+.lesson b{ display:block; font-size:12px; color:var(--gold-hi); margin-bottom:4px; font-weight:900; letter-spacing:.02em; }
+.lesson p{ margin:0; font-size:12.5px; color:#eddfc0; line-height:1.6; }
+
+/* Switch modal */
+.switch-list{ display:flex; flex-direction:column; gap:7px; margin-bottom:12px; }
+.switch-item{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 11px; min-height:58px; border-radius:14px;
+  background:rgba(4,14,11,.5); border:1px solid var(--line); }
+.switch-item.current{ border-color:var(--line-2); background:rgba(214,181,116,.10); }
+.sw-ico{ flex:0 0 36px; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:18px; background:rgba(30,70,60,.7); border:1px solid var(--line); }
+.sw-info{ flex:1; min-width:0; }
+.sw-info b{ display:block; font-size:13.5px; font-weight:800; color:var(--white); }
+.sw-info small{ display:block; font-size:10.5px; color:var(--muted); margin-top:1px; }
+.sw-cur{ font-size:10.5px; font-weight:800; color:var(--gold-hi); padding:4px 7px; border-radius:8px; border:1px solid var(--line-2); white-space:nowrap; }
+.sw-go{ font-size:11px; font-weight:800; color:var(--gold-hi); white-space:nowrap; }
+
+/* ---------- Ending ---------- */
+.end-card{ padding:20px 16px 18px; text-align:center; overflow:hidden; position:relative; }
+.end-card::before{ content:""; position:absolute; left:50%; top:-90px; width:320px; height:240px; transform:translateX(-50%); background:radial-gradient(ellipse, rgba(214,181,116,.22), rgba(214,181,116,0) 70%); pointer-events:none; }
+.end-label{ font-size:12px; color:var(--gold); font-weight:800; letter-spacing:.03em; position:relative; }
+.grade{ width:108px; height:108px; margin:14px auto 10px; border-radius:50%; display:grid; place-items:center; font-size:58px; font-weight:900; letter-spacing:-.04em; position:relative;
+  background:radial-gradient(circle at 35% 25%, #245a4c, #0b201b 75%); border:2px solid var(--line-2);
+  box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.12), 0 0 0 8px rgba(214,181,116,.07); color:var(--gold-hi); }
+.grade-S{ color:#fff3d1; border-color:#f0dba6; box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.18), 0 0 0 8px rgba(214,181,116,.14), 0 0 40px rgba(214,181,116,.35); }
+.grade-A{ color:#f3e0ad; }
+.grade-B{ color:#b9d8cc; border-color:rgba(185,216,204,.5); }
+.grade-C{ color:#a9b8b1; border-color:rgba(169,184,177,.4); }
+.grade-F{ color:#ff9e93; border-color:rgba(255,123,110,.55); box-shadow:0 12px 30px rgba(0,0,0,.45), 0 0 0 8px rgba(255,123,110,.08); }
+.end-title{ font-size:21px; font-weight:900; color:var(--white); letter-spacing:-.02em; position:relative; }
+.end-tag{ font-size:12.5px; color:#bbcdc6; margin-top:5px; position:relative; line-height:1.6; }
+.end-stats{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:16px; text-align:left; position:relative; }
+@media (min-width:520px){ .end-stats{ grid-template-columns:repeat(3, 1fr); } }
+.end-stats > div{ background:rgba(4,14,11,.55); border:1px solid rgba(214,181,116,.12); border-radius:13px; padding:10px 11px; }
+.end-stats span{ display:block; font-size:10.5px; color:var(--muted); margin-bottom:2px; }
+.end-stats b{ font-size:15px; font-weight:900; color:var(--white); letter-spacing:-.02em; }
+.chart-box{ margin-top:14px; padding:12px; border-radius:15px; background:rgba(4,14,11,.5); border:1px solid rgba(214,181,116,.1); position:relative; }
+.chart-title{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:8px; }
+.chart{ display:flex; align-items:flex-end; gap:3px; height:88px; }
+.chart .bar{ flex:1; border-radius:4px 4px 2px 2px; min-height:2px; background:linear-gradient(180deg, var(--gold-hi), var(--gold)); }
+.chart .bar.neg{ background:linear-gradient(180deg, #ff9e93, #c2564c); }
+.chart-zero{ display:flex; gap:3px; height:88px; align-items:flex-end; }
+.diag{ margin-top:14px; text-align:left; padding:13px; border-radius:15px; background:rgba(255,123,110,.07); border:1px solid rgba(255,123,110,.28); position:relative; }
+.diag h4{ margin:0 0 8px; font-size:13px; font-weight:900; color:#ffb4aa; }
+.diag-row{ display:flex; justify-content:space-between; font-size:12px; color:#e7cfcb; padding:4px 0; }
+.diag-row b{ color:#ffd6d0; }
+.diag p{ margin:8px 0 0; font-size:12px; color:#f0d7d3; line-height:1.6; }
+.grade-ref{ margin-top:14px; font-size:11px; color:var(--muted-2); position:relative; }
+.end-btns{ display:flex; flex-direction:column; gap:8px; margin-top:16px; position:relative; }
+@media (min-width:520px){ .end-btns{ flex-direction:row; } .end-btns > *{ flex:1; } }
+
+/* Toast */
+#toastWrap{ position:fixed; top:64px; left:0; right:0; z-index:120; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; padding:0 14px; }
+.toast{ max-width:420px; padding:10px 14px; border-radius:14px; font-size:12.5px; font-weight:800; color:#fff6e0; text-align:center;
+  background:linear-gradient(170deg, rgba(30,74,63,.98), rgba(10,30,25,.98)); border:1px solid var(--line-2); box-shadow:0 8px 24px rgba(0,0,0,.45);
+  animation:toastIn .22s ease, toastOut .3s ease 2.1s forwards; line-height:1.4; }
+@keyframes toastIn{ from{ transform:translateY(-8px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+@keyframes toastOut{ to{ transform:translateY(-8px); opacity:0; } }
+
+/* Desktop layout */
+@media (min-width:860px){
+  .game-grid{ display:grid; grid-template-columns:1.12fr .88fr; gap:14px; align-items:start; margin-top:12px; }
+  .game-grid .col-main > *:first-child, .game-grid .col-side > *:first-child{ margin-top:0; }
+  .game-grid .col-main > *{ margin-top:12px; }
+  .game-grid .col-side > *{ margin-top:12px; }
+  .game-grid .card + .card{ margin-top:12px; }
+  .kpi-grid{ margin-top:12px; }
+  .biz-list{ grid-template-columns:repeat(2, 1fr); }
+  .kpi.kpi-5{ grid-column:span 1; }
+  .log-list{ max-height:640px; }
+  .start-hero{ padding-top:30px; }
+  .cash-big{ font-size:34px; }
+}
+@media (max-width:380px){
+  .cash-big{ font-size:26px; }
+  .btn-switch{ font-size:11.5px; padding:0 9px; }
+  .hd-title{ max-width:150px; font-size:14px; }
+  .k-val{ font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<header id="appHeader">
+  <div class="hd-inner">
+    <div class="hd-left">
+      <div class="hd-logo">📈</div>
+      <div class="hd-txt">
+        <div class="hd-sub">사업 시뮬레이터</div>
+        <div class="hd-title" id="hdBiz">사업 종류를 선택하세요</div>
+      </div>
+    </div>
+    <button class="btn-switch" id="btnSwitch" onclick="openSwitchModal()">🔄 사업 종류 바꾸기</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ START ============ -->
+  <section id="screenStart" class="screen">
+    <div class="start-hero">
+      <div class="hero-badge">📈</div>
+      <div class="hero-eyebrow">부를 설계하는 법 · 실전 편</div>
+      <h1>사업 시뮬레이터</h1>
+      <p>30일 동안 가게를 운영하며 매출·원가·신뢰도를 관리해<br><b class="gold">1,000만 원</b>의 자산을 만들어 보세요.</p>
+    </div>
+    <div class="mode-row">
+      <span class="mode-label">🎯 플레이 모드</span>
+      <div class="seg" id="modeSeg">
+        <button data-mode="30" class="on" onclick="setStartMode('30')">30일 챌린지</button>
+        <button data-mode="inf" onclick="setStartMode('inf')">무한 모드</button>
+      </div>
+    </div>
+    <h2 class="sec-title"><span>1</span> 사업 종류 선택하기</h2>
+    <p class="sec-sub">사업 카드를 누르면 바로 시작됩니다. 초기 자본금·마진율·난이도를 비교해 보세요.</p>
+    <div id="bizList" class="biz-list"></div>
+    <div class="start-foot">진행 상황은 이 브라우저에 자동 저장됩니다 · <a href="../book/">📖 부를 설계하는 법</a></div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screenGame" class="screen" hidden>
+    <div class="card hero-card">
+      <div class="hero-row">
+        <div>
+          <div class="k-label">보유 현금</div>
+          <div class="cash-big" id="cashBig">0원</div>
+        </div>
+        <div class="hero-side">
+          <div class="k-label">총 자산 (현금+재고)</div>
+          <div class="asset-val" id="assetVal">0원</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="chip chip-day" id="dayChip">Day 1 / 30</div>
+        <div class="chip trend" id="trendChip">➖ 유행 보통</div>
+        <div class="chip" id="modeChip">🎯 목표 1,000만원</div>
+      </div>
+      <div class="prog"><div class="prog-fill" id="dayProg"></div></div>
+      <div class="mod-strip" id="modStrip"></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card kpi"><div class="k-ico">💰</div><div class="k-label">누적 매출</div><div class="k-val" id="kRevenue">0원</div></div>
+      <div class="card kpi"><div class="k-ico">📈</div><div class="k-label">누적 순이익</div><div class="k-val" id="kProfit">0원</div></div>
+      <div class="card kpi"><div class="k-ico">📦</div><div class="k-label" id="kStockLabel">재고</div><div class="k-val" id="kStock">0개</div><div class="k-sub" id="kStockSub">재고 원가 0원</div></div>
+      <div class="card kpi"><div class="k-ico">⭐</div><div class="k-label">고객 신뢰도</div><div class="k-val" id="kTrust">50%</div><div class="trust-bar"><i id="trustFill"></i></div></div>
+    </div>
+
+    <div class="card energy-card" id="energyBox" hidden>
+      <div class="row"><span>⚡ 체력 (인력 여력)</span><b id="energyVal">100/100</b></div>
+      <div class="energy-bar"><i id="energyFill" style="background:linear-gradient(90deg,#2fae7f,#7ff0c4)"></i></div>
+      <small id="energyCap"></small>
+    </div>
+
+    <div class="game-grid">
+      <div class="col-main">
+        <div class="card">
+          <div class="card-head"><h3>🏷️ 가격 전략</h3><span class="hint">오늘 판매 가격 · 자유롭게 변경</span></div>
+          <div class="seg seg-price" id="priceSeg">
+            <button data-p="low" onclick="setPrice('low')"><b>저가 박리다매</b><span>—</span></button>
+            <button data-p="normal" onclick="setPrice('normal')"><b>적정가</b><span>—</span></button>
+            <button data-p="premium" onclick="setPrice('premium')"><b>프리미엄</b><span>—</span></button>
+          </div>
+          <div class="price-note" id="priceNote"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>⚡ 오늘의 행동</h3><div class="ap" id="apDots"></div></div>
+          <div class="act-grid">
+            <button class="act" onclick="openBuy()">🛒 <b>매입·제작</b><span>재고 확보 · 대량 할인</span></button>
+            <button class="act" onclick="doShortform()">📱 <b>숏폼 콘텐츠</b><span>무료 · 확률적 바이럴</span></button>
+            <button class="act" onclick="openAd()">📣 <b>유료 광고</b><span>현금 소모 · 유입 증가</span></button>
+            <button class="act" onclick="doLoyal()">🤝 <b>단골 관리·기다림</b><span>꾸준한 신뢰도 상승</span></button>
+            <button class="act act-wide" onclick="openInvest()">✨ <b>특별 투자</b><span>포장·검수 업그레이드 · 사은품(의도된 손해) 이벤트</span></button>
+          </div>
+          <div class="today-strip" id="todayStrip"></div>
+        </div>
+      </div>
+      <div class="col-side">
+        <div class="card">
+          <div class="card-head"><h3>📒 최근 활동 일지</h3><span class="hint" id="logCount"></span></div>
+          <ul class="log-list" id="logList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screenEnd" class="screen" hidden></section>
+</main>
+
+<div class="bottombar" id="bottombar" hidden>
+  <div class="bb-inner">
+    <div class="bb-info"><span id="bbDay">Day 1</span><small id="bbAp">행동력 3/3</small></div>
+    <button class="btn-close-day" onclick="doDayClose()">🌙 하루 마감 · 영업 결산</button>
+  </div>
+</div>
+
+<div id="overlay" hidden><div class="modal-card" id="modalCard"></div></div>
+<div id="toastWrap"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   사업 시뮬레이터 — 부를 설계하는 법 실전 편
+   단일 파일 · localStorage 자동 저장
+   ===================================================================== */
+const GOAL = 10000000;
+const SAVE_KEY = 'bulsim_v1';
+
+const STRAT = {
+  low:     { label:'저가 박리다매', priceMult:0.80, convMult:1.35 },
+  normal:  { label:'적정가',       priceMult:1.00, convMult:1.00 },
+  premium: { label:'프리미엄',     priceMult:1.35, convMult:0.68 },
+};
+
+const BIZ_ORDER = ['watch','street','dessert','digital','agency'];
+const BIZ = {
+  watch: {
+    id:'watch', name:'온라인 시계샵', category:'전자상거래 · 유통업', icon:'⌚',
+    initCash:1000000, price:80000, cost:40000, fixed:25000, baseDemand:9,
+    costPerSale:22000, upgradeCost:120000, upgradeName:'포장·검수 업그레이드',
+    trendMin:0.80, trendMax:1.25, initTrust:50, repurchaseBonus:0.4, keepRatio:0,
+    stockName:'시계 재고', stockUnit:'개', unitName:'시계', buyName:'시계 매입',
+    buyHint:'인기 시계를 매입해 재고를 확보합니다. 5개부터 대량 매입 할인이 적용됩니다.',
+    margin:50, difficulty:3, diffLabel:'보통',
+    traits:['# 트렌드 민감','# 신뢰도 전환율','# 50% 마진'],
+    desc:'8만원짜리 시계를 4만원에 매입해 팝니다. 유행 사이클이 빨라 트렌드 지수와 고객 신뢰도가 매출을 크게 좌우합니다.',
+  },
+  street: {
+    id:'street', name:'스트릿 의류샵', category:'유통업', icon:'🧥',
+    initCash:1500000, price:70000, cost:35000, fixed:30000, baseDemand:12,
+    costPerSale:19000, upgradeCost:100000, upgradeName:'포장·검수 업그레이드',
+    trendMin:0.70, trendMax:1.35, initTrust:50, repurchaseBonus:0.4, keepRatio:0,
+    stockName:'의류 재고', stockUnit:'개', unitName:'스트릿 의류', buyName:'의류 매입',
+    buyHint:'시즌 의류를 매입합니다. 유행(시즌)에 따라 판매량이 크게 출렁입니다. 5개부터 대량 할인!',
+    margin:50, difficulty:2, diffLabel:'쉬움',
+    traits:['# 재고·시즌 유행','# 변동성 큼','# 50% 마진'],
+    desc:'7만원 스트릿 의류를 3.5만원에 매입합니다. 시즌 유행에 따라 하루 매출이 크게 오르내려 재고 타이밍이 중요합니다.',
+  },
+  dessert: {
+    id:'dessert', name:'수제 디저트 공방', category:'제조업', icon:'🧁',
+    initCash:2000000, price:15000, cost:5000, fixed:60000, baseDemand:25,
+    costPerSale:5500, upgradeCost:80000, upgradeName:'포장·위생 업그레이드',
+    trendMin:0.90, trendMax:1.15, initTrust:55, repurchaseBonus:0.8, keepRatio:0.5,
+    stockName:'디저트 재고', stockUnit:'개', unitName:'디저트', buyName:'디저트 제작·준비',
+    buyHint:'내일 팔 디저트를 직접 만듭니다. 고정비(임대·인건비)가 크고, 당일 미판매분의 50%는 폐기됩니다!',
+    margin:67, difficulty:3, diffLabel:'보통',
+    traits:['# 고정비 큼','# 단골 재구매 높음','# 미판매 50% 폐기'],
+    desc:'1.5만원 디저트를 5천원 원가로 만듭니다. 매일 6만원 고정비가 나가지만 단골이 꾸준히 돌아옵니다.',
+  },
+  digital: {
+    id:'digital', name:'디지털 강의·전자책', category:'서비스 · 지식업', icon:'📚',
+    initCash:500000, price:30000, cost:0, fixed:8000, baseDemand:5,
+    costPerSale:16000, upgradeCost:60000, upgradeName:'콘텐츠 퀄리티 업그레이드',
+    trendMin:0.80, trendMax:1.25, initTrust:40, repurchaseBonus:0.4, keepRatio:0,
+    stockName:'콘텐츠 모듈', stockUnit:'개', unitName:'강의·전자책', buyName:'콘텐츠 제작',
+    buyHint:'원가 0원! 강의·전자책 모듈을 제작합니다. 제작비가 무료라 마케팅과 신뢰도가 전부입니다.',
+    margin:100, difficulty:4, diffLabel:'어려움',
+    traits:['# 원가 0원','# 고정비 낮음','# 마케팅·신뢰도 핵심'],
+    desc:'3만원 강의·전자책을 원가 0원으로 제작합니다. 초기 자본이 적어 마케팅과 신뢰도 싸움에서 이겨야 합니다.',
+  },
+  agency: {
+    id:'agency', name:'마케팅·디자인 대행사', category:'서비스업', icon:'💼',
+    initCash:800000, price:300000, cost:60000, fixed:20000, baseDemand:1.4,
+    costPerSale:95000, upgradeCost:150000, upgradeName:'퀄리티 검수·포트폴리오 업그레이드',
+    trendMin:0.85, trendMax:1.20, initTrust:45, repurchaseBonus:0.4, keepRatio:0,
+    stockName:'작업 캐파', stockUnit:'건', unitName:'대행 프로젝트', buyName:'프로젝트 캐파 충전',
+    buyHint:'외주 인력·툴에 투자해 프로젝트 수행 여력(작업 캐파)을 확보합니다. 건당 30만원의 높은 단가!',
+    margin:80, difficulty:4, diffLabel:'어려움',
+    traits:['# 건당 30만원','# 체력·인력 관리','# 80% 마진'],
+    desc:'한 건에 30만원을 받는 대행사입니다. 건당 수익이 높지만 체력이 한정되어 있어 무리한 수주는 다음 날을 망칩니다.',
+    energy:100, energyPerSale:28, energyRegen:35,
+  },
+};
+const BIZ_KEYS = BIZ_ORDER;
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const won = n => (n<0?'-':'') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원';
+const wonSigned = n => { const r = Math.round(n); return (r>0?'+':r<0?'-':'') + Math.abs(r).toLocaleString('ko-KR') + '원'; };
+const manwon = n => { const m = Math.round(n/10000*10)/10; return m.toLocaleString('ko-KR') + '만원'; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let state = null;
+let startMode = '30';
+let buyQty = 10;
+let currentScreen = 'start';
+let currentEvent = null;
+let modalDismissible = false;
+let pendingSwitch = null;
+
+function biz(){ return BIZ[state.bizId]; }
+function bulkRate(q){ return q>=20 ? 0.15 : q>=10 ? 0.10 : q>=5 ? 0.05 : 0; }
+function modMult(kind){
+  let m = 1;
+  if(!state) return m;
+  for(const x of state.mods[kind]) if(state.day <= x.until) m *= x.mult;
+  return m;
+}
+function trustConv(){ return 0.55 + (state.trust/100) * 0.9; }
+function effPrice(){
+  const b = biz();
+  return Math.round(b.price * STRAT[state.priceStrategy].priceMult * modMult('price') * (state.today.priceMult || 1));
+}
+function buyCost(q){
+  const b = biz();
+  return Math.round(q * b.cost * modMult('cost') * (1 - (b.cost===0 ? 0 : bulkRate(q))));
+}
+function giftCost(){
+  const b = biz();
+  return Math.max(30000, Math.round((b.cost*2) || (b.price*0.5)));
+}
+function trendInfo(m){
+  if(m < 0.90) return { label:'침체', icon:'🔻', cls:'down' };
+  if(m < 1.05) return { label:'보통', icon:'➖', cls:'' };
+  if(m < 1.16) return { label:'활황', icon:'🔺', cls:'up' };
+  return { label:'대박', icon:'🔥', cls:'up' };
+}
+function rollTrend(b){
+  const m = b.trendMin + Math.random() * (b.trendMax - b.trendMin);
+  return { mult: Math.round(m*100)/100, label: trendInfo(m).label };
+}
+function freshToday(){ return { adBudget:0, investSpent:0, shortformMult:1, trafficMult:1, priceMult:1, giftUsed:false }; }
+function chg(label, delta, money){ return { label, delta, money: !!money }; }
+function chgHtml(c){
+  if(c.delta === undefined) return `<span class="chg">${c.label}</span>`;
+  const cls = c.delta > 0 ? 'plus' : c.delta < 0 ? 'minus' : 'zero';
+  const v = c.money ? wonSigned(c.delta) : ((c.delta>0?'+':'') + (Math.round(c.delta*10)/10));
+  return `<span class="chg ${cls}">${c.label} ${v}</span>`;
+}
+
+/* ---------------- state ---------------- */
+function newState(id, mode){
+  const b = BIZ[id];
+  const t = rollTrend(b);
+  const s = {
+    v:1, bizId:id, mode:mode||'30', status:'active',
+    day:1, cash:b.initCash, initCash:b.initCash, trust:b.initTrust,
+    stock:0, stockValue:0, ap:3, maxAp:3,
+    energy: b.energy ? 100 : 0,
+    priceStrategy:'normal', upgradeLevel:0, fixedMult:1,
+    totalRevenue:0, totalCogs:0, totalFixed:0, totalAd:0, totalInvest:0, totalEvent:0, totalSpoil:0,
+    unitsSold:0, netProfit:0,
+    today: freshToday(), trendMult: t.mult, trendLabel: t.label,
+    pending: { trafficMult:1, priceMult:1 },
+    mods: { cost:[], traffic:[], price:[] },
+    log: [], history: [], eventCount:0, recentEvents:[],
+    goalReached:false, result:null, lastSettlement:null,
+    stats: { claims:0, viralHits:0, adsRun:0, shortform:0 },
+  };
+  state = s;
+  addLog('🎉', `${b.name} 개업! 초기 자본 ${won(b.initCash)} · Day 1 시작 — 오늘의 유행 지수 ×${t.mult.toFixed(2)} (${t.label})`);
+  return s;
+}
+function addLog(icon, html){
+  state.log.unshift({ day: state.day, icon, html });
+  if(state.log.length > 80) state.log.length = 80;
+}
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
+}
+function loadSaved(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || s.v !== 1 || !BIZ[s.bizId] || !s.today || !s.mods) return null;
+    return s;
+  }catch(e){ return null; }
+}
+
+/* ---------------- toast & modal ---------------- */
+function toast(msg){
+  const wrap = $('#toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.remove(); }, 2600);
+}
+function modal(html, dismissible){
+  modalDismissible = !!dismissible;
+  const ov = $('#overlay');
+  ov.hidden = false;
+  const card = $('#modalCard');
+  card.innerHTML = html;
+  card.scrollTop = 0;
+  requestAnimationFrame(()=> ov.classList.add('show'));
+}
+function closeModal(){
+  const ov = $('#overlay');
+  ov.classList.remove('show');
+  ov.hidden = true;
+  $('#modalCard').innerHTML = '';
+  modalDismissible = false;
+  pendingSwitch = null;
+}
+document.addEventListener('click', e=>{
+  if(e.target && e.target.id === 'overlay' && modalDismissible) closeModal();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && modalDismissible) closeModal();
+});
+
+/* ---------------- screens ---------------- */
+function showScreen(name){
+  currentScreen = name;
+  $('#screenStart').hidden = name !== 'start';
+  $('#screenGame').hidden = name !== 'game';
+  $('#screenEnd').hidden = name !== 'end';
+  $('#bottombar').hidden = !(name === 'game' && state && state.status === 'active');
+  $('#btnSwitch').hidden = (name === 'start') || !state;
+  if(name === 'start'){
+    $('#hdBiz').textContent = '사업 종류를 선택하세요';
+  } else if(state){
+    const b = biz();
+    $('#hdBiz').textContent = `${b.icon} ${b.name}`;
+  }
+  if(name === 'end' && state && state.result) renderEndScreen();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- start screen ---------------- */
+function setStartMode(m){
+  startMode = m;
+  document.querySelectorAll('#modeSeg button').forEach(btn => btn.classList.toggle('on', btn.dataset.mode === m));
+}
+function buildStartList(){
+  const stars = n => '★'.repeat(n) + '☆'.repeat(5-n);
+  $('#bizList').innerHTML = BIZ_ORDER.map(id=>{
+    const b = BIZ[id];
+    return `<button class="biz-card" onclick="startGame('${b.id}')">
+      <div class="biz-top">
+        <div class="biz-icon">${b.icon}</div>
+        <div class="biz-head">
+          <div class="biz-name">${b.name}</div>
+          <div class="biz-cat">${b.category}</div>
+        </div>
+        <div class="biz-go">시작 →</div>
+      </div>
+      <div class="biz-desc">${b.desc}</div>
+      <div class="biz-stats">
+        <div><span>초기 자본금</span><b>${manwon(b.initCash)}</b></div>
+        <div><span>${b.margin}% 마진율</span><b>${manwon(b.price)} / ${b.cost===0?'원가 0원':manwon(b.cost)}</b></div>
+        <div><span>난이도</span><b class="stars">${stars(b.difficulty)}</b><em>${b.diffLabel}</em></div>
+      </div>
+      <div class="biz-traits">${b.traits.map(t=>`<span>${t}</span>`).join('')}</div>
+    </button>`;
+  }).join('');
+}
+function startGame(id, mode){
+  closeModal();
+  const b = BIZ[id];
+  newState(id, mode || startMode);
+  save();
+  render();
+  showScreen('game');
+  toast(`🚀 ${b.name} 시작! ${won(b.initCash)}로 출발합니다`);
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  if(!state) return;
+  const b = biz(); const s = state;
+  const assets = s.cash + Math.max(0, s.stockValue);
+
+  $('#hdBiz').textContent = `${b.icon} ${b.name}`;
+  $('#cashBig').textContent = won(s.cash);
+  $('#cashBig').classList.toggle('minus', s.cash < 0);
+  $('#assetVal').textContent = won(assets);
+
+  $('#dayChip').textContent = s.mode === '30' ? `📅 Day ${s.day} / 30` : `📅 Day ${s.day} · 무한`;
+  const tr = trendInfo(s.trendMult);
+  const tc = $('#trendChip');
+  tc.className = 'chip trend ' + tr.cls;
+  tc.innerHTML = `${tr.icon} 유행 ${tr.label} <em>×${s.trendMult.toFixed(2)}</em>`;
+  $('#modeChip').textContent = s.mode === '30' ? '🎯 목표 1,000만원' : '♾️ 무한 모드';
+
+  const prog = s.mode === '30' ? (s.day / 30) * 100 : clamp(assets / GOAL * 100, 0, 100);
+  $('#dayProg').style.width = clamp(prog, 0, 100) + '%';
+
+  // active mods
+  const mods = [];
+  for(const m of s.mods.cost) if(m.until >= s.day) mods.push(`<span class="mod-chip">원가 ×${m.mult} · ~Day ${m.until}</span>`);
+  for(const m of s.mods.traffic) if(m.until >= s.day) mods.push(`<span class="mod-chip">유입 ×${m.mult} · ~Day ${m.until}</span>`);
+  for(const m of s.mods.price) if(m.until >= s.day) mods.push(`<span class="mod-chip">판매가 ×${m.mult} · ~Day ${m.until}</span>`);
+  $('#modStrip').innerHTML = mods.join('');
+
+  // KPI
+  $('#kRevenue').textContent = won(s.totalRevenue);
+  const kp = $('#kProfit');
+  kp.textContent = wonSigned(s.netProfit);
+  kp.className = 'k-val ' + (s.netProfit > 0 ? 'plus' : s.netProfit < 0 ? 'minus' : '');
+  $('#kStockLabel').textContent = b.stockName;
+  $('#kStock').textContent = s.stock + b.stockUnit;
+  $('#kStockSub').textContent = '재고 원가 ' + won(s.stockValue);
+  $('#kTrust').textContent = Math.round(s.trust) + '%';
+  const tf = $('#trustFill');
+  tf.style.width = clamp(s.trust, 0, 100) + '%';
+  tf.style.background = s.trust >= 70 ? 'linear-gradient(90deg,#2fae7f,#7ff0c4)'
+    : s.trust >= 40 ? 'linear-gradient(90deg,#c9a25a,#f0dba6)'
+    : 'linear-gradient(90deg,#c2564c,#ff9b8f)';
+
+  // energy
+  const eBox = $('#energyBox');
+  if(b.energy){
+    eBox.hidden = false;
+    const cap = Math.floor(s.energy / b.energyPerSale);
+    $('#energyVal').textContent = Math.round(s.energy) + '/100';
+    $('#energyFill').style.width = clamp(s.energy, 0, 100) + '%';
+    $('#energyCap').textContent = `오늘 최대 ${cap}건 수행 가능 · 건당 체력 -${b.energyPerSale} · 하루 지나면 +${b.energyRegen} 회복`;
+  } else {
+    eBox.hidden = true;
+  }
+
+  // price seg
+  document.querySelectorAll('#priceSeg button').forEach(btn=>{
+    const p = btn.dataset.p;
+    btn.classList.toggle('on', s.priceStrategy === p);
+    const price = Math.round(b.price * STRAT[p].priceMult * modMult('price') * (s.today.priceMult || 1));
+    const margin = price - Math.round(b.cost * modMult('cost'));
+    btn.querySelector('span').textContent = `${won(price)} · 마진 ${won(margin)}`;
+  });
+  const sp = STRAT[s.priceStrategy];
+  const premPenalty = (s.priceStrategy === 'premium' && s.trust < 40) ? 0.8 : 1;
+  const convPct = Math.round(sp.convMult * premPenalty * 100);
+  $('#priceNote').innerHTML = `현재 <b>${sp.label}</b> · 구매 전환 <b>${convPct}%</b> · 신뢰도 보정 <b>×${trustConv().toFixed(2)}</b>`
+    + (premPenalty < 1 ? ' <em class="minus">⚠ 신뢰도 40% 미만 프리미엄 페널티</em>' : '')
+    + (s.upgradeLevel > 0 ? ` · 업그레이드 <b>+${s.upgradeLevel*7}%</b>` : '');
+
+  // AP
+  $('#apDots').innerHTML = `<span class="dots">${'●'.repeat(s.ap)}${'○'.repeat(Math.max(0, s.maxAp - s.ap))}</span><span>${s.ap}/${s.maxAp}</span>`;
+  document.querySelectorAll('.act').forEach(el => el.classList.toggle('used', s.ap <= 0));
+
+  $('#todayStrip').innerHTML = `오늘 홍보 배수 <b>×${((s.today.shortformMult || 1) * (s.today.trafficMult || 1)).toFixed(2)}</b> · 광고 <b>${won(s.today.adBudget || 0)}</b> · 특별투자 <b>${won(s.today.investSpent || 0)}</b> · 업그레이드 <b>Lv.${s.upgradeLevel}</b>`;
+
+  // bottom bar
+  $('#bbDay').textContent = s.mode === '30' ? `Day ${s.day} / 30` : `Day ${s.day}`;
+  $('#bbAp').textContent = `행동력 ${s.ap}/${s.maxAp}`;
+
+  // log
+  const ul = $('#logList');
+  ul.innerHTML = s.log.length
+    ? s.log.map(it => `<li class="log-item"><span class="log-day">D${it.day}</span><span class="log-ico">${it.icon}</span><span class="log-txt">${it.html}</span></li>`).join('')
+    : '<li class="log-empty">아직 기록이 없습니다.</li>';
+  $('#logCount').textContent = `${s.log.length}개 기록`;
+}
+
+/* ---------------- actions ---------------- */
+function guardAP(quiet){
+  if(!state || state.status !== 'active') return false;
+  if(state.ap <= 0){
+    if(!quiet) toast('⚡ 오늘 행동력을 다 썼어요. 하루를 마감하세요!');
+    return false;
+  }
+  return true;
+}
+
+function setPrice(p){
+  if(!state || state.status !== 'active') return;
+  if(state.priceStrategy === p) return;
+  state.priceStrategy = p;
+  addLog('🏷️', `가격 전략을 <em>${STRAT[p].label}</em>(으)로 변경 — 판매가 ${won(effPrice())}`);
+  save(); render();
+}
+
+/* --- buy --- */
+function openBuy(){
+  if(!guardAP()) return;
+  const b = biz();
+  const want = Math.max(1, Math.round(b.baseDemand) + (b.id === 'digital' ? 16 : 3));
+  const maxQ = b.id === 'digital' ? 200 : 100;
+  buyQty = clamp(want, 1, maxQ);
+  renderBuyModal();
+}
+function renderBuyModal(){
+  const b = biz();
+  const q = buyQty;
+  const baseUnit = Math.round(b.cost * modMult('cost'));
+  const rate = b.cost === 0 ? 0 : bulkRate(q);
+  const cost = buyCost(q);
+  const afford = cost <= state.cash;
+  const quick = b.id === 'digital' ? [10, 20, 50, 100] : [5, 10, 20, 50];
+  modal(`<div class="modal-title">🛒 ${b.buyName}</div>
+   <p class="modal-desc">${b.buyHint}</p>
+   <div class="buy-box">
+     <button class="step" onclick="setBuyQty(${q - 1})" aria-label="수량 줄이기">−</button>
+     <div class="buy-qty"><b>${q}${b.stockUnit}</b><span>${b.cost === 0 ? '제작비 0원' : (rate ? '대량 할인 ' + Math.round(rate*100) + '%' : '5개부터 할인')}</span></div>
+     <button class="step" onclick="setBuyQty(${q + 1})" aria-label="수량 늘리기">＋</button>
+   </div>
+   <div class="quick-row">${quick.map(n => `<button class="quick ${q === n ? 'on' : ''}" onclick="setBuyQty(${n})">${n}${b.stockUnit}</button>`).join('')}</div>
+   <div class="bill">
+     <div><span>단가</span><b>${b.cost === 0 ? '무료' : won(baseUnit) + (rate ? ` → ${won(Math.round(baseUnit * (1 - rate)))}` : '')}</b></div>
+     <div><span>총 ${b.cost === 0 ? '제작비' : '매입 비용'}</span><b class="gold">${won(cost)}</b></div>
+     <div><span>매입 후 현금</span><b class="${state.cash - cost < 0 ? 'minus' : ''}">${won(state.cash - cost)}</b></div>
+     <div><span>재고</span><b>${state.stock}${b.stockUnit} → ${state.stock + q}${b.stockUnit}</b></div>
+     ${b.keepRatio ? `<div class="warn-line">⚠ 당일 미판매분의 ${Math.round((1 - b.keepRatio) * 100)}%는 폐기됩니다</div>` : ''}
+   </div>
+   <div class="confirm-actions">
+     <button class="btn-ghost" onclick="closeModal()">취소</button>
+     <button class="btn-gold" ${afford && q >= 1 ? '' : 'disabled'} onclick="confirmBuy()">${afford ? (cost === 0 ? '무료로 제작하기' : `매입하기 · ${won(cost)}`) : '현금 부족'}</button>
+   </div>`, true);
+}
+function setBuyQty(n){
+  const b = biz();
+  const maxQ = b.id === 'digital' ? 200 : 100;
+  buyQty = clamp(Math.round(n), 1, maxQ);
+  renderBuyModal();
+}
+function confirmBuy(){
+  if(!guardAP(true)) return;
+  const b = biz(); const q = buyQty; const cost = buyCost(q);
+  if(cost > state.cash || q < 1) return;
+  state.cash -= cost; state.stock += q; state.stockValue += cost; state.ap--;
+  addLog('🛒', `${b.buyName} ${q}${b.stockUnit} — <em>현금 -${won(cost)}</em> · 재고 ${state.stock}${b.stockUnit}`);
+  toast(`🛒 ${b.unitName} ${q}${b.stockUnit} 확보! (${cost === 0 ? '무료' : '-' + won(cost)})`);
+  closeModal(); save(); render();
+}
+
+/* --- shortform --- */
+function doShortform(){
+  if(!guardAP()) return;
+  const s = state;
+  s.ap--; s.stats.shortform++; s.today.shortformMult = s.today.shortformMult || 1;
+  const r = Math.random();
+  const hitRate = s.trust >= 70 ? 0.22 : 0.16;
+  let mult, txt, ico;
+  if(r < hitRate){ mult = Math.round((2.4 + Math.random() * 0.5) * 100) / 100; txt = '숏폼이 터졌어요! 알고리즘에 탔습니다'; ico = '🔥'; s.stats.viralHits++; }
+  else if(r < 0.62){ mult = 1.15; txt = '숏폼 조회수가 준수하게 나왔어요'; ico = '📱'; }
+  else { mult = 0.85; txt = '숏폼이 조용히 묻혔어요… (다음엔 다르게)'; ico = '📱'; }
+  s.today.shortformMult *= mult;
+  s.trust = clamp(s.trust + 1, 0, 100);
+  addLog(ico, `숏폼 콘텐츠 업로드 — ${txt} <em>오늘 유입 ×${mult.toFixed(2)} · 신뢰도 +1</em>`);
+  toast(`${ico} ${txt}<br><span style="color:#f3e0ad">오늘 유입 ×${mult.toFixed(2)} · 신뢰도 +1</span>`);
+  save(); render();
+}
+
+/* --- loyal / rest --- */
+function doLoyal(){
+  if(!guardAP()) return;
+  const b = biz(); const s = state;
+  s.ap--;
+  const gain = b.id === 'dessert' ? 8 : 5;
+  s.trust = clamp(s.trust + gain, 0, 100);
+  let extra = '';
+  if(b.energy){ s.energy = clamp(s.energy + 35, 0, 100); extra = ' · 체력 +35'; }
+  addLog('🤝', `단골 손님과 소통하고 푹 쉬었습니다 — <em>신뢰도 +${gain}${extra}</em>`);
+  toast(`🤝 신뢰도 +${gain}${extra}`);
+  save(); render();
+}
+
+/* --- ad --- */
+const AD_BUDGETS = [30000, 50000, 100000, 200000];
+function openAd(){
+  if(!guardAP()) return;
+  const b = biz();
+  const avgCost = b.cost * modMult('cost');
+  const price = effPrice();
+  modal(`<div class="modal-title">📣 유료 광고</div>
+   <p class="modal-desc">예산에 비례해 <b>오늘의 추가 판매</b>를 확보합니다. 결산에 바로 반영됩니다. (행동력 1 소모)</p>
+   <div class="ad-list">${AD_BUDGETS.map(bg=>{
+     const sales = Math.floor(bg / b.costPerSale);
+     const rev = sales * price;
+     const profit = Math.round(rev - sales * avgCost - bg);
+     const can = state.cash >= bg;
+     return `<button class="ad-opt" ${can ? '' : 'disabled'} onclick="confirmAd(${bg})">
+       <span class="ad-amt"><b>${won(bg)}</b><small>예상 +${sales}건 판매 · 예상 수익 <span class="${profit >= 0 ? 'plus' : 'minus'}">${wonSigned(profit)}</span></small></span>
+       <span class="ad-go">${can ? '집행 →' : '현금 부족'}</span>
+     </button>`;
+   }).join('')}</div>
+   <button class="btn-ghost btn-block" onclick="closeModal()">취소</button>`, true);
+}
+function confirmAd(budget){
+  if(!guardAP(true) || state.cash < budget) return;
+  state.cash -= budget; state.today.adBudget = (state.today.adBudget || 0) + budget; state.ap--; state.stats.adsRun++;
+  const sales = Math.floor(budget / biz().costPerSale);
+  addLog('📣', `유료 광고 집행 — <em>현금 -${won(budget)}</em> · 오늘 예상 +${sales}건 판매`);
+  toast(`📣 광고 ${won(budget)} 집행! 오늘 유입 +${sales}건 예상`);
+  closeModal(); save(); render();
+}
+
+/* --- special investment --- */
+function openInvest(){
+  if(!guardAP()) return;
+  const b = biz(); const s = state;
+  const lv = s.upgradeLevel;
+  const upCost = b.upgradeCost * (lv + 1);
+  const upMax = lv >= 3;
+  const gCost = giftCost();
+  modal(`<div class="modal-title">✨ 특별 투자</div>
+  <p class="modal-desc">당장은 손해처럼 보여도 미래의 신뢰와 매출을 키우는 투자입니다. (각 행동력 1 소모)</p>
+  <div class="inv-list">
+    <button class="inv-item" ${upMax || s.cash < upCost ? 'disabled' : ''} onclick="confirmUpgrade()">
+      <span class="inv-ico">🛠️</span>
+      <span class="inv-info"><b>${b.upgradeName} Lv.${lv} → Lv.${Math.min(3, lv + 1)}</b>
+        <small>전환율 +7% · 신뢰도 +3 · 클레임 대응 개선${lv >= 1 ? ' · 이미 Lv.' + lv + ' 적용 중' : ''}</small></span>
+      <span class="inv-cost">${upMax ? 'MAX' : won(upCost)}</span>
+    </button>
+    <button class="inv-item" ${s.today.giftUsed || s.cash < gCost ? 'disabled' : ''} onclick="confirmGift()">
+      <span class="inv-ico">🎁</span>
+      <span class="inv-info"><b>사은품 · 파격 이벤트<em class="tag-loss">의도된 손해</em></b>
+        <small>신뢰도 +10 · 오늘 유입 ×1.2${s.today.giftUsed ? ' · 오늘 이미 진행' : ''}</small></span>
+      <span class="inv-cost">${s.today.giftUsed ? '완료' : won(gCost)}</span>
+    </button>
+  </div>
+  <button class="btn-ghost btn-block" onclick="closeModal()">닫기</button>`, true);
+}
+function confirmUpgrade(){
+  if(!guardAP(true)) return;
+  const b = biz(); const s = state;
+  if(s.upgradeLevel >= 3) return;
+  const cost = b.upgradeCost * (s.upgradeLevel + 1);
+  if(s.cash < cost) return;
+  s.cash -= cost; s.today.investSpent = (s.today.investSpent || 0) + cost; s.ap--;
+  s.upgradeLevel++;
+  s.trust = clamp(s.trust + 3, 0, 100);
+  addLog('🛠️', `${b.upgradeName} Lv.${s.upgradeLevel} 완료 — <em>현금 -${won(cost)}</em> · 전환율 +7% · 신뢰도 +3`);
+  toast(`🛠️ 업그레이드 Lv.${s.upgradeLevel}! 전환율 +7% · 신뢰도 +3`);
+  closeModal(); save(); render();
+}
+function confirmGift(){
+  if(!guardAP(true)) return;
+  const s = state; const cost = giftCost();
+  if(s.today.giftUsed || s.cash < cost) return;
+  s.cash -= cost; s.today.investSpent = (s.today.investSpent || 0) + cost; s.ap--;
+  s.today.giftUsed = true;
+  s.trust = clamp(s.trust + 10, 0, 100);
+  s.today.trafficMult = (s.today.trafficMult || 1) * 1.2;
+  addLog('🎁', `사은품·파격 이벤트 진행 — <em>현금 -${won(cost)}</em> · 신뢰도 +10 · 오늘 유입 ×1.2`);
+  toast(`🎁 사은품 이벤트! 신뢰도 +10 · 오늘 유입 ×1.2<br><span style="color:#f3e0ad">의도된 손해가 내일의 단골을 만듭니다</span>`);
+  closeModal(); save(); render();
+}
+
+/* ---------------- day settlement ---------------- */
+function doDayClose(){
+  if(!state || state.status !== 'active') return;
+  const res = settleDay();
+  state.lastSettlement = res;
+  save(); render();
+  showSettlement(res);
+}
+
+function settleDay(){
+  const b = biz(); const s = state; const day = s.day;
+  const price = effPrice();
+  const strat = STRAT[s.priceStrategy];
+  let convMult = strat.convMult;
+  if(s.priceStrategy === 'premium' && s.trust < 40) convMult *= 0.8;
+  const upgMult = 1 + 0.07 * s.upgradeLevel;
+  let raw = b.baseDemand * trustConv() * convMult * upgMult * s.trendMult
+          * (s.today.shortformMult || 1) * (s.today.trafficMult || 1) * modMult('traffic');
+  raw = Math.max(0, raw * (0.9 + Math.random() * 0.2));
+  let demand = Math.round(raw);
+  const adSales = Math.floor((s.today.adBudget || 0) / b.costPerSale);
+  demand += adSales;
+
+  let capLost = 0;
+  if(b.energy){
+    const cap = Math.floor(s.energy / b.energyPerSale);
+    if(demand > cap){ capLost = demand - cap; demand = cap; }
+  }
+  const sold = Math.min(s.stock, demand);
+  const lostStock = Math.max(0, demand - sold);
+  const revenue = sold * price;
+
+  let cogs = 0;
+  if(sold > 0 && s.stock > 0){
+    cogs = (sold >= s.stock) ? s.stockValue : Math.round(s.stockValue * sold / s.stock);
+    s.stockValue -= cogs;
+    s.stock -= sold;
+    if(s.stock === 0) s.stockValue = 0;
+  }
+
+  const fixed = Math.round(b.fixed * s.fixedMult);
+  const adSpent = s.today.adBudget || 0;
+  const invSpent = s.today.investSpent || 0;
+
+  // perishable (dessert)
+  let spoiled = 0, spoilLoss = 0;
+  if(b.keepRatio && s.stock > 0){
+    const keep = Math.ceil(s.stock * b.keepRatio);
+    spoiled = s.stock - keep;
+    if(spoiled > 0){
+      spoilLoss = Math.round(s.stockValue * spoiled / s.stock);
+      s.stockValue -= spoilLoss;
+      s.stock = keep;
+      if(s.stock === 0) s.stockValue = 0;
+    }
+  }
+
+  const dayNet = revenue - cogs - fixed - adSpent - invSpent - spoilLoss;
+  // 매입 대금은 매입 시점에 이미 현금에서 빠졌고, 원가(cogs)는 재고 장부를 줄이는 회계 처리입니다.
+  s.cash += revenue - fixed; // 광고·투자비는 집행 시점에 이미 차감
+
+  s.totalRevenue += revenue; s.totalCogs += cogs; s.totalFixed += fixed;
+  s.totalAd += adSpent; s.totalInvest += invSpent; s.totalSpoil += spoilLoss;
+  s.unitsSold += sold; s.netProfit += dayNet;
+
+  // trust drift
+  let td = 0;
+  if(sold > 0) td += (b.repurchaseBonus || 0.4);
+  if(lostStock >= 3) td -= Math.min(3, lostStock * 0.3);
+  if(s.priceStrategy === 'premium' && sold > 0 && s.trust < 40) td -= 0.5;
+  const trustBefore = s.trust;
+  s.trust = clamp(s.trust + td, 0, 100);
+
+  if(b.energy) s.energy = clamp(s.energy - sold * b.energyPerSale, 0, 100);
+
+  addLog('🌙', `Day ${day} 결산 — 판매 ${sold}${b.stockUnit} · 매출 ${won(revenue)} · 비용 ${won(cogs + fixed + adSpent + invSpent + spoilLoss)} · <em class="${dayNet >= 0 ? 'plus' : 'minus'}">순이익 ${wonSigned(dayNet)}</em>`);
+
+  const assets = s.cash + Math.max(0, s.stockValue);
+  s.history.push({ day, sold, revenue, cogs, fixed, ad: adSpent, inv: invSpent, spoil: spoilLoss, net: dayNet, cash: s.cash, trust: Math.round(s.trust), assets, lost: lostStock, capLost });
+  if(s.history.length > 400) s.history.shift();
+
+  const res = {
+    day, price, sold, lostStock, capLost, adSales, revenue, cogs, fixed, adSpent, invSpent,
+    spoilLoss, spoiled, dayNet, cash: s.cash, assets,
+    trustDelta: Math.round((s.trust - trustBefore) * 10) / 10, trust: s.trust,
+    trendMult: s.trendMult, ending: null, achievement: false,
+  };
+
+  if(s.cash < 0){
+    s.status = 'ended'; s.result = computeResult('bankrupt'); res.ending = 'bankrupt';
+  } else if(s.mode === '30' && assets >= GOAL){
+    s.status = 'ended'; s.result = computeResult('goal'); res.ending = 'goal';
+  } else if(s.mode === '30' && day >= 30){
+    s.status = 'ended'; s.result = computeResult('complete'); res.ending = 'complete';
+  } else if(s.mode === 'inf' && assets >= GOAL && !s.goalReached){
+    res.achievement = true;
+  }
+  return res;
+}
+
+function showSettlement(res){
+  const b = biz();
+  const rows = [];
+  rows.push(`<div class="stl-row"><span>판매 수량</span><b>${res.sold}${b.stockUnit} × ${won(res.price)}</b></div>`);
+  rows.push(`<div class="stl-row"><span>매출</span><b class="plus">${wonSigned(res.revenue)}</b></div>`);
+  rows.push(`<div class="stl-row"><span>매입 원가</span><b class="minus">-${won(res.cogs)}</b></div>`);
+  rows.push(`<div class="stl-row"><span>고정비</span><b class="minus">-${won(res.fixed)}</b></div>`);
+  if(res.adSpent > 0) rows.push(`<div class="stl-row"><span>광고·마케팅비</span><b class="minus">-${won(res.adSpent)}</b></div>`);
+  if(res.invSpent > 0) rows.push(`<div class="stl-row"><span>특별 투자</span><b class="minus">-${won(res.invSpent)}</b></div>`);
+  if(res.spoilLoss > 0) rows.push(`<div class="stl-row"><span>폐기 손실 (${res.spoiled}${b.stockUnit})</span><b class="minus">-${won(res.spoilLoss)}</b></div>`);
+
+  const notes = [];
+  if(res.sold === 0) notes.push(`<li class="warn">판매 0${b.stockUnit} — 재고가 없거나 조건이 맞지 않았습니다.</li>`);
+  if(res.lostStock >= 1) notes.push(`<li class="warn">📦 품절로 <b>${res.lostStock}건</b>을 놓쳤습니다. 재고를 더 확보하세요.</li>`);
+  if(res.capLost > 0) notes.push(`<li class="warn">⚡ 체력 한계로 <b>${res.capLost}건</b>을 포기했습니다. 단골 관리로 체력을 회복하세요.</li>`);
+  if(res.adSales > 0) notes.push(`<li>📣 광고로 유입된 추가 판매 <b>+${res.adSales}건</b> 반영</li>`);
+  if(res.spoiled > 0) notes.push(`<li class="warn">🧁 당일 미판매 <b>${res.spoiled}${b.stockUnit}</b> 폐기 (원가 ${won(res.spoilLoss)} 손실)</li>`);
+  if(res.trustDelta !== 0) notes.push(`<li>⭐ 신뢰도 ${res.trustDelta > 0 ? '+' : ''}${res.trustDelta} → <b>${Math.round(res.trust)}%</b></li>`);
+  notes.push(`<li>🌐 오늘 유행 지수 <b>×${res.trendMult.toFixed(2)}</b> · 재고 <b>${state.stock}${b.stockUnit}</b> 남음</li>`);
+  if(res.ending === 'bankrupt') notes.push(`<li class="warn">💀 현금이 0원 아래로 떨어졌습니다. 파산 처리됩니다.</li>`);
+
+  const btn = res.ending ? '🏆 성적표 보기 →' : '다음 →';
+  modal(`<div class="stl-head">📊 Day ${res.day} 영업 결산</div>
+   <div class="stl-sub">매출 ≠ 순이익 — 오늘의 돈이 어디로 갔는지 확인하세요</div>
+   <div class="stl-table">${rows.join('')}</div>
+   <div class="stl-net"><span>오늘 순이익</span><b class="${res.dayNet >= 0 ? 'plus' : 'minus'}">${wonSigned(res.dayNet)}</b></div>
+   <div class="stl-cash"><span>보유 현금</span><b>${won(res.cash)}</b></div>
+   <ul class="stl-notes">${notes.join('')}</ul>
+   <button class="btn-gold btn-block" onclick="afterSettlement()">${btn}</button>`, false);
+}
+
+function afterSettlement(){
+  if(state.status === 'ended'){ closeModal(); showScreen('end'); return; }
+  const res = state.lastSettlement;
+  if(res && res.achievement){ closeModal(); showAchievement(); return; }
+  closeModal();
+  const ev = rollEvent();
+  if(ev){ showEvent(ev); } else { advanceDay(); }
+}
+
+function showAchievement(){
+  const assets = state.cash + Math.max(0, state.stockValue);
+  modal(`<div class="ev-head"><span class="ev-tag">목표 달성</span><span class="ev-day">Day ${state.day}</span></div>
+   <div class="ev-icon">🏆</div>
+   <h3 class="ev-title">목표 자산 1,000만 원 달성!</h3>
+   <p class="ev-text">총 자산 <b class="gold">${won(assets)}</b>을(를) 만들었습니다.<br>무한 모드이므로 계속 운영하거나 여기서 성적표를 볼 수 있어요.</p>
+   <div class="ev-choices">
+     <button class="choice" onclick="continueAfterGoal()"><span class="choice-label">계속 플레이하기</span><small>더 큰 자산에 도전</small></button>
+     <button class="choice" onclick="endAfterGoal()"><span class="choice-label">성적표 보기</span><small>여기서 마무리</small></button>
+   </div>`, false);
+}
+function continueAfterGoal(){
+  state.goalReached = true; save(); closeModal();
+  const ev = rollEvent();
+  if(ev) showEvent(ev); else advanceDay();
+}
+function endAfterGoal(){
+  state.goalReached = true; state.status = 'ended'; state.result = computeResult('goal');
+  save(); closeModal(); showScreen('end');
+}
+
+function advanceDay(){
+  const b = biz(); const s = state;
+  s.day++;
+  s.ap = s.maxAp;
+  const t = freshToday();
+  t.trafficMult = s.pending.trafficMult || 1;
+  t.priceMult = s.pending.priceMult || 1;
+  s.pending = { trafficMult:1, priceMult:1 };
+  s.today = t;
+  for(const k of ['cost','traffic','price']) s.mods[k] = s.mods[k].filter(m => m.until >= s.day);
+  if(b.energy) s.energy = clamp(s.energy + b.energyRegen, 0, 100);
+  const tr = rollTrend(b);
+  s.trendMult = tr.mult; s.trendLabel = tr.label;
+  addLog('🌅', `Day ${s.day} 시작 — 오늘의 유행 지수 ×${tr.mult.toFixed(2)} (${tr.label}) · 행동력 ${s.maxAp} 회복${b.energy ? ' · 체력 +' + b.energyRegen : ''}`);
+  closeModal();
+  save(); render(); showScreen('game');
+  toast(`🌅 Day ${s.day} 시작! 행동력이 회복됐어요`);
+}
+
+/* ---------------- events ---------------- */
+function evCash(delta){ state.cash += delta; state.netProfit += delta; state.totalEvent += delta; }
+function evTrust(d){ state.trust = clamp(state.trust + d, 0, 100); }
+function evBuy(qty, unitPrice){
+  const cost = Math.round(qty * unitPrice);
+  state.cash -= cost; state.stock += qty; state.stockValue += cost;
+  return cost;
+}
+function evSell(qty, priceEach){
+  qty = Math.min(qty, state.stock);
+  if(qty <= 0) return { qty:0, rev:0, cogs:0 };
+  const revenue = Math.round(qty * priceEach);
+  const cogs = (qty >= state.stock) ? state.stockValue : Math.round(state.stockValue * qty / state.stock);
+  state.stockValue -= cogs; state.stock -= qty;
+  if(state.stock === 0) state.stockValue = 0;
+  state.cash += revenue; // 매입 대금은 매입 시점에 이미 차감됨
+  state.totalRevenue += revenue; state.totalCogs += cogs; state.unitsSold += qty;
+  state.netProfit += revenue - cogs;
+  return { qty, rev:revenue, cogs };
+}
+
+const EVENTS = [
+  {
+    id:'claim', icon:'📦', tag:'고객 클레임', weight:10,
+    title:'고객이 환불을 요구합니다',
+    text:()=> '개봉 직후 상품에서 하자가 발견됐다며 손님이 전액 환불을 요구합니다. 온라인 후기에도 불만 글이 올라오기 직전입니다.',
+    choices:(s,b)=>{
+      const refund = effPrice();
+      const partial = Math.max(5000, Math.round(refund * 0.3));
+      return [
+        { label:'전액 환불 + 새 상품으로 교환', sub:`현금 -${won(refund)} · 신뢰도 +6`, disabled: s.cash < refund, disabledMsg:'현금 부족',
+          apply:()=>{ evCash(-refund); evTrust(6); return {
+            result:'손님은 금세 풀린 표정으로 새 상품을 받아 갔습니다. 비용은 들었지만 "대응이 빠르다"는 입소문이 났습니다.',
+            lesson:'불량 대응은 비용이 아니라 브랜드 투자입니다. 빠른 보상이 오래가는 단골을 만듭니다.',
+            changes:[chg('현금', -refund, true), chg('신뢰도', 6)] }; } },
+        { label: (s.upgradeLevel >= 1 ? '부분 보상 + 검수 기록 제시' : '부분 보상 (배상금 30%)'), sub:`현금 -${won(partial)} · 신뢰도 ${s.upgradeLevel >= 1 ? '+3' : '-1'}`,
+          disabled: s.cash < partial, disabledMsg:'현금 부족',
+          apply:()=>{ evCash(-partial); const d = s.upgradeLevel >= 1 ? 3 : -1; evTrust(d); return {
+            result: s.upgradeLevel >= 1 ? '꼼꼼한 검수 기록을 근거로 정중히 설명해 손님이 납득했습니다. 합리적 보상으로 신뢰를 지켰습니다.' : '절반쯤 납득한 손님은 반품 기분으로 돌아갔습니다. 후기 평점은 조금 흔들렸습니다.',
+            lesson:'검수·포장 업그레이드가 있으면 클레임이 와도 설명할 근거가 생깁니다.',
+            changes:[chg('현금', -partial, true), chg('신뢰도', d)] }; } },
+        { label:'정책상 환불 불가라며 거절', sub:'현금 0원 · 신뢰도 -9',
+          apply:()=>{ evTrust(-9); return {
+            result:'손님은 화를 내며 나갔고, 곧 "친절하지 않다"는 후기가 올라왔습니다. 아낀 돈보다 잃은 평판이 큽니다.',
+            lesson:'작은 환불 하나를 아끼려다 고객 신뢰를 크게 잃을 수 있습니다.',
+            changes:[chg('현금', 0, true), chg('신뢰도', -9)] }; } },
+      ];
+    }
+  },
+  {
+    id:'costUp', icon:'🏭', tag:'공급망 이슈', weight:8,
+    title:'거래처가 원가 인상을 통보했습니다',
+    text:(s,b)=> `주 거래처에서 내일부터 공급가를 20% 올리겠다고 알려왔습니다.${b.cost === 0 ? ' 무료로 쓰던 제작 툴·호스팅 요금 인상 통보입니다.' : ''}`,
+    choices:(s,b)=>{
+      const hoard = 10, hoardCost = Math.round(b.cost * 0.9 * 10 * modMult('cost'));
+      const alt = 50000;
+      return [
+        { label:'인상된 원가를 감수한다', sub:'3일간 원가 +20% · 현금 변동 없음',
+          apply:()=>{ s.mods.cost.push({ until: s.day + 3, mult:1.2 }); return {
+            result:'다음 3일간 매입 원가가 20% 올라갑니다. 가격 전략과 매입 시점을 신중하게 정하세요.',
+            lesson:'원가가 오르면 마진이 먼저 줄어듭니다. 거래처를 하나에만 의존하면 협상력이 없습니다.',
+            changes:[{ label:'3일간 원가 +20%' }] }; } },
+        { label:'다른 거래처를 급히 찾는다', sub:`현금 -${won(alt)} · 원가 유지`, disabled: s.cash < alt, disabledMsg:'현금 부족',
+          apply:()=>{ evCash(-alt); return {
+            result:'발품을 판 끝에 같은 조건의 거래처를 찾았습니다. 수수료를 쓴 대신 원가를 지켰습니다.',
+            lesson:'공급처 다각화는 보험입니다. 평소에 대안 거래처를 알아 두어야 합니다.',
+            changes:[chg('현금', -alt, true)] }; } },
+        { label:`대량 선매입으로 원가 동결 (${hoard}${b.stockUnit})`, sub:`현금 -${won(hoardCost)} · 재고 +${hoard}${b.stockUnit}`, disabled: s.cash < hoardCost || b.cost === 0, disabledMsg: b.cost === 0 ? '매입할 재고 없음' : '현금 부족',
+          apply:()=>{ s.cash -= hoardCost; s.stock += hoard; s.stockValue += hoardCost; return {
+            result:`할인가로 ${hoard}${b.stockUnit}을 미리 확보했습니다. 당장 현금은 나갔지만 원가 인상의 영향을 피했습니다.`,
+            lesson:'선매입은 원가를 지키는 대신 현금이 재고로 묶입니다. 현금 흐름도 함께 봐야 합니다.',
+            changes:[chg('현금', -hoardCost, true), { label:`재고 +${hoard}${b.stockUnit}` }] }; } },
+      ];
+    }
+  },
+  {
+    id:'supplierDeal', icon:'🏷️', tag:'기회', weight:8,
+    title:'"오늘만" 공급가 할인 제안',
+    text:(s,b)=> `거래처가 오늘만 공급가 20~25% 할인으로 대량 매입을 제안합니다.${b.cost === 0 ? ' (제작 지원·툴 할인 이벤트)' : ''}`,
+    choices:(s,b)=>{
+      const c8 = Math.round(b.cost * 8 * 0.8), c15 = Math.round(b.cost * 15 * 0.75);
+      return [
+        { label:`8${b.stockUnit} 매입 (20% 할인)`, sub:`현금 -${won(c8)} · 재고 +8${b.stockUnit}`, disabled: s.cash < c8, disabledMsg:'현금 부족',
+          apply:()=>{ evBuy(8, c8 / 8); return {
+            result:`할인가에 8${b.stockUnit}을 확보했습니다. 판매하면 그만큼 마진이 남습니다.`,
+            lesson:'좋은 매입가도 재고가 팔려야 이익입니다. 예상 판매량을 먼저 계산하세요.',
+            changes:[chg('현금', -c8, true), { label:`재고 +8${b.stockUnit}` }] }; } },
+        { label:`15${b.stockUnit} 매입 (25% 할인)`, sub:`현금 -${won(c15)} · 재고 +15${b.stockUnit}`, disabled: s.cash < c15, disabledMsg:'현금 부족',
+          apply:()=>{ evBuy(15, c15 / 15); return {
+            result:`5% 더 저렴하게 15${b.stockUnit}을 챙겼습니다. 다만 그만큼 현금이 재고로 묶였습니다.`,
+            lesson:'대량 매입은 단가를 낮추지만, 팔리지 않으면 고정비를 낼 현금이 부족해집니다.',
+            changes:[chg('현금', -c15, true), { label:`재고 +15${b.stockUnit}` }] }; } },
+        { label:'제안을 거절한다', sub:'현금 유지 · 변화 없음',
+          apply:()=> ({ result:'현금을 그대로 지켰습니다. 기회를 놓쳤지만 유연성은 유지됩니다.',
+            lesson:'모든 할인을 다 받을 필요는 없습니다. 현금 여유도 자산입니다.', changes:[] }) },
+      ];
+    }
+  },
+  {
+    id:'viral', icon:'🚀', tag:'입소문', weight:9,
+    title:'입소문이 터졌습니다!',
+    text:()=> '올린 콘텐츠와 손님 후기가 온라인 커뮤니티에 퍼지기 시작했습니다. 지금이 기회입니다.',
+    choices:(s,b)=>[
+      { label:'댓글·문의에 성실히 응대한다', sub:'신뢰도 +4 · 내일 유입 ×1.9',
+        apply:()=>{ evTrust(4); s.pending.trafficMult *= 1.9; return {
+          result:'밤늦게까지 질문에 답했습니다. "친절한 가게"라는 인상과 함께 내일 손님이 몰려옵니다.',
+          lesson:'유입은 스쳐 가지만 응대는 기억에 남습니다.',
+          changes:[chg('신뢰도', 4), { label:'내일 유입 ×1.9' }] }; } },
+      { label:'유료 부스트를 추가로 태운다', sub:'현금 -50,000원 · 내일 유입 ×2.8', disabled: s.cash < 50000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-50000); s.pending.trafficMult *= 2.8; return {
+          result:'불붙은 콘텐츠에 기름을 부었습니다. 내일 방문자가 크게 늘어납니다.',
+          lesson:'터진 콘텐츠에 맞춰 투자를 키우는 것도 타이밍 싸움입니다.',
+          changes:[chg('현금', -50000, true), { label:'내일 유입 ×2.8' }] }; } },
+      { label:'그냥 흐르게 둔다', sub:'내일 유입 ×1.4',
+        apply:()=>{ s.pending.trafficMult *= 1.4; return {
+          result:'자연스럽게 퍼지길 기다렸습니다. 그래도 평소보다 내일 손님이 늘어납니다.',
+          lesson:'대응하지 않아도 기본 효과는 있습니다. 다만 기회를 살리려면 행동이 필요합니다.',
+          changes:[{ label:'내일 유입 ×1.4' }] }; } },
+    ]
+  },
+  {
+    id:'competitor', icon:'⚔️', tag:'경쟁', weight:8,
+    title:'경쟁자가 더 싸게 팝니다',
+    text:()=> '코앞에 비슷한 상품을 더 낮은 가격에 파는 경쟁자가 등장했습니다. 손님들이 슬슬 비교를 시작합니다.',
+    choices:(s,b)=>[
+      { label:'가격을 낮춰 맞대응한다', sub:'3일간 판매가 -12% · 신뢰도 +2',
+        apply:()=>{ s.mods.price.push({ until: s.day + 3, mult:0.88 }); evTrust(2); return {
+          result:'당장은 손님을 지켰지만 수익률이 얇아졌습니다. 3일간 판매가가 12% 낮아집니다.',
+          lesson:'가격만으로 싸우면 결국 다 같이 손해 봅니다. 나만의 강점을 만들어야 합니다.',
+          changes:[{ label:'3일간 판매가 -12%' }, chg('신뢰도', 2)] }; } },
+      { label:'품질·서비스 캠페인으로 차별화', sub:'현금 -80,000원 · 신뢰도 +6', disabled: s.cash < 80000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-80000); evTrust(6); return {
+          result:'"여긴 다르다"는 점을 알렸습니다. 가격이 아니라 신뢰로 고객을 모았습니다.',
+          lesson:'가격 저항은 품질과 신뢰로 이겨낼 수 있습니다.',
+          changes:[chg('현금', -80000, true), chg('신뢰도', 6)] }; } },
+      { label:'무시하고 내 갈 길 간다', sub:'3일간 유입 ×0.82',
+        apply:()=>{ s.mods.traffic.push({ until: s.day + 3, mult:0.82 }); return {
+          result:'신경 쓰지 않았지만 손님들이 조금씩 경쟁자 쪽으로 발길을 돌렸습니다. 3일간 유입이 줄어듭니다.',
+          lesson:'경쟁을 모르고 있으면 고객은 조용히 떠납니다.',
+          changes:[{ label:'3일간 유입 -18%' }] }; } },
+    ]
+  },
+  {
+    id:'exagg', icon:'😈', tag:'유혹', weight:7,
+    title:'과장 광고의 유혹',
+    text:()=> '홍보 대행사가 귀띔합니다. "무조건 1위", "100% 효과 보장" 같은 문구를 넣으면 클릭이 두 배로 뛴다고요.',
+    choices:(s,b)=>[
+      { label:'과장 문구를 그대로 쓴다', sub:'내일 유입 ×2.0 · 신뢰도 -12',
+        apply:()=>{ s.pending.trafficMult *= 2.0; evTrust(-12); return {
+          result:'문의가 갑자기 몰렸지만 기대만큼 효과를 못 본 손님들이 실망했습니다. "과장 광고였다"는 지적이 나옵니다.',
+          lesson:'"최고", "100% 보장" 같은 표시·광고는 법 위반 소지가 있고, 한 번 들통나면 신뢰는 회복하기 어렵습니다.',
+          changes:[{ label:'내일 유입 ×2.0' }, chg('신뢰도', -12)] }; } },
+      { label:'사실대로만 정직하게 광고한다', sub:'신뢰도 +4 · 내일 유입 ×1.15',
+        apply:()=>{ evTrust(4); s.pending.trafficMult *= 1.15; return {
+          result:'과장은 없지만 믿음직한 문구로 조금씩 문의가 늘었습니다.',
+          lesson:'과장 없이도 좋은 상품과 진심은 고객에게 전달됩니다.',
+          changes:[chg('신뢰도', 4), { label:'내일 유입 ×1.15' }] }; } },
+      { label:'광고 자체를 취소한다', sub:'신뢰도 +1 · 변화 없음',
+        apply:()=>{ evTrust(1); return {
+          result:'리스크를 피했습니다. 내일 유입 변화는 없습니다.',
+          lesson:'안 하기로 하는 결정도 전략입니다.',
+          changes:[chg('신뢰도', 1)] }; } },
+    ]
+  },
+  {
+    id:'bulkOrder', icon:'🎁', tag:'단골 주문', weight:8, biz:['watch','street','dessert'],
+    title:'단골의 급한 대량 주문',
+    text:(s,b)=> `단골 손님이 행사에 쓸 ${b.unitName} 5${b.stockUnit}을 오늘 안에 받아야 한다고 연락했습니다. 정가에서 5%만 할인해 달라고 합니다.`,
+    choices:(s,b)=>{
+      const price = Math.round(effPrice() * 0.95);
+      const q5 = Math.min(5, s.stock);
+      return [
+        { label:`5${b.stockUnit} 전량 판매 (5% 할인)`, sub:`현금 +${won(price * 5)} · 재고 -5${b.stockUnit} · 신뢰도 +3`, disabled: s.stock < 5, disabledMsg: s.stock > 0 ? `재고가 ${s.stock}${b.stockUnit}뿐` : '재고 없음',
+          apply:()=>{ const r = evSell(5, price); evTrust(3); return {
+            result:`단골은 ${won(r.rev)}에 5${b.stockUnit}을 가져가며 "역시 여기지!"라고 했습니다.`,
+            lesson:'큰 주문은 기회이지만, 재고가 있어야 응할 수 있습니다.',
+            changes:[chg('현금', r.rev, true), { label:`재고 -5${b.stockUnit}` }, chg('신뢰도', 3)] }; } },
+        { label: s.stock > 0 ? `있는 만큼만 판매 (${q5}${b.stockUnit})` : '있는 만큼만 판매', sub: s.stock > 0 ? `현금 +${won(price * q5)} · 재고 -${q5}${b.stockUnit} · 신뢰도 +1` : '재고 없음', disabled: s.stock <= 0, disabledMsg:'재고 없음',
+          apply:()=>{ const q = Math.min(5, s.stock); const r = evSell(q, price); evTrust(1); return {
+            result:`가진 재고 ${q}${b.stockUnit}을 모두 넘겼습니다. 손님은 남은 수량은 다음에 받기로 했습니다.`,
+            lesson:'전부는 못 채워도 정직하게 상황을 설명하면 신뢰는 지켜집니다.',
+            changes:[chg('현금', r.rev, true), { label:`재고 -${q}${b.stockUnit}` }, chg('신뢰도', 1)] }; } },
+        { label:'정중히 거절한다', sub:'신뢰도 -3',
+          apply:()=>{ evTrust(-3); return {
+            result:'단골은 아쉬워하며 다른 가게를 찾았습니다. 조금 서운한 기색이었습니다.',
+            lesson:'재고 관리 실패는 눈앞의 큰 주문을 놓치는 일로 이어집니다.',
+            changes:[chg('신뢰도', -3)] }; } },
+      ];
+    }
+  },
+  {
+    id:'badReview', icon:'💬', tag:'평판', weight:7,
+    title:'날카로운 악성 리뷰',
+    text:()=> '별점 1점짜리 리뷰가 올라왔습니다. 내용 일부는 사실과 다르지만, 다른 손님들이 보고 있습니다.',
+    choices:(s,b)=>[
+      { label:'공개 답변으로 정중히 해명한다', sub:'신뢰도 +4',
+        apply:()=>{ evTrust(4); return {
+          result:'감정 없이 사실을 차분히 설명하자 다른 손님들이 "사장님 태도가 좋다"며 응원 댓글을 달았습니다.',
+          lesson:'악플에 화내면 지고, 정중하게 답하면 신뢰가 오릅니다.',
+          changes:[chg('신뢰도', 4)] }; } },
+      { label:'플랫폼에 삭제를 요청한다', sub:'신뢰도 -5',
+        apply:()=>{ evTrust(-5); return {
+          result:'리뷰는 그대로 남았고 "답변이 없다"는 인상만 퍼졌습니다.',
+          lesson:'불편한 리뷰를 지우기보다 투명하게 대응하는 편이 낫습니다.',
+          changes:[chg('신뢰도', -5)] }; } },
+      { label:'소정의 보상을 제안한다', sub:'현금 -30,000원 · 신뢰도 +2', disabled: s.cash < 30000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-30000); evTrust(2); return {
+          result:'손님은 보상과 사과를 받고 리뷰를 수정해 주었습니다.',
+          lesson:'갈등 해결 비용은 서비스 비용의 일부입니다.',
+          changes:[chg('현금', -30000, true), chg('신뢰도', 2)] }; } },
+    ]
+  },
+  {
+    id:'influencer', icon:'🌟', tag:'협업 제안', weight:7,
+    title:'인플루언서의 협찬 제안',
+    text:(s,b)=> `팔로워가 많은 인플루언서가 ${b.unitName} 하나를 협찬해 주면 소개해 주겠다고 합니다.`,
+    choices:(s,b)=>{
+      const cost = Math.max(20000, Math.round(effPrice() * 0.7));
+      return [
+        { label:'협찬을 진행한다', sub:`현금 -${won(cost)} · 신뢰도 +3 · 내일 유입 ×2.3`, disabled: s.cash < cost, disabledMsg:'현금 부족',
+          apply:()=>{ evCash(-cost); evTrust(3); s.pending.trafficMult *= 2.3; return {
+            result:'인플루언서의 게시물이 올라갔습니다. 내일 가게를 찾는 손님이 크게 늘어납니다.',
+            lesson:'입소문은 강력하지만, 받을 준비(재고)가 없으면 기회가 품절로 끝납니다.',
+            changes:[chg('현금', -cost, true), chg('신뢰도', 3), { label:'내일 유입 ×2.3' }] }; } },
+        { label:'정중히 거절한다', sub:'변화 없음',
+          apply:()=> ({ result:'이번 협찬은 넘어갔습니다. 대신 다른 곳에 쓸 현금을 지켰습니다.',
+            lesson:'모든 제안이 좋은 제안은 아닙니다. 비용 대비 효과를 따져보세요.', changes:[] }) },
+      ];
+    }
+  },
+  {
+    id:'rent', icon:'🏢', tag:'고정비', weight:6,
+    title:'임대료·고정비 인상 통지',
+    text:()=> '집주인(또는 거래 업체)이 다음 달부터 월세·고정비를 15% 올리겠다고 합니다.',
+    choices:(s,b)=>[
+      { label:'인상을 그대로 받아들인다', sub:'매일 고정비 +15% (계속)',
+        apply:()=>{ s.fixedMult = Math.round(s.fixedMult * 1.15 * 100) / 100; return {
+          result:`매일 나가는 고정비가 ${won(Math.round(b.fixed * s.fixedMult))}로 늘었습니다.`,
+          lesson:'고정비는 매출이 없어도 나가는 돈입니다. 고정비가 낮을수록 위기에 강합니다.',
+          changes:[{ label:`고정비 ${won(Math.round(b.fixed * s.fixedMult))}/일` }] }; } },
+      { label:'이전·재협상에 비용을 쓴다', sub:'현금 -100,000원 · 고정비 유지', disabled: s.cash < 100000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-100000); return {
+          result:'재협상 끝에 기존 조건을 유지했습니다. 일시금이 들었지만 매달 부담은 그대로입니다.',
+          lesson:'한 번의 협상 비용으로 반복되는 고정비를 막을 수 있습니다.',
+          changes:[chg('현금', -100000, true)] }; } },
+    ]
+  },
+  {
+    id:'grant', icon:'🏛️', tag:'지원 사업', weight:5,
+    title:'소상공인 지원금 신청 기회',
+    text:()=> '지자체 창업 지원 사업 또는 공모전이 열렸습니다. 서류를 준비해 신청하면 심사를 거쳐 지원금을 받을 수 있습니다.',
+    choices:(s,b)=>[
+      { label:'서류를 준비해 신청한다', sub:'현금 +250,000원 · 신뢰도 +1',
+        apply:()=>{ evCash(250000); evTrust(1); return {
+          result:'심사를 통과해 지원금 25만 원이 입금됐습니다.',
+          lesson:'정보도 자산입니다. 지원 제도를 꼼꼼히 챙기는 것도 사업 능력입니다.',
+          changes:[chg('현금', 250000, true), chg('신뢰도', 1)] }; } },
+      { label:'바쁘니 넘어간다', sub:'변화 없음',
+        apply:()=> ({ result:'이번 기회는 지나갔습니다.', lesson:'무료 지원금도 준비 시간이 필요합니다.', changes:[] }) },
+    ]
+  },
+  {
+    id:'mistake', icon:'⚠️', tag:'운영 이슈', weight:7,
+    title:'납품 과정에 실수가 있었습니다',
+    text:()=> '손님께 전달된 상품(작업물)의 옵션이 잘못 나갔다는 연락이 왔습니다.',
+    choices:(s,b)=>[
+      { label:'직접 밤새 수습한다', sub: b.energy ? '체력 -20 · 신뢰도 +2' : '신뢰도 +2',
+        apply:()=>{ evTrust(2); if(b.energy) s.energy = clamp(s.energy - 20, 0, 100); return {
+          result:'직접 달려가 수습한 덕분에 손님은 웃으며 넘어갔습니다.',
+          lesson:'실수는 누구나 합니다. 중요한 건 사후 대응 속도입니다.',
+          changes:[ ...(b.energy ? [{ label:'체력 -20' }] : []), chg('신뢰도', 2) ] }; } },
+      { label:'손님께 보상과 사과를 드린다', sub:'현금 -50,000원 · 신뢰도 +4', disabled: s.cash < 50000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-50000); evTrust(4); return {
+          result:'손님은 보상과 진심 어린 사과를 받고 오히려 재주문을 약속했습니다.',
+          lesson:'실수를 보상으로 덮는 데 성공하면 오히려 충성 고객이 됩니다.',
+          changes:[chg('현금', -50000, true), chg('신뢰도', 4)] }; } },
+      { label:'그냥 넘어간다', sub:'신뢰도 -6',
+        apply:()=>{ evTrust(-6); return {
+          result:'손님은 황당해하며 주변에 불만을 퍼뜨렸습니다.',
+          lesson:'미뤄 둔 불만은 더 큰 비용으로 돌아옵니다.',
+          changes:[chg('신뢰도', -6)] }; } },
+    ]
+  },
+  {
+    id:'trendSurge', icon:'🔥', tag:'트렌드', weight:7, biz:['watch','street','dessert'],
+    title:'오늘의 아이템이 유행하기 시작했습니다',
+    text:(s,b)=> `SNS에서 ${b.unitName} 아이템이 갑자기 핫해지고 있습니다. 문의가 평소보다 많아졌습니다.`,
+    choices:(s,b)=>{
+      const c5 = Math.round(b.cost * 5 * 1.1);
+      return [
+        { label:`긴급 매입으로 물량 확보 (5${b.stockUnit})`, sub:`현금 -${won(c5)} · 재고 +5${b.stockUnit} · 내일 유입 ×1.2`, disabled: s.cash < c5, disabledMsg:'현금 부족',
+          apply:()=>{ s.cash -= c5; s.stock += 5; s.stockValue += c5; s.pending.trafficMult *= 1.2; return {
+            result:'조금 비싸게 샀지만 유행 물량을 확보했습니다.',
+            lesson:'트렌드는 타이밍이 전부입니다. 다만 유행은 오래가지 않습니다.',
+            changes:[chg('현금', -c5, true), { label:`재고 +5${b.stockUnit}` }, { label:'내일 유입 ×1.2' }] }; } },
+        { label:'기존 재고로 정면 승부', sub:'내일 유입 ×1.35 · 내일 판매가 +8%',
+          apply:()=>{ s.pending.trafficMult *= 1.35; s.pending.priceMult = (s.pending.priceMult || 1) * 1.08; return {
+            result:'가진 재고로 수요를 맞이했습니다. 유행 덕에 가격을 조금 올려 받을 수 있게 됩니다.',
+            lesson:'재고가 있으면 트렌드를 바로 수익으로 바꿀 수 있습니다.',
+            changes:[{ label:'내일 유입 ×1.35' }, { label:'내일 판매가 +8%' }] }; } },
+        { label:'관망한다', sub:'변화 없음',
+          apply:()=> ({ result:'유행이 지나가길 기다렸습니다. 리스크는 없지만 기회도 놓쳤습니다.',
+            lesson:'빠르게 지나가는 유행은 준비된 사람의 몫입니다.', changes:[] }) },
+      ];
+    }
+  },
+  {
+    id:'loyal', icon:'💌', tag:'단골', weight:6,
+    title:'단골 손님이 지인을 소개해 주겠다고 합니다',
+    text:()=> '오래된 단골 손님이 "주변에 좋은 가게가 있다고 소개해 줄게요"라고 말했습니다.',
+    choices:(s,b)=>[
+      { label:'소개 이벤트를 연다', sub:'현금 -30,000원 · 신뢰도 +5 · 내일 유입 ×1.3', disabled: s.cash < 30000, disabledMsg:'현금 부족',
+        apply:()=>{ evCash(-30000); evTrust(5); s.pending.trafficMult *= 1.3; return {
+          result:'단골이 지인들에게 쿠폰을 돌렸습니다. 내일 새 손님이 찾아옵니다.',
+          lesson:'단골은 최고의 광고판입니다. 단골 관리에 드는 비용은 가장 저렴한 마케팅입니다.',
+          changes:[chg('현금', -30000, true), chg('신뢰도', 5), { label:'내일 유입 ×1.3' }] }; } },
+      { label:'진심 어린 감사 인사를 전한다', sub:'신뢰도 +2',
+        apply:()=>{ evTrust(2); return {
+          result:'손님은 오히려 고마워하며 "다음에도 여기서 살게요"라고 했습니다.',
+          lesson:'돈 들이지 않는 진심도 신뢰를 쌓습니다.',
+          changes:[chg('신뢰도', 2)] }; } },
+    ]
+  },
+];
+
+function rollEvent(){
+  const s = state, b = biz();
+  const force = s.eventCount === 0;
+  if(!force && Math.random() > 0.62) return null;
+  let pool = EVENTS.filter(e => (!e.biz || e.biz.includes(b.id)) && !s.recentEvents.includes(e.id));
+  if(!pool.length) pool = EVENTS.filter(e => !e.biz || e.biz.includes(b.id));
+  let total = pool.reduce((a,e)=>a + e.weight, 0);
+  let r = Math.random() * total;
+  let picked = pool[0];
+  for(const e of pool){ r -= e.weight; if(r <= 0){ picked = e; break; } }
+  s.eventCount++;
+  s.recentEvents.push(picked.id);
+  if(s.recentEvents.length > 5) s.recentEvents.shift();
+  return picked;
+}
+
+function showEvent(ev){
+  const s = state, b = biz();
+  const choices = ev.choices(s, b);
+  currentEvent = { ev, choices };
+  modal(`<div class="ev-head"><span class="ev-tag">${ev.tag}</span><span class="ev-day">Day ${s.day} · 돌발 이벤트</span></div>
+   <div class="ev-icon">${ev.icon}</div>
+   <h3 class="ev-title">${ev.title}</h3>
+   <p class="ev-text">${ev.text(s, b)}</p>
+   <div class="ev-choices">${choices.map((c,i)=>`<button class="choice" ${c.disabled ? 'disabled' : ''} onclick="pickEventChoice(${i})">
+      <span class="choice-label">${c.label}</span>
+      <small>${c.disabled ? (c.disabledMsg || '선택 불가') : (c.sub || '')}</small>
+   </button>`).join('')}</div>`, false);
+}
+
+function pickEventChoice(i){
+  if(!currentEvent) return;
+  const c = currentEvent.choices[i];
+  if(!c || c.disabled) return;
+  const out = c.apply() || {};
+  save(); render();
+  const ev = currentEvent.ev;
+  const nextDay = state.day + 1;
+  modal(`<div class="ev-head"><span class="ev-tag">결과</span><span class="ev-day">Day ${state.day} · ${ev.tag}</span></div>
+   <div class="res-changes">${(out.changes || []).map(chgHtml).join('')}</div>
+   <p class="ev-result">${out.result || ''}</p>
+   <div class="lesson"><b>💡 배울 점</b><p>${out.lesson || ''}</p></div>
+   <button class="btn-gold btn-block" onclick="finishEvent()">Day ${nextDay} 시작 →</button>`, false);
+}
+
+function finishEvent(){
+  if(state.day >= 30 && state.mode === '30'){
+    state.status = 'ended'; state.result = computeResult('complete');
+    save(); closeModal(); showScreen('end'); return;
+  }
+  advanceDay();
+}
+
+/* ---------------- ending ---------------- */
+function diagnose(){
+  const s = state, b = biz();
+  const items = [];
+  if(s.totalFixed > 0) items.push({ name:'고정비 누적', amt: Math.round(s.totalFixed) });
+  if(s.totalAd > 0) items.push({ name:'광고·마케팅비', amt: Math.round(s.totalAd) });
+  if(s.totalInvest > 0) items.push({ name:'특별 투자', amt: Math.round(s.totalInvest) });
+  if(s.totalCogs > 0) items.push({ name:'매입 원가', amt: Math.round(s.totalCogs) });
+  if(s.totalSpoil > 0) items.push({ name:'폐기 손실', amt: Math.round(s.totalSpoil) });
+  if(s.totalEvent < 0) items.push({ name:'이벤트 손실', amt: Math.round(-s.totalEvent) });
+  items.sort((a,b)=>b.amt - a.amt);
+
+  const tips = [];
+  if(s.stockValue > 0) tips.push(`파산 직전 재고 ${s.stock}${b.stockUnit}(${won(s.stockValue)})가 남아 있었습니다. 현금이 재고에 묶여 고정비를 낼 돈이 부족했습니다.`);
+  if(s.totalRevenue > 0 && s.totalAd / s.totalRevenue > 0.3) tips.push(`광고비가 매출의 ${Math.round(s.totalAd / s.totalRevenue * 100)}%를 차지했습니다. 광고가 실제 판매로 이어지는지 점검하세요.`);
+  if(s.totalRevenue === 0) tips.push('판매가 거의 없었습니다. 먼저 재고를 확보하고 가격·유입을 점검하세요.');
+  if(s.priceStrategy === 'premium' && s.trust < 45) tips.push('프리미엄 가격 전략은 신뢰도가 낮을 때 판매가 크게 줄어듭니다. 신뢰도를 먼저 쌓아 보세요.');
+  if(s.history.some(h => h.lost >= 3)) tips.push('품절이 반복되면 손님과 신뢰도를 함께 잃습니다. 재고를 여유 있게 준비하세요.');
+  if(s.history.some(h => h.net < 0) && !tips.length) tips.push('적자 결산이 이어지면 현금이 빠르게 줄어듭니다. 고정비와 매입 규모를 먼저 줄여 보세요.');
+  if(!tips.length) tips.push('지출이 매출을 앞질러 현금이 바닥났습니다. 고정비와 매입 규모를 줄여 다시 도전해 보세요.');
+  return { items: items.slice(0, 3), tips: tips.slice(0, 2) };
+}
+
+function computeResult(type){
+  const s = state, b = biz();
+  const assets = s.cash + Math.max(0, s.stockValue);
+  let grade, title, tagline;
+  if(type === 'bankrupt'){
+    grade = 'F'; title = '파산'; tagline = '현금이 바닥났습니다. 하지만 실패는 가장 빠른 배움입니다.';
+  } else if(assets >= GOAL){
+    grade = 'S'; title = '전설의 사업가'; tagline = '목표 자산 1,000만 원을 돌파했습니다!';
+  } else if(assets >= 6000000){
+    grade = 'A'; title = '성공한 CEO'; tagline = '탄탄한 수익 구조를 만들었습니다.';
+  } else if(assets >= 3000000){
+    grade = 'B'; title = '성장하는 사업가'; tagline = '사업의 감각을 갖췄습니다. 한 단계 더!';
+  } else {
+    grade = 'C'; title = '씩씩한 창업가'; tagline = '첫 발을 뗐습니다. 다음엔 더 잘할 수 있어요.';
+  }
+  let bestDay = null, worstDay = null;
+  for(const h of s.history){
+    if(!bestDay || h.net > bestDay.net) bestDay = h;
+    if(!worstDay || h.net < worstDay.net) worstDay = h;
+  }
+  const avgNet = s.history.length ? Math.round(s.history.reduce((a,h)=>a+h.net,0) / s.history.length) : 0;
+  return {
+    type, grade, title, tagline, assets, days: s.day, cash: s.cash,
+    trust: Math.round(s.trust), revenue: s.totalRevenue, netProfit: s.netProfit,
+    unitsSold: s.unitsSold, avgNet, bestDay, worstDay,
+    diagnosis: type === 'bankrupt' ? diagnose() : null,
+  };
+}
+
+function renderEndScreen(){
+  const r = state.result; const b = biz(); const s = state;
+  if(!r) return;
+  const hist = s.history.slice(-30);
+  const maxAbs = Math.max(1, ...hist.map(h => Math.abs(h.net)));
+  const bars = hist.map(h => `<div class="bar ${h.net < 0 ? 'neg' : ''}" style="height:${Math.max(3, Math.round(Math.abs(h.net) / maxAbs * 100))}%" title="Day ${h.day} ${wonSigned(h.net)}"></div>`).join('');
+  const diagHtml = r.diagnosis ? `
+    <div class="diag">
+      <h4>💀 파산 원인 분석</h4>
+      ${r.diagnosis.items.map(it => `<div class="diag-row"><span>${it.name}</span><b>${won(it.amt)}</b></div>`).join('')}
+      ${r.diagnosis.tips.map(t => `<p>• ${t}</p>`).join('')}
+    </div>` : '';
+  const stats = `
+    <div class="end-stats">
+      <div><span>최종 자산</span><b class="gold">${won(r.assets)}</b></div>
+      <div><span>보유 현금</span><b>${won(r.cash)}</b></div>
+      <div><span>누적 매출</span><b>${won(r.revenue)}</b></div>
+      <div><span>누적 순이익</span><b class="${r.netProfit >= 0 ? 'plus' : 'minus'}">${wonSigned(r.netProfit)}</b></div>
+      <div><span>판매 수량</span><b>${r.unitsSold}${b.stockUnit}</b></div>
+      <div><span>최종 신뢰도</span><b>${r.trust}%</b></div>
+      <div><span>운영 일수</span><b>${r.days}일</b></div>
+      <div><span>일 평균 순이익</span><b class="${r.avgNet >= 0 ? 'plus' : 'minus'}">${wonSigned(r.avgNet)}</b></div>
+      <div><span>최고 순이익일</span><b>${r.bestDay ? 'Day ' + r.bestDay.day + ' · ' + wonSigned(r.bestDay.net) : '-'}</b></div>
+    </div>`;
+  const chart = hist.length ? `
+    <div class="chart-box">
+      <div class="chart-title"><span>📊 일별 순이익 추이 (최근 ${hist.length}일)</span><span>금색 = 흑자 · 빨강 = 적자</span></div>
+      <div class="chart">${bars}</div>
+    </div>` : '';
+
+  $('#screenEnd').innerHTML = `
+  <div class="card end-card">
+    <div class="end-label">${b.icon} ${b.name} · ${s.mode === '30' ? '30일 챌린지' : '무한 모드'}</div>
+    <div class="grade grade-${r.grade}">${r.grade}</div>
+    <div class="end-title">${r.grade === 'F' ? '파산' : '사업가 등급 · ' + r.title}</div>
+    <div class="end-tag">${r.tagline}</div>
+    ${stats}
+    ${chart}
+    ${diagHtml}
+    ${r.type !== 'bankrupt' ? `<div class="grade-ref">등급 기준 · S 1,000만원 이상 · A 600만원 이상 · B 300만원 이상 · C</div>` : ''}
+    <div class="end-btns">
+      <button class="btn-gold" onclick="retryGame()">🔄 다시 도전</button>
+      <button class="btn-ghost" onclick="goStart()">🎮 다른 사업 해보기</button>
+    </div>
+  </div>`;
+}
+
+function retryGame(){
+  if(!state) return;
+  startGame(state.bizId, state.mode);
+}
+function goStart(){
+  closeModal();
+  showScreen('start');
+}
+
+/* ---------------- switch business ---------------- */
+function openSwitchModal(){
+  const cur = state ? state.bizId : null;
+  const active = state && state.status === 'active';
+  const modeNow = state && state.mode ? state.mode : startMode;
+  modal(`<div class="modal-title">🔄 사업 종류 바꾸기</div>
+   ${active
+     ? `<p class="modal-desc">현재 <b>${BIZ[cur].name}</b> 진행 중 (Day ${state.day}) — 다른 사업을 고르면 지금까지의 진행 상황이 사라지고 <b>새로 시작</b>됩니다.</p>`
+     : `<p class="modal-desc">새로 시작할 사업을 선택하세요. (${modeNow === '30' ? '30일 챌린지' : '무한 모드'})</p>`}
+   <div class="switch-list">${BIZ_ORDER.map(id=>{
+     const b = BIZ[id];
+     return `<button class="switch-item ${id === cur ? 'current' : ''}" onclick="chooseSwitch('${id}')">
+       <span class="sw-ico">${b.icon}</span>
+       <span class="sw-info"><b>${b.name}</b><small>${b.category} · 자본 ${manwon(b.initCash)} · 마진 ${b.margin}% · 난이도 ${b.diffLabel}</small></span>
+       ${id === cur ? `<span class="sw-cur">${active ? '진행 중' : '현재'}</span>` : '<span class="sw-go">선택 →</span>'}
+     </button>`;
+   }).join('')}</div>
+   <button class="btn-ghost btn-block" onclick="closeModal()">닫기</button>`, true);
+}
+
+function chooseSwitch(id){
+  const mode = state && state.mode ? state.mode : startMode;
+  if(state && state.status === 'active'){
+    pendingSwitch = id;
+    renderSwitchConfirm(id, mode);
+  } else {
+    startGame(id, mode);
+  }
+}
+
+function renderSwitchConfirm(id, mode){
+  const cur = state.bizId;
+  const b = BIZ[id];
+  modal(`<div class="modal-title">🔄 사업 전환 확인</div>
+   <p class="modal-desc">${id === cur
+     ? `현재 <b>${BIZ[cur].name}</b>(Day ${state.day})을(를) 처음부터 <b>다시 시작</b>합니다. 지금까지의 진행 상황이 사라집니다.`
+     : `현재 <b>${BIZ[cur].name}</b>(Day ${state.day}) 진행 중입니다.<br><b>${b.name}</b>(으)로 새로 시작하면 지금까지의 진행 상황이 사라집니다.`}</p>
+   <div class="confirm-actions">
+     <button class="btn-ghost" onclick="openSwitchModal()">← 돌아가기</button>
+     <button class="btn-gold" onclick="startGame('${id}', '${mode}')">새로 시작</button>
+   </div>`, true);
+}
+
+/* ---------------- init ---------------- */
+function init(){
+  buildStartList();
+  const saved = loadSaved();
+  if(saved){
+    state = saved;
+    if(state.status === 'ended' && state.result){
+      showScreen('end');
+    } else {
+      state.status = 'active';
+      render();
+      showScreen('game');
+    }
+  } else {
+    showScreen('start');
+  }
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
