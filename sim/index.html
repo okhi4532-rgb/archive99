@@ -884,7 +884,7 @@ function setPrice(p){
   if(!state || state.status !== 'active') return;
   if(state.priceStrategy === p) return;
   state.priceStrategy = p;
-  addLog('🏷️', `가격 전략을 <em>${STRAT[p].label}</em>(으)로 변경 — 판매가 ${won(effPrice())}`);
+  addLog('🏷️', `가격 전략 변경 — <em>${STRAT[p].label}</em> · 판매가 ${won(effPrice())}`);
   save(); render();
 }
 
@@ -1759,7 +1759,7 @@ function renderSwitchConfirm(id, mode){
   const b = BIZ[id];
   modal(`<div class="modal-title">🔄 사업 전환 확인</div>
    <p class="modal-desc">${id === cur
-     ? `현재 <b>${BIZ[cur].name}</b>(Day ${state.day})을(를) 처음부터 <b>다시 시작</b>합니다. 지금까지의 진행 상황이 사라집니다.`
+     ? `현재 <b>${BIZ[cur].name}</b>(Day ${state.day}) 진행을 처음부터 <b>다시 시작</b>합니다. 지금까지의 진행 상황이 사라집니다.`
      : `현재 <b>${BIZ[cur].name}</b>(Day ${state.day}) 진행 중입니다.<br><b>${b.name}</b> 사업을 새로 시작하면 지금까지의 진행 상황이 사라집니다.`}</p>
    <div class="confirm-actions">
      <button class="btn-ghost" onclick="openSwitchModal()">← 돌아가기</button>
