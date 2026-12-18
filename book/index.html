@@ -2037,7 +2037,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
       btn._armTimer = setTimeout(function(){
         btn.classList.remove('is-armed');
         btn.textContent = '삭제';
-      }, 4000);
+      }, 12000);
       return;
     }
     clearTimeout(btn._armTimer);
@@ -2112,7 +2112,11 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
   reviewAuthor.addEventListener('change', function(){
     var custom = (reviewAuthor.value === '__custom');
     reviewAuthorName.hidden = !custom;
+    if (reviewHint.textContent) reviewHint.textContent = '';
     if (custom) { try { reviewAuthorName.focus(); } catch(e){} }
+  });
+  reviewAuthorName.addEventListener('input', function(){
+    if (reviewHint.textContent) reviewHint.textContent = '';
   });
   reviewText.addEventListener('input', function(){
     if (reviewHint.textContent) reviewHint.textContent = '';
