@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a181b">
+<title>부를 설계하는 법</title>
+<meta name="description" content="부를 설계하는 법 — 제1강. 사업의 기초부터 배우기. 책장을 넘기며 읽는 온라인 책.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c1e21'/%3E%3Cpath d='M14 22 Q22 18 32 23 Q42 18 50 22 V44 Q42 40 32 45 Q22 40 14 44 Z' fill='none' stroke='%23d6b574' stroke-width='2.4'/%3E%3Cpath d='M32 23 V45' stroke='%23d6b574' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   부를 설계하는 법 — 제1강
+   이 페이지가 오프라인에서 있다면: 금박 각인 양장본(짙은 에메랄드
+   가죽 표지) 한 권. 펼치면 미색 한지 질감의 책장이 세로쓰기식 여백을
+   두고 넘어가고, 바닥에는 책등 그림자와 크림빛 종이 위에 잉크색 활자.
+   표지 = 가죽(금박), 본문 = 종이(먹빛 활자), 버튼 = 클래식 제본 장식.
+   ============================================================ */
+:root{
+  --ink:#1f1b15;
+  --ink-soft:#554d3f;
+  --ink-faint:#7e725e;
+  --paper:#f4edda;
+  --paper-hi:#fbf7ea;
+  --paper-lo:#e9dfc6;
+  --gold:#c9a25a;
+  --gold-light:#f0dba6;
+  --gold-pale:#fff0c8;
+  --gold-deep:#8a672e;
+  --gold-ink:#9a7639;
+  --leather:#0c1e21;
+  --green:#2f6b50;
+  --red:#9b3b32;
+  --top-h:52px;
+  --nav-h:74px;
+  --flip:780ms;
+  --serif:"Noto Serif KR","Gowun Batang",serif;
+  --batang:"Gowun Batang","Noto Serif KR",serif;
+  --latin:"Bodoni Moda","Noto Serif KR",Georgia,serif;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.085'/%3E%3C/svg%3E");
+  --leather-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23l)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; height:100%; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{
+  background:#071012;
+  color:var(--ink);
+  font-family:var(--batang);
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+button{ font:inherit; color:inherit; }
+button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ---------- 무대(책 한 권) ---------- */
+.app{
+  position:fixed; inset:0; overflow:hidden;
+  background:#071012;
+}
+
+/* ---------- 상단 바 ---------- */
+.topbar{
+  position:absolute; z-index:40; left:0; right:0; top:0;
+  height:calc(var(--top-h) + env(safe-area-inset-top, 0px));
+  padding:env(safe-area-inset-top, 0px) 16px 0 22px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  pointer-events:none;
+}
+.topbar::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to bottom, rgba(244,237,218,.96) 0%, rgba(244,237,218,.82) 62%, rgba(244,237,218,0) 100%);
+  transition:opacity .35s ease;
+}
+.topbar-title{
+  font-family:var(--serif); font-weight:600; font-size:13.5px; letter-spacing:.14em;
+  color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:opacity .3s ease, color .3s ease;
+}
+.page-indicator{
+  flex:none;
+  font-family:var(--latin); font-weight:500; font-size:13px; letter-spacing:.09em;
+  color:var(--ink);
+  padding:6px 13px 5px; border-radius:999px;
+  border:1px solid rgba(31,27,21,.22);
+  background:rgba(251,247,234,.72);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  transition:color .3s ease, border-color .3s ease, background .3s ease;
+  white-space:nowrap;
+}
+.progress{
+  position:absolute; left:22px; right:22px; bottom:2px; height:1px;
+  background:rgba(31,27,21,.16); overflow:hidden; border-radius:1px;
+  transition:background .3s ease;
+}
+.progress span{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold));
+  transition:width .55s cubic-bezier(.3,.0,.2,1);
+}
+body.on-cover .topbar::before{ background:linear-gradient(to bottom, rgba(5,13,15,.72) 0%, rgba(5,13,15,.25) 60%, rgba(5,13,15,0) 100%); }
+body.on-cover .topbar-title{ opacity:0; }
+body.on-cover .page-indicator{
+  color:var(--gold-pale);
+  border-color:rgba(214,181,116,.55);
+  background:rgba(6,16,18,.5);
+}
+body.on-cover .progress{ background:rgba(214,181,116,.24); }
+
+/* ---------- 책 본체 ---------- */
+.book{
+  position:absolute; inset:0; z-index:10;
+  perspective:2200px;
+  -webkit-perspective:2200px;
+  perspective-origin:50% 50%;
+  overflow:hidden;
+  background:#0a181b;
+}
+.spine-shade{
+  position:absolute; z-index:20; left:0; top:0; bottom:0; width:34px;
+  background:linear-gradient(90deg, rgba(46,31,10,.26) 0%, rgba(46,31,10,.10) 40%, rgba(46,31,10,0) 100%);
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+body.on-cover .spine-shade{ opacity:0; }
+
+/* ---------- 책장(페이지) ---------- */
+.page{
+  position:absolute; inset:0;
+  visibility:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transform-origin:left center;
+  will-change:transform;
+}
+.page.active{ visibility:visible; z-index:3; }
+.page.under{ visibility:visible; z-index:2; }
+.page.flip-next{
+  visibility:visible; z-index:4;
+  animation:pageFlipNext var(--flip) cubic-bezier(.42,.04,.26,1) both;
+  -webkit-animation:pageFlipNext var(--flip) cubic-bezier(.42,.04,.26,1) both;
+}
+.page.flip-prev{
+  visibility:visible; z-index:4;
+  animation:pageFlipPrev var(--flip) cubic-bezier(.30,.0,.22,1) both;
+  -webkit-animation:pageFlipPrev var(--flip) cubic-bezier(.30,.0,.22,1) both;
+}
+@keyframes pageFlipNext{
+  0%   { transform:rotateY(0deg) translateZ(0); filter:brightness(1); }
+  45%  { filter:brightness(.84); }
+  100% { transform:rotateY(-106deg) translateZ(0); filter:brightness(.55); }
+}
+@keyframes pageFlipPrev{
+  0%   { transform:rotateY(-106deg) translateZ(0); filter:brightness(.55); }
+  55%  { filter:brightness(.86); }
+  100% { transform:rotateY(0deg) translateZ(0); filter:brightness(1); }
+}
+
+/* ============================================================
+   표지 — 짙은 에메랄드 가죽 양장본 + 샴페인 골드 금박
+   ============================================================ */
+.page.cover{ overflow:hidden; background:#071012; }
+.cover-leather{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(56px + env(safe-area-inset-top, 0px)) 28px calc(112px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(120% 90% at 28% 8%, rgba(66,116,106,.52) 0%, rgba(24,52,54,.26) 38%, rgba(11,26,29,0) 68%),
+    radial-gradient(100% 85% at 86% 106%, rgba(3,9,10,.95) 0%, rgba(7,16,18,.55) 45%, rgba(7,16,18,0) 72%),
+    linear-gradient(160deg, #163235 0%, #0e2124 42%, #081518 78%, #060f11 100%);
+  overflow:hidden;
+}
+.cover-leather::before{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image:var(--leather-grain);
+  background-size:260px 260px;
+  mix-blend-mode:overlay;
+  opacity:.5;
+}
+.cover-leather::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.62) 0px, rgba(0,0,0,.26) 9px, rgba(255,255,255,.06) 14px, rgba(0,0,0,0) 30px),
+    linear-gradient(270deg, rgba(0,0,0,.4) 0px, rgba(255,255,255,.04) 5px, rgba(0,0,0,0) 16px),
+    radial-gradient(130% 120% at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,.52) 100%);
+}
+.cover-ribbon{
+  position:absolute; z-index:4; top:0; right:36px; width:18px; height:132px;
+  background:linear-gradient(180deg, #8a2f2f 0%, #6c2020 60%, #511616 100%);
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  -webkit-clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  box-shadow:0 6px 12px rgba(0,0,0,.45);
+  opacity:.92;
+}
+.cover-frame{
+  position:relative; z-index:3;
+  width:100%; max-width:420px; flex:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:1px solid rgba(214,181,116,.72);
+  padding:42px 18px 38px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 18px 50px rgba(0,0,0,.35);
+}
+.cover-frame::before{
+  content:""; position:absolute; inset:7px; pointer-events:none;
+  border:1px solid rgba(214,181,116,.30);
+}
+.corner{
+  position:absolute; width:58px; height:58px; color:#d9b672; opacity:.92; pointer-events:none;
+}
+.corner.tl{ top:-1px; left:-1px; }
+.corner.tr{ top:-1px; right:-1px; transform:scaleX(-1); }
+.corner.bl{ bottom:-1px; left:-1px; transform:scaleY(-1); }
+.corner.br{ bottom:-1px; right:-1px; transform:scale(-1,-1); }
+
+.cover-copy{ text-align:center; width:100%; }
+.cover-crest{
+  width:82px; height:82px; color:#d6b574; margin:0 auto 16px; display:block;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));
+}
+.foil{
+  background:linear-gradient(100deg,#8a652a 0%,#d3ad62 16%,#fff0c4 31%,#c59c52 45%,#f8e4b0 59%,#b78c45 74%,#ecd297 88%,#8a652a 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1.5px 0.6px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(232,200,130,.16));
+}
+.cover-title{
+  margin:0; font-family:var(--serif); font-weight:700;
+  font-size:clamp(28px, 8.8vw, 42px);
+  line-height:1.3; letter-spacing:.055em;
+  white-space:nowrap;
+  padding-left:.055em;
+}
+.cover-rule{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  width:min(210px, 62%); margin:20px auto 16px;
+}
+.cover-rule span{
+  flex:1; height:1px;
+  background:linear-gradient(to right, rgba(214,181,116,0), rgba(214,181,116,.85));
+}
+.cover-rule span:last-child{ background:linear-gradient(to left, rgba(214,181,116,0), rgba(214,181,116,.85)); }
+.cover-rule i{
+  width:7px; height:7px; flex:none; border:1px solid #d6b574; transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(232,200,130,.35);
+}
+.cover-subtitle{
+  margin:0; font-family:var(--serif); font-weight:500;
+  font-size:clamp(12.5px, 3.4vw, 15px); letter-spacing:.16em;
+  color:#ecd7a4; text-shadow:0 1px 1px rgba(0,0,0,.55);
+  white-space:nowrap;
+}
+.cover-latin{
+  margin:18px 0 0;
+  font-family:var(--latin); font-size:10.5px; font-weight:500;
+  letter-spacing:.34em; color:rgba(214,181,116,.72);
+  padding-left:.34em;
+  white-space:nowrap;
+}
+.cover-authors{
+  margin:14px 0 0;
+  font-family:var(--serif); font-weight:500; font-size:13px;
+  letter-spacing:.13em; color:#ecd7a4; text-shadow:0 1px 1px rgba(0,0,0,.55);
+  white-space:nowrap;
+}
+.cover-authors i{ font-style:normal; color:#c9a25a; margin:0 4px; }
+.cover-authors b{ font-weight:600; color:#f4e3b8; }
+.cover-read{
+  position:relative; z-index:6;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:22px auto 0; padding:0 32px; min-height:54px;
+  border-radius:8px; cursor:pointer;
+  background:linear-gradient(135deg,#f3d996 0%,#cda55d 48%,#e3c17c 100%);
+  color:#1b1510; border:1px solid rgba(255,240,200,.7);
+  font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:.14em;
+  box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,250,230,.6);
+  -webkit-appearance:none; appearance:none;
+  transition:transform .12s ease, filter .2s ease;
+}
+.cover-read svg{ width:20px; height:20px; flex:none; }
+.cover-read:active{ transform:translateY(1px) scale(.98); filter:brightness(.96); }
+.cover-read-note{
+  position:relative; margin:10px 0 0; font-family:var(--sans); font-size:11px;
+  letter-spacing:.04em; color:rgba(214,181,116,.66);
+}
+
+/* ============================================================
+   본문 — 미색 한지 질감의 책장
+   ============================================================ */
+.page.sheet{
+  overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,253,244,.72), rgba(255,253,244,0) 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(148,114,58,.12), rgba(148,114,58,0) 58%),
+    radial-gradient(70% 60% at 0% 100%, rgba(148,114,58,.10), rgba(148,114,58,0) 60%),
+    var(--grain);
+  background-size:auto, auto, auto, 220px 220px;
+  color:var(--ink);
+  font-family:var(--batang);
+  font-size:16.5px;
+  line-height:1.95;
+  padding:calc(var(--top-h) + env(safe-area-inset-top, 0px) + 18px) 24px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 40px) 30px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(154,118,57,.35) transparent;
+}
+.page.sheet::-webkit-scrollbar{ width:4px; }
+.page.sheet::-webkit-scrollbar-thumb{ background:rgba(154,118,57,.35); border-radius:4px; }
+.page-content{ position:relative; width:100%; max-width:600px; margin:0 auto; }
+.page.sheet p{ margin:0 0 14px; }
+.page.sheet p:last-child{ margin-bottom:0; }
+
+/* 공통 장식선 */
+.ornament-rule{
+  display:flex; align-items:center; gap:10px;
+  margin:14px 0 24px; color:#b08a49;
+}
+.ornament-rule span{
+  flex:1; height:1px;
+  background:linear-gradient(to right, rgba(160,124,62,.62), rgba(160,124,62,.06));
+}
+.ornament-rule span:last-child{ background:linear-gradient(to left, rgba(160,124,62,.62), rgba(160,124,62,.06)); }
+.ornament-rule svg{ width:20px; height:12px; flex:none; }
+
+/* 교시 머리글 */
+.lesson-head{ margin:0 0 20px; }
+.lesson-no{
+  display:block; font-family:var(--serif); font-weight:600; font-size:13.5px;
+  letter-spacing:.24em; color:var(--gold-ink); margin-bottom:8px;
+}
+.lesson-title{
+  margin:0; font-family:var(--serif); font-weight:700;
+  font-size:clamp(22px, 6.4vw, 27px); line-height:1.42; letter-spacing:-.012em;
+  color:#181510;
+  text-wrap:balance;
+}
+
+/* 머리말 */
+.preface{ margin-bottom:28px; }
+.preface-label{
+  display:inline-block; font-family:var(--serif); font-weight:600; font-size:13.5px;
+  letter-spacing:.3em; color:var(--gold-ink); margin-bottom:10px;
+}
+.preface p{ font-size:16.8px; line-height:2.02; }
+
+.section-break{
+  height:1px; margin:26px 0 26px;
+  background:linear-gradient(90deg, rgba(154,118,57,0), rgba(154,118,57,.45) 20%, rgba(154,118,57,.45) 80%, rgba(154,118,57,0));
+  position:relative;
+}
+.section-break::after{
+  content:""; position:absolute; left:50%; top:50%; width:6px; height:6px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--paper); border:1px solid rgba(154,118,57,.65);
+}
+
+.lead{ font-size:17.5px; line-height:1.95; color:#1b1712; }
+.explain{ font-size:16px; color:var(--ink-soft); }
+.soft{ color:var(--ink-soft); }
+
+/* 5단계 */
+.steps{
+  list-style:none; margin:10px 0 18px; padding:0; counter-reset:step;
+}
+.steps li{
+  counter-increment:step; position:relative;
+  padding:0 0 0 42px; margin:0 0 11px;
+  font-size:16.5px; line-height:1.72;
+}
+.steps li::before{
+  content:counter(step);
+  position:absolute; left:0; top:4px;
+  width:27px; height:27px; border-radius:50%;
+  border:1px solid rgba(154,118,57,.62);
+  background:rgba(255,253,246,.62);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--latin); font-size:13.5px; font-weight:600;
+  color:#7c5c27; line-height:1;
+  padding-top:2px;
+}
+
+/* 강조 문단 */
+.callout{
+  margin:18px 0 0; padding:14px 16px 14px 17px;
+  border-left:2px solid #b08a49;
+  background:linear-gradient(90deg, rgba(200,163,91,.17), rgba(200,163,91,.02));
+  border-radius:0 8px 8px 0;
+  font-family:var(--serif); font-weight:500; font-size:16.5px; line-height:1.85;
+  color:#1d1913;
+}
+.callout strong{ font-weight:700; }
+.callout p{ margin-bottom:10px; }
+.callout p:last-child{ margin-bottom:0; }
+
+/* 사업의 핵심 공식 */
+.formula{
+  margin:14px 0 0; padding:20px 14px 18px;
+  position:relative; text-align:center;
+  border:1px solid rgba(154,118,57,.45); border-radius:4px;
+  background:linear-gradient(180deg, rgba(255,253,246,.78), rgba(246,236,214,.45));
+  box-shadow:inset 0 0 0 3px rgba(255,253,246,.5), inset 0 0 0 4px rgba(154,118,57,.12), 0 10px 22px rgba(74,56,26,.08);
+}
+.formula-title{
+  margin:0 0 14px !important;
+  font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:.1em; color:#221d16;
+}
+.factors{ display:flex; align-items:stretch; justify-content:center; gap:5px; }
+.factor{
+  flex:1; min-width:0; padding:12px 4px 11px;
+  border:1px solid rgba(154,118,57,.34); border-radius:6px;
+  background:rgba(255,253,247,.78);
+}
+.factor-name{ display:block; font-family:var(--serif); font-weight:700; font-size:17.5px; color:#1b1712; }
+.factor-desc{ display:block; margin-top:4px; font-family:var(--sans); font-size:11px; line-height:1.5; color:var(--ink-soft); }
+.factor-op{ align-self:center; flex:none; font-family:var(--latin); font-size:17px; color:#a37c3d; padding:0 1px; }
+.formula-eq{
+  margin:12px 0 0 !important;
+  font-family:var(--serif); font-weight:600; font-size:14.5px; letter-spacing:.08em; color:var(--gold-ink);
+}
+.formula-note{ margin:12px 0 0 !important; font-size:15.5px; line-height:1.82; color:#26211a; }
+
+/* 2교시 · 용어 */
+.terms{ list-style:none; margin:16px 0 0; padding:0; }
+.terms li{
+  padding:13px 2px; font-size:16.5px; line-height:1.72;
+  border-bottom:1px dashed rgba(60,48,30,.25);
+}
+.terms li:first-child{ border-top:1px dashed rgba(60,48,30,.25); }
+.term{ font-family:var(--serif); font-weight:700; font-size:17px; color:#181510; letter-spacing:.01em; }
+.terms .colon{ color:var(--gold-ink); font-weight:700; margin:0 3px 0 1px; }
+
+/* 실전 예시 · 계산서 */
+.receipt{
+  margin:18px 0 22px; padding:18px 16px 14px;
+  background:rgba(255,253,247,.8);
+  border:1px solid rgba(60,48,30,.28); border-radius:6px;
+  box-shadow:0 12px 26px rgba(74,56,26,.11), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.receipt-title{
+  margin:0 0 10px !important; padding-bottom:12px;
+  font-family:var(--serif); font-weight:700; font-size:16px; letter-spacing:.06em; text-align:center; color:#1d1913;
+  border-bottom:1px solid rgba(60,48,30,.18);
+}
+.receipt-row{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  padding:8px 2px; font-size:15.5px; line-height:1.5;
+}
+.receipt-row .label{ color:var(--ink-soft); }
+.receipt-row .val{
+  font-family:var(--latin); font-weight:500; font-size:18.5px; letter-spacing:.015em;
+  color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.receipt-row .val small{ font-family:var(--serif); font-weight:500; font-size:13px; margin-left:2px; }
+.receipt-row.total{
+  margin-top:8px; padding-top:14px; padding-bottom:4px;
+  border-top:3px double rgba(60,48,30,.42);
+}
+.receipt-row.total .label{ font-family:var(--serif); font-weight:700; font-size:16.5px; color:#1b1712; }
+.receipt-row.total .val{ font-size:26px; font-weight:600; color:#8a672e; }
+.receipt-row.total .val small{ font-size:14.5px; font-weight:600; }
+
+/* 3교시 · 사업의 종류 */
+.types{ display:flex; flex-direction:column; gap:12px; margin:4px 0 0; }
+.type-card{
+  display:flex; gap:13px; padding:14px 14px 13px;
+  border:1px solid rgba(60,48,30,.2); border-radius:8px;
+  background:rgba(255,252,243,.55);
+}
+.type-num{
+  flex:none; font-family:var(--serif); font-size:21px; line-height:1.35; color:var(--gold-ink);
+}
+.type-body{ min-width:0; }
+.type-name{ margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:18.5px; color:#181510; line-height:1.4; }
+.type-desc{ margin:0 0 7px !important; font-size:15.5px; line-height:1.75; }
+.type-eg{ margin:0 !important; font-family:var(--sans); font-size:12.5px; line-height:1.6; color:var(--ink-soft); }
+.type-eg b{ color:#7c5c27; font-weight:600; margin-right:3px; }
+
+/* 4교시 · 가장 중요한 5가지 */
+.keys{ list-style:none; margin:14px 0 20px; padding:0; }
+.keys li{
+  display:grid; grid-template-columns:36px 1fr; align-items:baseline;
+  padding:14px 2px; border-bottom:1px solid rgba(60,48,30,.15);
+}
+.keys li:first-child{ border-top:1px solid rgba(60,48,30,.15); }
+.key-no{ font-family:var(--latin); font-weight:500; font-size:20px; color:#b08a49; letter-spacing:.02em; }
+.key-text{ margin:0; font-size:16px; line-height:1.72; }
+.key-name{ font-family:var(--serif); font-weight:700; font-size:17px; color:#181510; }
+.keys .colon{ color:var(--gold-ink); font-weight:700; margin-right:3px; }
+
+/* 쪽수 */
+.folio{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin-top:30px; padding-bottom:4px;
+  font-family:var(--latin); font-size:12.5px; letter-spacing:.2em; color:var(--gold-ink);
+}
+.folio::before,.folio::after{ content:""; width:24px; height:1px; background:rgba(154,118,57,.45); }
+
+/* ============================================================
+   5교시 · 사업가 실전 테스트
+   ============================================================ */
+.test-intro{ padding:22px 0 6px; text-align:center; }
+.test-ornament{ color:#b08a49; margin:0 auto 6px; display:block; width:78px; height:44px; }
+.test-question{
+  margin:10px 0 0; font-family:var(--serif); font-weight:600;
+  font-size:clamp(19px, 5.4vw, 22px); line-height:1.72; letter-spacing:.005em; color:#1b1712;
+  text-wrap:balance;
+}
+.choice-row{ display:flex; gap:12px; justify-content:center; margin-top:26px; }
+.btn-choice{
+  -webkit-appearance:none; appearance:none; cursor:pointer;
+  min-width:110px; min-height:54px; padding:0 24px; border-radius:10px;
+  font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.12em;
+  transition:transform .12s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn-yes{
+  background:linear-gradient(180deg,#263b41,#17272c); color:#f6e7c2;
+  border:1px solid #142227; box-shadow:0 8px 18px rgba(16,28,32,.24);
+}
+.btn-no{
+  background:rgba(255,252,243,.65); color:var(--ink);
+  border:1px solid rgba(60,48,30,.32);
+}
+.btn-choice:active{ transform:scale(.97); }
+
+.test-farewell{ padding:26px 4px 0; text-align:center; }
+.farewell-orn{ color:#b08a49; margin:0 auto 10px; display:block; width:78px; height:44px; }
+.farewell-lead{ margin:0 0 12px; font-family:var(--serif); font-weight:700; font-size:26px; letter-spacing:.02em; color:#181510; }
+.test-farewell p{ font-size:16px; line-height:1.9; color:var(--ink-soft); margin-bottom:10px; }
+.test-farewell #testStart{ margin-top:20px; }
+
+.quiz{ padding-top:2px; }
+.quiz-sub{
+  margin:0 0 18px !important;
+  font-family:var(--serif); font-weight:500; font-size:17px; line-height:1.75; color:#2a241c;
+}
+.quiz-sheet{
+  padding:18px 15px 18px;
+  border:1px solid rgba(60,48,30,.28); border-radius:10px;
+  background:rgba(255,252,243,.68);
+  box-shadow:0 12px 26px rgba(74,56,26,.09), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.quiz-sheet-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-bottom:14px; border-bottom:1px solid rgba(60,48,30,.18);
+}
+.quiz-sheet-head h3{
+  margin:0; font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.02em; color:#181510;
+}
+.badge{
+  flex:none; font-family:var(--sans); font-weight:600; font-size:12px; letter-spacing:.02em;
+  color:#1b1712; background:rgba(31,27,21,.075);
+  border:1px solid rgba(31,27,21,.16); border-radius:999px; padding:4px 11px 5px;
+}
+.quiz-list{ list-style:none; margin:0; padding:0; }
+.q{ padding:20px 0 4px; }
+.q + .q{ margin-top:16px; border-top:1px solid rgba(60,48,30,.15); }
+.q-title{
+  margin:0 0 11px !important;
+  font-family:var(--serif); font-weight:600; font-size:16.5px; line-height:1.66; color:#1b1712;
+}
+.opts{ display:flex; flex-direction:column; gap:5px; }
+.opt{
+  display:flex; align-items:center; gap:12px; width:100%; min-height:48px;
+  padding:9px 11px; text-align:left; cursor:pointer;
+  background:transparent; border:1px solid transparent; border-radius:8px;
+  font-family:var(--batang); font-size:16px; line-height:1.5; color:var(--ink);
+  -webkit-appearance:none; appearance:none;
+  transition:background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.opt:active{ transform:scale(.992); }
+.opt-mark{
+  flex:none; width:20px; height:20px; border-radius:50%;
+  border:1.5px solid rgba(60,48,30,.5);
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  transition:border-color .15s ease, background .15s ease;
+}
+.opt.is-selected{ background:rgba(200,163,91,.16); border-color:rgba(150,112,50,.48); }
+.opt.is-selected .opt-mark{ border-color:#8a672e; background:#8a672e; }
+.opt.is-selected .opt-mark::after{
+  content:""; width:7px; height:7px; border-radius:50%; background:#fdf8ea;
+}
+.opt.is-answer{ background:rgba(47,107,80,.10); border-color:rgba(47,107,80,.55); }
+.opt.is-answer .opt-mark{ border-color:var(--green); background:transparent; }
+.opt.is-answer .opt-mark::after{ content:""; width:8px; height:8px; border-radius:50%; background:var(--green); }
+.opt.is-chosen-wrong{ background:rgba(155,59,50,.09); border-color:rgba(155,59,50,.52); }
+.opt.is-chosen-wrong .opt-mark{ border-color:var(--red); background:var(--red); }
+.opt.is-chosen-wrong .opt-mark::after{ content:""; width:7px; height:7px; border-radius:50%; background:#fdf8ea; }
+.opt:disabled{ cursor:default; }
+.q.is-wrong .opt.is-answer .opt-mark{ background:transparent; }
+
+.fb{
+  display:flex; align-items:flex-start; gap:9px;
+  margin:10px 0 2px; padding:10px 12px;
+  font-family:var(--sans); font-size:13px; line-height:1.68; color:var(--ink-soft);
+  background:rgba(31,27,21,.045);
+  border-left:2px solid rgba(154,118,57,.55); border-radius:0 6px 6px 0;
+}
+.q.is-correct .fb{ border-left-color:rgba(47,107,80,.65); background:rgba(47,107,80,.06); }
+.q.is-wrong .fb{ border-left-color:rgba(155,59,50,.6); background:rgba(155,59,50,.05); }
+.fb-badge{
+  flex:none; margin-top:2px; padding:2px 8px 3px; border-radius:999px;
+  font-weight:700; font-size:11.5px; letter-spacing:.05em; color:#fff; white-space:nowrap;
+}
+.fb-badge.ok{ background:var(--green); }
+.fb-badge.no{ background:var(--red); }
+.fb-text b{ font-weight:700; color:var(--ink); }
+
+.quiz-foot{ margin-top:20px; }
+.quiz-hint{
+  margin:0 0 10px !important; min-height:0;
+  font-family:var(--sans); font-size:13px; line-height:1.6; color:#9b3b32; text-align:center;
+}
+.quiz-hint:empty{ display:none; }
+.btn-primary{
+  -webkit-appearance:none; appearance:none; cursor:pointer;
+  min-height:52px; padding:0 26px; border-radius:10px;
+  border:1px solid #142227; color:#f6e7c2;
+  background:linear-gradient(180deg,#263b41,#17272c);
+  font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.07em;
+  box-shadow:0 8px 18px rgba(16,28,32,.22);
+  transition:transform .12s ease, filter .2s ease;
+}
+.btn-primary:active{ transform:translateY(1px) scale(.99); }
+.btn-wide{ display:block; width:100%; }
+.btn-outline{
+  -webkit-appearance:none; appearance:none; cursor:pointer;
+  min-height:50px; padding:0 24px; border-radius:10px;
+  background:rgba(255,252,243,.6); color:var(--ink);
+  border:1px solid rgba(60,48,30,.34);
+  font-family:var(--serif); font-weight:700; font-size:16.5px; letter-spacing:.06em;
+  transition:transform .12s ease, background .2s ease;
+}
+.btn-outline:active{ transform:translateY(1px) scale(.99); }
+
+.result{
+  text-align:center; padding:6px 0 2px;
+  animation:resultIn .5s ease both;
+}
+@keyframes resultIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+.result::before{
+  content:""; display:block; height:1px; margin:0 6px 18px;
+  background:linear-gradient(90deg, rgba(154,118,57,0), rgba(154,118,57,.5), rgba(154,118,57,0));
+}
+.score-wrap{ display:flex; align-items:baseline; justify-content:center; gap:6px; }
+.score-num{
+  font-family:var(--latin); font-weight:600; font-size:52px; line-height:1.05; color:#8a672e;
+  letter-spacing:.01em;
+}
+.score-total{ font-family:var(--serif); font-weight:600; font-size:19px; color:var(--ink-soft); }
+.score-msg{
+  margin:8px 0 16px !important;
+  font-family:var(--serif); font-weight:500; font-size:16px; line-height:1.75; color:#2a241c;
+  text-wrap:balance;
+}
+
+/* ---------- 하단 책장 넘기기 바 ---------- */
+.nav{
+  position:absolute; z-index:40; left:0; right:0; bottom:0;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px;
+  padding:14px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  background:linear-gradient(to top, rgba(244,237,218,.985) 48%, rgba(244,237,218,.88) 76%, rgba(244,237,218,0) 100%);
+  transition:background .3s ease;
+}
+body.on-cover .nav{
+  background:linear-gradient(to top, rgba(5,13,15,.96) 46%, rgba(5,13,15,.8) 76%, rgba(5,13,15,0) 100%);
+}
+.nav-btn{
+  -webkit-appearance:none; appearance:none; cursor:pointer;
+  min-height:54px; padding:0 18px; border-radius:12px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.07em;
+  transition:transform .12s ease, background .2s ease, opacity .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+}
+.nav-btn svg{ width:17px; height:17px; flex:none; }
+.nav-btn:active{ transform:scale(.96); }
+#btnPrev{
+  justify-self:start;
+  background:rgba(255,252,243,.62); color:var(--ink);
+  border:1px solid rgba(60,48,30,.30);
+}
+#btnNext{
+  justify-self:end;
+  background:linear-gradient(180deg,#263b41,#17272c); color:#f6e7c2;
+  border:1px solid #142227; box-shadow:0 7px 16px rgba(16,28,32,.24);
+}
+body.on-cover #btnPrev{
+  background:rgba(240,219,166,.07); color:var(--gold-light);
+  border-color:rgba(214,181,116,.42);
+}
+body.on-cover #btnNext{
+  background:linear-gradient(135deg,#ecd08f 0%,#c9a25a 55%,#d9b672 100%);
+  color:#1b1510; border-color:rgba(255,240,200,.55);
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.nav-btn[disabled]{ opacity:.3; pointer-events:none; }
+.nav.is-flipping .nav-btn{ opacity:.42; pointer-events:none; }
+.nav-orn{
+  color:#b08a49; font-size:9px; line-height:1; opacity:.85; transform:translateY(-1px);
+  transition:color .3s ease;
+}
+body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
+
+/* ============================================================
+   비밀번호 모달
+   ============================================================ */
+.modal{
+  position:absolute; inset:0; z-index:95;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.modal[hidden]{ display:none; }
+.modal-backdrop{
+  position:absolute; inset:0; background:rgba(4,10,12,.68);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  animation:modalFade .2s ease both;
+}
+.modal-card{
+  position:relative; width:100%; max-width:350px; padding:30px 22px 22px; text-align:center;
+  max-height:calc(100% - 8px); overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background-color:var(--paper-hi);
+  background-image:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%), var(--grain);
+  background-size:auto, 220px 220px;
+  border:1px solid rgba(154,118,57,.6); border-radius:8px; color:var(--ink);
+  box-shadow:0 0 0 4px rgba(11,28,31,.55), 0 24px 60px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,253,246,.6), inset 0 0 0 4px rgba(154,118,57,.18);
+  animation:modalIn .26s cubic-bezier(.2,.8,.3,1) both;
+}
+.modal-card::before{ content:""; position:absolute; inset:7px; border:1px solid rgba(154,118,57,.25); pointer-events:none; }
+.modal-orn{ position:relative; width:54px; height:34px; margin:0 auto 8px; color:#b08a49; display:block; }
+.modal-title{ position:relative; margin:0 0 6px; font-family:var(--serif); font-weight:700; font-size:20px; letter-spacing:.14em; color:#181510; }
+.modal-desc{ position:relative; margin:0 0 16px; font-family:var(--serif); font-weight:500; font-size:14.5px; line-height:1.7; color:var(--ink-soft); word-break:keep-all; }
+.pw-input{
+  position:relative; width:100%; min-height:52px; padding:0 14px; border-radius:8px;
+  border:1px solid rgba(60,48,30,.36); background:rgba(255,253,247,.88);
+  font-family:var(--serif); font-size:17px; letter-spacing:.08em; color:var(--ink); text-align:center;
+  -webkit-appearance:none; appearance:none;
+}
+.pw-input:focus{ outline:none; border-color:#a37c3d; box-shadow:0 0 0 3px rgba(200,163,91,.22); }
+.pw-error{ position:relative; min-height:20px; margin:8px 0 12px; font-family:var(--sans); font-size:12.5px; line-height:1.5; color:#9b3b32; }
+.modal-actions{ position:relative; display:flex; gap:10px; }
+.modal-actions button{ flex:1; min-height:50px; padding:0 10px; }
+@keyframes modalFade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes modalIn{ from{ opacity:0; transform:translateY(10px) scale(.97); } to{ opacity:1; transform:none; } }
+
+/* ============================================================
+   후기 작성 (5교시 채점 결과 아래)
+   ============================================================ */
+.review{ margin-top:22px; padding-top:20px; border-top:1px solid rgba(60,48,30,.18); text-align:left; }
+.review-head{ text-align:center; margin-bottom:14px; }
+.review-orn{ display:block; width:54px; height:32px; margin:0 auto 6px; color:#b08a49; }
+.review-title{ margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:.02em; color:#181510; }
+.review-sub{ margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.6; color:var(--ink-soft); }
+.field{ margin-bottom:12px; }
+.field-label{ display:block; margin-bottom:6px; font-family:var(--serif); font-weight:600; font-size:13.5px; letter-spacing:.06em; color:#4a4132; }
+.field-control{
+  display:block; width:100%; min-height:48px; padding:10px 12px; border-radius:8px;
+  border:1px solid rgba(60,48,30,.32); background:rgba(255,253,247,.88);
+  color:var(--ink); font-family:var(--batang); font-size:16px; line-height:1.5;
+  -webkit-appearance:none; appearance:none;
+}
+.field-control:focus{ outline:none; border-color:#a37c3d; box-shadow:0 0 0 3px rgba(200,163,91,.2); }
+select.field-control{
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a7639' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; background-size:14px 14px;
+}
+.field-textarea{ min-height:112px; resize:vertical; }
+.review-hint{ min-height:0; margin:2px 0 10px; font-family:var(--sans); font-size:12.5px; line-height:1.55; color:#9b3b32; text-align:center; }
+.review-hint:empty{ display:none; }
+.review-done{
+  margin:12px 0 0; padding:12px 10px; border-radius:8px;
+  background:rgba(47,107,80,.1); border:1px solid rgba(47,107,80,.35);
+  font-family:var(--serif); font-weight:600; font-size:15px; color:#2f6b50; text-align:center;
+}
+.review-card{ max-width:356px; padding:28px 20px 20px; text-align:left; }
+.review-card .modal-orn{ margin-bottom:6px; }
+.review-heading{
+  text-align:center; font-size:18.5px; letter-spacing:.01em; line-height:1.55;
+  margin:0 0 6px; word-break:keep-all;
+}
+.review-card .modal-desc{ text-align:center; margin-bottom:14px; font-size:13.5px; }
+.modal-close{
+  position:absolute; top:8px; right:8px; z-index:2; width:44px; height:44px;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; border:0; border-radius:50%; cursor:pointer; color:var(--ink-faint);
+  -webkit-appearance:none; appearance:none;
+}
+.modal-close svg{ width:18px; height:18px; }
+.modal-close:active{ background:rgba(31,27,21,.08); }
+.review-form{ position:relative; }
+
+/* ============================================================
+   관리자 화면 · 책 후기
+   ============================================================ */
+.admin{
+  position:absolute; inset:0; z-index:90;
+  display:flex; flex-direction:column; overflow:hidden;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,253,244,.72), rgba(255,253,244,0) 60%),
+    var(--grain);
+  background-size:auto, 220px 220px;
+  color:var(--ink);
+}
+body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility:hidden; }
+.admin-head{
+  flex:none; position:relative; overflow:hidden;
+  padding:calc(18px + env(safe-area-inset-top, 0px)) 18px 16px;
+  background:
+    radial-gradient(120% 90% at 25% 0%, rgba(66,116,106,.45) 0%, rgba(24,52,54,0) 62%),
+    linear-gradient(160deg,#163235 0%,#0b1c1f 68%,#071214 100%);
+  color:#f0dba6; border-bottom:1px solid rgba(214,181,116,.35);
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.admin-head::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:var(--leather-grain); background-size:260px 260px;
+  mix-blend-mode:overlay; opacity:.4;
+}
+.admin-head-top{ position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.admin-kicker{ margin:0 0 4px; font-family:var(--latin); font-size:10.5px; letter-spacing:.3em; color:rgba(214,181,116,.78); }
+.admin-title{ margin:0; font-family:var(--serif); font-weight:700; font-size:18px; line-height:1.45; letter-spacing:.01em; color:#f4e3b8; text-shadow:0 1px 1px rgba(0,0,0,.5); }
+.admin-back{
+  flex:none; min-height:44px; padding:0 13px; border-radius:9px;
+  border:1px solid rgba(214,181,116,.55); background:rgba(240,219,166,.08); color:var(--gold-light);
+  font-family:var(--serif); font-weight:600; font-size:12.5px; letter-spacing:.04em; white-space:nowrap;
+  cursor:pointer; -webkit-appearance:none; appearance:none;
+}
+.admin-back:active{ background:rgba(240,219,166,.2); }
+.admin-meta{
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:14px; font-family:var(--sans); font-size:12.5px; color:rgba(240,219,166,.88);
+}
+.admin-refresh{
+  -webkit-appearance:none; appearance:none; min-height:44px; padding:0 16px; border-radius:999px;
+  border:1px solid rgba(214,181,116,.45); background:transparent; color:var(--gold-light);
+  font-family:var(--sans); font-size:12.5px; font-weight:500; cursor:pointer;
+}
+.admin-refresh:active{ background:rgba(240,219,166,.15); }
+.admin-body{
+  flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:18px 16px calc(30px + env(safe-area-inset-bottom, 0px));
+}
+.admin-state{ margin:14px 0; text-align:center; font-family:var(--sans); font-size:13.5px; line-height:1.6; color:var(--ink-soft); }
+.review-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.review-item{
+  padding:14px 14px 10px; border-radius:10px;
+  background:rgba(255,252,243,.74); border:1px solid rgba(60,48,30,.22);
+  box-shadow:0 8px 20px rgba(74,56,26,.07);
+}
+.review-item-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.review-item-author{ font-family:var(--serif); font-weight:700; font-size:15.5px; color:#181510; word-break:break-all; }
+.review-item-score{
+  flex:none; font-family:var(--latin); font-weight:600; font-size:12.5px; letter-spacing:.03em; color:#8a672e;
+  padding:3px 10px; border-radius:999px; border:1px solid rgba(154,118,57,.4); background:rgba(200,163,91,.12);
+}
+.review-item-text{
+  margin:0 0 8px; font-family:var(--batang); font-size:15.5px; line-height:1.75; color:#221d16;
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+}
+.review-item-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px dashed rgba(60,48,30,.18); }
+.review-item-date{ font-family:var(--sans); font-size:11.5px; letter-spacing:.02em; color:var(--ink-faint); }
+.del-btn{
+  -webkit-appearance:none; appearance:none; min-height:44px; padding:0 14px; border-radius:8px;
+  border:1px solid rgba(155,59,50,.35); background:transparent; color:#9b3b32;
+  font-family:var(--sans); font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.del-btn.is-armed{ background:#9b3b32; color:#fff; border-color:#9b3b32; }
+.del-btn[disabled]{ opacity:.5; cursor:default; }
+
+/* ---------- 넓은 화면: 탁자 위에 놓인 양장본 ---------- */
+@media (min-width:760px) and (min-height:620px){
+  body{
+    background:
+      radial-gradient(90% 80% at 50% 18%, #1a3034 0%, #0d1c1f 48%, #060c0d 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .app{
+    position:relative; inset:auto;
+    width:min(470px, 92vw); height:min(880px, 94vh);
+    border-radius:12px; overflow:hidden;
+    box-shadow:0 46px 100px rgba(0,0,0,.7), 0 12px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(214,181,116,.22), 0 0 0 6px rgba(8,18,20,.85);
+  }
+}
+
+/* ---------- 작은 화면 보정 ---------- */
+@media (max-width:359px){
+  .page.sheet{ padding-left:24px; padding-right:18px; font-size:16px; }
+  .nav-btn{ padding:0 13px; font-size:16px; }
+  .factor-desc{ font-size:10.5px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .modal-backdrop, .modal-card{ animation:none; }
+}
+
+/* ============================================================
+   본문 페이지 — 깔끔한 순백 종이 + 인쇄 책 명조체
+   표지·비밀번호 모달·후기 모달·관리자 화면은 기존 스타일 유지.
+   ============================================================ */
+.page.sheet{
+  --paper:#ffffff;
+  --paper-hi:#ffffff;
+  --ink:#1a1a1a;
+  --ink-soft:#4a4a4a;
+  --ink-faint:#7a7a7a;
+  --batang:"Noto Serif KR","Gowun Batang",serif;
+  --latin:"Noto Serif KR","Gowun Batang",serif;
+  --sans:"Noto Serif KR","Gowun Batang",serif;
+  background-color:#ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17,24,39,.045) 0px, rgba(17,24,39,.018) 8px, rgba(17,24,39,0) 32px),
+    linear-gradient(to left, rgba(17,24,39,.018) 0px, rgba(17,24,39,0) 16px);
+  background-size:auto, auto;
+  font-family:var(--serif);
+  color:var(--ink);
+}
+/* 책등 음영 — 흰 종이에 맞춘 아주 연한 회색 */
+.spine-shade{
+  background:linear-gradient(90deg, rgba(17,24,39,.075) 0%, rgba(17,24,39,.03) 42%, rgba(17,24,39,0) 100%);
+}
+/* 상단·하단 바 — 흰 본문 위에 크림빛 띠가 남지 않도록 (표지의 on-cover 색은 그대로) */
+.topbar::before{
+  background:linear-gradient(to bottom, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 62%, rgba(255,255,255,0) 100%);
+}
+.topbar-title{ color:#4a4a4a; }
+.page-indicator{ color:#1a1a1a; border-color:rgba(26,26,26,.18); background:rgba(255,255,255,.82); }
+.progress{ background:rgba(26,26,26,.12); }
+.nav{
+  background:linear-gradient(to top, rgba(255,255,255,.985) 48%, rgba(255,255,255,.88) 76%, rgba(255,255,255,0) 100%);
+}
+#btnPrev{
+  background:rgba(255,255,255,.8); color:#1a1a1a; border-color:rgba(26,26,26,.2);
+}
+
+/* 본문 활자 — 진한 먹색으로 정리 */
+.page.sheet .lesson-title,
+.page.sheet .lead,
+.page.sheet .callout,
+.page.sheet .formula-title,
+.page.sheet .formula-note,
+.page.sheet .factor-name,
+.page.sheet .term,
+.page.sheet .receipt-title,
+.page.sheet .receipt-row.total .label,
+.page.sheet .type-name,
+.page.sheet .key-name,
+.page.sheet .farewell-lead,
+.page.sheet .quiz-sub,
+.page.sheet .quiz-sheet-head h3,
+.page.sheet .q-title,
+.page.sheet .test-question,
+.page.sheet .score-msg{ color:#1a1a1a; }
+
+/* 구분선·테두리 — 흰 종이에 어울리는 연한 회색/금빛 */
+.page.sheet .terms li{ border-color:rgba(26,26,26,.14); }
+.page.sheet .terms li:first-child{ border-top-color:rgba(26,26,26,.14); }
+.page.sheet .steps li::before{ background:#ffffff; border-color:rgba(154,118,57,.55); }
+.page.sheet .callout{ background:linear-gradient(90deg, rgba(200,163,91,.12), rgba(200,163,91,.015)); }
+.page.sheet .formula{
+  background:linear-gradient(180deg,#ffffff,#fafafa);
+  border-color:rgba(154,118,57,.42);
+  box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(154,118,57,.12), 0 10px 22px rgba(17,24,39,.06);
+}
+.page.sheet .factor{ background:#ffffff; border-color:rgba(154,118,57,.3); }
+.page.sheet .receipt{
+  background:#ffffff; border-color:rgba(26,26,26,.14);
+  box-shadow:0 10px 24px rgba(17,24,39,.06), inset 0 1px 0 #ffffff;
+}
+.page.sheet .receipt-title{ border-bottom-color:rgba(26,26,26,.10); }
+.page.sheet .receipt-row.total{ border-top-color:rgba(26,26,26,.30); }
+.page.sheet .type-card{ background:#fbfbfb; border-color:rgba(26,26,26,.12); }
+.page.sheet .keys li{ border-color:rgba(26,26,26,.10); }
+.page.sheet .keys li:first-child{ border-top-color:rgba(26,26,26,.10); }
+.page.sheet .quiz-sheet{
+  background:#ffffff; border-color:rgba(26,26,26,.14);
+  box-shadow:0 12px 26px rgba(17,24,39,.06), inset 0 1px 0 #ffffff;
+}
+.page.sheet .quiz-sheet-head{ border-bottom-color:rgba(26,26,26,.10); }
+.page.sheet .q + .q{ border-top-color:rgba(26,26,26,.10); }
+.page.sheet .opt-mark{ border-color:rgba(26,26,26,.4); }
+.page.sheet .opt.is-selected .opt-mark::after,
+.page.sheet .opt.is-chosen-wrong .opt-mark::after{ background:#ffffff; }
+.page.sheet .badge{ background:rgba(26,26,26,.05); border-color:rgba(26,26,26,.12); color:#1a1a1a; }
+.page.sheet .fb{ background:rgba(26,26,26,.035); }
+.page.sheet .btn-no{ background:rgba(255,255,255,.85); border-color:rgba(26,26,26,.24); }
+.page.sheet .btn-outline{ background:rgba(255,255,255,.8); border-color:rgba(26,26,26,.26); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 상단 바 -->
+  <header class="topbar" aria-label="책 정보">
+    <span class="topbar-title">부를 설계하는 법 · 제1강</span>
+    <span class="page-indicator" id="indicator" aria-live="polite">표지</span>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <!-- 책 -->
+  <main class="book" id="book" aria-label="부를 설계하는 법">
+
+    <!-- ===== 표지 ===== -->
+    <section class="page cover active" id="page-cover" data-label="표지" aria-label="책 표지">
+      <div class="cover-leather">
+        <span class="cover-ribbon" aria-hidden="true"></span>
+
+        <div class="cover-frame">
+          <svg class="corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 62 V18 Q1 1 18 1 H62"/>
+            <path d="M9 52 V24 Q9 9 24 9 H52" opacity=".6"/>
+            <rect x="21" y="21" width="8" height="8" transform="rotate(45 25 25)" fill="currentColor" stroke="none" opacity=".85"/>
+            <circle cx="38" cy="12" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+            <circle cx="12" cy="38" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+          </svg>
+          <svg class="corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 62 V18 Q1 1 18 1 H62"/>
+            <path d="M9 52 V24 Q9 9 24 9 H52" opacity=".6"/>
+            <rect x="21" y="21" width="8" height="8" transform="rotate(45 25 25)" fill="currentColor" stroke="none" opacity=".85"/>
+            <circle cx="38" cy="12" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+            <circle cx="12" cy="38" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+          </svg>
+          <svg class="corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 62 V18 Q1 1 18 1 H62"/>
+            <path d="M9 52 V24 Q9 9 24 9 H52" opacity=".6"/>
+            <rect x="21" y="21" width="8" height="8" transform="rotate(45 25 25)" fill="currentColor" stroke="none" opacity=".85"/>
+            <circle cx="38" cy="12" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+            <circle cx="12" cy="38" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+          </svg>
+          <svg class="corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 62 V18 Q1 1 18 1 H62"/>
+            <path d="M9 52 V24 Q9 9 24 9 H52" opacity=".6"/>
+            <rect x="21" y="21" width="8" height="8" transform="rotate(45 25 25)" fill="currentColor" stroke="none" opacity=".85"/>
+            <circle cx="38" cy="12" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+            <circle cx="12" cy="38" r="1.4" fill="currentColor" stroke="none" opacity=".7"/>
+          </svg>
+
+          <div class="cover-copy">
+            <svg class="cover-crest" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" stroke-width="1"/>
+              <circle cx="60" cy="60" r="50" stroke-width=".6" opacity=".6"/>
+              <path d="M60 20 L68 42 L90 50 L68 58 L60 80 L52 58 L30 50 L52 42 Z" stroke-width="1.1"/>
+              <path d="M60 33 L64.5 45.5 L77 50 L64.5 54.5 L60 67 L55.5 54.5 L43 50 L55.5 45.5 Z" fill="currentColor" stroke="none" opacity=".92"/>
+              <path d="M32 88 Q46 82 60 90 Q74 82 88 88" stroke-width="1.25"/>
+              <path d="M32 88 V96 Q46 90 60 98 Q74 90 88 96 V88" stroke-width="1" opacity=".72"/>
+              <path d="M60 90 V98" stroke-width="1" opacity=".72"/>
+            </svg>
+
+            <h1 class="cover-title foil">부를 설계하는 법</h1>
+
+            <div class="cover-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+            <p class="cover-subtitle">제1강 · 사업의 기초부터 배우기</p>
+            <p class="cover-latin" aria-hidden="true">THE ARCHITECTURE OF WEALTH</p>
+            <p class="cover-authors">저자: <b>박건우</b><i aria-hidden="true">·</i>기획: <b>박건우</b></p>
+
+            <button class="cover-read" id="btnRead" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 Q7.5 4 12 6.5 Q16.5 4 21 5.5 V18.5 Q16.5 17 12 19.5 Q7.5 17 3 18.5 Z"/><path d="M12 6.5 V19.5"/></svg>
+              <span>책 읽기</span>
+            </button>
+            <p class="cover-read-note">발급받은 비밀번호가 필요합니다</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 1장 · 머리말 & 1교시 ===== -->
+    <section class="page sheet" id="page-1" data-label="1 / 6" aria-label="머리말과 1교시">
+      <div class="page-content">
+
+        <div class="preface">
+          <span class="preface-label">머리말</span>
+          <p>오늘부터 사업을 처음 시작하는 분들이 반드시 알아야 할 내용을 강의식으로 알려드리겠습니다. 단순히 돈을 버는 방법뿐만 아니라, 사업을 운영하고, 자금을 관리하고, 고객을 확보하고, 사업을 성장시키는 방법까지 배워보겠습니다.</p>
+        </div>
+
+        <div class="section-break" aria-hidden="true"></div>
+
+        <header class="lesson-head">
+          <span class="lesson-no">1교시.</span>
+          <h2 class="lesson-title">사업이란 무엇인가?</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <p class="lead">사업이란 고객이 원하는 가치를 제공하고 그 대가로 수익을 얻는 활동입니다.</p>
+        <p>예를 들어보겠습니다.<br>시계 판매점을 운영한다고 가정해 보겠습니다.</p>
+
+        <ol class="steps">
+          <li>고객은 시계가 필요합니다.</li>
+          <li>사업자는 고객이 원하는 시계를 확보합니다.</li>
+          <li>고객에게 상품을 판매합니다.</li>
+          <li>고객은 상품의 대가로 돈을 지불합니다.</li>
+          <li>사업자는 모든 비용을 제외한 금액을 수익으로 얻습니다.</li>
+        </ol>
+
+        <div class="callout">
+          <p>이것이 사업의 기본 구조입니다.</p>
+        </div>
+
+        <div class="formula">
+          <p class="formula-title">사업의 핵심 공식</p>
+          <div class="factors">
+            <div class="factor">
+              <span class="factor-name">상품</span>
+              <span class="factor-desc">고객이 원하는 가치</span>
+            </div>
+            <span class="factor-op" aria-hidden="true">×</span>
+            <div class="factor">
+              <span class="factor-name">고객</span>
+              <span class="factor-desc">가치를 필요로 하는 사람</span>
+            </div>
+            <span class="factor-op" aria-hidden="true">×</span>
+            <div class="factor">
+              <span class="factor-name">수익</span>
+              <span class="factor-desc">비용을 제외하고 남는 돈</span>
+            </div>
+          </div>
+          <p class="formula-eq">상품 × 고객 × 수익 = 사업</p>
+          <p class="formula-note">세 가지 중 하나라도 부족하면 사업 운영이 어려워질 수 있습니다.</p>
+        </div>
+
+        <footer class="folio" aria-label="1쪽">1</footer>
+      </div>
+    </section>
+
+    <!-- ===== 2장 · 2교시 경제 용어 ===== -->
+    <section class="page sheet" id="page-2" data-label="2 / 6" aria-label="2교시 경제 용어">
+      <div class="page-content">
+        <header class="lesson-head">
+          <span class="lesson-no">2교시.</span>
+          <h2 class="lesson-title">사업에서 반드시 알아야 할 경제 용어</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <p>사업을 운영하려면 다음 용어들을 반드시 이해해야 합니다.</p>
+
+        <ul class="terms">
+          <li><strong class="term">매출</strong><span class="colon">:</span> 상품을 판매해서 발생한 전체 금액</li>
+          <li><strong class="term">원가</strong><span class="colon">:</span> 상품을 구매하거나 제작하는 데 들어간 비용</li>
+          <li><strong class="term">순이익</strong><span class="colon">:</span> 모든 비용을 제외하고 남은 이익</li>
+          <li><strong class="term">자본금</strong><span class="colon">:</span> 사업을 시작하거나 운영하기 위해 준비한 돈</li>
+          <li><strong class="term">재고</strong><span class="colon">:</span> 아직 판매하지 않은 상품</li>
+          <li><strong class="term">마진</strong><span class="colon">:</span> 판매 가격에서 원가를 뺀 차액</li>
+          <li><strong class="term">고정비</strong><span class="colon">:</span> 반복적으로 발생하는 비용</li>
+          <li><strong class="term">변동비</strong><span class="colon">:</span> 판매량 등에 따라 달라지는 비용</li>
+          <li><strong class="term">투자</strong><span class="colon">:</span> 미래의 수익이나 성장을 위해 돈을 투입하는 것</li>
+        </ul>
+
+        <footer class="folio" aria-label="2쪽">2</footer>
+      </div>
+    </section>
+
+    <!-- ===== 3장 · 2교시 실전 예시 ===== -->
+    <section class="page sheet" id="page-3" data-label="3 / 6" aria-label="실전 예시">
+      <div class="page-content">
+        <header class="lesson-head">
+          <span class="lesson-no">2교시 · 실전 예시</span>
+          <h2 class="lesson-title">시계 한 개를 판매한다고<br>가정해 보겠습니다.</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <div class="receipt">
+          <p class="receipt-title">시계 한 개 판매 계산</p>
+          <div class="receipt-row">
+            <span class="label">판매 가격</span>
+            <span class="val">100,000<small>원</small></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">상품 구매 비용</span>
+            <span class="val">60,000<small>원</small></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">배송 및 포장 비용</span>
+            <span class="val">5,000<small>원</small></span>
+          </div>
+          <div class="receipt-row total">
+            <span class="label">판매 후 남는 금액</span>
+            <span class="val">35,000<small>원</small></span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p>여기서 중요한 사실이 있습니다.<br><strong>매출이 100만 원이라고 해서 100만 원을 번 것은 아닙니다.</strong></p>
+          <p>매출과 순이익은 완전히 다른 개념입니다.</p>
+        </div>
+
+        <footer class="folio" aria-label="3쪽">3</footer>
+      </div>
+    </section>
+
+    <!-- ===== 4장 · 3교시 사업의 종류 ===== -->
+    <section class="page sheet" id="page-4" data-label="4 / 6" aria-label="3교시 사업의 종류">
+      <div class="page-content">
+        <header class="lesson-head">
+          <span class="lesson-no">3교시.</span>
+          <h2 class="lesson-title">사업의 종류</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <p>사업은 크게 다음과 같이 구분할 수 있습니다.</p>
+
+        <div class="types">
+          <div class="type-card">
+            <span class="type-num" aria-hidden="true">①</span>
+            <div class="type-body">
+              <h3 class="type-name">유통업</h3>
+              <p class="type-desc">상품을 구매한 뒤 다른 고객에게 판매하는 사업입니다.</p>
+              <p class="type-eg"><b>예:</b> 의류샵, 시계샵, 전자제품 판매점</p>
+            </div>
+          </div>
+          <div class="type-card">
+            <span class="type-num" aria-hidden="true">②</span>
+            <div class="type-body">
+              <h3 class="type-name">제조업</h3>
+              <p class="type-desc">직접 상품을 생산해서 판매하는 사업입니다.</p>
+              <p class="type-eg"><b>예:</b> 시계 제작, 액세서리 제작</p>
+            </div>
+          </div>
+          <div class="type-card">
+            <span class="type-num" aria-hidden="true">③</span>
+            <div class="type-body">
+              <h3 class="type-name">서비스업</h3>
+              <p class="type-desc">고객에게 특정 서비스를 제공하고 돈을 받는 사업입니다.</p>
+              <p class="type-eg"><b>예:</b> 광고 대행, 디자인, 앱 개발</p>
+            </div>
+          </div>
+          <div class="type-card">
+            <span class="type-num" aria-hidden="true">④</span>
+            <div class="type-body">
+              <h3 class="type-name">전자상거래업</h3>
+              <p class="type-desc">인터넷을 통해 상품을 판매하는 사업입니다.</p>
+              <p class="type-eg"><b>예:</b> 온라인 쇼핑몰, 드롭쉬핑</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="folio" aria-label="4쪽">4</footer>
+      </div>
+    </section>
+
+    <!-- ===== 5장 · 4교시 가장 중요한 5가지 ===== -->
+    <section class="page sheet" id="page-5" data-label="5 / 6" aria-label="4교시 사업에서 가장 중요한 5가지">
+      <div class="page-content">
+        <header class="lesson-head">
+          <span class="lesson-no">4교시.</span>
+          <h2 class="lesson-title">사업에서 가장 중요한 5가지</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <p>사업을 잘 운영하려면 다음 다섯 가지를 이해해야 합니다.</p>
+
+        <ol class="keys">
+          <li>
+            <span class="key-no" aria-hidden="true">01</span>
+            <p class="key-text"><strong class="key-name">상품 선정</strong><span class="colon">:</span> 사람들이 실제로 구매하고 싶어 하는 상품인가?</p>
+          </li>
+          <li>
+            <span class="key-no" aria-hidden="true">02</span>
+            <p class="key-text"><strong class="key-name">가격 설정</strong><span class="colon">:</span> 원가와 비용을 고려하여 적절한 가격을 정했는가?</p>
+          </li>
+          <li>
+            <span class="key-no" aria-hidden="true">03</span>
+            <p class="key-text"><strong class="key-name">마케팅</strong><span class="colon">:</span> 고객에게 상품을 어떻게 알릴 것인가?</p>
+          </li>
+          <li>
+            <span class="key-no" aria-hidden="true">04</span>
+            <p class="key-text"><strong class="key-name">고객 관리</strong><span class="colon">:</span> 고객이 다시 구매하도록 신뢰를 쌓고 있는가?</p>
+          </li>
+          <li>
+            <span class="key-no" aria-hidden="true">05</span>
+            <p class="key-text"><strong class="key-name">자금 관리</strong><span class="colon">:</span> 들어온 돈과 나간 돈을 정확하게 파악하고 있는가?</p>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <p>특히 초보 사업가가 가장 많이 실수하는 부분은 매출만 보고 사업이 잘되고 있다고 판단하는 것입니다.</p>
+        </div>
+
+        <footer class="folio" aria-label="5쪽">5</footer>
+      </div>
+    </section>
+
+    <!-- ===== 6장 · 마지막 장 5교시 실전 테스트 ===== -->
+    <section class="page sheet" id="page-6" data-label="마지막 장" aria-label="5교시 사업가 실전 테스트">
+      <div class="page-content">
+        <header class="lesson-head">
+          <span class="lesson-no">5교시.</span>
+          <h2 class="lesson-title">사업가 실전 테스트</h2>
+        </header>
+        <div class="ornament-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 1.2 L18 6 L12 10.8 L6 6 Z"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <span></span>
+        </div>
+
+        <!-- 도입 질문 -->
+        <div class="test-intro" id="testIntro">
+          <svg class="test-ornament" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 34 Q22 22 39 34 Q56 22 74 34"/>
+            <path d="M4 38 Q22 26 39 38 Q56 26 74 38" opacity=".55"/>
+            <path d="M39 4 L43 12 L51 16 L43 20 L39 28 L35 20 L27 16 L35 12 Z" fill="currentColor" stroke="none" opacity=".85"/>
+          </svg>
+          <p class="test-question">끝까지 읽으셨으면<br>사업가 실전 테스트를 해볼까요?</p>
+          <div class="choice-row">
+            <button type="button" class="btn-choice btn-yes" id="testYes">예</button>
+            <button type="button" class="btn-choice btn-no" id="testNo">아니오</button>
+          </div>
+        </div>
+
+        <!-- 아니오 -->
+        <div class="test-farewell" id="testFarewell" hidden>
+          <svg class="farewell-orn" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 34 Q22 22 39 34 Q56 22 74 34"/>
+            <path d="M4 38 Q22 26 39 38 Q56 26 74 38" opacity=".55"/>
+            <path d="M39 4 L43 12 L51 16 L43 20 L39 28 L35 20 L27 16 L35 12 Z" fill="currentColor" stroke="none" opacity=".85"/>
+          </svg>
+          <p class="farewell-lead">수고하셨습니다.</p>
+          <p>오늘 배운 사업의 기초가 첫걸음이 되길 바랍니다.<br>준비가 되시면 언제든 테스트를 다시 시작해 보세요.</p>
+          <button type="button" class="btn-primary" id="testStart">테스트 시작하기</button>
+        </div>
+
+        <!-- 실전 테스트 -->
+        <div class="quiz" id="quiz" hidden>
+          <p class="quiz-sub">오늘 배운 내용을 바탕으로<br>시험을 풀어보겠습니다.</p>
+
+          <div class="quiz-sheet">
+            <div class="quiz-sheet-head">
+              <h3>사업 기초 평가</h3>
+              <span class="badge">4문제</span>
+            </div>
+
+            <ol class="quiz-list">
+              <li class="q" data-q="q1">
+                <p class="q-title">문제 1. 상품을 10만 원에 판매하고 모든 비용을 제외한 뒤 3만 원이 남았습니다. 이 3만 원은?</p>
+                <div class="opts" role="radiogroup" aria-label="문제 1 보기">
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="0"><span class="opt-mark" aria-hidden="true"></span><span>매출</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="1"><span class="opt-mark" aria-hidden="true"></span><span>순이익</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="2"><span class="opt-mark" aria-hidden="true"></span><span>자본금</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="3"><span class="opt-mark" aria-hidden="true"></span><span>재고</span></button>
+                </div>
+                <div class="fb" hidden></div>
+              </li>
+
+              <li class="q" data-q="q2">
+                <p class="q-title">문제 2. 사업을 시작하기 위해 준비한 돈을 무엇이라고 할까요?</p>
+                <div class="opts" role="radiogroup" aria-label="문제 2 보기">
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="0"><span class="opt-mark" aria-hidden="true"></span><span>마진</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="1"><span class="opt-mark" aria-hidden="true"></span><span>매출</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="2"><span class="opt-mark" aria-hidden="true"></span><span>자본금</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="3"><span class="opt-mark" aria-hidden="true"></span><span>고정비</span></button>
+                </div>
+                <div class="fb" hidden></div>
+              </li>
+
+              <li class="q" data-q="q3">
+                <p class="q-title">문제 3. 상품을 구매해서 다른 고객에게 판매하는 사업은 무엇일까요?</p>
+                <div class="opts" role="radiogroup" aria-label="문제 3 보기">
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="0"><span class="opt-mark" aria-hidden="true"></span><span>제조업</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="1"><span class="opt-mark" aria-hidden="true"></span><span>유통업</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="2"><span class="opt-mark" aria-hidden="true"></span><span>서비스업</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="3"><span class="opt-mark" aria-hidden="true"></span><span>금융업</span></button>
+                </div>
+                <div class="fb" hidden></div>
+              </li>
+
+              <li class="q" data-q="q4">
+                <p class="q-title">문제 4. 매출이 높으면 무조건 순이익도 높을까요?</p>
+                <div class="opts" role="radiogroup" aria-label="문제 4 보기">
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="0"><span class="opt-mark" aria-hidden="true"></span><span>그렇습니다</span></button>
+                  <button type="button" class="opt" role="radio" aria-checked="false" data-opt="1"><span class="opt-mark" aria-hidden="true"></span><span>아닙니다</span></button>
+                </div>
+                <div class="fb" hidden></div>
+              </li>
+            </ol>
+
+            <div class="quiz-foot">
+              <p class="quiz-hint" id="quizHint" role="status" aria-live="polite"></p>
+              <button type="button" class="btn-primary btn-wide" id="btnGrade">채점하기</button>
+
+              <div class="result" id="result" hidden aria-live="polite">
+                <div class="score-wrap">
+                  <span class="score-num" id="scoreNum">0</span><span class="score-total">/ 4점</span>
+                </div>
+                <p class="score-msg" id="scoreMsg"></p>
+                <button type="button" class="btn-outline" id="btnRetry">다시 풀기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="folio" aria-label="6쪽">6</footer>
+      </div>
+    </section>
+
+    <div class="spine-shade" aria-hidden="true"></div>
+  </main>
+
+  <!-- 하단 책장 넘기기 -->
+  <nav class="nav" id="nav" aria-label="책장 넘기기">
+    <button type="button" class="nav-btn" id="btnPrev" aria-label="뒷장으로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>뒷장</span>
+    </button>
+    <span class="nav-orn" aria-hidden="true">◆</span>
+    <button type="button" class="nav-btn" id="btnNext" aria-label="다음 장으로">
+      <span>다음 장</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
+
+  <!-- 비밀번호 입력 모달 -->
+  <div class="modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="modal-backdrop" id="pwBackdrop"></div>
+    <div class="modal-card" role="document">
+      <svg class="modal-orn" viewBox="0 0 54 34" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 26 Q13.5 18 27 26 Q40.5 18 51 26"/>
+        <path d="M3 30 Q13.5 22 27 30 Q40.5 22 51 30" opacity=".55"/>
+        <path d="M27 3 L30 10 L37 13 L30 16 L27 23 L24 16 L17 13 L24 10 Z" fill="currentColor" stroke="none" opacity=".85"/>
+      </svg>
+      <h2 class="modal-title" id="pwTitle">책 읽기</h2>
+      <p class="modal-desc">발급받은 비밀번호를 입력해주세요</p>
+      <form id="pwForm" novalidate autocomplete="off">
+        <label for="pwInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">비밀번호</label>
+        <input type="password" id="pwInput" class="pw-input" placeholder="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p class="pw-error" id="pwError" role="alert" aria-live="assertive"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="pwCancel">취소</button>
+          <button type="submit" class="btn-primary" id="pwOk">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 채점 전 후기 작성 모달 -->
+  <div class="modal" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-backdrop" id="reviewBackdrop"></div>
+    <div class="modal-card review-card" role="document">
+      <button type="button" class="modal-close" id="reviewClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <svg class="modal-orn" viewBox="0 0 54 34" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 26 Q13.5 18 27 26 Q40.5 18 51 26"/>
+        <path d="M3 30 Q13.5 22 27 30 Q40.5 22 51 30" opacity=".55"/>
+        <path d="M27 3 L30 10 L37 13 L30 16 L27 23 L24 16 L17 13 L24 10 Z" fill="currentColor" stroke="none" opacity=".85"/>
+      </svg>
+      <h2 class="modal-title review-heading" id="reviewTitle">점수 확인하기 전에, <br>리뷰 먼저 남겨주시겠어요?</h2>
+      <p class="modal-desc">여러분의 후기가 다음 독자에게 큰 힘이 됩니다.</p>
+
+      <div class="review-form">
+        <div class="field">
+          <label class="field-label" for="reviewAuthor">작성자</label>
+          <select id="reviewAuthor" class="field-control">
+            <option value="">작성자를 선택해주세요</option>
+            <option value="익명">익명</option>
+            <option value="학생">학생</option>
+            <option value="대학생">대학생</option>
+            <option value="직장인">직장인</option>
+            <option value="사업가">사업가</option>
+            <option value="__custom">직접 입력</option>
+          </select>
+          <input type="text" id="reviewAuthorName" class="field-control" placeholder="이름을 입력해주세요" maxlength="20" autocomplete="off" style="margin-top:8px;" hidden>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="reviewText">후기 내용</label>
+          <textarea id="reviewText" class="field-control field-textarea" rows="3" maxlength="1000" placeholder="이 책을 읽고 느낀 점을 자유롭게 적어주세요."></textarea>
+        </div>
+
+        <p class="review-hint" id="reviewHint" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-primary btn-wide" id="btnReviewSubmit">리뷰 전송하고 점수 확인하기</button>
+        <p class="review-done" id="reviewDone" role="status" aria-live="polite" hidden>후기가 전송되었어요!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관리자 화면 · 책 후기 -->
+  <section class="admin" id="admin" hidden aria-label="관리자 화면 · 책 후기">
+    <header class="admin-head">
+      <div class="admin-head-top">
+        <div>
+          <p class="admin-kicker">ADMIN</p>
+          <h2 class="admin-title">부를 설계하는 법 · 후기 관리</h2>
+        </div>
+        <button type="button" class="admin-back" id="adminBack">← 책으로 돌아가기</button>
+      </div>
+      <div class="admin-meta">
+        <span id="adminCount">불러오는 중…</span>
+        <button type="button" class="admin-refresh" id="adminRefresh">새로고침</button>
+      </div>
+    </header>
+    <div class="admin-body" id="adminBody">
+      <p class="admin-state" id="adminState" role="status" aria-live="polite">후기를 불러오는 중…</p>
+      <ul class="review-list" id="reviewList"></ul>
+    </div>
+  </section>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#0c1e21;color:#f0dba6;padding:30px;text-align:center;font-family:serif;">
+    이 책은 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 허용한 뒤 다시 열어 주세요.
+  </div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  var $  = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ============================================================
+     책장 넘기기
+     ============================================================ */
+  var FLIP_MS = 780;
+  var pages = $$('.page');
+  var indicator = $('#indicator');
+  var progressBar = $('#progressBar');
+  var btnPrev = $('#btnPrev');
+  var btnNext = $('#btnNext');
+  var nav = $('#nav');
+  var index = 0;
+  var flipping = false;
+
+  var UNLOCK_KEY = 'wealthbook.unlocked';
+
+  /* 잠금 해제는 현재 탭의 sessionStorage에만 둔다 (localStorage에 저장하지 않음) */
+  function isUnlocked(){
+    try { return sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch(e){ return false; }
+  }
+  function setUnlocked(on){
+    try {
+      if (on) sessionStorage.setItem(UNLOCK_KEY, '1');
+      else sessionStorage.removeItem(UNLOCK_KEY);
+    } catch(e){}
+  }
+
+  function savePage(){
+    try { sessionStorage.setItem('wealthbook.page', String(index)); } catch(e){}
+  }
+  function loadSavedPage(){
+    try {
+      var v = parseInt(sessionStorage.getItem('wealthbook.page') || '0', 10);
+      if (!isNaN(v) && v >= 0 && v < pages.length) return v;
+    } catch(e){}
+    return 0;
+  }
+
+  function updateChrome(){
+    var last = pages.length - 1;
+    indicator.textContent = pages[index].getAttribute('data-label') || '';
+    progressBar.style.width = (index / last * 100) + '%';
+    btnPrev.disabled = (index === 0);
+    btnNext.disabled = (index === last);
+    document.body.classList.toggle('on-cover', index === 0);
+    document.body.classList.toggle('on-last', index === last);
+  }
+
+  function afterFlip(el, cb){
+    var called = false, timer;
+    function run(e){
+      if (e && e.target !== el) return;
+      if (e && e.animationName && e.animationName.indexOf('pageFlip') === -1) return;
+      if (called) return;
+      called = true;
+      el.removeEventListener('animationend', run);
+      clearTimeout(timer);
+      cb();
+    }
+    el.addEventListener('animationend', run);
+    timer = setTimeout(function(){
+      if (called) return;
+      called = true;
+      el.removeEventListener('animationend', run);
+      cb();
+    }, FLIP_MS + 240);
+  }
+
+  function flipNext(){
+    if (flipping) return;
+    if (!isUnlocked()) { openPwModal(); return; }
+    if (index >= pages.length - 1) return;
+    flipping = true;
+    nav.classList.add('is-flipping');
+
+    var cur = pages[index];
+    var nxt = pages[index + 1];
+
+    nxt.classList.remove('active', 'under', 'flip-next', 'flip-prev');
+    nxt.classList.add('under');
+    void nxt.offsetWidth;
+
+    cur.classList.remove('under', 'flip-prev');
+    cur.classList.add('flip-next');
+
+    afterFlip(cur, function(){
+      cur.classList.remove('flip-next', 'active');
+      nxt.classList.remove('under');
+      nxt.classList.add('active');
+      index++;
+      flipping = false;
+      nav.classList.remove('is-flipping');
+      updateChrome();
+      savePage();
+    });
+  }
+
+  function flipPrev(){
+    if (flipping || index <= 0 || !isUnlocked()) return;
+    flipping = true;
+    nav.classList.add('is-flipping');
+
+    var cur = pages[index];
+    var prv = pages[index - 1];
+
+    cur.classList.remove('flip-next', 'active');
+    cur.classList.add('under');
+
+    prv.classList.remove('active', 'under', 'flip-next');
+    prv.classList.add('flip-prev');
+    void prv.offsetWidth;
+
+    afterFlip(prv, function(){
+      cur.classList.remove('under');
+      prv.classList.remove('flip-prev');
+      prv.classList.add('active');
+      index--;
+      flipping = false;
+      nav.classList.remove('is-flipping');
+      updateChrome();
+      savePage();
+    });
+  }
+
+  btnNext.addEventListener('click', flipNext);
+  btnPrev.addEventListener('click', flipPrev);
+
+  document.addEventListener('keydown', function(e){
+    if (!pwModal.hidden || !reviewModal.hidden || adminOpen) {
+      if (e.key === 'Escape') {
+        if (!pwModal.hidden) closePwModal();
+        else if (!reviewModal.hidden) closeReviewModal();
+      }
+      return;
+    }
+    var t = e.target || {};
+    if (t.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (e.key === 'ArrowRight') { flipNext(); }
+    else if (e.key === 'ArrowLeft') { flipPrev(); }
+  });
+
+  /* 시작 위치 복원: 잠금 상태면 항상 표지에서 시작 */
+  (function initBook(){
+    var start = isUnlocked() ? loadSavedPage() : 0;
+    pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
+    pages[start].classList.add('active');
+    index = start;
+    updateChrome();
+  })();
+
+  /* ============================================================
+     5교시 · 사업가 실전 테스트
+     - 선택한 답안과 채점 상태는 항목별 키로 localStorage에 저장
+     ============================================================ */
+  var PREFIX = 'wealthbook.v1.';
+  function sget(k){ try { return localStorage.getItem(PREFIX + k); } catch(e){ return null; } }
+  function sset(k, v){ try { localStorage.setItem(PREFIX + k, String(v)); } catch(e){} }
+  function sdel(k){ try { localStorage.removeItem(PREFIX + k); } catch(e){} }
+
+  var QUIZ = [
+    {
+      id: 'q1',
+      answer: 1,
+      answerText: '순이익',
+      opts: ['매출', '순이익', '자본금', '재고'],
+      explain: '매출(판매한 전체 금액)에서 원가·배송비 같은 모든 비용을 빼고 남은 돈이 바로 순이익입니다.'
+    },
+    {
+      id: 'q2',
+      answer: 2,
+      answerText: '자본금',
+      opts: ['마진', '매출', '자본금', '고정비'],
+      explain: '사업을 시작하거나 운영하기 위해 미리 준비해 둔 돈을 자본금이라고 합니다.'
+    },
+    {
+      id: 'q3',
+      answer: 1,
+      answerText: '유통업',
+      opts: ['제조업', '유통업', '서비스업', '금융업'],
+      explain: '상품을 구매한 뒤 다른 고객에게 판매하는 사업은 유통업입니다. 직접 상품을 만들면 제조업입니다.'
+    },
+    {
+      id: 'q4',
+      answer: 1,
+      answerText: '아닙니다',
+      opts: ['그렇습니다', '아닙니다'],
+      explain: '매출이 높아도 원가와 비용이 더 크면 순이익은 줄어들거나 남지 않을 수 있습니다. 매출과 순이익은 다른 개념입니다.'
+    }
+  ];
+
+  var answers = { q1: null, q2: null, q3: null, q4: null };
+  var graded = false;
+
+  var testIntro = $('#testIntro');
+  var testFarewell = $('#testFarewell');
+  var quiz = $('#quiz');
+  var result = $('#result');
+  var btnGrade = $('#btnGrade');
+  var btnRetry = $('#btnRetry');
+  var scoreNum = $('#scoreNum');
+  var scoreMsg = $('#scoreMsg');
+  var quizHint = $('#quizHint');
+  var page6 = $('#page-6');
+
+  function qEl(id){ return $('.q[data-q="' + id + '"]'); }
+
+  function showIntro(){
+    testIntro.hidden = false;
+    testFarewell.hidden = true;
+    quiz.hidden = true;
+  }
+  function showFarewell(){
+    testIntro.hidden = true;
+    testFarewell.hidden = false;
+    quiz.hidden = true;
+  }
+  function showQuiz(){
+    testIntro.hidden = true;
+    testFarewell.hidden = true;
+    quiz.hidden = false;
+  }
+
+  function renderSelection(){
+    QUIZ.forEach(function(q){
+      var el = qEl(q.id);
+      var chosen = answers[q.id];
+      $$('.opt', el).forEach(function(btn){
+        var o = parseInt(btn.getAttribute('data-opt'), 10);
+        var on = (chosen !== null && chosen === o);
+        btn.classList.toggle('is-selected', on && !graded);
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (!graded) btn.disabled = false;
+      });
+    });
+  }
+
+  function renderFeedback(){
+    QUIZ.forEach(function(q){
+      var el = qEl(q.id);
+      var chosen = answers[q.id];
+      var correct = (chosen === q.answer);
+
+      el.classList.toggle('is-correct', correct);
+      el.classList.toggle('is-wrong', !correct);
+
+      $$('.opt', el).forEach(function(btn){
+        var o = parseInt(btn.getAttribute('data-opt'), 10);
+        btn.classList.remove('is-selected');
+        btn.classList.toggle('is-answer', o === q.answer);
+        btn.classList.toggle('is-chosen-wrong', o === chosen && !correct);
+        btn.disabled = true;
+        btn.setAttribute('aria-checked', o === chosen ? 'true' : 'false');
+      });
+
+      var fb = $('.fb', el);
+      fb.hidden = false;
+      fb.innerHTML =
+        '<span class="fb-badge ' + (correct ? 'ok' : 'no') + '">' + (correct ? '정답' : '오답') + '</span>' +
+        '<span class="fb-text">' +
+          (correct ? '정답입니다. ' : '정답은 <b>' + q.answerText + '</b>입니다. ') +
+          q.explain +
+        '</span>';
+    });
+  }
+
+  function clearFeedback(){
+    QUIZ.forEach(function(q){
+      var el = qEl(q.id);
+      el.classList.remove('is-correct', 'is-wrong');
+      $$('.opt', el).forEach(function(btn){
+        btn.classList.remove('is-answer', 'is-chosen-wrong', 'is-selected');
+        btn.disabled = false;
+        btn.setAttribute('aria-checked', 'false');
+      });
+      var fb = $('.fb', el);
+      fb.hidden = true;
+      fb.innerHTML = '';
+    });
+  }
+
+  function scoreMessage(score){
+    if (score === 4) return '완벽합니다! 사업의 기초를 확실히 이해하셨네요.';
+    if (score === 3) return '훌륭합니다. 거의 다 이해하셨네요. 틀린 문제의 해설만 한 번 더 읽어보세요.';
+    if (score === 2) return '좋습니다. 절반을 맞히셨어요. 해설을 읽고 다시 한 번 풀어보세요.';
+    if (score === 1) return '괜찮습니다. 해설을 천천히 읽고 다시 도전해 보세요.';
+    return '처음이면 누구나 그래요. 해설을 읽고 다시 한 번 풀어보세요.';
+  }
+
+  function applyGraded(){
+    var score = 0;
+    QUIZ.forEach(function(q){
+      if (answers[q.id] === q.answer) score++;
+    });
+    graded = true;
+    renderFeedback();
+    scoreNum.textContent = String(score);
+    scoreMsg.textContent = scoreMessage(score);
+    btnGrade.hidden = true;
+    result.hidden = false;
+    quizHint.textContent = '';
+    sset('graded', '1');
+    sset('score', score);
+    currentScore = score;
+  }
+
+  function resetQuiz(){
+    QUIZ.forEach(function(q){
+      answers[q.id] = null;
+      sdel(q.id);
+    });
+    sdel('graded');
+    sdel('score');
+    graded = false;
+    clearFeedback();
+    renderSelection();
+    btnGrade.hidden = false;
+    result.hidden = true;
+    quizHint.textContent = '';
+  }
+
+  /* 보기 선택 */
+  $$('.q').forEach(function(el){
+    var id = el.getAttribute('data-q');
+    $$('.opt', el).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (graded) return;
+        var o = parseInt(btn.getAttribute('data-opt'), 10);
+        answers[id] = o;
+        sset(id, o);
+        var q = QUIZ.filter(function(x){ return x.id === id; })[0];
+        $$('.opt', el).forEach(function(b){
+          var on = (b === btn);
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        if (quizHint.textContent) quizHint.textContent = '';
+      });
+    });
+  });
+
+  /* 채점하기 */
+  btnGrade.addEventListener('click', function(){
+    var missing = [];
+    QUIZ.forEach(function(q, i){
+      if (answers[q.id] === null) missing.push(i + 1);
+    });
+    if (missing.length){
+      quizHint.textContent = '아직 풀지 않은 문제가 있습니다. ' + missing.join(', ') + '번 문제를 먼저 풀어주세요.';
+      var first = qEl(QUIZ[missing[0] - 1].id);
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    openReviewModal();
+  });
+
+  function finishGrading(){
+    applyGraded();
+    var r = $('#result');
+    if (r && r.scrollIntoView) {
+      setTimeout(function(){ r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+    }
+  }
+
+  /* 다시 풀기 */
+  btnRetry.addEventListener('click', function(){
+    resetQuiz();
+    var qs = $('.quiz-sheet');
+    if (qs && qs.scrollIntoView) qs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* 예 / 아니오 / 테스트 시작하기 */
+  $('#testYes').addEventListener('click', function(){
+    sset('entry', 'yes');
+    showQuiz();
+  });
+  $('#testNo').addEventListener('click', function(){
+    sset('entry', 'no');
+    showFarewell();
+  });
+  $('#testStart').addEventListener('click', function(){
+    sset('entry', 'yes');
+    showQuiz();
+  });
+
+  /* ============================================================
+     비밀번호 모달 · 잠금
+     - 책 읽기: @14151415 → 잠금 해제 후 1장부터
+     - 관리자:  opk1234   → 관리자 화면
+     - 해제 상태는 sessionStorage에만 저장, 관리자 인증은 저장하지 않음
+     ============================================================ */
+  var pwModal = $('#pwModal');
+  var pwForm = $('#pwForm');
+  var pwInput = $('#pwInput');
+  var pwError = $('#pwError');
+  var pwBackdrop = $('#pwBackdrop');
+  var pwCancel = $('#pwCancel');
+  var btnRead = $('#btnRead');
+
+  function openPwModal(){
+    pwModal.hidden = false;
+    pwInput.value = '';
+    pwError.textContent = '';
+    setTimeout(function(){ try { pwInput.focus(); } catch(e){} }, 80);
+  }
+  function closePwModal(){
+    pwModal.hidden = true;
+    pwInput.value = '';
+    pwError.textContent = '';
+  }
+  function enterBookFromStart(){
+    if (index === 0) {
+      flipNext();
+    } else {
+      pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
+      pages[1].classList.add('active');
+      index = 1;
+      updateChrome();
+      savePage();
+    }
+  }
+
+  if (btnRead) btnRead.addEventListener('click', function(){
+    if (isUnlocked()) { enterBookFromStart(); } else { openPwModal(); }
+  });
+  pwBackdrop.addEventListener('click', closePwModal);
+  pwCancel.addEventListener('click', closePwModal);
+  pwForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = pwInput.value.trim();
+    if (v === '@14151415') {
+      setUnlocked(true);
+      closePwModal();
+      enterBookFromStart();
+    } else if (v === 'opk1234') {
+      closePwModal();
+      openAdmin();
+    } else {
+      pwError.textContent = '비밀번호가 일치하지 않습니다. 다시 입력해주세요.';
+      try { pwInput.focus(); pwInput.select(); } catch(err){}
+    }
+  });
+
+  /* ============================================================
+     관리자 화면 · 책 후기 (Firebase Realtime Database /bookReviews)
+     - 관리자 인증은 어디에도 저장하지 않는다: 매번 책 읽기 → opk1234 직접 입력
+     ============================================================ */
+  var FB_BASE = 'https://raidshop-store-default-rtdb.firebaseio.com';
+  var adminEl = $('#admin');
+  var adminOpen = false;
+  var adminCount = $('#adminCount');
+  var adminState = $('#adminState');
+  var reviewListEl = $('#reviewList');
+  var adminReviews = [];
+
+  function adminFmtDate(ms){
+    if (!ms) return '';
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) return '';
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '. ' + p(d.getMonth() + 1) + '. ' + p(d.getDate()) + '. ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function updateAdminCount(){
+    adminCount.textContent = '후기 ' + adminReviews.length + '개';
+  }
+
+  function renderReviews(){
+    reviewListEl.innerHTML = '';
+    if (!adminReviews.length){
+      adminState.hidden = false;
+      adminState.textContent = '아직 등록된 후기가 없습니다.';
+      updateAdminCount();
+      return;
+    }
+    adminState.hidden = true;
+    updateAdminCount();
+    adminReviews.forEach(function(rv){
+      var li = document.createElement('li');
+      li.className = 'review-item';
+
+      var head = document.createElement('div');
+      head.className = 'review-item-head';
+      var author = document.createElement('span');
+      author.className = 'review-item-author';
+      author.textContent = rv.author || '익명';
+      var score = document.createElement('span');
+      score.className = 'review-item-score';
+      score.textContent = (rv.score === null || rv.score === undefined || isNaN(rv.score)) ? '점수 없음' : rv.score + ' / 4점';
+      head.appendChild(author);
+      head.appendChild(score);
+
+      var text = document.createElement('p');
+      text.className = 'review-item-text';
+      text.textContent = rv.text || '';
+
+      var foot = document.createElement('div');
+      foot.className = 'review-item-foot';
+      var time = document.createElement('time');
+      time.className = 'review-item-date';
+      if (rv.createdAtMs) { try { time.setAttribute('datetime', new Date(rv.createdAtMs).toISOString()); } catch(e){} }
+      var dateText = adminFmtDate(rv.createdAtMs);
+      if (!dateText && rv.createdAt) dateText = String(rv.createdAt);
+      time.textContent = dateText || '날짜 없음';
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.setAttribute('data-key', rv.key);
+      del.textContent = '삭제';
+      foot.appendChild(time);
+      foot.appendChild(del);
+
+      li.appendChild(head);
+      li.appendChild(text);
+      li.appendChild(foot);
+      reviewListEl.appendChild(li);
+    });
+  }
+
+  function loadReviews(){
+    if (!adminOpen) return;
+    adminState.hidden = false;
+    adminState.textContent = '후기를 불러오는 중…';
+    adminCount.textContent = '불러오는 중…';
+    reviewListEl.innerHTML = '';
+    fetch(FB_BASE + '/bookReviews.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(t){
+        if (!adminOpen) return;
+        var data = t ? JSON.parse(t) : null;
+        var list = [];
+        if (data && typeof data === 'object') {
+          Object.keys(data).forEach(function(k){
+            var v = data[k];
+            if (!v || typeof v !== 'object') return;
+            var ms = (typeof v.createdAtMs === 'number') ? v.createdAtMs : (Date.parse(v.createdAt) || 0);
+            list.push({
+              key: k,
+              text: String(v.text == null ? '' : v.text),
+              author: String(v.author == null || v.author === '' ? '익명' : v.author),
+              score: (v.score === null || v.score === undefined || v.score === '') ? null : Number(v.score),
+              createdAt: v.createdAt ? String(v.createdAt) : '',
+              createdAtMs: ms
+            });
+          });
+        }
+        list.sort(function(a, b){
+          if (b.createdAtMs !== a.createdAtMs) return b.createdAtMs - a.createdAtMs;
+          return String(b.key).localeCompare(String(a.key));
+        });
+        adminReviews = list;
+        renderReviews();
+      })
+      .catch(function(err){
+        if (!adminOpen) return;
+        adminReviews = [];
+        reviewListEl.innerHTML = '';
+        adminCount.textContent = '불러오기 실패';
+        adminState.hidden = false;
+        adminState.textContent = '후기를 불러오지 못했어요. (' + err.message + ')';
+      });
+  }
+
+  function openAdmin(){
+    setUnlocked(false);
+    adminOpen = true;
+    adminEl.hidden = false;
+    document.body.classList.add('admin-open');
+    var ab = $('#adminBody');
+    if (ab) ab.scrollTop = 0;
+    loadReviews();
+  }
+
+  function closeAdmin(){
+    adminOpen = false;
+    adminEl.hidden = true;
+    document.body.classList.remove('admin-open');
+    setUnlocked(false);
+    pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
+    pages[0].classList.add('active');
+    index = 0;
+    updateChrome();
+    savePage();
+  }
+
+  $('#adminBack').addEventListener('click', closeAdmin);
+  $('#adminRefresh').addEventListener('click', loadReviews);
+
+  reviewListEl.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.del-btn') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-key');
+    var item = btn.closest('.review-item');
+    if (!btn.classList.contains('is-armed')) {
+      btn.classList.add('is-armed');
+      btn.textContent = '한 번 더 누르면 삭제';
+      clearTimeout(btn._armTimer);
+      btn._armTimer = setTimeout(function(){
+        btn.classList.remove('is-armed');
+        btn.textContent = '삭제';
+      }, 12000);
+      return;
+    }
+    clearTimeout(btn._armTimer);
+    btn.disabled = true;
+    btn.textContent = '삭제 중…';
+    fetch(FB_BASE + '/bookReviews/' + encodeURIComponent(key) + '.json', { method: 'DELETE' })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(){
+        adminReviews = adminReviews.filter(function(x){ return x.key !== key; });
+        if (item && item.parentNode) item.parentNode.removeChild(item);
+        updateAdminCount();
+        if (!adminReviews.length){
+          adminState.hidden = false;
+          adminState.textContent = '아직 등록된 후기가 없습니다.';
+        } else {
+          adminState.hidden = true;
+        }
+      })
+      .catch(function(err){
+        btn.disabled = false;
+        btn.classList.remove('is-armed');
+        btn.textContent = '삭제';
+        adminState.hidden = false;
+        adminState.textContent = '후기를 삭제하지 못했어요. (' + err.message + ')';
+      });
+  });
+
+  /* ============================================================
+     후기 작성 모달 → Firebase /bookReviews
+     - [채점하기] → 점수 확인 전 리뷰 먼저 받기 → 전송 → 결과 공개
+     ============================================================ */
+  var reviewModal = $('#reviewModal');
+  var reviewBackdrop = $('#reviewBackdrop');
+  var reviewClose = $('#reviewClose');
+  var reviewAuthor = $('#reviewAuthor');
+  var reviewAuthorName = $('#reviewAuthorName');
+  var reviewText = $('#reviewText');
+  var reviewHint = $('#reviewHint');
+  var reviewDone = $('#reviewDone');
+  var btnReviewSubmit = $('#btnReviewSubmit');
+  var currentScore = 0;
+  var reviewSending = false;
+
+  function calcScore(){
+    var s = 0;
+    QUIZ.forEach(function(q){ if (answers[q.id] === q.answer) s++; });
+    return s;
+  }
+
+  function openReviewModal(){
+    if (graded || reviewSending) return;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+    btnReviewSubmit.disabled = false;
+    btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
+    reviewModal.hidden = false;
+    var card = $('.modal-card', reviewModal);
+    if (card) card.scrollTop = 0;
+  }
+  function closeReviewModal(){
+    if (reviewSending) return;
+    reviewModal.hidden = true;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+  }
+
+  reviewBackdrop.addEventListener('click', closeReviewModal);
+  reviewClose.addEventListener('click', closeReviewModal);
+  reviewAuthor.addEventListener('change', function(){
+    var custom = (reviewAuthor.value === '__custom');
+    reviewAuthorName.hidden = !custom;
+    if (reviewHint.textContent) reviewHint.textContent = '';
+    if (custom) { try { reviewAuthorName.focus(); } catch(e){} }
+  });
+  reviewAuthorName.addEventListener('input', function(){
+    if (reviewHint.textContent) reviewHint.textContent = '';
+  });
+  reviewText.addEventListener('input', function(){
+    if (reviewHint.textContent) reviewHint.textContent = '';
+  });
+
+  btnReviewSubmit.addEventListener('click', function(){
+    if (reviewSending || graded) return;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+
+    var pick = reviewAuthor.value;
+    var author = '';
+    if (pick === '__custom') author = reviewAuthorName.value.trim();
+    else if (pick) author = pick;
+
+    var text = reviewText.value.trim();
+    if (!author) {
+      reviewHint.textContent = (pick === '__custom') ? '이름을 입력해주세요.' : '작성자를 선택하거나 이름을 입력해주세요.';
+      try { (pick === '__custom' ? reviewAuthorName : reviewAuthor).focus(); } catch(e){}
+      return;
+    }
+    if (!text) {
+      reviewHint.textContent = '후기 내용을 입력해주세요.';
+      try { reviewText.focus(); } catch(e){}
+      return;
+    }
+
+    var score = calcScore();
+    var payload = {
+      text: text,
+      author: author,
+      score: score,
+      createdAt: new Date().toISOString(),
+      createdAtMs: Date.now()
+    };
+
+    reviewSending = true;
+    btnReviewSubmit.disabled = true;
+    btnReviewSubmit.textContent = '전송 중…';
+
+    fetch(FB_BASE + '/bookReviews.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(){
+        reviewDone.hidden = false;
+        reviewDone.textContent = '후기가 전송되었어요!';
+        btnReviewSubmit.textContent = '전송 완료';
+        setTimeout(function(){
+          reviewModal.hidden = true;
+          reviewDone.hidden = true;
+          reviewText.value = '';
+          reviewSending = false;
+          btnReviewSubmit.disabled = false;
+          btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
+          finishGrading();
+        }, 1100);
+      })
+      .catch(function(err){
+        reviewSending = false;
+        btnReviewSubmit.disabled = false;
+        btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
+        reviewHint.textContent = '후기를 전송하지 못했어요. 잠시 후 다시 시도해주세요. (' + err.message + ')';
+      });
+  });
+
+  /* 저장된 답안·채점 상태 복원 */
+  (function initQuiz(){
+    QUIZ.forEach(function(q){
+      var v = sget(q.id);
+      if (v !== null && v !== undefined && v !== '') {
+        var n = parseInt(v, 10);
+        if (!isNaN(n) && n >= 0 && n < q.opts.length) answers[q.id] = n;
+      }
+    });
+
+    renderSelection();
+
+    if (sget('graded') === '1') {
+      applyGraded();
+    }
+
+    var entry = sget('entry');
+    if (entry === 'yes') showQuiz();
+    else if (entry === 'no') showFarewell();
+    else showIntro();
+  })();
+
+  /* 폰트 로딩 후 레이아웃 재확인용(폰트가 늦게 와도 넘김에는 영향 없음) */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ /* no-op */ });
+  }
+})();
+</script>
+</body>
+</html>
