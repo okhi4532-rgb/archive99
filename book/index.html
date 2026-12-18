@@ -265,30 +265,23 @@ body.on-cover .spine-shade{ opacity:0; }
   padding-left:.34em;
   white-space:nowrap;
 }
-.cover-open{
-  position:absolute; inset:0; z-index:5;
-  width:100%; height:100%; padding:0; margin:0;
-  background:transparent; border:0; cursor:pointer;
-  -webkit-appearance:none; appearance:none;
-  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-}
-.cover-open-hint{
+.cover-read{
   position:relative; z-index:6;
-  display:inline-flex; align-items:center; gap:7px;
-  margin-bottom:calc(84px + env(safe-area-inset-bottom, 0px));
-  font-family:var(--serif); font-weight:500; font-size:12.5px; letter-spacing:.18em;
-  color:rgba(240,219,166,.86);
-  padding:8px 16px; border-radius:999px;
-  border:1px solid rgba(214,181,116,.32);
-  background:rgba(5,13,15,.42);
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-  animation:hintBreath 3.4s ease-in-out infinite;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:26px auto 0; padding:0 32px; min-height:54px;
+  border-radius:8px; cursor:pointer;
+  background:linear-gradient(135deg,#f3d996 0%,#cda55d 48%,#e3c17c 100%);
+  color:#1b1510; border:1px solid rgba(255,240,200,.7);
+  font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:.14em;
+  box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,250,230,.6);
+  -webkit-appearance:none; appearance:none;
+  transition:transform .12s ease, filter .2s ease;
 }
-.cover-open-hint svg{ width:14px; height:14px; }
-.cover-open:active .cover-open-hint{ background:rgba(214,181,116,.18); }
-@keyframes hintBreath{
-  0%,100%{ opacity:.62; transform:translateY(0); }
-  50%{ opacity:1; transform:translateY(-2px); }
+.cover-read svg{ width:20px; height:20px; flex:none; }
+.cover-read:active{ transform:translateY(1px) scale(.98); filter:brightness(.96); }
+.cover-read-note{
+  position:relative; margin:10px 0 0; font-family:var(--sans); font-size:11px;
+  letter-spacing:.04em; color:rgba(214,181,116,.66);
 }
 
 /* ============================================================
@@ -712,6 +705,156 @@ body.on-cover #btnNext{
 }
 body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
 
+/* ============================================================
+   비밀번호 모달
+   ============================================================ */
+.modal{
+  position:absolute; inset:0; z-index:95;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.modal[hidden]{ display:none; }
+.modal-backdrop{
+  position:absolute; inset:0; background:rgba(4,10,12,.68);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  animation:modalFade .2s ease both;
+}
+.modal-card{
+  position:relative; width:100%; max-width:350px; padding:30px 22px 22px; text-align:center;
+  background-color:var(--paper-hi);
+  background-image:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%), var(--grain);
+  background-size:auto, 220px 220px;
+  border:1px solid rgba(154,118,57,.6); border-radius:8px; color:var(--ink);
+  box-shadow:0 0 0 4px rgba(11,28,31,.55), 0 24px 60px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,253,246,.6), inset 0 0 0 4px rgba(154,118,57,.18);
+  animation:modalIn .26s cubic-bezier(.2,.8,.3,1) both;
+}
+.modal-card::before{ content:""; position:absolute; inset:7px; border:1px solid rgba(154,118,57,.25); pointer-events:none; }
+.modal-orn{ position:relative; width:54px; height:34px; margin:0 auto 8px; color:#b08a49; display:block; }
+.modal-title{ position:relative; margin:0 0 6px; font-family:var(--serif); font-weight:700; font-size:20px; letter-spacing:.14em; color:#181510; }
+.modal-desc{ position:relative; margin:0 0 16px; font-family:var(--serif); font-weight:500; font-size:14.5px; line-height:1.7; color:var(--ink-soft); word-break:keep-all; }
+.pw-input{
+  position:relative; width:100%; min-height:52px; padding:0 14px; border-radius:8px;
+  border:1px solid rgba(60,48,30,.36); background:rgba(255,253,247,.88);
+  font-family:var(--serif); font-size:17px; letter-spacing:.08em; color:var(--ink); text-align:center;
+  -webkit-appearance:none; appearance:none;
+}
+.pw-input:focus{ outline:none; border-color:#a37c3d; box-shadow:0 0 0 3px rgba(200,163,91,.22); }
+.pw-error{ position:relative; min-height:20px; margin:8px 0 12px; font-family:var(--sans); font-size:12.5px; line-height:1.5; color:#9b3b32; }
+.modal-actions{ position:relative; display:flex; gap:10px; }
+.modal-actions button{ flex:1; min-height:50px; padding:0 10px; }
+@keyframes modalFade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes modalIn{ from{ opacity:0; transform:translateY(10px) scale(.97); } to{ opacity:1; transform:none; } }
+
+/* ============================================================
+   후기 작성 (5교시 채점 결과 아래)
+   ============================================================ */
+.review{ margin-top:22px; padding-top:20px; border-top:1px solid rgba(60,48,30,.18); text-align:left; }
+.review-head{ text-align:center; margin-bottom:14px; }
+.review-orn{ display:block; width:54px; height:32px; margin:0 auto 6px; color:#b08a49; }
+.review-title{ margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:18px; letter-spacing:.02em; color:#181510; }
+.review-sub{ margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.6; color:var(--ink-soft); }
+.field{ margin-bottom:12px; }
+.field-label{ display:block; margin-bottom:6px; font-family:var(--serif); font-weight:600; font-size:13.5px; letter-spacing:.06em; color:#4a4132; }
+.field-control{
+  display:block; width:100%; min-height:48px; padding:10px 12px; border-radius:8px;
+  border:1px solid rgba(60,48,30,.32); background:rgba(255,253,247,.88);
+  color:var(--ink); font-family:var(--batang); font-size:16px; line-height:1.5;
+  -webkit-appearance:none; appearance:none;
+}
+.field-control:focus{ outline:none; border-color:#a37c3d; box-shadow:0 0 0 3px rgba(200,163,91,.2); }
+select.field-control{
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a7639' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; background-size:14px 14px;
+}
+.field-textarea{ min-height:112px; resize:vertical; }
+.review-hint{ min-height:0; margin:2px 0 10px; font-family:var(--sans); font-size:12.5px; line-height:1.55; color:#9b3b32; text-align:center; }
+.review-hint:empty{ display:none; }
+.review-done{
+  margin:12px 0 0; padding:12px 10px; border-radius:8px;
+  background:rgba(47,107,80,.1); border:1px solid rgba(47,107,80,.35);
+  font-family:var(--serif); font-weight:600; font-size:15px; color:#2f6b50; text-align:center;
+}
+
+/* ============================================================
+   관리자 화면 · 책 후기
+   ============================================================ */
+.admin{
+  position:absolute; inset:0; z-index:90;
+  display:flex; flex-direction:column; overflow:hidden;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,253,244,.72), rgba(255,253,244,0) 60%),
+    var(--grain);
+  background-size:auto, 220px 220px;
+  color:var(--ink);
+}
+body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility:hidden; }
+.admin-head{
+  flex:none; position:relative; overflow:hidden;
+  padding:calc(18px + env(safe-area-inset-top, 0px)) 18px 16px;
+  background:
+    radial-gradient(120% 90% at 25% 0%, rgba(66,116,106,.45) 0%, rgba(24,52,54,0) 62%),
+    linear-gradient(160deg,#163235 0%,#0b1c1f 68%,#071214 100%);
+  color:#f0dba6; border-bottom:1px solid rgba(214,181,116,.35);
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.admin-head::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:var(--leather-grain); background-size:260px 260px;
+  mix-blend-mode:overlay; opacity:.4;
+}
+.admin-head-top{ position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.admin-kicker{ margin:0 0 4px; font-family:var(--latin); font-size:10.5px; letter-spacing:.3em; color:rgba(214,181,116,.78); }
+.admin-title{ margin:0; font-family:var(--serif); font-weight:700; font-size:18px; line-height:1.45; letter-spacing:.01em; color:#f4e3b8; text-shadow:0 1px 1px rgba(0,0,0,.5); }
+.admin-back{
+  flex:none; min-height:44px; padding:0 13px; border-radius:9px;
+  border:1px solid rgba(214,181,116,.55); background:rgba(240,219,166,.08); color:var(--gold-light);
+  font-family:var(--serif); font-weight:600; font-size:12.5px; letter-spacing:.04em; white-space:nowrap;
+  cursor:pointer; -webkit-appearance:none; appearance:none;
+}
+.admin-back:active{ background:rgba(240,219,166,.2); }
+.admin-meta{
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:14px; font-family:var(--sans); font-size:12.5px; color:rgba(240,219,166,.88);
+}
+.admin-refresh{
+  -webkit-appearance:none; appearance:none; min-height:44px; padding:0 16px; border-radius:999px;
+  border:1px solid rgba(214,181,116,.45); background:transparent; color:var(--gold-light);
+  font-family:var(--sans); font-size:12.5px; font-weight:500; cursor:pointer;
+}
+.admin-refresh:active{ background:rgba(240,219,166,.15); }
+.admin-body{
+  flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:18px 16px calc(30px + env(safe-area-inset-bottom, 0px));
+}
+.admin-state{ margin:14px 0; text-align:center; font-family:var(--sans); font-size:13.5px; line-height:1.6; color:var(--ink-soft); }
+.review-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.review-item{
+  padding:14px 14px 10px; border-radius:10px;
+  background:rgba(255,252,243,.74); border:1px solid rgba(60,48,30,.22);
+  box-shadow:0 8px 20px rgba(74,56,26,.07);
+}
+.review-item-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.review-item-author{ font-family:var(--serif); font-weight:700; font-size:15.5px; color:#181510; word-break:break-all; }
+.review-item-score{
+  flex:none; font-family:var(--latin); font-weight:600; font-size:12.5px; letter-spacing:.03em; color:#8a672e;
+  padding:3px 10px; border-radius:999px; border:1px solid rgba(154,118,57,.4); background:rgba(200,163,91,.12);
+}
+.review-item-text{
+  margin:0 0 8px; font-family:var(--batang); font-size:15.5px; line-height:1.75; color:#221d16;
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+}
+.review-item-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px dashed rgba(60,48,30,.18); }
+.review-item-date{ font-family:var(--sans); font-size:11.5px; letter-spacing:.02em; color:var(--ink-faint); }
+.del-btn{
+  -webkit-appearance:none; appearance:none; min-height:44px; padding:0 14px; border-radius:8px;
+  border:1px solid rgba(155,59,50,.35); background:transparent; color:#9b3b32;
+  font-family:var(--sans); font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.del-btn.is-armed{ background:#9b3b32; color:#fff; border-color:#9b3b32; }
+.del-btn[disabled]{ opacity:.5; cursor:default; }
+
 /* ---------- 넓은 화면: 탁자 위에 놓인 양장본 ---------- */
 @media (min-width:760px) and (min-height:620px){
   body{
@@ -734,7 +877,7 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   .factor-desc{ font-size:10.5px; }
 }
 @media (prefers-reduced-motion:reduce){
-  .cover-open-hint{ animation:none; }
+  .modal-backdrop, .modal-card{ animation:none; }
 }
 </style>
 </head>
@@ -803,15 +946,14 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
 
             <p class="cover-subtitle">제1강 · 사업의 기초부터 배우기</p>
             <p class="cover-latin" aria-hidden="true">THE ARCHITECTURE OF WEALTH</p>
+
+            <button class="cover-read" id="btnRead" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 Q7.5 4 12 6.5 Q16.5 4 21 5.5 V18.5 Q16.5 17 12 19.5 Q7.5 17 3 18.5 Z"/><path d="M12 6.5 V19.5"/></svg>
+              <span>책 읽기</span>
+            </button>
+            <p class="cover-read-note">발급받은 비밀번호가 필요합니다</p>
           </div>
         </div>
-
-        <button class="cover-open" id="coverOpen" type="button" aria-label="책 펼치기">
-          <span class="cover-open-hint">
-            <span>표지를 눌러 책 펼치기</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </button>
       </div>
     </section>
 
@@ -1154,6 +1296,42 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
                 <p class="score-msg" id="scoreMsg"></p>
                 <button type="button" class="btn-outline" id="btnRetry">다시 풀기</button>
               </div>
+
+              <!-- 채점 완료 후 후기 -->
+              <div class="review" id="reviewBox" hidden>
+                <div class="review-head">
+                  <svg class="review-orn" viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 25 Q13.5 17 27 25 Q40.5 17 51 25"/>
+                    <path d="M3 29 Q13.5 21 27 29 Q40.5 21 51 29" opacity=".55"/>
+                    <path d="M27 3 L30 9.5 L36.5 12.5 L30 15.5 L27 22 L24 15.5 L17.5 12.5 L24 9.5 Z" fill="currentColor" stroke="none" opacity=".85"/>
+                  </svg>
+                  <h4 class="review-title">이 책의 후기를 남겨주세요</h4>
+                  <p class="review-sub">여러분의 한 줄이 다음 독자에게 큰 힘이 됩니다.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="reviewAuthor">작성자</label>
+                  <select id="reviewAuthor" class="field-control">
+                    <option value="">작성자를 선택해주세요</option>
+                    <option value="익명">익명</option>
+                    <option value="학생">학생</option>
+                    <option value="대학생">대학생</option>
+                    <option value="직장인">직장인</option>
+                    <option value="사업가">사업가</option>
+                    <option value="__custom">직접 입력</option>
+                  </select>
+                  <input type="text" id="reviewAuthorName" class="field-control" placeholder="이름을 입력해주세요" maxlength="20" autocomplete="off" style="margin-top:8px;" hidden>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="reviewText">후기 내용</label>
+                  <textarea id="reviewText" class="field-control field-textarea" rows="4" maxlength="1000" placeholder="이 책을 읽고 느낀 점을 자유롭게 적어주세요."></textarea>
+                </div>
+
+                <p class="review-hint" id="reviewHint" role="status" aria-live="polite"></p>
+                <button type="button" class="btn-primary btn-wide" id="btnReviewSubmit">후기 남기기</button>
+                <p class="review-done" id="reviewDone" role="status" aria-live="polite" hidden>후기가 전송되었어요!</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1177,6 +1355,50 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
   </nav>
+
+  <!-- 비밀번호 입력 모달 -->
+  <div class="modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="modal-backdrop" id="pwBackdrop"></div>
+    <div class="modal-card" role="document">
+      <svg class="modal-orn" viewBox="0 0 54 34" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 26 Q13.5 18 27 26 Q40.5 18 51 26"/>
+        <path d="M3 30 Q13.5 22 27 30 Q40.5 22 51 30" opacity=".55"/>
+        <path d="M27 3 L30 10 L37 13 L30 16 L27 23 L24 16 L17 13 L24 10 Z" fill="currentColor" stroke="none" opacity=".85"/>
+      </svg>
+      <h2 class="modal-title" id="pwTitle">책 읽기</h2>
+      <p class="modal-desc">발급받은 비밀번호를 입력해주세요</p>
+      <form id="pwForm" novalidate autocomplete="off">
+        <label for="pwInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">비밀번호</label>
+        <input type="password" id="pwInput" class="pw-input" placeholder="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p class="pw-error" id="pwError" role="alert" aria-live="assertive"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="pwCancel">취소</button>
+          <button type="submit" class="btn-primary" id="pwOk">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 관리자 화면 · 책 후기 -->
+  <section class="admin" id="admin" hidden aria-label="관리자 화면 · 책 후기">
+    <header class="admin-head">
+      <div class="admin-head-top">
+        <div>
+          <p class="admin-kicker">ADMIN</p>
+          <h2 class="admin-title">부를 설계하는 법 · 후기 관리</h2>
+        </div>
+        <button type="button" class="admin-back" id="adminBack">← 책으로 돌아가기</button>
+      </div>
+      <div class="admin-meta">
+        <span id="adminCount">불러오는 중…</span>
+        <button type="button" class="admin-refresh" id="adminRefresh">새로고침</button>
+      </div>
+    </header>
+    <div class="admin-body" id="adminBody">
+      <p class="admin-state" id="adminState" role="status" aria-live="polite">후기를 불러오는 중…</p>
+      <ul class="review-list" id="reviewList"></ul>
+    </div>
+  </section>
 </div>
 
 <noscript>
@@ -1204,6 +1426,19 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   var nav = $('#nav');
   var index = 0;
   var flipping = false;
+
+  var UNLOCK_KEY = 'wealthbook.unlocked';
+
+  /* 잠금 해제는 현재 탭의 sessionStorage에만 둔다 (localStorage에 저장하지 않음) */
+  function isUnlocked(){
+    try { return sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch(e){ return false; }
+  }
+  function setUnlocked(on){
+    try {
+      if (on) sessionStorage.setItem(UNLOCK_KEY, '1');
+      else sessionStorage.removeItem(UNLOCK_KEY);
+    } catch(e){}
+  }
 
   function savePage(){
     try { sessionStorage.setItem('wealthbook.page', String(index)); } catch(e){}
@@ -1247,7 +1482,9 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   }
 
   function flipNext(){
-    if (flipping || index >= pages.length - 1) return;
+    if (flipping) return;
+    if (!isUnlocked()) { openPwModal(); return; }
+    if (index >= pages.length - 1) return;
     flipping = true;
     nav.classList.add('is-flipping');
 
@@ -1274,7 +1511,7 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   }
 
   function flipPrev(){
-    if (flipping || index <= 0) return;
+    if (flipping || index <= 0 || !isUnlocked()) return;
     flipping = true;
     nav.classList.add('is-flipping');
 
@@ -1303,19 +1540,20 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   btnNext.addEventListener('click', flipNext);
   btnPrev.addEventListener('click', flipPrev);
 
-  var coverOpen = $('#coverOpen');
-  if (coverOpen) coverOpen.addEventListener('click', flipNext);
-
   document.addEventListener('keydown', function(e){
+    if (!pwModal.hidden || adminOpen) {
+      if (e.key === 'Escape' && !pwModal.hidden) closePwModal();
+      return;
+    }
     var t = e.target || {};
     if (t.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (e.key === 'ArrowRight') { flipNext(); }
     else if (e.key === 'ArrowLeft') { flipPrev(); }
   });
 
-  /* 시작 위치 복원 (같은 탭에서 새로고침한 경우) */
+  /* 시작 위치 복원: 잠금 상태면 항상 표지에서 시작 */
   (function initBook(){
-    var start = loadSavedPage();
+    var start = isUnlocked() ? loadSavedPage() : 0;
     pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
     pages[start].classList.add('active');
     index = start;
@@ -1474,6 +1712,9 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
     quizHint.textContent = '';
     sset('graded', '1');
     sset('score', score);
+    currentScore = score;
+    reviewHint.textContent = '';
+    reviewBox.hidden = false;
   }
 
   function resetQuiz(){
@@ -1489,6 +1730,9 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
     btnGrade.hidden = false;
     result.hidden = true;
     quizHint.textContent = '';
+    reviewBox.hidden = true;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
   }
 
   /* 보기 선택 */
@@ -1549,6 +1793,336 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
   $('#testStart').addEventListener('click', function(){
     sset('entry', 'yes');
     showQuiz();
+  });
+
+  /* ============================================================
+     비밀번호 모달 · 잠금
+     - 책 읽기: @14151415 → 잠금 해제 후 1장부터
+     - 관리자:  opk1234   → 관리자 화면
+     - 해제 상태는 sessionStorage에만 저장, 관리자 인증은 저장하지 않음
+     ============================================================ */
+  var pwModal = $('#pwModal');
+  var pwForm = $('#pwForm');
+  var pwInput = $('#pwInput');
+  var pwError = $('#pwError');
+  var pwBackdrop = $('#pwBackdrop');
+  var pwCancel = $('#pwCancel');
+  var btnRead = $('#btnRead');
+
+  function openPwModal(){
+    pwModal.hidden = false;
+    pwInput.value = '';
+    pwError.textContent = '';
+    setTimeout(function(){ try { pwInput.focus(); } catch(e){} }, 80);
+  }
+  function closePwModal(){
+    pwModal.hidden = true;
+    pwInput.value = '';
+    pwError.textContent = '';
+  }
+  function enterBookFromStart(){
+    if (index === 0) {
+      flipNext();
+    } else {
+      pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
+      pages[1].classList.add('active');
+      index = 1;
+      updateChrome();
+      savePage();
+    }
+  }
+
+  if (btnRead) btnRead.addEventListener('click', function(){
+    if (isUnlocked()) { enterBookFromStart(); } else { openPwModal(); }
+  });
+  pwBackdrop.addEventListener('click', closePwModal);
+  pwCancel.addEventListener('click', closePwModal);
+  pwForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = pwInput.value.trim();
+    if (v === '@14151415') {
+      setUnlocked(true);
+      closePwModal();
+      enterBookFromStart();
+    } else if (v === 'opk1234') {
+      closePwModal();
+      openAdmin();
+    } else {
+      pwError.textContent = '비밀번호가 일치하지 않습니다. 다시 입력해주세요.';
+      try { pwInput.focus(); pwInput.select(); } catch(err){}
+    }
+  });
+
+  /* ============================================================
+     관리자 화면 · 책 후기 (Firebase Realtime Database /bookReviews)
+     - 관리자 인증은 어디에도 저장하지 않는다: 매번 책 읽기 → opk1234 직접 입력
+     ============================================================ */
+  var FB_BASE = 'https://raidshop-store-default-rtdb.firebaseio.com';
+  var adminEl = $('#admin');
+  var adminOpen = false;
+  var adminCount = $('#adminCount');
+  var adminState = $('#adminState');
+  var reviewListEl = $('#reviewList');
+  var adminReviews = [];
+
+  function adminFmtDate(ms){
+    if (!ms) return '';
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) return '';
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '. ' + p(d.getMonth() + 1) + '. ' + p(d.getDate()) + '. ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function updateAdminCount(){
+    adminCount.textContent = '후기 ' + adminReviews.length + '개';
+  }
+
+  function renderReviews(){
+    reviewListEl.innerHTML = '';
+    if (!adminReviews.length){
+      adminState.hidden = false;
+      adminState.textContent = '아직 등록된 후기가 없습니다.';
+      updateAdminCount();
+      return;
+    }
+    adminState.hidden = true;
+    updateAdminCount();
+    adminReviews.forEach(function(rv){
+      var li = document.createElement('li');
+      li.className = 'review-item';
+
+      var head = document.createElement('div');
+      head.className = 'review-item-head';
+      var author = document.createElement('span');
+      author.className = 'review-item-author';
+      author.textContent = rv.author || '익명';
+      var score = document.createElement('span');
+      score.className = 'review-item-score';
+      score.textContent = (rv.score === null || rv.score === undefined || isNaN(rv.score)) ? '점수 없음' : rv.score + ' / 4점';
+      head.appendChild(author);
+      head.appendChild(score);
+
+      var text = document.createElement('p');
+      text.className = 'review-item-text';
+      text.textContent = rv.text || '';
+
+      var foot = document.createElement('div');
+      foot.className = 'review-item-foot';
+      var time = document.createElement('time');
+      time.className = 'review-item-date';
+      if (rv.createdAtMs) { try { time.setAttribute('datetime', new Date(rv.createdAtMs).toISOString()); } catch(e){} }
+      var dateText = adminFmtDate(rv.createdAtMs);
+      if (!dateText && rv.createdAt) dateText = String(rv.createdAt);
+      time.textContent = dateText || '날짜 없음';
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.setAttribute('data-key', rv.key);
+      del.textContent = '삭제';
+      foot.appendChild(time);
+      foot.appendChild(del);
+
+      li.appendChild(head);
+      li.appendChild(text);
+      li.appendChild(foot);
+      reviewListEl.appendChild(li);
+    });
+  }
+
+  function loadReviews(){
+    if (!adminOpen) return;
+    adminState.hidden = false;
+    adminState.textContent = '후기를 불러오는 중…';
+    adminCount.textContent = '불러오는 중…';
+    reviewListEl.innerHTML = '';
+    fetch(FB_BASE + '/bookReviews.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(t){
+        if (!adminOpen) return;
+        var data = t ? JSON.parse(t) : null;
+        var list = [];
+        if (data && typeof data === 'object') {
+          Object.keys(data).forEach(function(k){
+            var v = data[k];
+            if (!v || typeof v !== 'object') return;
+            var ms = (typeof v.createdAtMs === 'number') ? v.createdAtMs : (Date.parse(v.createdAt) || 0);
+            list.push({
+              key: k,
+              text: String(v.text == null ? '' : v.text),
+              author: String(v.author == null || v.author === '' ? '익명' : v.author),
+              score: (v.score === null || v.score === undefined || v.score === '') ? null : Number(v.score),
+              createdAt: v.createdAt ? String(v.createdAt) : '',
+              createdAtMs: ms
+            });
+          });
+        }
+        list.sort(function(a, b){
+          if (b.createdAtMs !== a.createdAtMs) return b.createdAtMs - a.createdAtMs;
+          return String(b.key).localeCompare(String(a.key));
+        });
+        adminReviews = list;
+        renderReviews();
+      })
+      .catch(function(err){
+        if (!adminOpen) return;
+        adminReviews = [];
+        reviewListEl.innerHTML = '';
+        adminCount.textContent = '불러오기 실패';
+        adminState.hidden = false;
+        adminState.textContent = '후기를 불러오지 못했어요. (' + err.message + ')';
+      });
+  }
+
+  function openAdmin(){
+    setUnlocked(false);
+    adminOpen = true;
+    adminEl.hidden = false;
+    document.body.classList.add('admin-open');
+    var ab = $('#adminBody');
+    if (ab) ab.scrollTop = 0;
+    loadReviews();
+  }
+
+  function closeAdmin(){
+    adminOpen = false;
+    adminEl.hidden = true;
+    document.body.classList.remove('admin-open');
+    setUnlocked(false);
+    pages.forEach(function(p){ p.classList.remove('active', 'under', 'flip-next', 'flip-prev'); });
+    pages[0].classList.add('active');
+    index = 0;
+    updateChrome();
+    savePage();
+  }
+
+  $('#adminBack').addEventListener('click', closeAdmin);
+  $('#adminRefresh').addEventListener('click', loadReviews);
+
+  reviewListEl.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.del-btn') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-key');
+    var item = btn.closest('.review-item');
+    if (!btn.classList.contains('is-armed')) {
+      btn.classList.add('is-armed');
+      btn.textContent = '한 번 더 누르면 삭제';
+      clearTimeout(btn._armTimer);
+      btn._armTimer = setTimeout(function(){
+        btn.classList.remove('is-armed');
+        btn.textContent = '삭제';
+      }, 4000);
+      return;
+    }
+    clearTimeout(btn._armTimer);
+    btn.disabled = true;
+    btn.textContent = '삭제 중…';
+    fetch(FB_BASE + '/bookReviews/' + encodeURIComponent(key) + '.json', { method: 'DELETE' })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(){
+        adminReviews = adminReviews.filter(function(x){ return x.key !== key; });
+        if (item && item.parentNode) item.parentNode.removeChild(item);
+        updateAdminCount();
+        if (!adminReviews.length){
+          adminState.hidden = false;
+          adminState.textContent = '아직 등록된 후기가 없습니다.';
+        } else {
+          adminState.hidden = true;
+        }
+      })
+      .catch(function(err){
+        btn.disabled = false;
+        btn.classList.remove('is-armed');
+        btn.textContent = '삭제';
+        adminState.hidden = false;
+        adminState.textContent = '후기를 삭제하지 못했어요. (' + err.message + ')';
+      });
+  });
+
+  /* ============================================================
+     후기 작성 → Firebase /bookReviews
+     ============================================================ */
+  var reviewBox = $('#reviewBox');
+  var reviewAuthor = $('#reviewAuthor');
+  var reviewAuthorName = $('#reviewAuthorName');
+  var reviewText = $('#reviewText');
+  var reviewHint = $('#reviewHint');
+  var reviewDone = $('#reviewDone');
+  var btnReviewSubmit = $('#btnReviewSubmit');
+  var currentScore = 0;
+  var reviewSending = false;
+
+  reviewAuthor.addEventListener('change', function(){
+    var custom = (reviewAuthor.value === '__custom');
+    reviewAuthorName.hidden = !custom;
+    if (custom) { try { reviewAuthorName.focus(); } catch(e){} }
+  });
+  reviewText.addEventListener('input', function(){
+    if (reviewHint.textContent) reviewHint.textContent = '';
+  });
+
+  btnReviewSubmit.addEventListener('click', function(){
+    if (reviewSending) return;
+    if (!graded) return;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+
+    var pick = reviewAuthor.value;
+    var author = '';
+    if (pick === '__custom') author = reviewAuthorName.value.trim();
+    else if (pick) author = pick;
+
+    var text = reviewText.value.trim();
+    if (!author) {
+      reviewHint.textContent = (pick === '__custom') ? '이름을 입력해주세요.' : '작성자를 선택하거나 이름을 입력해주세요.';
+      try { (pick === '__custom' ? reviewAuthorName : reviewAuthor).focus(); } catch(e){}
+      return;
+    }
+    if (!text) {
+      reviewHint.textContent = '후기 내용을 입력해주세요.';
+      try { reviewText.focus(); } catch(e){}
+      return;
+    }
+
+    var payload = {
+      text: text,
+      author: author,
+      score: currentScore,
+      createdAt: new Date().toISOString(),
+      createdAtMs: Date.now()
+    };
+
+    reviewSending = true;
+    btnReviewSubmit.disabled = true;
+    btnReviewSubmit.textContent = '전송 중…';
+
+    fetch(FB_BASE + '/bookReviews.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(){
+        reviewSending = false;
+        btnReviewSubmit.disabled = false;
+        btnReviewSubmit.textContent = '후기 남기기';
+        reviewText.value = '';
+        reviewDone.hidden = false;
+        reviewDone.textContent = '후기가 전송되었어요!';
+      })
+      .catch(function(err){
+        reviewSending = false;
+        btnReviewSubmit.disabled = false;
+        btnReviewSubmit.textContent = '후기 남기기';
+        reviewHint.textContent = '후기를 전송하지 못했어요. 잠시 후 다시 시도해주세요. (' + err.message + ')';
+      });
   });
 
   /* 저장된 답안·채점 상태 복원 */
