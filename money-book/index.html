@@ -174,7 +174,7 @@ body.on-cover .progress{ opacity:0; }
 .page.sheet::-webkit-scrollbar{ width:4px; }
 .page.sheet::-webkit-scrollbar-thumb{ background:#d6d6d6; border-radius:4px; }
 .page-content{ position:relative; width:100%; max-width:600px; margin:0 auto; }
-.page.sheet p{ margin:0 0 13px; text-align:justify; }
+.page.sheet p{ margin:0 0 13px; text-align:left; }
 .page.sheet p:last-child{ margin-bottom:0; }
 .page.sheet strong{ font-weight:700; }
 
@@ -203,14 +203,14 @@ body.on-cover .progress{ opacity:0; }
 .page.sheet h3.sub:first-child{ margin-top:0; }
 .page.sheet .lead{ font-size:17.5px; line-height:1.95; color:#1a1a1a; }
 .page.sheet ul.plain{ list-style:none; margin:2px 0 16px; padding:0; }
-.page.sheet ul.plain li{ position:relative; margin:0 0 7px; padding:0 0 0 15px; line-height:1.88; text-align:justify; }
+.page.sheet ul.plain li{ position:relative; margin:0 0 7px; padding:0 0 0 15px; line-height:1.88; text-align:left; }
 .page.sheet ul.plain li::before{ content:"·"; position:absolute; left:1px; top:0; color:#8a8a8a; font-weight:700; }
 .page.sheet ol.num{ list-style:none; margin:2px 0 16px; padding:0; counter-reset:n; }
-.page.sheet ol.num li{ position:relative; counter-increment:n; margin:0 0 8px; padding:0 0 0 24px; line-height:1.88; text-align:justify; }
+.page.sheet ol.num li{ position:relative; counter-increment:n; margin:0 0 8px; padding:0 0 0 24px; line-height:1.88; text-align:left; }
 .page.sheet ol.num li::before{ content:counter(n) "."; position:absolute; left:0; top:0; color:#6f6f6f; font-weight:600; font-size:14.5px; font-variant-numeric:tabular-nums; }
 .page.sheet .ex{
   margin:4px 0 18px; padding:0 0 0 14px; font-size:15.5px; line-height:1.88;
-  color:#3c3c3c; border-left:1px solid #d5d5d5; text-align:justify;
+  color:#3c3c3c; border-left:1px solid #d5d5d5; text-align:left;
 }
 .page.sheet .ex .tag{
   display:block; margin:0 0 2px; font-size:11.5px; font-weight:700;
@@ -253,10 +253,10 @@ body.on-cover .progress{ opacity:0; }
 .book-toc .toc-row-page{ flex:none; font-size:12.5px; color:#6f6f6f; font-variant-numeric:tabular-nums; }
 
 /* 용어 사전 */
-.page.sheet .term-line{ margin:0 0 11px; line-height:1.8; text-align:justify; }
+.page.sheet .term-line{ margin:0 0 11px; line-height:1.8; text-align:left; }
 .page.sheet .term-line strong{ font-weight:700; color:#111; }
 .page.sheet .term-line .colon{ color:#555; margin:0 2px; }
-.page.sheet .ref-item{ margin:0 0 10px; line-height:1.8; font-size:15.5px; text-align:justify; }
+.page.sheet .ref-item{ margin:0 0 10px; line-height:1.8; font-size:15.5px; text-align:left; }
 .page.sheet .ref-item b{ font-weight:700; color:#111; }
 
 /* 마지막 쪽 — 독자 리뷰 버튼 */
@@ -510,7 +510,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
 
   <!-- 상단 바 -->
   <header class="topbar" aria-label="책 정보">
-    <span class="topbar-title">돈의 구조 · THE STRUCTURE OF MONEY</span>
+    <span class="topbar-title">돈의 구조</span>
     <button type="button" class="page-indicator" id="indicator" aria-live="polite" aria-label="쪽수 — 누르면 목차가 열립니다">표지</button>
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
   </header>
@@ -549,7 +549,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
         <h3 class="sub">이 책을 읽고 나면</h3>
         <p>경제를 잘 안다는 것은 경제학자가 되는 것이 아니다. 세상이 돌아가는 방식을 자기 언어로 설명할 수 있게 되는 것이다. 월급이나 용돈이 어디서 와서 어디로 가는지, 물가가 오르면 왜 예금 이자가 의미가 없어지는지, 어떤 사업이 왜 오래가는지를 스스로 판단할 수 있게 되는 것이다.</p>
         <p>돈을 쫓는 사람은 돈의 뒤를 따라가지만, 돈의 구조를 이해하는 사람은 돈이 흘러가는 길목에 먼저 서 있게 된다. 이 책의 150쪽을 넘기는 동안 그 길목들이 하나씩 눈에 들어오기를 바란다.</p>
-        <p>"돈을 이해하는 순간, 경제가 보이기 시작한다."</p>
+        <p>“돈을 이해하는 순간, 경제가 보이기 시작한다.”</p>
         <footer class="folio" aria-label="1쪽">1</footer>
       </div>
     </section>
@@ -3292,6 +3292,14 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
         <div class="title-rule" aria-hidden="true"></div>
         <p>“이번 달 매출 100만 원!” 기분 좋은 숫자다. 그러나 이 100만 원이 모두 민준의 돈이 되는 것은 아니다. 원가, 배송비, 포장비, 수수료, 광고비, 고정비를 하나씩 빼고 나면 실제로 남는 돈은 훨씬 작다.</p>
         <p>이 장에서는 매출 100만 원을 한 줄씩 뜯어보며 손익 구조를 직접 계산한다. 모든 숫자는 설명을 위한 <strong>예시</strong>다.</p>
+        <h3 class="sub">이 장에서 배울 것</h3>
+        <ul class="plain">
+  <li>매출 100만 원이 어떻게 만들어지는지(단가 × 수량)</li>
+  <li>매출원가, 배송비·포장비, 수수료, 광고비, 고정비의 구조</li>
+  <li>매출 100만 원에서 실제로 남는 순이익 계산</li>
+  <li>순이익을 늘리는 네 가지 방법과 그 효과 비교</li>
+</ul>
+        <p>매출은 화려하지만, 실제로 남는 돈은 그보다 훨씬 작다. 이 장을 마치면 “이 장사는 남는 장사인가?”를 스스로 계산할 수 있게 된다.</p>
         <footer class="folio" aria-label="132쪽">132</footer>
       </div>
     </section>
