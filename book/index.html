@@ -721,6 +721,7 @@ body.on-cover .nav-orn{ color:rgba(214,181,116,.72); }
 }
 .modal-card{
   position:relative; width:100%; max-width:350px; padding:30px 22px 22px; text-align:center;
+  max-height:calc(100% - 8px); overflow-y:auto; -webkit-overflow-scrolling:touch;
   background-color:var(--paper-hi);
   background-image:radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%), var(--grain);
   background-size:auto, 220px 220px;
@@ -775,6 +776,22 @@ select.field-control{
   background:rgba(47,107,80,.1); border:1px solid rgba(47,107,80,.35);
   font-family:var(--serif); font-weight:600; font-size:15px; color:#2f6b50; text-align:center;
 }
+.review-card{ max-width:356px; padding:28px 20px 20px; text-align:left; }
+.review-card .modal-orn{ margin-bottom:6px; }
+.review-heading{
+  text-align:center; font-size:18.5px; letter-spacing:.01em; line-height:1.55;
+  margin:0 0 6px; word-break:keep-all;
+}
+.review-card .modal-desc{ text-align:center; margin-bottom:14px; font-size:13.5px; }
+.modal-close{
+  position:absolute; top:8px; right:8px; z-index:2; width:44px; height:44px;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; border:0; border-radius:50%; cursor:pointer; color:var(--ink-faint);
+  -webkit-appearance:none; appearance:none;
+}
+.modal-close svg{ width:18px; height:18px; }
+.modal-close:active{ background:rgba(31,27,21,.08); }
+.review-form{ position:relative; }
 
 /* ============================================================
    관리자 화면 · 책 후기
@@ -1296,42 +1313,6 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
                 <p class="score-msg" id="scoreMsg"></p>
                 <button type="button" class="btn-outline" id="btnRetry">다시 풀기</button>
               </div>
-
-              <!-- 채점 완료 후 후기 -->
-              <div class="review" id="reviewBox" hidden>
-                <div class="review-head">
-                  <svg class="review-orn" viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
-                    <path d="M3 25 Q13.5 17 27 25 Q40.5 17 51 25"/>
-                    <path d="M3 29 Q13.5 21 27 29 Q40.5 21 51 29" opacity=".55"/>
-                    <path d="M27 3 L30 9.5 L36.5 12.5 L30 15.5 L27 22 L24 15.5 L17.5 12.5 L24 9.5 Z" fill="currentColor" stroke="none" opacity=".85"/>
-                  </svg>
-                  <h4 class="review-title">이 책의 후기를 남겨주세요</h4>
-                  <p class="review-sub">여러분의 한 줄이 다음 독자에게 큰 힘이 됩니다.</p>
-                </div>
-
-                <div class="field">
-                  <label class="field-label" for="reviewAuthor">작성자</label>
-                  <select id="reviewAuthor" class="field-control">
-                    <option value="">작성자를 선택해주세요</option>
-                    <option value="익명">익명</option>
-                    <option value="학생">학생</option>
-                    <option value="대학생">대학생</option>
-                    <option value="직장인">직장인</option>
-                    <option value="사업가">사업가</option>
-                    <option value="__custom">직접 입력</option>
-                  </select>
-                  <input type="text" id="reviewAuthorName" class="field-control" placeholder="이름을 입력해주세요" maxlength="20" autocomplete="off" style="margin-top:8px;" hidden>
-                </div>
-
-                <div class="field">
-                  <label class="field-label" for="reviewText">후기 내용</label>
-                  <textarea id="reviewText" class="field-control field-textarea" rows="4" maxlength="1000" placeholder="이 책을 읽고 느낀 점을 자유롭게 적어주세요."></textarea>
-                </div>
-
-                <p class="review-hint" id="reviewHint" role="status" aria-live="polite"></p>
-                <button type="button" class="btn-primary btn-wide" id="btnReviewSubmit">후기 남기기</button>
-                <p class="review-done" id="reviewDone" role="status" aria-live="polite" hidden>후기가 전송되었어요!</p>
-              </div>
             </div>
           </div>
         </div>
@@ -1376,6 +1357,48 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
           <button type="submit" class="btn-primary" id="pwOk">확인</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 채점 전 후기 작성 모달 -->
+  <div class="modal" id="reviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-backdrop" id="reviewBackdrop"></div>
+    <div class="modal-card review-card" role="document">
+      <button type="button" class="modal-close" id="reviewClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <svg class="modal-orn" viewBox="0 0 54 34" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 26 Q13.5 18 27 26 Q40.5 18 51 26"/>
+        <path d="M3 30 Q13.5 22 27 30 Q40.5 22 51 30" opacity=".55"/>
+        <path d="M27 3 L30 10 L37 13 L30 16 L27 23 L24 16 L17 13 L24 10 Z" fill="currentColor" stroke="none" opacity=".85"/>
+      </svg>
+      <h2 class="modal-title review-heading" id="reviewTitle">점수 확인하기 전에, <br>리뷰 먼저 남겨주시겠어요?</h2>
+      <p class="modal-desc">여러분의 후기가 다음 독자에게 큰 힘이 됩니다.</p>
+
+      <div class="review-form">
+        <div class="field">
+          <label class="field-label" for="reviewAuthor">작성자</label>
+          <select id="reviewAuthor" class="field-control">
+            <option value="">작성자를 선택해주세요</option>
+            <option value="익명">익명</option>
+            <option value="학생">학생</option>
+            <option value="대학생">대학생</option>
+            <option value="직장인">직장인</option>
+            <option value="사업가">사업가</option>
+            <option value="__custom">직접 입력</option>
+          </select>
+          <input type="text" id="reviewAuthorName" class="field-control" placeholder="이름을 입력해주세요" maxlength="20" autocomplete="off" style="margin-top:8px;" hidden>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="reviewText">후기 내용</label>
+          <textarea id="reviewText" class="field-control field-textarea" rows="3" maxlength="1000" placeholder="이 책을 읽고 느낀 점을 자유롭게 적어주세요."></textarea>
+        </div>
+
+        <p class="review-hint" id="reviewHint" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-primary btn-wide" id="btnReviewSubmit">리뷰 전송하고 점수 확인하기</button>
+        <p class="review-done" id="reviewDone" role="status" aria-live="polite" hidden>후기가 전송되었어요!</p>
+      </div>
     </div>
   </div>
 
@@ -1541,8 +1564,11 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
   btnPrev.addEventListener('click', flipPrev);
 
   document.addEventListener('keydown', function(e){
-    if (!pwModal.hidden || adminOpen) {
-      if (e.key === 'Escape' && !pwModal.hidden) closePwModal();
+    if (!pwModal.hidden || !reviewModal.hidden || adminOpen) {
+      if (e.key === 'Escape') {
+        if (!pwModal.hidden) closePwModal();
+        else if (!reviewModal.hidden) closeReviewModal();
+      }
       return;
     }
     var t = e.target || {};
@@ -1713,8 +1739,6 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
     sset('graded', '1');
     sset('score', score);
     currentScore = score;
-    reviewHint.textContent = '';
-    reviewBox.hidden = false;
   }
 
   function resetQuiz(){
@@ -1730,9 +1754,6 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
     btnGrade.hidden = false;
     result.hidden = true;
     quizHint.textContent = '';
-    reviewBox.hidden = true;
-    reviewHint.textContent = '';
-    reviewDone.hidden = true;
   }
 
   /* 보기 선택 */
@@ -1767,12 +1788,16 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
+    openReviewModal();
+  });
+
+  function finishGrading(){
     applyGraded();
     var r = $('#result');
     if (r && r.scrollIntoView) {
-      setTimeout(function(){ r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      setTimeout(function(){ r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
     }
-  });
+  }
 
   /* 다시 풀기 */
   btnRetry.addEventListener('click', function(){
@@ -2044,9 +2069,12 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
   });
 
   /* ============================================================
-     후기 작성 → Firebase /bookReviews
+     후기 작성 모달 → Firebase /bookReviews
+     - [채점하기] → 점수 확인 전 리뷰 먼저 받기 → 전송 → 결과 공개
      ============================================================ */
-  var reviewBox = $('#reviewBox');
+  var reviewModal = $('#reviewModal');
+  var reviewBackdrop = $('#reviewBackdrop');
+  var reviewClose = $('#reviewClose');
   var reviewAuthor = $('#reviewAuthor');
   var reviewAuthorName = $('#reviewAuthorName');
   var reviewText = $('#reviewText');
@@ -2056,6 +2084,31 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
   var currentScore = 0;
   var reviewSending = false;
 
+  function calcScore(){
+    var s = 0;
+    QUIZ.forEach(function(q){ if (answers[q.id] === q.answer) s++; });
+    return s;
+  }
+
+  function openReviewModal(){
+    if (graded || reviewSending) return;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+    btnReviewSubmit.disabled = false;
+    btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
+    reviewModal.hidden = false;
+    var card = $('.modal-card', reviewModal);
+    if (card) card.scrollTop = 0;
+  }
+  function closeReviewModal(){
+    if (reviewSending) return;
+    reviewModal.hidden = true;
+    reviewHint.textContent = '';
+    reviewDone.hidden = true;
+  }
+
+  reviewBackdrop.addEventListener('click', closeReviewModal);
+  reviewClose.addEventListener('click', closeReviewModal);
   reviewAuthor.addEventListener('change', function(){
     var custom = (reviewAuthor.value === '__custom');
     reviewAuthorName.hidden = !custom;
@@ -2066,8 +2119,7 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
   });
 
   btnReviewSubmit.addEventListener('click', function(){
-    if (reviewSending) return;
-    if (!graded) return;
+    if (reviewSending || graded) return;
     reviewHint.textContent = '';
     reviewDone.hidden = true;
 
@@ -2088,10 +2140,11 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
       return;
     }
 
+    var score = calcScore();
     var payload = {
       text: text,
       author: author,
-      score: currentScore,
+      score: score,
       createdAt: new Date().toISOString(),
       createdAtMs: Date.now()
     };
@@ -2110,17 +2163,23 @@ body.admin-open .book, body.admin-open .topbar, body.admin-open .nav{ visibility
         return res.text();
       })
       .then(function(){
-        reviewSending = false;
-        btnReviewSubmit.disabled = false;
-        btnReviewSubmit.textContent = '후기 남기기';
-        reviewText.value = '';
         reviewDone.hidden = false;
         reviewDone.textContent = '후기가 전송되었어요!';
+        btnReviewSubmit.textContent = '전송 완료';
+        setTimeout(function(){
+          reviewModal.hidden = true;
+          reviewDone.hidden = true;
+          reviewText.value = '';
+          reviewSending = false;
+          btnReviewSubmit.disabled = false;
+          btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
+          finishGrading();
+        }, 1100);
       })
       .catch(function(err){
         reviewSending = false;
         btnReviewSubmit.disabled = false;
-        btnReviewSubmit.textContent = '후기 남기기';
+        btnReviewSubmit.textContent = '리뷰 전송하고 점수 확인하기';
         reviewHint.textContent = '후기를 전송하지 못했어요. 잠시 후 다시 시도해주세요. (' + err.message + ')';
       });
   });
