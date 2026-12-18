@@ -1142,6 +1142,10 @@ body.on-cover:not(.unlocked) .page-indicator{ cursor:default; }
 @media (prefers-reduced-motion:reduce){
   .toc-backdrop, .toc-panel{ animation:none; }
 }
+/* 스크롤한 본문이 상단 바 글자와 겹쳐 보이지 않도록 흰 본문 위 상단 바를 거의 불투명하게 */
+body:not(.on-cover) .topbar::before{
+  background:linear-gradient(to bottom, rgba(255,255,255,.995) 0%, rgba(255,255,255,.965) 68%, rgba(255,255,255,0) 100%);
+}
 </style>
 </head>
 <body>
