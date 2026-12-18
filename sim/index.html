@@ -641,7 +641,8 @@ function trendInfo(m){
 }
 function rollTrend(b){
   const m = b.trendMin + Math.random() * (b.trendMax - b.trendMin);
-  return { mult: Math.round(m*100)/100, label: trendInfo(m).label };
+  const rm = Math.round(m*100)/100;
+  return { mult: rm, label: trendInfo(rm).label };
 }
 function freshToday(){ return { adBudget:0, investSpent:0, shortformMult:1, trafficMult:1, priceMult:1, giftUsed:false }; }
 function chg(label, delta, money){ return { label, delta, money: !!money }; }
@@ -778,7 +779,7 @@ function startGame(id, mode){
   save();
   render();
   showScreen('game');
-  toast(`🚀 ${b.name} 시작! ${won(b.initCash)}로 출발합니다`);
+  toast(`🚀 ${b.name} 시작! ${manwon(b.initCash)}으로 출발합니다`);
 }
 
 /* ---------------- render ---------------- */
@@ -1756,7 +1757,7 @@ function renderSwitchConfirm(id, mode){
   modal(`<div class="modal-title">🔄 사업 전환 확인</div>
    <p class="modal-desc">${id === cur
      ? `현재 <b>${BIZ[cur].name}</b>(Day ${state.day})을(를) 처음부터 <b>다시 시작</b>합니다. 지금까지의 진행 상황이 사라집니다.`
-     : `현재 <b>${BIZ[cur].name}</b>(Day ${state.day}) 진행 중입니다.<br><b>${b.name}</b>(으)로 새로 시작하면 지금까지의 진행 상황이 사라집니다.`}</p>
+     : `현재 <b>${BIZ[cur].name}</b>(Day ${state.day}) 진행 중입니다.<br><b>${b.name}</b> 사업을 새로 시작하면 지금까지의 진행 상황이 사라집니다.`}</p>
    <div class="confirm-actions">
      <button class="btn-ghost" onclick="openSwitchModal()">← 돌아가기</button>
      <button class="btn-gold" onclick="startGame('${id}', '${mode}')">새로 시작</button>
