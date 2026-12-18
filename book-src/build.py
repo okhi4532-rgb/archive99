@@ -528,6 +528,9 @@ rep(
     "      score.textContent = (rv.score === null || rv.score === undefined || isNaN(rv.score)) ? '점수 없음' : rv.score + ' / ' + totalQ + '점';",
 )
 
+# 7-11b) 오래된 4문제 응시 상태가 10문제 화면에 섞이지 않도록 저장 키 버전을 올림
+rep("  var PREFIX = 'wealthbook.v1.';", "  var PREFIX = 'wealthbook.v2.';")
+
 # 7-12) 리뷰 전송 payload에 total 포함
 rep(
     "    var payload = {\n      text: text,\n      author: author,\n      score: score,\n      createdAt: new Date().toISOString(),\n      createdAtMs: Date.now()\n    };",
