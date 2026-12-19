@@ -54,7 +54,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .canvas-zone{display:flex;justify-content:center}
 .canvas-wrap{position:relative;width:min(100%, calc(62dvh * var(--arn, 0.5625)));aspect-ratio:var(--arw, 9) / var(--arh, 16);border-radius:18px;overflow:hidden;background:#04030b;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 1px rgba(0,0,0,.4), inset 0 0 30px rgba(0,0,0,.4)}
 #out{display:block;width:100%;height:100%}
-.stage-tip{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:11px;font-weight:700;color:#fff;background:rgba(8,5,20,.62);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 8px;backdrop-filter:blur(6px);pointer-events:none}
+.stage-tip{margin-top:9px;text-align:center;font-size:11px;font-weight:700;color:#cfc9ef;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:7px 9px;line-height:1.45}
 .progress-row{display:flex;align-items:center;gap:9px;padding:10px 4px 2px}
 .progress-row[hidden]{display:none}
 .bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -144,9 +144,9 @@ footer a{color:#a7a0d0}
     <div class="canvas-zone">
       <div class="canvas-wrap" id="canvasWrap">
         <canvas id="out" width="720" height="1280"></canvas>
-        <div class="stage-tip" id="stageTip">👇 프롬프트를 넣고 [🎬 AI 영상 만들기]를 누르면 여기서 3D 영상이 만들어져요</div>
       </div>
     </div>
+    <div class="stage-tip" id="stageTip">👇 프롬프트를 넣고 [🎬 AI 영상 만들기]를 누르면 여기서 3D 영상이 만들어져요</div>
     <div class="progress-row" id="progressRow" hidden>
       <div class="bar"><i id="barFill"></i></div>
       <span id="progTxt">0%</span>
@@ -382,6 +382,8 @@ let lastUrl = null;
 let lastBlobInfo = null;
 let previewTimer = null;
 let hasGenerated = false;
+let mimeAttempt = 0;
+let recSettled = false;
 let audioCtx = null;
 let glCanvas = null;
 let renderer = null;
@@ -1720,20 +1722,22 @@ function loop(now){
 /* =========================================================
    8. RECORDING + SYNTH BGM
    ========================================================= */
-function pickMime(){
-  if (typeof MediaRecorder === 'undefined') return null;
+function mimeCandidates(){
+  if (typeof MediaRecorder === 'undefined') return [''];
   const list = [
-    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4;codecs=avc1.42E01E',
-    'video/mp4',
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
     'video/webm;codecs=vp9',
     'video/webm',
+    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4',
   ];
-  for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
-  return '';
+  const ok = [];
+  for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) ok.push(m); } catch (e) {} }
+  ok.push('');
+  return ok;
 }
+function pickMime(){ return mimeCandidates()[Math.min(mimeAttempt, mimeCandidates().length - 1)]; }
 function getAudioCtx(){
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -1853,12 +1857,15 @@ async function startGenerate(){
   hasGenerated = true;
   stageTip.style.display = 'none';
   resultCard.hidden = true;
-  setRecUI(true);
+  genErr.classList.remove('show');
   recording = true;
-  world.mode = 'record';
+  recSettled = false;
+  setRecUI(true);
+  world.mode = 'preview'; world.cycleStart = performance.now();
   try { stageCard.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
 
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  if (!recording) return;
 
   const stream = outCanvas.captureStream(30);
   musicHandle = null;
@@ -1877,8 +1884,7 @@ async function startGenerate(){
     rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000} : {videoBitsPerSecond: 6000000});
   } catch (e) {
     try { rec = new MediaRecorder(stream); mime = ''; } catch (e2) {
-      recording = false; world.mode = 'preview'; world.cycleStart = performance.now(); setRecUI(false);
-      genErr.textContent = '녹화기를 시작하지 못했어요: ' + (e2.message || e2); genErr.classList.add('show');
+      handleRecFailure('녹화기를 시작하지 못했어요: ' + (e2.message || e2));
       return;
     }
   }
@@ -1886,38 +1892,57 @@ async function startGenerate(){
   recChunks = [];
   rec.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
   rec.onerror = (e) => {
+    if (recSettled) return; recSettled = true;
     window.__errors.push('MediaRecorder error: ' + (e && e.error ? e.error.name : 'unknown'));
-    recording = false; world.mode = 'preview'; world.cycleStart = performance.now(); setRecUI(false);
-    if (musicHandle) { try { musicHandle.stop(); } catch (err) {} musicHandle = null; }
-    genErr.textContent = '녹화 중 오류가 났어요. 한 번 더 시도해 주세요.'; genErr.classList.add('show');
+    handleRecFailure('');
   };
   rec.onstop = () => {
+    if (recSettled) return; recSettled = true;
     if (musicHandle) { try { musicHandle.stop(); } catch (err) {} musicHandle = null; }
     const type = rec.mimeType || mime || 'video/webm';
     const blob = new Blob(recChunks, {type});
+    if (!blob || blob.size === 0) { window.__errors.push('Empty recording for ' + (mime || 'default')); handleRecFailure(''); return; }
+    mimeAttempt = 0;
     finishRecording(blob, type);
   };
   recStart = performance.now();
   try { rec.start(120); } catch (e) {
     try { rec.start(); } catch (e2) {
-      recording = false; world.mode = 'preview'; world.cycleStart = performance.now(); setRecUI(false);
-      genErr.textContent = '녹화를 시작하지 못했어요: ' + (e2.message || e2); genErr.classList.add('show');
-      if (musicHandle) { try { musicHandle.stop(); } catch (err) {} musicHandle = null; }
+      recSettled = true;
+      handleRecFailure('녹화를 시작하지 못했어요: ' + (e2.message || e2));
+      return;
     }
   }
+  world.mode = 'record';
+  world.cycleStart = recStart;
+}
+function handleRecFailure(msg){
+  recording = false; recSettled = true;
+  world.mode = 'preview'; world.cycleStart = performance.now();
+  setRecUI(false);
+  if (musicHandle) { try { musicHandle.stop(); } catch (err) {} musicHandle = null; }
+  const cands = mimeCandidates();
+  if (mimeAttempt < cands.length - 2) {
+    mimeAttempt++;
+    toast('녹화 형식을 바꿔 자동으로 다시 시도할게요…', 1800);
+    setTimeout(() => { if (!recording) startGenerate(); }, 260);
+    return;
+  }
+  mimeAttempt = 0;
+  genErr.textContent = msg || '녹화에 실패했어요. 다시 한 번 시도해 주세요.'; genErr.classList.add('show');
 }
 function stopRecording(){
   if (!recording) return;
   recording = false;
   world.mode = 'preview'; world.cycleStart = performance.now();
   setRecUI(false);
-  if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) {} }
+  if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) { recSettled = true; } }
 }
 function finishRecording(blob, type){
   const ext = extFromMime(type);
   const W = world.W, H = world.H, dur = world.duration;
   if (!blob || blob.size === 0) {
-    genErr.textContent = '녹화 데이터를 받지 못했어요. 다시 한 번 시도해 주세요.'; genErr.classList.add('show');
+    handleRecFailure('');
     return;
   }
   if (lastUrl) { try { URL.revokeObjectURL(lastUrl); } catch (e) {} }
