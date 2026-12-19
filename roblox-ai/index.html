@@ -2450,7 +2450,7 @@ function renderBadges(A){
     {k: '캐릭터', v: describeCharacters(A)},
     {k: '동작', v: ACTIONS[A.action].emoji + ' ' + ACTIONS[A.action].label},
     {k: '카메라', v: CAMERAS[A.camera].emoji + ' ' + CAMERAS[A.camera].label},
-    {k: '구도', v: (A.facing && A.count >= 2) ? '👀 두 캐릭터 마주보고 서기' : '기본 구도'},
+    {k: '구도', v: (A.facing && A.count >= 2) ? (A.count >= 3 ? '👀 캐릭터들 서로 마주보고 서기' : '👀 두 캐릭터 마주보고 서기') : '기본 구도'},
     {k: '프롬프트 모드', v: A.situation === 'dialogue' ? '🎭 상황극 대사 모드 (적은 대사 그대로 읽기)' : '🎬 장면 묘사 모드 (기본 나레이션 자동 생성)'},
     {k: '자막 (' + A.captionSource + ')', v: A.captions.map(c => '“' + c + '”').join(' → '), wide: true},
     {k: '나레이션 (AI 목소리)', v: buildNarration(A, currentDuration).map(l => '“' + l + '”').join(' '), wide: true},
