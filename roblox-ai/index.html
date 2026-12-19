@@ -554,7 +554,9 @@ function analyze(rawPrompt, ov){
   let caps;
   if (ov.sub && ov.sub.trim()) {
     const t = ov.sub.trim();
-    caps = { captions: splitBeats(t.length > 42 ? t.slice(0, 40) + '…' : t).map(b => b.length > 42 ? b.slice(0, 40) + '…' : b), source: '직접 입력' };
+    let parts = t.replace(/([.!?])\s*/g, '$1|').split('|').map(s => s.trim()).filter(Boolean);
+    if (parts.length <= 1) parts = splitBeats(t.length > 42 ? t.slice(0, 40) + '…' : t);
+    caps = { captions: parts.slice(0, 3).map(b => b.length > 42 ? b.slice(0, 40) + '…' : b), source: '직접 입력' };
   } else {
     caps = extractCaptions(prompt);
   }
@@ -583,6 +585,7 @@ function describeCharacters(A){
    ========================================================= */
 function buildNarration(A, duration){
   if (A.captionSource === '대사' || A.captionSource === '직접 입력') return A.captions.slice(0, 4);
+  if (/^(이\s?마을은|이곳은|여기는|여긴|오늘의|지금부터)/.test((A.captions[0] || '').trim())) return A.captions.slice(0, 4);
   const place = {obby:'무지개 오비 타워', neon:'네온 시티', town:'타운 공원', desert:'사막 피라미드', space:'우주 정거장', snow:'겨울 마을'}[A.bg];
   const wWord = {day:'맑은 날', sunset:'노을 지는', night:'깜깜한 밤', rain:'비 오는 밤', snow:'눈 내리는', party:'파티 열린'}[A.weather];
   let hook = wWord + ' ' + place + '!';
