@@ -88,6 +88,11 @@ textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.
 .switch .track::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
 .switch input:checked + .track{background:var(--grad);border-color:transparent}
 .switch input:checked + .track::after{left:22px}
+.tts-btn{width:100%;margin-top:9px;border-radius:13px;padding:11px 10px;min-height:46px;border:1px solid rgba(34,211,238,.42);background:rgba(34,211,238,.12);color:#d9fbff;font:800 12.5px/1.2 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;cursor:pointer;transition:.15s}
+.tts-btn:hover{background:rgba(34,211,238,.22)}
+.tts-btn:active{transform:scale(.995)}
+.tts-btn.speaking{background:rgba(255,77,141,.22);border-color:rgba(255,77,141,.6);color:#ffe1ec}
+.tts-note{margin:8px 0 0;font-size:10.5px;line-height:1.55;color:#a7a1c8;background:rgba(255,255,255,.04);border:1px dashed var(--line2);border-radius:10px;padding:7px 9px}
 .gen-btn{width:100%;margin-top:12px;border:0;border-radius:18px;padding:15px 12px;cursor:pointer;color:#fff;background:var(--grad);font:900 17px/1.2 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:.3px;box-shadow:0 10px 30px rgba(139,92,246,.45), inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;transition:.15s}
 .gen-btn small{display:block;font-size:10.5px;font-weight:700;opacity:.92;margin-top:4px;letter-spacing:0}
 .gen-btn:active{transform:translateY(1px) scale(.995)}
@@ -134,8 +139,8 @@ footer a{color:#a7a0d0}
   </header>
 
   <div class="intro">
-    프롬프트만 입력하면 <b>로블록스 스타일 3D 배경·캐릭터·동작·카메라</b>를 자동으로 연출하고, 진짜 동영상 파일로 녹화해 드려요. <b>유료 AI API 키 없이</b> 지금 이 브라우저에서 <b>무료·무제한</b>으로 동작합니다.
-    <div class="pills"><span class="pill">💸 API 키 0원</span><span class="pill">♾️ 무제한 생성</span><span class="pill">📼 MP4·WebM 저장</span><span class="pill">⚡ 30fps 3D</span></div>
+    프롬프트만 입력하면 <b>로블록스 스타일 3D 배경·캐릭터·동작·카메라</b>를 자동으로 연출하고, <b>한국어 AI 나레이션 + 틱톡식 자막</b>까지 입혀 진짜 동영상 파일로 녹화해 드려요. <b>유료 AI API 키 없이</b> 지금 이 브라우저에서 <b>무료·무제한</b>으로 동작합니다.
+    <div class="pills"><span class="pill">💸 API 키 0원</span><span class="pill">♾️ 무제한 생성</span><span class="pill">📼 MP4·WebM 저장</span><span class="pill">⚡ 30fps 3D</span><span class="pill">🗣️ 한국어 TTS 나레이션</span></div>
   </div>
 
   <section class="card stage-card" id="stageCard">
@@ -198,6 +203,12 @@ footer a{color:#a7a0d0}
       <div class="opt-label">신스 BGM<small>Web Audio로 직접 합성 (영상에 포함)</small></div>
       <label class="switch"><input type="checkbox" id="bgmToggle" checked><span class="track"></span><span id="bgmState">ON</span></label>
     </div>
+    <div class="opt-row">
+      <div class="opt-label">🔊 AI 목소리 나레이션<small>한국어 TTS로 자막·대사를 또박또박 읽어 줘요</small></div>
+      <label class="switch"><input type="checkbox" id="ttsToggle" checked><span class="track"></span><span id="ttsState">ON</span></label>
+    </div>
+    <button class="tts-btn" id="speakBtn" type="button">🗣️ 목소리 미리 듣기 · 영상에 함께 재생</button>
+    <p class="tts-note" id="ttsNote">ℹ️ AI 목소리는 브라우저 음성(TTS)으로 실시간 재생돼요. 다운로드되는 동영상 파일에는 BGM만 담기고 목소리는 포함되지 않아요.</p>
     <button class="gen-btn" id="genBtn" type="button">🎬 AI 영상 만들기<small>프롬프트 분석 → 3D 연출 → 동영상 파일 녹화·저장</small></button>
     <p class="hint">💡 녹화는 실시간이에요(5초 영상 = 약 5초). 녹화 중에는 다른 탭으로 이동하지 마세요.</p>
     <div class="err-inline" id="genErr"></div>
@@ -211,7 +222,7 @@ footer a{color:#a7a0d0}
         <label class="field">날씨 / 시간대<select id="ovWeather"></select></label>
         <label class="field">동작<select id="ovAction"></select></label>
         <label class="field">카메라<select id="ovCamera"></select></label>
-        <label class="field full">자막 텍스트 (비우면 프롬프트에서 자동 추출)<input type="text" id="ovSub" maxlength="60" placeholder="예) 오늘도 레벨 업! 🔥"></label>
+        <label class="field full">자막 · 나레이션 대사 (비우면 자동 생성)<input type="text" id="ovSub" maxlength="60" placeholder="예) 이 마을은 좀비가 사는 마을! 오늘도 레벨 업!"></label>
       </div>
       <p class="hint">바꾸면 3D 프리뷰와 분석 배지가 바로 갱신돼요. 그다음 [🎬 AI 영상 만들기]를 누르면 이 설정으로 녹화됩니다.</p>
     </details>
@@ -351,6 +362,9 @@ const ratioSeg = $('ratioSeg');
 const durSeg = $('durSeg');
 const bgmToggle = $('bgmToggle');
 const bgmState = $('bgmState');
+const ttsToggle = $('ttsToggle');
+const ttsState = $('ttsState');
+const speakBtn = $('speakBtn');
 const genBtn = $('genBtn');
 const redoBtn = $('redoBtn');
 const stageCard = $('stageCard');
@@ -387,6 +401,14 @@ let hasGenerated = false;
 let mimeAttempt = 0;
 let recSettled = false;
 let audioCtx = null;
+let narrationOn = true;
+let previewListening = false;
+let lastResultNarr = null;
+let speechToken = 0;
+let speechTimers = [];
+let _voices = [];
+const ttsLog = [];
+const speechSupported = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
 let glCanvas = null;
 let renderer = null;
 
@@ -554,6 +576,92 @@ function describeCharacters(A){
   const shirts = A.characters.map(c => c.shirt.name).join(', ');
   const accs = A.characters.map(c => c.accessories.map(id => ACC[id].label).join('+')).filter(Boolean);
   return `${shirts} 옷 캐릭터 ${A.count}명` + (accs.length ? ` · ${accs.join(' / ')}` : '');
+}
+
+/* =========================================================
+   1-B. KOREAN TTS NARRATION (window.speechSynthesis)
+   ========================================================= */
+function buildNarration(A, duration){
+  if (A.captionSource === '대사' || A.captionSource === '직접 입력') return A.captions.slice(0, 4);
+  const place = {obby:'무지개 오비 타워', neon:'네온 시티', town:'타운 공원', desert:'사막 피라미드', space:'우주 정거장', snow:'겨울 마을'}[A.bg];
+  const wWord = {day:'맑은 날', sunset:'노을 지는', night:'깜깜한 밤', rain:'비 오는 밤', snow:'눈 내리는', party:'파티 열린'}[A.weather];
+  let hook = wWord + ' ' + place + '!';
+  if (A.bg === 'town') hook = '이 마을은 ' + wWord + ' ' + place + '!';
+  else if (A.bg === 'snow' && A.weather === 'snow') hook = '이 마을은 눈 내리는 겨울 마을!';
+  const ch0 = A.characters[0];
+  const accWord = ch0.accessories.length ? ({crown:'황금 왕관 쓴 ', sunglasses:'선글라스 쓴 ', cap:'모자 쓴 ', wings:'날개 달린 '}[ch0.accessories[0]] || '') : '';
+  let subj;
+  if (A.count > 1) subj = A.characters.map(c => c.shirt.name).join(', ') + ' 옷 입은 친구 ' + A.count + '명이';
+  else subj = accWord + ch0.shirt.name + ' 옷 캐릭터가';
+  const actWord = {run:'힘차게 달려요!', walk:'어슬렁어슬렁 걸어요!', jump:'점프하며 달려요!', dance:'신나게 춤을 춰요!', wave:'손 흔들며 인사해요!', punch:'액션 펀치를 날려요!', victory:'승리 포즈를 취해요!'}[A.action];
+  const lines = [hook, subj + ' ' + actWord];
+  if (duration >= 8) lines.push('와, 완전 레전드 장면!');
+  if (duration >= 12) lines.push('다음 편도 기대해 주세요!');
+  return lines;
+}
+function narrationRate(duration){ return duration <= 5 ? 1.16 : duration <= 8 ? 1.06 : 1.0; }
+function refreshVoices(){ try { _voices = speechSupported ? (window.speechSynthesis.getVoices() || []) : []; } catch (e) { _voices = []; } }
+function koVoices(){ return _voices.filter(v => /^ko([-_]|$)/i.test(v.lang || '') || /korean|한국/i.test(v.name || '')); }
+function pickKoVoice(){
+  if (!speechSupported) return null;
+  if (!_voices.length) refreshVoices();
+  const ko = koVoices();
+  if (!ko.length) return null;
+  return ko.find(v => /natural|google|yuna|heami|sunhi|seoyeon|지수|유나|소라/i.test(v.name || '')) || ko[0];
+}
+function setSpeakBtn(on){
+  if (!speakBtn) return;
+  speakBtn.classList.toggle('speaking', !!on);
+  speakBtn.textContent = on ? '⏹️ 읽기 멈추기' : '🗣️ 목소리 미리 듣기 · 영상에 함께 재생';
+}
+function stopSpeech(){
+  speechToken++;
+  speechTimers.forEach(clearTimeout); speechTimers = [];
+  if (speechSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  previewListening = false; setSpeakBtn(false);
+}
+function speakTimed(lines, rate, duration, fromTime, onDone){
+  if (!speechSupported || !narrationOn || !lines || !lines.length) { if (onDone) onDone(); return; }
+  speechTimers.forEach(clearTimeout); speechTimers = [];
+  try { if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel(); } catch (e) {}
+  speechToken++;
+  const token = speechToken;
+  const synth = window.speechSynthesis;
+  const voice = pickKoVoice();
+  const slot = duration / Math.max(1, lines.length);
+  const startNow = fromTime || 0;
+  const active = [];
+  lines.forEach((ln, i) => {
+    const startAt = i * slot;
+    const delay = (startAt - startNow) * 1000;
+    if (startNow < startAt + slot + 0.35) active.push({ln, delay});
+  });
+  let remaining = active.length;
+  if (!remaining) { if (onDone) onDone(); return; }
+  const done1 = () => { remaining--; if (remaining <= 0) { if (token === speechToken && onDone) onDone(); } };
+  const say = (ln) => {
+    if (token !== speechToken) return;
+    let u;
+    try { u = new SpeechSynthesisUtterance(ln); } catch (e) { done1(); return; }
+    u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = rate || 1.05; u.pitch = 1.06; u.volume = 1;
+    u.onstart = () => { ttsLog.push({e:'start', t: ln, at: Math.round(performance.now())}); if (ttsLog.length > 60) ttsLog.shift(); };
+    u.onend = () => { ttsLog.push({e:'end', t: ln, at: Math.round(performance.now())}); if (ttsLog.length > 60) ttsLog.shift(); done1(); };
+    u.onerror = (ev) => { ttsLog.push({e:'error:' + ((ev && ev.error) || ''), t: ln}); if (ttsLog.length > 60) ttsLog.shift(); done1(); };
+    try { synth.speak(u); } catch (e) { ttsLog.push({e:'throw', t: ln}); done1(); }
+  };
+  active.forEach(({ln, delay}) => {
+    if (delay <= 0) say(ln);
+    else {
+      const id = setTimeout(() => { speechTimers = speechTimers.filter(x => x !== id); say(ln); }, delay);
+      speechTimers.push(id);
+    }
+  });
+}
+function speakNowForUi(lines, rate, duration){
+  if (!speechSupported) { toast('이 브라우저는 음성 합성(TTS)을 지원하지 않아요'); return; }
+  if (!narrationOn) { toast('AI 목소리 나레이션이 OFF 상태예요. 토글을 켜 주세요.'); return; }
+  previewListening = true; setSpeakBtn(true);
+  speakTimed(lines, rate, duration, 0, () => { previewListening = false; setSpeakBtn(false); });
 }
 
 /* =========================================================
@@ -1425,7 +1533,7 @@ function buildWorld(A){
   const size = SIZES[ratio];
   const W = size[0], H = size[1];
   world.W = W; world.H = H; world.aspect = W / H; world.ratio = ratio; world.duration = duration;
-  world.analysis = A; world.captions = A.captions.slice(); world.rigs = []; world.updaters = [];
+  world.analysis = A; world.captions = A.captions.slice(); world.narration = buildNarration(A, duration); world.rigs = []; world.updaters = [];
   outCanvas.width = W; outCanvas.height = H;
   renderer.setSize(W, H, false);
   const scene = new THREE.Scene();
@@ -1677,26 +1785,36 @@ function drawOverlay(t, duration){
   if (beat < 0) beat = 0; if (beat >= n) beat = n - 1;
   const local = t - beat * beatDur;
   const cap = caps[beat];
-  let fs = aspect < 0.8 ? Math.round(W * 0.068) : (aspect > 1.2 ? Math.round(W * 0.046) : Math.round(W * 0.062));
+  let fs = aspect < 0.8 ? Math.round(W * 0.072) : (aspect > 1.2 ? Math.round(W * 0.05) : Math.round(W * 0.066));
   c.font = '900 ' + fs + 'px Pretendard, "Noto Sans KR", sans-serif';
-  let lines = wrapLines(c, cap, W * 0.84);
+  let lines = wrapLines(c, cap, W * 0.8);
   let guard = 0;
-  while (lines.length > 3 && fs > 26 && guard < 8) { fs -= 4; guard++; c.font = '900 ' + fs + 'px Pretendard, "Noto Sans KR", sans-serif'; lines = wrapLines(c, cap, W * 0.86); }
-  const lineH = fs * 1.2;
-  const bottom = H * 0.84;
+  while (lines.length > 3 && fs > 26 && guard < 8) { fs -= 4; guard++; c.font = '900 ' + fs + 'px Pretendard, "Noto Sans KR", sans-serif'; lines = wrapLines(c, cap, W * 0.82); }
+  const lineH = fs * 1.18;
+  const bottom = H * 0.845;
   const pop = local < 0.18 ? 1 + 0.1 * (1 - local / 0.18) : 1;
   const alpha = Math.max(0, Math.min(1, local / 0.1)) * Math.max(0, Math.min(1, (beatDur - local) / 0.1));
+  let maxLineW = 0;
+  for (const ln of lines) maxLineW = Math.max(maxLineW, c.measureText(ln).width);
+  const padX = fs * 0.5, padY = fs * 0.34;
+  const blockW = Math.min(W * 0.95, maxLineW + padX * 2);
+  const blockH = lines.length * lineH + padY * 2;
   c.save();
   c.globalAlpha = alpha;
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.translate(W / 2, bottom - lineH * (lines.length - 1) / 2);
   c.scale(pop, pop);
+  // dark rounded plate behind the caption (TikTok / Shorts style)
+  c.fillStyle = 'rgba(5,3,14,0.62)';
+  rrect(c, -blockW / 2, -blockH / 2 + (lineH - fs) * 0.1, blockW, blockH, fs * 0.42);
+  c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = Math.max(2, fs * 0.045); c.stroke();
   c.lineJoin = 'round'; c.miterLimit = 2;
   for (let i = 0; i < lines.length; i++) {
     const y = (i - (lines.length - 1) / 2) * lineH;
-    c.lineWidth = Math.max(8, fs * 0.24); c.strokeStyle = 'rgba(8,4,20,0.96)';
+    c.lineWidth = Math.max(9, fs * 0.27); c.strokeStyle = 'rgba(6,3,14,1)';
     c.strokeText(lines[i], 0, y);
-    c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = fs * 0.22; c.shadowOffsetY = fs * 0.07;
+    c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = fs * 0.16; c.shadowOffsetY = fs * 0.05;
     c.fillStyle = '#ffffff'; c.fillText(lines[i], 0, y);
     c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
   }
@@ -1842,8 +1960,8 @@ function setRecUI(on){
   stageLabel.textContent = on ? '3D 영상 녹화 중…' : '실시간 3D 프리뷰';
   progressRow.hidden = !on;
   if (!on) { barFill.style.width = '0%'; progTxt.textContent = '0%'; }
-  const lock = [promptInput, genBtn, redoBtn, ovBg, ovWeather, ovAction, ovCamera, ovSub, ...chipsEl.querySelectorAll('button'), ...ratioSeg.querySelectorAll('button'), ...durSeg.querySelectorAll('button')];
-  lock.forEach(el => { if (el) el.disabled = on; });
+  const lock = [promptInput, genBtn, redoBtn, ovBg, ovWeather, ovAction, ovCamera, ovSub, ttsToggle, speakBtn, ...chipsEl.querySelectorAll('button'), ...ratioSeg.querySelectorAll('button'), ...durSeg.querySelectorAll('button')];
+  lock.forEach(el => { if (el) el.disabled = on || (el === speakBtn && !speechSupported) || (el === ttsToggle && !speechSupported); });
   genBtn.innerHTML = on ? '⏺ 영상 녹화 중…<small>이 화면을 유지해 주세요</small>' : '🎬 AI 영상 만들기<small>프롬프트 분석 → 3D 연출 → 동영상 파일 녹화·저장</small>';
 }
 function extFromMime(t){ return /mp4/i.test(t || '') ? 'mp4' : 'webm'; }
@@ -1867,6 +1985,7 @@ async function startGenerate(){
   genErr.classList.remove('show');
   promptErr.classList.remove('show');
   if (bgmOn) { try { getAudioCtx(); } catch (e) {} }
+  stopSpeech();
 
   const A = analyze(prompt, getOverrides());
   renderBadges(A);
@@ -1932,11 +2051,15 @@ async function startGenerate(){
   }
   world.mode = 'record';
   world.cycleStart = recStart;
+  if (narrationOn && speechSupported) {
+    try { speakTimed(world.narration, narrationRate(currentDuration), currentDuration, 0, null); } catch (e) {}
+  }
 }
 function handleRecFailure(msg){
   recording = false; recSettled = true;
   world.mode = 'preview'; world.cycleStart = performance.now();
   setRecUI(false);
+  stopSpeech();
   if (musicHandle) { try { musicHandle.stop(); } catch (err) {} musicHandle = null; }
   const cands = mimeCandidates();
   if (mimeAttempt < cands.length - 2) {
@@ -1953,6 +2076,7 @@ function stopRecording(){
   recording = false;
   world.mode = 'preview'; world.cycleStart = performance.now();
   setRecUI(false);
+  stopSpeech();
   if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) { recSettled = true; } }
 }
 function finishRecording(blob, type){
@@ -1966,6 +2090,7 @@ function finishRecording(blob, type){
   const url = URL.createObjectURL(blob);
   lastUrl = url;
   lastBlobInfo = {url, size: blob.size, type, ext, W, H, dur};
+  lastResultNarr = {lines: (world.narration || []).slice(), rate: narrationRate(dur), dur};
   resultVideo.src = url;
   try { resultVideo.load(); } catch (e) {}  dlBtn.href = url;
   dlBtn.download = 'roblox-ai-studio_' + currentRatio.replace(':', 'x') + '_' + dur + 's.' + ext;
@@ -1996,6 +2121,7 @@ function renderBadges(A){
     {k: '동작', v: ACTIONS[A.action].emoji + ' ' + ACTIONS[A.action].label},
     {k: '카메라', v: CAMERAS[A.camera].emoji + ' ' + CAMERAS[A.camera].label},
     {k: '자막 (' + A.captionSource + ')', v: A.captions.map(c => '“' + c + '”').join(' → '), wide: true},
+    {k: '나레이션 (AI 목소리)', v: buildNarration(A, currentDuration).map(l => '“' + l + '”').join(' '), wide: true},
   ];
   badgesEl.innerHTML = items.map(it => '<div class="badge' + (it.wide ? ' wide' : '') + '"><span class="bk">' + escHtml(it.k) + '</span><span class="bv">' + escHtml(it.v) + '</span></div>').join('');
 }
@@ -2010,6 +2136,7 @@ function updateAspectCss(){
 }
 function refreshPreview(){
   if (recording) return;
+  if (previewListening) stopSpeech();
   const prompt = promptInput.value.trim() || DEFAULT_PROMPT;
   const A = analyze(prompt, getOverrides());
   buildWorld(A);
@@ -2081,6 +2208,35 @@ function init(){
     refreshPreview();
   });
   bgmToggle.addEventListener('change', () => { bgmOn = bgmToggle.checked; bgmState.textContent = bgmOn ? 'ON' : 'OFF'; });
+  ttsToggle.addEventListener('change', () => {
+    narrationOn = ttsToggle.checked; ttsState.textContent = narrationOn ? 'ON' : 'OFF';
+    if (!narrationOn) stopSpeech();
+  });
+  speakBtn.addEventListener('click', () => {
+    if (previewListening) { stopSpeech(); return; }
+    const lines = (world.narration && world.narration.length) ? world.narration : buildNarration(world.analysis, world.duration);
+    speakNowForUi(lines, narrationRate(world.duration), world.duration);
+  });
+  if (!speechSupported) {
+    narrationOn = false;
+    speakBtn.disabled = true; speakBtn.textContent = '🗣️ 이 브라우저는 음성 합성(TTS) 미지원';
+    ttsToggle.checked = false; ttsState.textContent = 'OFF';
+  } else {
+    refreshVoices();
+    try { window.speechSynthesis.addEventListener('voiceschanged', refreshVoices); } catch (e) { window.speechSynthesis.onvoiceschanged = refreshVoices; }
+  }
+  // replay result video → speak narration in sync (browser TTS is live-only, not inside the file)
+  resultVideo.addEventListener('play', () => {
+    if (!narrationOn || !speechSupported || !lastResultNarr || !lastResultNarr.lines.length) return;
+    speakTimed(lastResultNarr.lines, lastResultNarr.rate, lastResultNarr.dur, resultVideo.currentTime || 0, null);
+  });
+  resultVideo.addEventListener('pause', () => { stopSpeech(); });
+  resultVideo.addEventListener('ended', () => { stopSpeech(); });
+  resultVideo.addEventListener('seeking', () => {
+    if (!resultVideo.paused && narrationOn && speechSupported && lastResultNarr) {
+      speakTimed(lastResultNarr.lines, lastResultNarr.rate, lastResultNarr.dur, resultVideo.currentTime || 0, null);
+    }
+  });
   genBtn.addEventListener('click', startGenerate);
   redoBtn.addEventListener('click', startGenerate);
   [ovBg, ovWeather, ovAction, ovCamera].forEach(sel => sel.addEventListener('change', () => refreshPreview()));
@@ -2108,7 +2264,10 @@ function init(){
       return {
         ready: true, recording, ratio: currentRatio, duration: currentDuration, bgmOn,
         W: world.W, H: world.H, mode: world.mode, motion: world.motion,
-        analysis: world.analysis, captions: world.captions,
+        analysis: world.analysis, captions: world.captions, narration: world.narration,
+        narrationOn, narrationLines: (world.narration || []).slice(),
+        previewListening, speakBtnText: speakBtn.textContent,
+        tts: {supported: speechSupported, on: narrationOn, koVoices: koVoices().map(v => v.name + '|' + v.lang), totalVoices: _voices.length, picked: (pickKoVoice() || {}).name || null, log: ttsLog.slice(-14)},
         rigCount: world.rigs.length,
         lastBlob: lastBlobInfo,
         errors: window.__errors.slice(),
