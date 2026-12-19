@@ -1416,22 +1416,23 @@ function buildIndoor(scene, updaters, A){
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), new THREE.MeshStandardMaterial({map: ftex, roughness: 0.62, metalness: 0.02}));
   floor.rotation.x = -Math.PI / 2; floor.position.y = 0.01; floor.receiveShadow = true; g.add(floor);
   const wallMat = stdMat(0xf5f1f6, 0.92);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(44, 18, 0.6), wallMat); back.position.set(0, 9, -12); back.receiveShadow = true; g.add(back);
-  for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 18, 44), wallMat); w.position.set(sx * 22, 9, 4); w.receiveShadow = true; g.add(w); }
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), stdMat(0xfaf7fb, 1, 0, {emissive: 0xffffff, emissiveIntensity: 0.34})); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 18, 4); g.add(ceil);
-  const band = new THREE.Mesh(new THREE.BoxGeometry(44, 0.9, 0.22), new THREE.MeshStandardMaterial({color: 0xff6db5, emissive: 0xff5fae, emissiveIntensity: 0.4, roughness: 0.5})); band.position.set(0, 15.1, -11.65); g.add(band);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(44, 14, 0.6), wallMat); back.position.set(0, 7, -8); back.receiveShadow = true; g.add(back);
+  for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 14, 44), wallMat); w.position.set(sx * 14, 7, 0); w.receiveShadow = true; g.add(w); }
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), stdMat(0xfaf7fb, 1, 0, {emissive: 0xffffff, emissiveIntensity: 0.34})); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 14, 0); g.add(ceil);
+  // pink band running along the top of the wall (reference studio)
+  const band = new THREE.Mesh(new THREE.BoxGeometry(44, 0.85, 0.22), new THREE.MeshStandardMaterial({color: 0xff6db5, emissive: 0xff5fae, emissiveIntensity: 0.42, roughness: 0.5})); band.position.set(0, 4.9, -7.66); g.add(band);
   // clean white counter / podium (in front of a single speaker, behind a pair)
-  const tableZ = (A.count === 1) ? -0.4 : -4.2;
-  const counter = new THREE.Mesh(roundedBoxGeo(6.2, 1.35, 2.2, 0.28, 3), stdMat(0xf8f6fa, 0.42));
+  const tableZ = (A.count === 1) ? -1.2 : -4.4;
+  const counter = new THREE.Mesh(roundedBoxGeo(6.2, 1.35, 2.0, 0.28, 3), stdMat(0xf6f4fa, 0.42));
   counter.position.set(0, 0.675, tableZ); counter.castShadow = true; counter.receiveShadow = true; g.add(counter);
   // pastel cubes + gray tray on the counter (reference props)
   const pcols = [0x7be05a, 0xb388ff, 0xffd23c, 0x7fd3ff];
-  for (let i = 0; i < 4; i++) addBox(g, 0.85, 0.85, 0.85, -3.2 + i * 0.98, 1.775, tableZ - 0.1 + (i % 2) * 0.22, pcols[i], {rough: 0.55, ry: 0.2 * (i - 1)});
-  addBox(g, 1.3, 0.16, 0.9, 0.6, 1.46, tableZ + 0.1, 0xc9ccd6, {rough: 0.5});
-  addBox(g, 1.1, 0.5, 0.7, -0.2, 1.6, tableZ, 0xdfe3ee, {rough: 0.5});
-  // wall panel + pillar
-  addBox(g, 5.4, 3.4, 0.1, -5.5, 8.2, -11.62, 0xe9e4ec, {rough: 0.9});
-  addBox(g, 0.5, 4.2, 0.1, 8.5, 7.6, -11.62, 0xcfc8d8, {rough: 0.9});
+  for (let i = 0; i < 3; i++) addBox(g, 0.8, 0.8, 0.8, -2.9 + i * 0.9, 1.75, tableZ - 0.1 + (i % 2) * 0.2, pcols[i], {rough: 0.55, ry: 0.2 * (i - 1)});
+  addBox(g, 1.3, 0.5, 0.7, 0.0, 1.6, tableZ + 0.1, 0xcfd3dd, {rough: 0.5});
+  addBox(g, 0.7, 0.4, 0.5, 1.7, 1.55, tableZ - 0.1, 0x9fd0ff, {rough: 0.5});
+  // light gray wall panel + pillar (reference wall details)
+  addBox(g, 3.8, 2.6, 0.1, -3.8, 6.6, -7.66, 0xe7e2ea, {rough: 0.9});
+  addBox(g, 0.5, 3.6, 0.1, 4.6, 6.6, -7.66, 0xd8d2e0, {rough: 0.9});
   // soft interior lights
   const l1 = new THREE.PointLight(0xffffff, 90, 34, 2); l1.position.set(0, 9, 4); g.add(l1);
   const l2 = new THREE.PointLight(0xffd9ec, 50, 26, 2); l2.position.set(-6, 6, -4); g.add(l2);
@@ -1872,7 +1873,7 @@ function buildWorld(A){
     } else {
       world.motion = 'stationary';
       world.stationaryY = 0;
-      world.stationaryZ = (A.bg === 'indoor') ? (facing ? -0.6 : (n === 1 ? -1.9 : 0)) : 0;
+      world.stationaryZ = (A.bg === 'indoor') ? (facing ? -0.6 : (n === 1 ? -3.0 : 0)) : 0;
     }
   }
   world.cycleStart = performance.now();
@@ -2025,8 +2026,9 @@ function updateCamera(t, duration){
       cx = px * 0.25 + wob; cy = 2.3 + Math.sin(t * 1.5) * 0.06; cz = pz + 6.6;
       lx = px * 0.3; ly = 2.15 + fy * 0.15; lz = pz - 5;
     } else {
-      cx = px * 0.3 + wob; cy = 2.55 + Math.sin(t * 1.5) * 0.05; cz = pz + 6.6;
-      lx = px * 0.45; ly = 2.0 + fy * 0.15; lz = pz - 0.5;
+      // 실내: 핑크 타일 바닥과 흰 단상이 함께 보이도록 높은 곳에서 완만하게 내려다본다
+      if (world.facing) { cx = px * 0.25 + wob; cy = 3.6 + Math.sin(t * 1.5) * 0.05; cz = pz + 8.6; lx = px * 0.3; ly = 1.7 + fy * 0.15; lz = pz - 0.8; }
+      else { cx = px * 0.3 + wob; cy = 4.3 + Math.sin(t * 1.5) * 0.05; cz = pz + 9.2; lx = px * 0.4; ly = 1.45 + fy * 0.12; lz = pz + 0.8; }
     }
   } else {
     const wob = Math.sin(t * 1.2) * 0.45;
