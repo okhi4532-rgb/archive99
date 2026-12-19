@@ -527,6 +527,11 @@ function parseSituation(rawInput){
   const hasSentencePunct = /[?？!！]/.test(raw) || /[.。]\s*\S/.test(raw);
   const isDialogue = sawColon || chunks.length >= 2 || hasSentencePunct;
   if (!isDialogue) return out;
+  // 콜론 없이 줄바꿈·슬래시로만 나뉜 경우: 첫 줄이 구도 지시처럼 생겼고(마침표 없음) 뒤에 대사가 있으면 첫 줄은 배경 지시로
+  const DIRECTION_HINT_RE = /(에서|에|으로|로)[^.!?。？！]{0,24}(서서|서\s?있|마주\s?보|마주\s?서|대화|얘기|이야기|서로\s?보|앉아|배경|구도)|(마주\s?보고\s?서|실내에서\s|거리에서\s)/;
+  if (!sawColon && dialogueChunks.length >= 2 && !/[.?!。？！]$/.test(dialogueChunks[0]) && DIRECTION_HINT_RE.test(dialogueChunks[0])) {
+    dirParts.push(dialogueChunks.shift());
+  }
   const lines = [];
   dialogueChunks.forEach(ch => {
     const parts = ch.match(/[^.!?。？！\n]+[.!?。？！]*/g) || [ch];
@@ -1402,7 +1407,7 @@ function indoorFloorTexture(){
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const x = c.getContext('2d');
   for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) {
-    x.fillStyle = ((r + q) % 2 === 0) ? '#ffd2e6' : '#fff7fb';
+    x.fillStyle = ((r + q) % 2 === 0) ? '#ffbfdc' : '#fff5fa';
     x.fillRect(q * 64, r * 64, 64, 64);
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
