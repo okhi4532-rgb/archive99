@@ -92,6 +92,8 @@ textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.
 .gen-btn small{display:block;font-size:10.5px;font-weight:700;opacity:.92;margin-top:4px;letter-spacing:0}
 .gen-btn:active{transform:translateY(1px) scale(.995)}
 .result-card[hidden]{display:none}
+.result-card .sec-title{flex-wrap:wrap;row-gap:2px}
+.result-card .sec-title small{flex-basis:100%;margin-left:0;text-align:left}
 .result-video{width:100%;border-radius:14px;background:#000;display:block;max-height:52vh;margin:8px 0 10px;border:1px solid rgba(255,255,255,.14)}
 .result-meta{font-weight:700;font-size:10.5px;color:#b8b2dc}
 .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -1778,7 +1780,7 @@ function playHat(ac, out, t){
 function startMusic(duration){
   const ac = getAudioCtx();
   if (!ac) return null;
-  const master = ac.createGain(); master.gain.value = 0.16;
+  const master = ac.createGain(); master.gain.value = 0.28;
   const comp = ac.createDynamicsCompressor();
   master.connect(comp); comp.connect(ac.destination);
   const sd = ac.createMediaStreamDestination();
@@ -1950,8 +1952,7 @@ function finishRecording(blob, type){
   lastUrl = url;
   lastBlobInfo = {url, size: blob.size, type, ext, W, H, dur};
   resultVideo.src = url;
-  try { resultVideo.load(); } catch (e) {}
-  dlBtn.href = url;
+  try { resultVideo.load(); } catch (e) {}  dlBtn.href = url;
   dlBtn.download = 'roblox-ai-studio_' + currentRatio.replace(':', 'x') + '_' + dur + 's.' + ext;
   const mb = (blob.size / 1048576).toFixed(1);
   resultMeta.textContent = ext.toUpperCase() + ' · ' + W + '×' + H + ' · ' + dur + '초 · 30fps · ' + mb + 'MB' + (bgmOn ? ' · 신스 BGM' : '');
@@ -2069,6 +2070,15 @@ function init(){
   redoBtn.addEventListener('click', startGenerate);
   [ovBg, ovWeather, ovAction, ovCamera].forEach(sel => sel.addEventListener('change', () => refreshPreview()));
   ovSub.addEventListener('input', schedulePreview);
+  resultVideo.addEventListener('loadedmetadata', () => {
+    if (!isFinite(resultVideo.duration)) {
+      try {
+        resultVideo.currentTime = 1e7;
+        const onTU = () => { resultVideo.removeEventListener('timeupdate', onTU); try { resultVideo.currentTime = 0; } catch (e) {} };
+        resultVideo.addEventListener('timeupdate', onTU);
+      } catch (e) {}
+    }
+  });
   document.addEventListener('pointerdown', () => { if (bgmOn) { try { getAudioCtx(); } catch (e) {} } }, {once: true});
 
   // first preview
