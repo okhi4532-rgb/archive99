@@ -931,10 +931,10 @@ function buildObby(scene, updaters, A){
     flags.forEach((f, i) => { f.userData.flag.rotation.y = Math.sin(t * 4 + i) * 0.28; });
   });
   // rainbow arch backdrop
-  const arch = new THREE.Group(); arch.position.set(0, 0.5, -15); g.add(arch);
+  const arch = new THREE.Group(); arch.position.set(0, 0.5, -22); g.add(arch);
   const arcCols = [0xff3b4e, 0xff9a3c, 0xffe14a, 0x4ade80, 0x38bdf8, 0x8b5cf6, 0xff5fd2];
   arcCols.forEach((c, i) => {
-    const torus = new THREE.Mesh(new THREE.TorusGeometry(13.2 - i * 0.7, 0.34, 6, 48, Math.PI), new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: 0.28, roughness: 0.5}));
+    const torus = new THREE.Mesh(new THREE.TorusGeometry(16 - i * 0.8, 0.38, 6, 56, Math.PI), new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: 0.28, roughness: 0.5}));
     arch.add(torus);
   });
   // clouds
@@ -1576,6 +1576,14 @@ function updateCamera(t, duration){
   const u = Math.max(0, Math.min(1, t / duration));
   const fy = f.y, px = f.x, pz = f.z;
   let cx, cy, cz, lx = px, ly = 1.7 + fy, lz = pz;
+  if (A.camera === 'tracking' && world.motion === 'obbyRing') {
+    // follow along the OUTSIDE of the platform ring so foreground platforms/coins never block the shot
+    const ang = Math.atan2(pz, px) + 0.2;
+    const dist = base * 0.98;
+    cam.position.set(px + Math.cos(ang) * dist, 3.2 + fy * 0.55 + Math.sin(t * 1.7) * 0.12, pz + Math.sin(ang) * dist);
+    cam.lookAt(px, 1.75 + fy, pz);
+    return;
+  }
   if (A.camera === 'orbit') {
     const ang = Math.PI / 2 + u * Math.PI * 2;
     cx = px + Math.cos(ang) * base; cz = pz + Math.sin(ang) * base; cy = 3.3 + fy * 0.6 + Math.sin(u * Math.PI) * 1.1;
