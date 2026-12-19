@@ -418,11 +418,18 @@ function splitBeats(text){
   const words = t.split(/\s+/).filter(Boolean);
   if (words.length < 2 || t.length <= 20) return [t];
   const half = (t.length + 1) / 2;
-  let acc = 0, best = 1, bestDiff = 1e9;
+  const PART_END = /(에서|에게|한테|으로|로|에|가|이|은|는|도|와|과|며|고|서|만|랑|께|까지|부터)$/;
+  const DEP_NEXT = /^(셋이|둘이|셋|둘|하나|친구|친구들|눈사람|옆에서|같이|함께|쓴|입은|낀|든|한|두|세|옷|캐릭터)$/;
+  const MOD_END = /^(쓴|입은|낀|든|한|두|세|옷)$/;
+  let acc = 0, best = 1, bestScore = 1e9;
   for (let i = 0; i < words.length - 1; i++) {
     acc += words[i].length + (i > 0 ? 1 : 0);
-    const d = Math.abs(acc - half);
-    if (d < bestDiff) { bestDiff = d; best = i + 1; }
+    let score = Math.abs(acc - half);
+    if (PART_END.test(words[i])) score -= 4;
+    if (DEP_NEXT.test(words[i + 1])) score += 4;
+    if (MOD_END.test(words[i])) score += 6;
+    if (words[i].length <= 1) score += 3;
+    if (score < bestScore) { bestScore = score; best = i + 1; }
   }
   const a = words.slice(0, best).join(' '), b = words.slice(best).join(' ');
   if (a.length < 5 || b.length < 5) return [t];
@@ -730,7 +737,7 @@ function addStars(scene, updaters, count, radius){
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const m = new THREE.PointsMaterial({color: 0xffffff, size: count > 900 ? 0.9 : 0.75, sizeAttenuation: true, transparent: true, opacity: 0.9, depthWrite: false, fog: false, map: dotTexture(), alphaTest: 0.05});
+  const m = new THREE.PointsMaterial({color: 0xffffff, size: count > 900 ? 1.35 : 0.95, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, fog: false, map: dotTexture(), alphaTest: 0.05});
   const pts = new THREE.Points(g, m);
   scene.add(pts);
   updaters.push((t) => { m.opacity = 0.7 + 0.25 * Math.sin(t * 1.8); pts.rotation.y = t * 0.008; });
@@ -1570,7 +1577,7 @@ function updateCamera(t, duration){
   const fy = f.y, px = f.x, pz = f.z;
   let cx, cy, cz, lx = px, ly = 1.7 + fy, lz = pz;
   if (A.camera === 'orbit') {
-    const ang = -Math.PI / 2 + u * Math.PI * 2;
+    const ang = Math.PI / 2 + u * Math.PI * 2;
     cx = px + Math.cos(ang) * base; cz = pz + Math.sin(ang) * base; cy = 3.3 + fy * 0.6 + Math.sin(u * Math.PI) * 1.1;
     ly = 1.65 + fy;
   } else if (A.camera === 'zoom') {
