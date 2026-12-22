@@ -189,12 +189,14 @@
   .target .corner.bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; border-bottom-left-radius: 4px; }
   .target .corner.br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; }
   .target .tlabel {
-    position: absolute; top: -17px; font-family: var(--mono); font-size: 9.5px;
-    letter-spacing: 0.1em; color: var(--hud-soft);
+    position: absolute; top: 5px; font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.08em; color: var(--hud-soft);
     text-shadow: 0 0 6px rgba(0, 255, 102, 0.6); white-space: nowrap;
+    padding: 2px 6px; border-radius: 4px;
+    background: rgba(0, 12, 6, 0.55);
   }
-  .target .tlabel.l { left: 2px; }
-  .target .tlabel.r { right: 2px; }
+  .target .tlabel.l { left: 5px; }
+  .target .tlabel.r { right: 5px; }
   .target .cross {
     position: absolute; left: 50%; top: 50%; width: 18px; height: 18px;
     transform: translate(-50%, -50%); opacity: 0.55;
@@ -1449,12 +1451,7 @@
       ctx.stroke();
     }
 
-    // problem number
-    ctx.fillStyle = '#7a8a80';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.font = '600 11px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-    ctx.fillText('PROBLEM ' + String((idx % DEMO_PROBLEMS.length) + 1).padStart(2, '0'), -pw / 2 + 18, -ph / 2 + 14);
+    // problem number label removed from the paper so the HUD target tag stays clean
 
     // equation (auto-fit)
     const eq = prob.eq;
@@ -1745,6 +1742,16 @@
         solved = truth;
       }
     }
+
+    S.lastOcr = {
+      text: ocrText,
+      conf: conf,
+      matched: !!solved.ocrMatched,
+      fromDemoTruth: !!solved.fromDemoTruth,
+      error: ocrError ? String(ocrError.message || ocrError) : null,
+      at: Date.now()
+    };
+    if (window.AICAM) window.AICAM.lastOcr = S.lastOcr;
 
     if (solved && solved.ok) {
       let tag = 'OCR+계산';
