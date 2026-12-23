@@ -80,7 +80,7 @@
   .page { max-width: 480px; margin: 0 auto; padding: 0 16px 34px; }
 
   /* ── Header ── */
-  .app-head { display: flex; align-items: center; gap: 10px; padding: 12px 2px 4px; }
+  .app-head { display: flex; align-items: center; gap: 10px; padding: 10px 2px 2px; }
   .brand-icon {
     flex: none;
     width: 40px;
@@ -99,7 +99,7 @@
   /* ── Cards ── */
   .card {
     position: relative;
-    margin-top: 12px;
+    margin-top: 11px;
     background: var(--paper-2);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -159,7 +159,7 @@
   }
   .balance-amount .unit { font-size: .48em; font-weight: 800; color: var(--teal); }
   .balance-sub { margin-top: 2px; font-size: 11px; color: var(--muted); }
-  .summary-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  .summary-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
   .sum-chip { border-radius: 12px; padding: 7px 8px 8px; background: var(--teal-soft); border: 1px solid var(--teal-line); min-width: 0; }
   .sum-chip .sum-label { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; }
   .sum-chip .sum-val { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -171,11 +171,11 @@
   .sum-net .sum-val { color: var(--ink); }
   .sum-net.neg .sum-val { color: var(--danger); }
 
-  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
   .btn {
     appearance: none;
     border-radius: 14px;
-    padding: 11px 10px;
+    padding: 10px 10px;
     font-size: 14.5px;
     font-weight: 800;
     letter-spacing: -.02em;
@@ -228,7 +228,7 @@
   }
 
   /* ── Goal card ── */
-  .goal-card { padding-bottom: 12px; }
+  .goal-card { padding-bottom: 10px; }
   .goal-empty {
     margin-top: 10px;
     padding: 13px;
@@ -249,7 +249,7 @@
     color: #FFFDF9;
     box-shadow: 0 2px 0 var(--teal-deep);
   }
-  .goal-body { margin-top: 10px; }
+  .goal-body { margin-top: 9px; }
   .goal-name-row { display: flex; align-items: center; gap: 6px; }
   .goal-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; min-width: 0; }
   .goal-stamp {
@@ -283,7 +283,7 @@
   .goal-meta b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
   .goal-remain { margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--amber-deep); }
   .goal-card.done .goal-remain { color: var(--teal); }
-  .goal-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+  .goal-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
   .goal-quick-label { font-size: 10.5px; color: var(--muted); margin-right: 1px; }
   .goal-add {
     appearance: none;
@@ -300,13 +300,13 @@
   .goal-add:active:not(:disabled) { transform: scale(.97); }
 
   /* ── History card ── */
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 9px; padding: 3px; background: var(--paper-3); border: 1px solid var(--line); border-radius: 12px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 7px; padding: 3px; background: var(--paper-3); border: 1px solid var(--line); border-radius: 12px; }
   .tab {
     appearance: none;
     border: none;
     background: transparent;
     border-radius: 9px;
-    padding: 6px 4px;
+    padding: 5px 4px;
     font-size: 12px;
     font-weight: 700;
     color: var(--muted);
@@ -319,7 +319,7 @@
   .tab.active { background: var(--paper-2); color: var(--teal-deep); font-weight: 800; box-shadow: 0 1px 4px rgba(34, 37, 42, .12); }
   .tab.active .tab-count { background: var(--teal-soft); color: var(--teal); }
   .entry-list { list-style: none; margin: 4px 0 0; padding: 0; }
-  .entry-row { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .entry-row { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
   .entry-row:last-child { border-bottom: none; padding-bottom: 2px; }
   .entry-icon {
     flex: none;
