@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070709">
-<title>LAMBORGHINI Virtual Showroom — 체험용 가상 컨피규레이터</title>
-<meta name="description" content="람보르기니 가상 쇼룸 & 컨피규레이터 (체험용). 실제 결제·계약·탁송은 이루어지지 않습니다.">
+<title>LAMBORGHINI Virtual Showroom — Virtual Demo · No Real Contract or Payment</title>
+<meta name="description" content="LAMBORGHINI Virtual Showroom & Configurator · Virtual Demo · No Real Contract or Payment">
 <style>
   :root{
     --bg:#070709;
@@ -83,7 +83,7 @@
   .gate-error{min-height:18px;margin:2px 0 8px;font-size:11.5px;color:var(--danger);display:flex;align-items:center;gap:6px;visibility:hidden;line-height:1.4}
   .gate-error.show{visibility:visible}
   .gate-error::before{content:"!";flex:none;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:9px;font-weight:800;line-height:1}
-  .gate-foot{margin:20px 0 0;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:10px}
+  .gate-foot{margin:20px 0 0;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.46);display:flex;align-items:center;gap:10px;text-align:center}
   .gate-foot::before,.gate-foot::after{content:"";width:22px;height:1px;background:rgba(255,255,255,.18)}
   @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
   .gate-card.shake{animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
@@ -296,9 +296,10 @@
   .detail-lines p{margin:0;position:relative;padding-left:11px;font-size:12.5px;line-height:1.5;color:#EDEAE2;letter-spacing:-.005em;word-break:keep-all}
   .detail-lines p::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--gold-2);transform:rotate(45deg)}
   .detail-lines .hl{color:#F7D97E;font-weight:700}
-  .detail-demo-note{margin:7px 0 0;font-size:9px;line-height:1.45;color:var(--muted-2)}
-  .detail-disclaimer{margin:4px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.07);font-size:8.5px;line-height:1.45;color:#7E7B85}
+  .detail-demo-note{margin:8px 0 0;padding-top:6px;border-top:1px solid rgba(255,255,255,.07);font-size:9px;line-height:1.45;color:#7E7B85;letter-spacing:.03em}
   .confirm-browse{margin-top:9px;height:44px;font-size:12.5px}
+  .confirm-foot{margin:10px 0 0;text-align:center;font-size:9px;line-height:1.4;letter-spacing:.05em;color:#75727E}
+  #detailPanel:not([hidden]) ~ .confirm-foot{display:none}
 
   @media (min-width:640px){
     .lineup{display:grid;grid-template-columns:1fr 1fr;max-width:760px}
@@ -379,7 +380,7 @@
         <button type="submit" id="loginBtn" class="btn-gold">입장하기</button>
       </div>
     </form>
-    <p class="gate-foot">체험용 가상 컨피규레이터</p>
+    <p class="gate-foot">Virtual Demo · No Real Contract or Payment</p>
   </div>
 </section>
 
@@ -395,7 +396,7 @@
     </div>
     <span class="tb-chip">DEMO</span>
   </header>
-  <div class="notice-bar" role="note">체험용 가상 컨피규레이터 · 실제 결제·계약·탁송은 이루어지지 않습니다.</div>
+  <div class="notice-bar" role="note">Virtual Demo · No Real Contract or Payment</div>
 
   <main>
     <section class="hero">
@@ -407,7 +408,7 @@
       <div class="hero-inner">
         <p class="hero-kicker">2026 KOREA LINEUP · VIRTUAL CONFIGURATOR</p>
         <h2 class="hero-title">이탈리안 슈퍼카,<br>당신의 취향으로.</h2>
-        <p class="hero-desc">11개 모델의 가격과 옵션을 살펴보고<br>체험용 가상 견적을 구성해 보세요.</p>
+        <p class="hero-desc">11개 모델의 가격과 옵션을 살펴보고<br>취향에 맞는 구성을 완성해 보세요.</p>
       </div>
     </section>
 
@@ -431,8 +432,8 @@
   <footer class="footer">
     <svg class="crest foot-crest" aria-hidden="true"><use href="#crest"/></svg>
     <p class="foot-brand">LAMBORGHINI<span>VIRTUAL SHOWROOM</span></p>
-    <p class="foot-notice">체험용 가상 컨피규레이터 · 실제 결제·계약·탁송은 이루어지지 않습니다.</p>
-    <p class="foot-fine">본 사이트는 데모용 가상 쇼룸이며 람보르기니와 공식적인 제휴·후원 관계가 없습니다. 표시된 가격은 국내 출고가 기준·단종 참고가·해외 추정가를 바탕으로 한 예시입니다.</p>
+    <p class="foot-notice">Virtual Demo · No Real Contract or Payment</p>
+    <p class="foot-fine">Unofficial concept showroom · Not affiliated with Automobili Lamborghini.<br>표시된 가격은 국내 출고가 기준·단종 참고가·해외 추정가를 바탕으로 한 예시입니다.</p>
   </footer>
 </div>
 
@@ -443,7 +444,7 @@
       <button type="button" id="cfgClose" class="icon-btn" aria-label="쇼룸으로 돌아가기">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="cfg-top-mid"><span>CONFIGURATOR</span><small>가상 견적 구성</small></div>
+      <div class="cfg-top-mid"><span>CONFIGURATOR</span><small>Virtual Quote Builder</small></div>
       <svg class="crest cfg-top-crest" aria-hidden="true"><use href="#crest"/></svg>
     </header>
     <div class="cfg-scroll" id="cfgScroll">
@@ -486,7 +487,7 @@
           <div class="opt-head"><span class="opt-num">05</span><h3>추가 패키지</h3><span class="opt-en">PACKAGES · 복수 선택</span></div>
           <div class="opt-list" id="optPackages" role="group" aria-label="추가 패키지"></div>
         </section>
-        <p class="cfg-note">표시된 금액은 모두 체험용 가상 견적이며 실제 결제·계약은 이루어지지 않습니다.</p>
+        <p class="cfg-note">Virtual Demo · No Real Contract or Payment</p>
       </div>
     </div>
     <div class="cfg-bar">
@@ -505,7 +506,7 @@
   <div class="spinner"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg></div>
   <p class="proc-title">주문 확인 중...</p>
   <div class="progress" aria-hidden="true"><i></i></div>
-  <p class="proc-sub">가상 계약을 확인하고 있습니다 · 실제 결제는 진행되지 않습니다</p>
+  <p class="proc-sub">Virtual Demo · No Real Contract or Payment</p>
 </div>
 
 <!-- ============ CONFIRMATION ============ -->
@@ -542,7 +543,7 @@
           <div class="sum-price-row"><span>기본가</span><span id="sumBase">784,000,000원</span></div>
           <div class="sum-price-row"><span>옵션 합계</span><span id="sumOpts">+0원</span></div>
           <div class="sum-total-row"><span>최종 견적 합계</span><strong id="sumTotal">784,000,000원</strong></div>
-          <p class="sum-basis" id="sumBasis">* 국내 출고가 기준 · 체험용 가상 견적입니다.</p>
+          <p class="sum-basis" id="sumBasis">* 국내 출고가 기준 · 견적 예시입니다.</p>
         </div>
       </div>
     </div>
@@ -556,12 +557,12 @@
           <div><span class="detail-kicker">FOR 희원님</span><h3>계약 안내 상세</h3></div>
         </div>
         <div class="detail-lines" id="detailLines"></div>
-        <p class="detail-demo-note">* 체험·데모용 가상 안내 화면이며 실제 결제·계약·발송은 진행되지 않습니다.</p>
-        <p class="detail-disclaimer">체험용 가상 컨피규레이터 · 실제 결제·계약·탁송은 이루어지지 않습니다.</p>
+        <p class="detail-demo-note">Virtual Demo · No Real Contract or Payment</p>
       </div>
     </div>
 
     <button type="button" id="browseBtn" class="btn-outline confirm-browse">다른 모델 둘러보기</button>
+    <p class="confirm-foot" id="confirmFoot">Virtual Demo · No Real Contract or Payment</p>
   </div>
 </section>
 
@@ -1190,7 +1191,7 @@
     sumBase.textContent = fmtWon(q.base);
     sumOpts.textContent = q.optSum > 0 ? '+' + fmtWon(q.optSum) : '+0원';
     sumTotal.textContent = fmtWon(q.total);
-    sumBasis.textContent = '* ' + m.basis + ' · 체험용 가상 견적입니다.';
+    sumBasis.textContent = '* ' + m.basis + ' · 견적 예시입니다.';
 
     var name = m.msgName || m.ko;
     var j = josa(name);
