@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가상 머니 연습장 | 연습용 가상 포인트 공책</title>
+<meta name="description" content="용돈을 적고 저축 목표를 세워 보는 연습용 가상 머니 공책. 실제 돈이 오가지 않으며 실제 은행·금융 서비스와 무관합니다.">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+  :root {
+    --paper: #FAF7F2;
+    --paper-2: #FFFDF9;
+    --paper-3: #F3EEE4;
+    --teal: #1E5649;
+    --teal-deep: #143D34;
+    --teal-soft: #E7F0EC;
+    --teal-line: #BFD6CD;
+    --amber: #D97706;
+    --amber-deep: #9A4A06;
+    --amber-soft: #FEF3E2;
+    --amber-line: #EBC493;
+    --ink: #22252A;
+    --muted: #6E6F68;
+    --line: #E2DBCB;
+    --danger: #B4432E;
+    --danger-soft: #FBEDE9;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(30, 86, 73, .075) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  body.no-scroll { overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid rgba(30, 86, 73, .45); outline-offset: 2px; }
+
+  /* ── Safety bar (always visible, above every layer) ── */
+  .safety-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background: var(--teal-deep);
+    color: #F8F4EA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(20, 61, 52, .22);
+  }
+  .safety-mark {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .page { max-width: 480px; margin: 0 auto; padding: 0 16px 34px; }
+
+  /* ── Header ── */
+  .app-head { display: flex; align-items: center; gap: 10px; padding: 12px 2px 4px; }
+  .brand-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--teal);
+    color: #FFFDF9;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 3px 3px 0 var(--amber-line);
+  }
+  h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.035em; line-height: 1.25; }
+  .app-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); letter-spacing: -.01em; }
+
+  /* ── Cards ── */
+  .card {
+    position: relative;
+    margin-top: 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: 0 10px 22px -20px rgba(34, 37, 42, .45);
+    overflow: hidden;
+  }
+
+  /* ── Balance card ── */
+  .balance-card {
+    background-color: var(--paper-2);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(30, 86, 73, .045) 27px 28px);
+    padding-bottom: 10px;
+  }
+  .balance-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .balance-label-wrap { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; }
+  .balance-label { font-size: 12.5px; font-weight: 800; color: var(--teal-deep); letter-spacing: -.015em; }
+  .pill-virtual {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-line);
+    color: var(--teal);
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    line-height: 1.3;
+  }
+  .balance-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+  .tool-btn {
+    appearance: none;
+    border: 1px solid var(--teal-line);
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 4px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .tool-btn.reset { background: transparent; border-color: var(--line); color: var(--muted); }
+  .tool-btn:disabled, .text-btn:disabled { opacity: .45; cursor: default; }
+  .balance-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+    font-size: clamp(34px, 11vw, 42px);
+    overflow-wrap: anywhere;
+  }
+  .balance-amount .unit { font-size: .48em; font-weight: 800; color: var(--teal); }
+  .balance-sub { margin-top: 2px; font-size: 11px; color: var(--muted); }
+  .summary-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  .sum-chip { border-radius: 12px; padding: 7px 8px 8px; background: var(--teal-soft); border: 1px solid var(--teal-line); min-width: 0; }
+  .sum-chip .sum-label { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; }
+  .sum-chip .sum-val { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sum-in { background: var(--teal-soft); border-color: var(--teal-line); }
+  .sum-in .sum-val { color: var(--teal); }
+  .sum-out { background: var(--amber-soft); border-color: var(--amber-line); }
+  .sum-out .sum-val { color: var(--amber-deep); }
+  .sum-net { background: var(--paper-3); border-color: var(--line); }
+  .sum-net .sum-val { color: var(--ink); }
+  .sum-net.neg .sum-val { color: var(--danger); }
+
+  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn {
+    appearance: none;
+    border-radius: 14px;
+    padding: 11px 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    border: 1.5px solid transparent;
+    transition: transform .06s ease, box-shadow .06s ease;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-deposit { background: var(--teal); color: #FFFDF9; box-shadow: 0 3px 0 var(--teal-deep); }
+  .btn-deposit:active { box-shadow: 0 1px 0 var(--teal-deep); }
+  .btn-expense { background: var(--amber-soft); color: var(--amber-deep); border-color: var(--amber-line); box-shadow: 0 3px 0 #EBD3B4; }
+  .btn-expense:active { box-shadow: 0 1px 0 #EBD3B4; }
+
+  .card-foot {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: -.01em;
+  }
+  .watermark {
+    position: absolute;
+    right: -8px;
+    bottom: 34px;
+    transform: rotate(-11deg);
+    font-size: 28px;
+    font-weight: 800;
+    color: rgba(30, 86, 73, .06);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── Section heads ── */
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sec-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.025em; }
+  .sec-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--teal); transform: rotate(8deg); flex: none; }
+  .sec-dot.amber { background: var(--amber); }
+  .text-btn {
+    appearance: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  /* ── Goal card ── */
+  .goal-card { padding-bottom: 12px; }
+  .goal-empty {
+    margin-top: 10px;
+    padding: 13px;
+    border: 1.5px dashed var(--teal-line);
+    border-radius: 14px;
+    text-align: center;
+    background: var(--teal-soft);
+  }
+  .goal-empty p { margin: 0 0 9px; font-size: 12.5px; color: var(--teal-deep); }
+  .btn-small {
+    appearance: none;
+    border: none;
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--teal);
+    color: #FFFDF9;
+    box-shadow: 0 2px 0 var(--teal-deep);
+  }
+  .goal-body { margin-top: 10px; }
+  .goal-name-row { display: flex; align-items: center; gap: 6px; }
+  .goal-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; min-width: 0; }
+  .goal-stamp {
+    flex: none;
+    transform: rotate(-4deg);
+    border: 1.5px dashed var(--teal);
+    border-radius: 7px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--teal);
+    background: rgba(231, 240, 236, .85);
+  }
+  .goal-pct {
+    flex: none;
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--amber-deep);
+    font-variant-numeric: tabular-nums;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-line);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .progress { margin-top: 7px; height: 10px; border-radius: 999px; background: var(--paper-3); border: 1px solid var(--line); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #E9A23B, var(--amber)); transition: width .35s ease; }
+  .goal-card.done .progress-fill { background: linear-gradient(90deg, #3C806F, var(--teal)); }
+  .goal-card.done .goal-pct { color: var(--teal); background: var(--teal-soft); border-color: var(--teal-line); }
+  .goal-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+  .goal-meta b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .goal-remain { margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--amber-deep); }
+  .goal-card.done .goal-remain { color: var(--teal); }
+  .goal-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+  .goal-quick-label { font-size: 10.5px; color: var(--muted); margin-right: 1px; }
+  .goal-add {
+    appearance: none;
+    border: 1px solid var(--amber-line);
+    background: var(--amber-soft);
+    color: var(--amber-deep);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .goal-add:disabled { opacity: .45; cursor: default; }
+  .goal-add:active:not(:disabled) { transform: scale(.97); }
+
+  /* ── History card ── */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 9px; padding: 3px; background: var(--paper-3); border: 1px solid var(--line); border-radius: 12px; }
+  .tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .tab .tab-count { font-size: 9.5px; font-weight: 800; background: rgba(34, 37, 42, .07); border-radius: 999px; padding: 0 5px; font-variant-numeric: tabular-nums; }
+  .tab.active { background: var(--paper-2); color: var(--teal-deep); font-weight: 800; box-shadow: 0 1px 4px rgba(34, 37, 42, .12); }
+  .tab.active .tab-count { background: var(--teal-soft); color: var(--teal); }
+  .entry-list { list-style: none; margin: 4px 0 0; padding: 0; }
+  .entry-row { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .entry-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .entry-icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-line);
+  }
+  .entry-row.out .entry-icon { background: var(--amber-soft); border-color: var(--amber-line); }
+  .entry-main { flex: 1; min-width: 0; }
+  .entry-memo { font-size: 13.5px; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; overflow-wrap: anywhere; }
+  .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 1px; font-size: 10px; color: var(--muted); }
+  .cat-tag { display: inline-block; background: var(--paper-3); border-radius: 999px; padding: 0 6px; font-weight: 700; color: #55584f; }
+  .entry-right { flex: none; display: flex; align-items: center; gap: 5px; }
+  .entry-amount { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+  .entry-amount.in { color: var(--teal); }
+  .entry-amount.out { color: var(--amber-deep); }
+  .entry-del {
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .entry-del:hover { border-color: #E3B6AC; color: var(--danger); background: var(--danger-soft); }
+  .history-empty { margin-top: 10px; padding: 16px 12px; border: 1.5px dashed var(--line); border-radius: 13px; text-align: center; font-size: 12px; color: var(--muted); background: var(--paper); line-height: 1.55; }
+
+  /* ── Chart card ── */
+  .chart-body { margin-top: 10px; }
+  .cmp-row + .cmp-row { margin-top: 9px; }
+  .cmp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .cmp-head b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .bar-track { height: 13px; border-radius: 999px; background: var(--paper-3); border: 1px solid var(--line); overflow: hidden; }
+  .bar { height: 100%; width: 0; border-radius: 999px; transition: width .4s ease; }
+  .bar-in { background: var(--teal); }
+  .bar-out { background: var(--amber); }
+  .chart-divider { margin: 12px 0 9px; border-top: 1px dashed var(--line); }
+  .chart-sub { font-size: 12px; font-weight: 800; color: var(--ink); margin: 0 0 7px; letter-spacing: -.01em; }
+  .cat-row + .cat-row { margin-top: 8px; }
+  .cat-row .cmp-head { font-size: 11px; }
+  .cat-row .cmp-head b small { font-weight: 700; color: var(--muted); font-size: 10px; }
+  .cat-track { height: 9px; border-radius: 999px; background: var(--paper-3); border: 1px solid var(--line); overflow: hidden; }
+  .cat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #E7A64B, var(--amber)); }
+  .chart-empty { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; padding: 11px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--paper); }
+
+  .app-foot { margin: 18px 4px 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+  /* ── Overlays & sheets ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(20, 32, 28, .48);
+    padding: 0;
+  }
+  .overlay.confirm-layer { z-index: 90; align-items: center; padding: 20px; }
+  .sheet {
+    width: min(480px, 100%);
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+    background: var(--paper-2);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(20, 32, 28, .28);
+    animation: sheet-up .22s ease-out;
+  }
+  @keyframes sheet-up { from { transform: translateY(24px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  .grabber { width: 38px; height: 4px; border-radius: 999px; background: #D8D0BF; margin: 0 auto 8px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+  .icon-close {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+  }
+  .field { margin-top: 12px; }
+  .field-label { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; margin-bottom: 5px; }
+  .opt { font-weight: 600; color: var(--muted); font-size: 10.5px; }
+  .req { font-size: 8.5px; font-weight: 800; color: var(--amber-deep); background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 999px; padding: 1px 5px; }
+  .amount-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid var(--teal-line);
+    border-radius: 14px;
+    padding: 6px 13px;
+    background: #fff;
+  }
+  .amount-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(30, 86, 73, .12); }
+  .amount-field.out { border-color: var(--amber-line); }
+  .amount-field.out:focus-within { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, .14); }
+  .amount-field input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 25px;
+    font-weight: 800;
+    text-align: right;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 0;
+  }
+  .amount-field .won { flex: none; font-size: 15px; font-weight: 800; color: var(--teal); }
+  .amount-field.out .won { color: var(--amber-deep); }
+  .quick-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--teal-line);
+    background: var(--teal-soft);
+    color: var(--teal-deep);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-btn.amber { border-color: var(--amber-line); background: var(--amber-soft); color: var(--amber-deep); }
+  .pill-btn:active { transform: scale(.97); }
+  .hint { margin: 5px 0 0; font-size: 10.5px; color: var(--muted); }
+  .text-input, .date-input {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+    min-height: 40px;
+  }
+  .text-input:focus, .date-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(30, 86, 73, .1); }
+  .cat-picker { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cat-btn {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cat-btn[aria-checked="true"] { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-deep); font-weight: 800; }
+  .cat-btn.out[aria-checked="true"] { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-deep); }
+  .form-error {
+    margin: 11px 0 0;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--danger-soft);
+    border: 1px solid #EBC0B5;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .sheet-actions { display: flex; gap: 7px; margin-top: 14px; }
+  .btn-primary {
+    flex: 1.4;
+    appearance: none;
+    border: none;
+    border-radius: 13px;
+    background: var(--teal);
+    color: #FFFDF9;
+    padding: 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    box-shadow: 0 3px 0 var(--teal-deep);
+    white-space: nowrap;
+  }
+  .btn-primary.out { background: var(--amber); box-shadow: 0 3px 0 #9A4A06; }
+  .btn-primary:active { transform: translateY(2px); box-shadow: none; }
+  .btn-ghost {
+    flex: 1;
+    appearance: none;
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-danger-ghost {
+    appearance: none;
+    border: 1.5px solid #E3B6AC;
+    border-radius: 13px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    padding: 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .confirm-box {
+    width: min(360px, 100%);
+    background: var(--paper-2);
+    border-radius: 20px;
+    padding: 19px 18px 15px;
+    box-shadow: 0 20px 50px rgba(20, 32, 28, .3);
+    animation: pop .16s ease-out;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: .5; } to { transform: scale(1); opacity: 1; } }
+  .confirm-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .confirm-msg { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+  .confirm-actions { display: flex; gap: 7px; margin-top: 15px; }
+  .btn-danger {
+    flex: 1;
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    background: var(--danger);
+    color: #fff;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    z-index: 120;
+    max-width: calc(100vw - 32px);
+    background: var(--ink);
+    color: #FFFDF9;
+    border-radius: 14px;
+    padding: 10px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    box-shadow: 0 10px 24px rgba(20, 32, 28, .28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<div class="safety-bar" role="note">
+  <span class="safety-mark" aria-hidden="true">✓</span>
+  <span>연습용 가상 머니 · 실제 은행/금융과 무관</span>
+</div>
+
+<div class="page">
+  <header class="app-head">
+    <div class="brand-icon" aria-hidden="true">📒</div>
+    <div>
+      <h1>가상 머니 연습장</h1>
+      <p class="app-sub">용돈을 적고 저축을 연습하는 가상 공책</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 잔액 카드 -->
+    <section class="card balance-card" aria-labelledby="balance-heading">
+      <div class="watermark" aria-hidden="true">가짜 연습 포인트 전용</div>
+      <div class="balance-head">
+        <div class="balance-label-wrap">
+          <span class="balance-label" id="balance-heading">연습용 가상 잔액</span>
+          <span class="pill-virtual">VIRTUAL</span>
+        </div>
+        <div class="balance-tools">
+          <button type="button" class="tool-btn" id="btn-seed">예시 데이터 채우기</button>
+          <button type="button" class="tool-btn reset" id="btn-reset-top">초기화</button>
+        </div>
+      </div>
+      <div class="balance-amount" aria-live="polite">
+        <span id="balance-value">0</span><span class="unit">P</span>
+      </div>
+      <div class="balance-sub">(연습용 가상 포인트)</div>
+
+      <div class="summary-row" aria-label="이번 달 요약">
+        <div class="sum-chip sum-in">
+          <span class="sum-label">이번 달 +입금</span>
+          <span class="sum-val" id="sum-in">0 P</span>
+        </div>
+        <div class="sum-chip sum-out">
+          <span class="sum-label">이번 달 -지출</span>
+          <span class="sum-val" id="sum-out">0 P</span>
+        </div>
+        <div class="sum-chip sum-net" id="sum-net-chip">
+          <span class="sum-label">순 변화</span>
+          <span class="sum-val" id="sum-net">0 P</span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" class="btn btn-deposit" id="btn-deposit">+ 가상 입금</button>
+        <button type="button" class="btn btn-expense" id="btn-expense">− 가상 지출</button>
+      </div>
+
+      <div class="card-foot">가짜 연습 포인트 전용 · 어디에도 실제로 쓰이지 않아요</div>
+    </section>
+
+    <!-- 목표 저축 -->
+    <section class="card goal-card" id="goal-card" aria-labelledby="goal-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="goal-heading"><span class="sec-dot amber" aria-hidden="true"></span>목표 저축</h2>
+        <button type="button" class="text-btn" id="btn-goal-edit" hidden>수정</button>
+      </div>
+
+      <div class="goal-empty" id="goal-empty">
+        <p>아직 세운 목표가 없어요. 연습삼아 하나 정해 볼까요?</p>
+        <button type="button" class="btn-small" id="btn-goal-new">목표 만들기</button>
+      </div>
+
+      <div class="goal-body" id="goal-body" hidden>
+        <div class="goal-name-row">
+          <strong class="goal-name" id="goal-name"></strong>
+          <span class="goal-stamp" id="goal-stamp" hidden>달성!</span>
+          <span class="goal-pct" id="goal-pct">0%</span>
+        </div>
+        <div class="progress" id="goal-progress" role="progressbar" aria-label="목표 저축 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="goal-fill"></div>
+        </div>
+        <div class="goal-meta">
+          <span>모은 금액 <b id="goal-saved">0 P</b></span>
+          <span>목표 <b id="goal-target">0 P</b></span>
+        </div>
+        <div class="goal-remain" id="goal-remain"></div>
+        <div class="goal-quick" id="goal-quick">
+          <span class="goal-quick-label">모은 금액 더하기</span>
+          <button type="button" class="goal-add" data-goal-add="1000">+1,000 P</button>
+          <button type="button" class="goal-add" data-goal-add="5000">+5,000 P</button>
+          <button type="button" class="goal-add" data-goal-add="10000">+10,000 P</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연습 내역 -->
+    <section class="card history-card" aria-labelledby="history-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="history-heading"><span class="sec-dot" aria-hidden="true"></span>연습 내역</h2>
+        <button type="button" class="text-btn" id="btn-reset-all">전체 초기화</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="연습 내역 거르기">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="all" id="tab-all">전체 <span class="tab-count">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="in" id="tab-in">입금 <span class="tab-count">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="out" id="tab-out">지출 <span class="tab-count">0</span></button>
+      </div>
+      <ul class="entry-list" id="history-list" aria-live="polite"></ul>
+      <div class="history-empty" id="history-empty">아직 연습 기록이 없어요.</div>
+    </section>
+
+    <!-- 한눈에 보기 (차트) -->
+    <section class="card chart-card" aria-labelledby="chart-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="chart-heading"><span class="sec-dot" aria-hidden="true"></span>한눈에 보기</h2>
+      </div>
+      <p class="hint" style="margin-top:2px">전체 연습 기록 기준 · 가상 포인트</p>
+      <div class="chart-empty" id="chart-empty">기록을 추가하면 입출금 막대와 지출 항목별 그래프가 나타나요.</div>
+      <div class="chart-body" id="chart-body" hidden>
+        <div class="cmp-row">
+          <div class="cmp-head"><span>가상 입금</span><b id="chart-in-val">0 P</b></div>
+          <div class="bar-track"><div class="bar bar-in" id="chart-in-bar"></div></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-head"><span>가상 지출</span><b id="chart-out-val">0 P</b></div>
+          <div class="bar-track"><div class="bar bar-out" id="chart-out-bar"></div></div>
+        </div>
+        <div class="chart-divider"></div>
+        <p class="chart-sub">지출 많은 항목</p>
+        <div id="chart-cats"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-foot">
+    연습용 가상 머니 · 실제 은행/금융과 무관<br>
+    실제 돈이 오가지 않으며, 모든 기록은 이 브라우저에만 저장돼요.
+  </footer>
+</div>
+
+<!-- 가상 입금/지출 시트 -->
+<div class="overlay" id="entry-overlay" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="entry-title">가상 입금 기록</h2>
+      <button type="button" class="icon-close" id="entry-close" aria-label="닫기">✕</button>
+    </div>
+    <form id="entry-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="entry-amount">금액 <span class="req">필수</span></label>
+        <div class="amount-field" id="entry-amount-field">
+          <input id="entry-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="entry-hint entry-error">
+          <span class="won" aria-hidden="true">P</span>
+        </div>
+        <div class="quick-pills" id="entry-pills" role="group" aria-label="금액 빠르게 더하기">
+          <button type="button" class="pill-btn" data-add="1000">+1,000</button>
+          <button type="button" class="pill-btn" data-add="5000">+5,000</button>
+          <button type="button" class="pill-btn" data-add="10000">+10,000</button>
+          <button type="button" class="pill-btn" data-add="50000">+50,000</button>
+          <button type="button" class="pill-btn" data-add="100000">+100,000</button>
+        </div>
+        <p class="hint" id="entry-hint">연습용 가상 포인트예요.</p>
+      </div>
+      <div class="field">
+        <div class="field-label" id="entry-cat-label">분류</div>
+        <div class="cat-picker" id="entry-cats" role="radiogroup" aria-labelledby="entry-cat-label"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-memo">메모 <span class="opt">(선택)</span></label>
+        <input id="entry-memo" class="text-input" type="text" maxlength="24" autocomplete="off" placeholder="예: 용돈, 간식, 저축 연습">
+      </div>
+      <div class="field">
+        <label class="field-label" for="entry-date">날짜 <span class="req">필수</span></label>
+        <input id="entry-date" class="date-input" type="date">
+      </div>
+      <p class="form-error" id="entry-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-ghost" id="entry-cancel">취소</button>
+        <button type="submit" class="btn-primary" id="entry-save">기록 저장</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 목표 저축 시트 -->
+<div class="overlay" id="goal-overlay" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="goal-modal-title">목표 저축 만들기</h2>
+      <button type="button" class="icon-close" id="goal-close" aria-label="닫기">✕</button>
+    </div>
+    <form id="goal-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="goal-name-input">목표 이름 <span class="req">필수</span></label>
+        <input id="goal-name-input" class="text-input" type="text" maxlength="24" autocomplete="off" placeholder="예: 새 자전거 저금통">
+      </div>
+      <div class="field">
+        <label class="field-label" for="goal-target-input">목표 금액 <span class="req">필수</span></label>
+        <div class="amount-field" id="goal-target-field">
+          <input id="goal-target-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="won" aria-hidden="true">P</span>
+        </div>
+        <div class="quick-pills" id="goal-target-pills" role="group" aria-label="목표 금액 빠르게 선택">
+          <button type="button" class="pill-btn" data-target="50000">50,000 P</button>
+          <button type="button" class="pill-btn" data-target="100000">100,000 P</button>
+          <button type="button" class="pill-btn" data-target="200000">200,000 P</button>
+          <button type="button" class="pill-btn" data-target="500000">500,000 P</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="goal-saved-input">지금까지 모은 금액 <span class="opt">(선택)</span></label>
+        <div class="amount-field" id="goal-saved-field">
+          <input id="goal-saved-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="won" aria-hidden="true">P</span>
+        </div>
+      </div>
+      <p class="form-error" id="goal-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-ghost" id="goal-delete" hidden>목표 지우기</button>
+        <button type="button" class="btn-ghost" id="goal-cancel">취소</button>
+        <button type="submit" class="btn-primary" id="goal-save">목표 만들기</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 확인 대화상자 -->
+<div class="overlay confirm-layer" id="confirm-overlay" hidden>
+  <section class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <h2 class="confirm-title" id="confirm-title"></h2>
+    <p class="confirm-msg" id="confirm-msg"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-ghost" id="confirm-cancel">취소</button>
+      <button type="button" class="btn-danger" id="confirm-ok">확인</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:480px;margin:16px auto;padding:0 16px;text-align:center;font-size:13px;">이 연습장은 자바스크립트가 켜져 있어야 동작해요.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'virtual_wallet_practice_v1';
+  var MAX_AMOUNT = 99999999;
+
+  var CATS = {
+    in: [
+      { name: '용돈', icon: '🪙' },
+      { name: '수입', icon: '✨' },
+      { name: '저축회수', icon: '↩️' },
+      { name: '기타', icon: '✏️' }
+    ],
+    out: [
+      { name: '간식', icon: '🍪' },
+      { name: '쇼핑', icon: '🛍️' },
+      { name: '교통', icon: '🚌' },
+      { name: '저축', icon: '🐷' },
+      { name: '기타', icon: '✏️' }
+    ]
+  };
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var state = { entries: [], goal: null };
+  var historyFilter = 'all';
+  var entryType = 'in';
+  var entryCategory = '용돈';
+  var goalEditing = false;
+  var confirmCb = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ── small helpers ── */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function toDateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return toDateStr(new Date()); }
+  function dateOffsetInMonth(off) {
+    var now = new Date();
+    var day = Math.max(1, now.getDate() - off);
+    return toDateStr(new Date(now.getFullYear(), now.getMonth(), day));
+  }
+  function parseDateStr(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function formatDate(s) {
+    var d = parseDateStr(s);
+    if (!d) return String(s || '');
+    var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')';
+    return s === todayStr() ? '오늘 · ' + label : label;
+  }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function fmtP(n) { return fmt(n) + ' P'; }
+  function signed(n) {
+    if (n > 0) return '+' + fmt(n) + ' P';
+    if (n < 0) return '-' + fmt(Math.abs(n)) + ' P';
+    return '0 P';
+  }
+  function digitsOnly(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function parseAmt(s) {
+    var d = digitsOnly(s).slice(0, 8);
+    return d ? parseInt(d, 10) : 0;
+  }
+  function newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ── storage ── */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (data && Array.isArray(data.entries)) {
+        state.entries = data.entries.filter(function (e) {
+          return e && (e.type === 'in' || e.type === 'out') && Number(e.amount) > 0;
+        }).map(function (e) {
+          return {
+            id: String(e.id || newId()),
+            type: e.type,
+            amount: Math.min(MAX_AMOUNT, Math.floor(Number(e.amount))),
+            memo: String(e.memo || '').slice(0, 24),
+            category: String(e.category || '기타').slice(0, 12),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(e.date)) ? e.date : todayStr(),
+            createdAt: Number(e.createdAt) || Date.now()
+          };
+        });
+      }
+      if (data && data.goal && typeof data.goal === 'object') {
+        var t = Math.floor(Number(data.goal.target));
+        var s = Math.floor(Number(data.goal.saved));
+        if (t > 0) {
+          state.goal = {
+            title: String(data.goal.title || '목표 저축').slice(0, 24),
+            target: Math.min(MAX_AMOUNT, t),
+            saved: Math.max(0, Math.min(t, isNaN(s) ? 0 : s))
+          };
+        }
+      }
+    } catch (err) { /* corrupted storage: start clean */ }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ entries: state.entries, goal: state.goal }));
+    } catch (err) { /* storage unavailable */ }
+  }
+
+  /* ── calculations ── */
+  function balance() {
+    var s = 0;
+    for (var i = 0; i < state.entries.length; i++) {
+      s += state.entries[i].type === 'in' ? state.entries[i].amount : -state.entries[i].amount;
+    }
+    return s;
+  }
+  function monthTotals() {
+    var m = todayStr().slice(0, 7);
+    var inc = 0, out = 0;
+    state.entries.forEach(function (e) {
+      if (String(e.date).slice(0, 7) === m) {
+        if (e.type === 'in') inc += e.amount; else out += e.amount;
+      }
+    });
+    return { in: inc, out: out, net: inc - out };
+  }
+  function catIcon(type, name) {
+    var list = CATS[type] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i].icon;
+    return '✏️';
+  }
+
+  /* ── render ── */
+  function render() {
+    renderBalance();
+    renderGoal();
+    renderHistory();
+    renderChart();
+  }
+
+  function renderBalance() {
+    var bal = balance();
+    var mt = monthTotals();
+    $('balance-value').textContent = fmt(bal);
+    $('sum-in').textContent = signed(mt.in);
+    $('sum-out').textContent = mt.out ? '-' + fmt(mt.out) + ' P' : '0 P';
+    $('sum-net').textContent = signed(mt.net);
+    $('sum-net-chip').classList.toggle('neg', mt.net < 0);
+  }
+
+  function renderGoal() {
+    var has = !!state.goal;
+    $('goal-empty').hidden = has;
+    $('goal-body').hidden = !has;
+    $('btn-goal-edit').hidden = !has;
+    $('goal-card').classList.toggle('done', has && state.goal.saved >= state.goal.target);
+    if (!has) return;
+
+    var g = state.goal;
+    var ratio = Math.max(0, Math.min(1, g.saved / g.target));
+    var done = g.saved >= g.target;
+    var pct = done ? 100 : Math.floor(ratio * 100);
+
+    $('goal-name').textContent = g.title;
+    $('goal-pct').textContent = pct + '%';
+    $('goal-fill').style.width = (ratio * 100).toFixed(2) + '%';
+    $('goal-progress').setAttribute('aria-valuenow', String(pct));
+    $('goal-progress').setAttribute('aria-valuetext', pct + '퍼센트');
+    $('goal-saved').textContent = fmtP(g.saved);
+    $('goal-target').textContent = fmtP(g.target);
+    $('goal-remain').textContent = done ? '목표를 다 채웠어요! 🎉' : fmtP(g.target - g.saved) + ' 남았어요';
+    $('goal-stamp').hidden = !done;
+
+    var addBtns = document.querySelectorAll('.goal-add');
+    for (var i = 0; i < addBtns.length; i++) addBtns[i].disabled = done;
+  }
+
+  function renderHistory() {
+    var all = state.entries.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    var counts = { all: all.length, in: 0, out: 0 };
+    all.forEach(function (e) { counts[e.type]++; });
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var t = 0; t < tabs.length; t++) {
+      var f = tabs[t].getAttribute('data-filter');
+      var active = f === historyFilter;
+      tabs[t].classList.toggle('active', active);
+      tabs[t].setAttribute('aria-selected', active ? 'true' : 'false');
+      var c = tabs[t].querySelector('.tab-count');
+      if (c) c.textContent = String(counts[f]);
+    }
+
+    var list = $('history-list');
+    list.textContent = '';
+    var items = all.filter(function (e) { return historyFilter === 'all' || e.type === historyFilter; });
+    var empty = $('history-empty');
+
+    if (!items.length) {
+      empty.hidden = false;
+      if (!all.length) {
+        empty.textContent = '아직 연습 기록이 없어요. [+ 가상 입금]을 눌러 첫 기록을 남기거나, 위의 [예시 데이터 채우기]로 시작해 보세요.';
+      } else if (historyFilter === 'in') {
+        empty.textContent = '가상 입금 기록이 없어요.';
+      } else {
+        empty.textContent = '가상 지출 기록이 없어요.';
+      }
+    } else {
+      empty.hidden = true;
+      items.forEach(function (e) {
+        var li = document.createElement('li');
+        li.className = 'entry-row ' + e.type;
+        li.setAttribute('data-id', e.id);
+
+        var icon = document.createElement('span');
+        icon.className = 'entry-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = catIcon(e.type, e.category);
+
+        var main = document.createElement('div');
+        main.className = 'entry-main';
+        var memo = document.createElement('div');
+        memo.className = 'entry-memo';
+        memo.textContent = e.memo && e.memo.trim() ? e.memo : e.category;
+        var meta = document.createElement('div');
+        meta.className = 'entry-meta';
+        var tag = document.createElement('span');
+        tag.className = 'cat-tag';
+        tag.textContent = e.category;
+        var date = document.createElement('span');
+        date.textContent = formatDate(e.date);
+        meta.appendChild(tag);
+        meta.appendChild(date);
+        main.appendChild(memo);
+        main.appendChild(meta);
+
+        var right = document.createElement('div');
+        right.className = 'entry-right';
+        var amt = document.createElement('span');
+        amt.className = 'entry-amount ' + e.type;
+        amt.textContent = (e.type === 'in' ? '+' : '-') + fmt(e.amount) + ' P';
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'entry-del';
+        del.setAttribute('data-del', e.id);
+        del.setAttribute('aria-label', (e.memo || e.category) + ' 기록 삭제');
+        del.title = '기록 삭제';
+        del.textContent = '✕';
+        right.appendChild(amt);
+        right.appendChild(del);
+
+        li.appendChild(icon);
+        li.appendChild(main);
+        li.appendChild(right);
+        list.appendChild(li);
+      });
+    }
+
+    var nothingToReset = !state.entries.length && !state.goal;
+    $('btn-reset-all').disabled = nothingToReset;
+    $('btn-reset-top').disabled = nothingToReset;
+  }
+
+  function renderChart() {
+    var totalIn = 0, totalOut = 0;
+    var catMap = {};
+    state.entries.forEach(function (e) {
+      if (e.type === 'in') {
+        totalIn += e.amount;
+      } else {
+        totalOut += e.amount;
+        catMap[e.category] = (catMap[e.category] || 0) + e.amount;
+      }
+    });
+
+    if (!state.entries.length) {
+      $('chart-body').hidden = true;
+      $('chart-empty').hidden = false;
+      return;
+    }
+    $('chart-body').hidden = false;
+    $('chart-empty').hidden = true;
+
+    $('chart-in-val').textContent = fmtP(totalIn);
+    $('chart-out-val').textContent = fmtP(totalOut);
+    var maxT = Math.max(totalIn, totalOut, 1);
+    $('chart-in-bar').style.width = (totalIn / maxT * 100).toFixed(2) + '%';
+    $('chart-out-bar').style.width = (totalOut / maxT * 100).toFixed(2) + '%';
+
+    var wrap = $('chart-cats');
+    wrap.textContent = '';
+    var cats = Object.keys(catMap).map(function (k) {
+      return { name: k, amount: catMap[k] };
+    }).sort(function (a, b) {
+      return b.amount - a.amount || a.name.localeCompare(b.name);
+    });
+
+    if (!cats.length) {
+      var note = document.createElement('p');
+      note.className = 'chart-empty';
+      note.textContent = '아직 지출 기록이 없어요. 지출을 기록하면 항목별 막대가 나타나요.';
+      wrap.appendChild(note);
+      return;
+    }
+
+    var maxCat = cats[0].amount;
+    cats.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'cat-row';
+
+      var head = document.createElement('div');
+      head.className = 'cmp-head';
+      var nm = document.createElement('span');
+      nm.textContent = catIcon('out', c.name) + ' ' + c.name;
+      var am = document.createElement('b');
+      am.textContent = fmtP(c.amount) + ' ';
+      var pct = document.createElement('small');
+      pct.textContent = '(' + Math.round(c.amount / totalOut * 100) + '%)';
+      am.appendChild(pct);
+      head.appendChild(nm);
+      head.appendChild(am);
+
+      var track = document.createElement('div');
+      track.className = 'cat-track';
+      var fill = document.createElement('div');
+      fill.className = 'cat-fill';
+      fill.style.width = Math.max(3, c.amount / maxCat * 100).toFixed(2) + '%';
+      track.appendChild(fill);
+
+      row.appendChild(head);
+      row.appendChild(track);
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ── overlay helpers ── */
+  function anyOverlayOpen() {
+    var els = document.querySelectorAll('.overlay');
+    for (var i = 0; i < els.length; i++) if (!els[i].hidden) return true;
+    return false;
+  }
+  function openOverlay(el) {
+    el.hidden = false;
+    document.body.classList.add('no-scroll');
+  }
+  function closeOverlay(el) {
+    el.hidden = true;
+    if (!anyOverlayOpen()) document.body.classList.remove('no-scroll');
+  }
+  function focusLater(el) {
+    setTimeout(function () {
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+    }, 30);
+  }
+
+  /* ── toast ── */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ── amount input formatting (comma per keystroke, caret kept) ── */
+  function bindAmountInput(input) {
+    input.addEventListener('input', function () {
+      var original = input.value;
+      var digits = digitsOnly(original).slice(0, 8);
+      var caret = input.selectionStart == null ? original.length : input.selectionStart;
+      var digitsBefore = digitsOnly(original.slice(0, caret)).length;
+      input.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+      if (!digits) return;
+      var pos = 0, cnt = 0;
+      while (pos < input.value.length && cnt < digitsBefore) {
+        if (/[0-9]/.test(input.value.charAt(pos))) cnt++;
+        pos++;
+      }
+      try { input.setSelectionRange(pos, pos); } catch (e) {}
+    });
+  }
+
+  /* ── entry modal ── */
+  function setEntryError(msg) {
+    var el = $('entry-error');
+    if (msg) {
+      el.textContent = msg;
+      el.hidden = false;
+      $('entry-amount').setAttribute('aria-invalid', 'true');
+    } else {
+      el.hidden = true;
+      el.textContent = '';
+      $('entry-amount').removeAttribute('aria-invalid');
+    }
+  }
+
+  function renderEntryCats() {
+    var wrap = $('entry-cats');
+    wrap.textContent = '';
+    CATS[entryType].forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-btn' + (entryType === 'out' ? ' out' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', c.name === entryCategory ? 'true' : 'false');
+      b.setAttribute('data-cat', c.name);
+      b.textContent = c.icon + ' ' + c.name;
+      b.addEventListener('click', function () {
+        entryCategory = c.name;
+        var all = wrap.querySelectorAll('.cat-btn');
+        for (var i = 0; i < all.length; i++) {
+          all[i].setAttribute('aria-checked', all[i].getAttribute('data-cat') === entryCategory ? 'true' : 'false');
+        }
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function openEntry(type) {
+    entryType = type === 'out' ? 'out' : 'in';
+    entryCategory = CATS[entryType][0].name;
+    var isOut = entryType === 'out';
+
+    $('entry-title').textContent = isOut ? '가상 지출 기록' : '가상 입금 기록';
+    $('entry-save').textContent = isOut ? '가상 지출 저장' : '가상 입금 저장';
+    $('entry-save').classList.toggle('out', isOut);
+    $('entry-amount-field').classList.toggle('out', isOut);
+
+    var pills = $('entry-pills').querySelectorAll('.pill-btn');
+    for (var i = 0; i < pills.length; i++) pills[i].classList.toggle('amber', isOut);
+
+    $('entry-amount').value = '';
+    $('entry-memo').value = '';
+    $('entry-date').value = todayStr();
+    $('entry-hint').textContent = isOut
+      ? '쓸 수 있는 연습 잔액: ' + fmtP(balance()) + ' · 연습용 가상 포인트예요.'
+      : '연습용 가상 포인트예요.';
+
+    setEntryError('');
+    renderEntryCats();
+    openOverlay($('entry-overlay'));
+    focusLater($('entry-amount'));
+  }
+
+  /* ── goal modal ── */
+  function setGoalError(msg) {
+    var el = $('goal-error');
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.hidden = true; el.textContent = ''; }
+  }
+
+  function openGoal(edit) {
+    goalEditing = !!edit && !!state.goal;
+    $('goal-modal-title').textContent = goalEditing ? '목표 저축 수정' : '목표 저축 만들기';
+    $('goal-name-input').value = goalEditing ? state.goal.title : '';
+    $('goal-target-input').value = goalEditing ? fmt(state.goal.target) : '';
+    $('goal-saved-input').value = goalEditing && state.goal.saved ? fmt(state.goal.saved) : '';
+    $('goal-delete').hidden = !goalEditing;
+    $('goal-save').textContent = goalEditing ? '수정 저장' : '목표 만들기';
+    setGoalError('');
+    openOverlay($('goal-overlay'));
+    focusLater($('goal-name-input'));
+  }
+
+  /* ── confirm dialog ── */
+  function askConfirm(opts, cb) {
+    $('confirm-title').textContent = opts.title || '';
+    $('confirm-msg').textContent = opts.message || '';
+    $('confirm-ok').textContent = opts.confirmLabel || '확인';
+    $('confirm-cancel').textContent = opts.cancelLabel || '취소';
+    confirmCb = cb;
+    openOverlay($('confirm-overlay'));
+  }
+  function closeConfirm(accepted) {
+    var cb = confirmCb;
+    confirmCb = null;
+    closeOverlay($('confirm-overlay'));
+    if (accepted && cb) cb();
+  }
+
+  /* ── actions ── */
+  function deleteEntry(id) {
+    var idx = -1;
+    for (var i = 0; i < state.entries.length; i++) {
+      if (state.entries[i].id === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var e = state.entries[idx];
+    if (e.type === 'in' && balance() - e.amount < 0) {
+      toast('이 입금을 지우면 잔액이 0보다 작아져요. 먼저 지출 기록을 지워 주세요.');
+      return;
+    }
+    state.entries.splice(idx, 1);
+    saveState();
+    render();
+    toast('기록을 지웠어요 · 잔액을 다시 계산했어요');
+  }
+
+  function requestReset() {
+    if (!state.entries.length && !state.goal) {
+      toast('이미 비어 있는 연습장이에요');
+      return;
+    }
+    askConfirm({
+      title: '연습장을 모두 비울까요?',
+      message: '모든 연습 기록과 목표 저축이 사라지고 연습 잔액이 0 P가 돼요. 되돌릴 수 없어요.',
+      confirmLabel: '전체 초기화'
+    }, function () {
+      state.entries = [];
+      state.goal = null;
+      historyFilter = 'all';
+      saveState();
+      render();
+      toast('연습장을 비웠어요');
+    });
+  }
+
+  function seedData() {
+    var defs = [
+      { type: 'in', amount: 50000, memo: '이번 달 용돈', category: '용돈', off: 5 },
+      { type: 'out', amount: 3500, memo: '편의점 초코우유', category: '간식', off: 5 },
+      { type: 'out', amount: 1500, memo: '버스 카드 충전 연습', category: '교통', off: 4 },
+      { type: 'out', amount: 12000, memo: '새 노트와 펜', category: '쇼핑', off: 3 },
+      { type: 'in', amount: 8000, memo: '중고 책 정리', category: '수입', off: 2 },
+      { type: 'out', amount: 2800, memo: '떡볶이', category: '간식', off: 2 },
+      { type: 'out', amount: 4200, memo: '아이스크림', category: '간식', off: 0 }
+    ];
+    var base = Date.now() - defs.length * 1000;
+    state.entries = defs.map(function (d, i) {
+      return {
+        id: 'seed' + i + '_' + base.toString(36),
+        type: d.type,
+        amount: d.amount,
+        memo: d.memo,
+        category: d.category,
+        date: dateOffsetInMonth(d.off),
+        createdAt: base + i
+      };
+    });
+    state.goal = { title: '새 자전거 저금통', target: 200000, saved: 68000 };
+    historyFilter = 'all';
+    saveState();
+    render();
+    toast('예시 데이터를 채웠어요');
+  }
+
+  function requestSeed() {
+    if (state.entries.length || state.goal) {
+      askConfirm({
+        title: '예시 데이터로 채울까요?',
+        message: '지금 있는 연습 기록과 목표 저축은 사라지고 예시 기록으로 바뀌어요.',
+        confirmLabel: '예시로 채우기'
+      }, seedData);
+    } else {
+      seedData();
+    }
+  }
+
+  /* ── event wiring ── */
+  function wire() {
+    $('btn-deposit').addEventListener('click', function () { openEntry('in'); });
+    $('btn-expense').addEventListener('click', function () { openEntry('out'); });
+
+    $('entry-close').addEventListener('click', function () { closeOverlay($('entry-overlay')); });
+    $('entry-cancel').addEventListener('click', function () { closeOverlay($('entry-overlay')); });
+    $('entry-overlay').addEventListener('click', function (ev) {
+      if (ev.target === $('entry-overlay')) closeOverlay($('entry-overlay'));
+    });
+    $('entry-amount').addEventListener('input', function () {
+      if (!$('entry-error').hidden) setEntryError('');
+    });
+    $('entry-pills').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-add]') : null;
+      if (!btn) return;
+      var add = parseInt(btn.getAttribute('data-add'), 10) || 0;
+      var cur = parseAmt($('entry-amount').value);
+      var next = Math.min(MAX_AMOUNT, cur + add);
+      $('entry-amount').value = fmt(next);
+      setEntryError('');
+    });
+    $('entry-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var amount = parseAmt($('entry-amount').value);
+      var date = $('entry-date').value;
+      var memo = $('entry-memo').value.trim().slice(0, 24);
+
+      if (!amount) {
+        setEntryError('금액을 1 P 이상 입력해 주세요. 0 P는 저장할 수 없어요.');
+        $('entry-amount').focus();
+        return;
+      }
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        setEntryError('날짜를 골라 주세요.');
+        $('entry-date').focus();
+        return;
+      }
+      if (entryType === 'out') {
+        var bal = balance();
+        if (amount > bal) {
+          setEntryError(bal > 0
+            ? '연습 잔액보다 많이 지출할 수 없어요. 지금 연습 잔액은 ' + fmtP(bal) + '예요.'
+            : '지출하려면 먼저 가상 입금을 기록해 주세요. 지금 연습 잔액은 0 P예요.');
+          $('entry-amount').focus();
+          return;
+        }
+      }
+
+      state.entries.push({
+        id: newId(),
+        type: entryType,
+        amount: amount,
+        memo: memo,
+        category: entryCategory,
+        date: date,
+        createdAt: Date.now()
+      });
+      saveState();
+      closeOverlay($('entry-overlay'));
+      render();
+      toast('가상 기록이 저장됐어요');
+    });
+
+    $('btn-goal-new').addEventListener('click', function () { openGoal(false); });
+    $('btn-goal-edit').addEventListener('click', function () { openGoal(true); });
+    $('goal-close').addEventListener('click', function () { closeOverlay($('goal-overlay')); });
+    $('goal-cancel').addEventListener('click', function () { closeOverlay($('goal-overlay')); });
+    $('goal-overlay').addEventListener('click', function (ev) {
+      if (ev.target === $('goal-overlay')) closeOverlay($('goal-overlay'));
+    });
+    $('goal-target-pills').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-target]') : null;
+      if (!btn) return;
+      $('goal-target-input').value = fmt(Number(btn.getAttribute('data-target')));
+      setGoalError('');
+    });
+    $('goal-target-input').addEventListener('input', function () {
+      if (!$('goal-error').hidden) setGoalError('');
+    });
+    $('goal-saved-input').addEventListener('input', function () {
+      if (!$('goal-error').hidden) setGoalError('');
+    });
+    $('goal-name-input').addEventListener('input', function () {
+      if (!$('goal-error').hidden) setGoalError('');
+    });
+    $('goal-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = $('goal-name-input').value.trim().slice(0, 24);
+      var target = parseAmt($('goal-target-input').value);
+      var saved = parseAmt($('goal-saved-input').value);
+
+      if (!name) {
+        setGoalError('목표 이름을 적어 주세요.');
+        $('goal-name-input').focus();
+        return;
+      }
+      if (!target) {
+        setGoalError('목표 금액을 1 P 이상 입력해 주세요.');
+        $('goal-target-input').focus();
+        return;
+      }
+      if (saved > target) {
+        setGoalError('지금까지 모은 금액은 목표 금액보다 클 수 없어요.');
+        $('goal-saved-input').focus();
+        return;
+      }
+
+      state.goal = { title: name, target: target, saved: saved };
+      saveState();
+      closeOverlay($('goal-overlay'));
+      render();
+      toast(goalEditing ? '목표 저축을 수정했어요' : '목표 저축을 만들었어요');
+    });
+    $('goal-delete').addEventListener('click', function () {
+      if (!state.goal) return;
+      var goalTitle = state.goal.title;
+      askConfirm({
+        title: '이 목표를 지울까요?',
+        message: '"' + goalTitle + '" 목표와 모은 금액 기록이 사라져요.',
+        confirmLabel: '목표 지우기'
+      }, function () {
+        state.goal = null;
+        saveState();
+        closeOverlay($('goal-overlay'));
+        render();
+        toast('목표 저축을 지웠어요');
+      });
+    });
+    $('goal-quick').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-goal-add]') : null;
+      if (!btn || !state.goal) return;
+      var add = parseInt(btn.getAttribute('data-goal-add'), 10) || 0;
+      var g = state.goal;
+      if (g.saved >= g.target) {
+        toast('이미 목표를 100% 채웠어요');
+        return;
+      }
+      var next = Math.min(g.target, g.saved + add);
+      var added = next - g.saved;
+      g.saved = next;
+      saveState();
+      render();
+      if (g.saved >= g.target) toast('목표 100% 달성! 🎉');
+      else toast('목표 저축에 ' + fmtP(added) + '를 더했어요 (' + Math.floor(g.saved / g.target * 100) + '%)');
+    });
+
+    document.querySelector('.tabs').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.tab') : null;
+      if (!btn) return;
+      historyFilter = btn.getAttribute('data-filter') || 'all';
+      renderHistory();
+    });
+    $('history-list').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-del]') : null;
+      if (!btn) return;
+      deleteEntry(btn.getAttribute('data-del'));
+    });
+
+    $('btn-seed').addEventListener('click', requestSeed);
+    $('btn-reset-top').addEventListener('click', requestReset);
+    $('btn-reset-all').addEventListener('click', requestReset);
+
+    $('confirm-cancel').addEventListener('click', function () { closeConfirm(false); });
+    $('confirm-ok').addEventListener('click', function () { closeConfirm(true); });
+    $('confirm-overlay').addEventListener('click', function (ev) {
+      if (ev.target === $('confirm-overlay')) closeConfirm(false);
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+      if (!$('confirm-overlay').hidden) { closeConfirm(false); return; }
+      if (!$('goal-overlay').hidden) { closeOverlay($('goal-overlay')); return; }
+      if (!$('entry-overlay').hidden) { closeOverlay($('entry-overlay')); return; }
+    });
+
+    bindAmountInput($('entry-amount'));
+    bindAmountInput($('goal-target-input'));
+    bindAmountInput($('goal-saved-input'));
+  }
+
+  /* ── boot ── */
+  loadState();
+  wire();
+  render();
+})();
+</script>
+</body>
+</html>
