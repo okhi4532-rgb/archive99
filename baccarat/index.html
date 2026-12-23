@@ -238,7 +238,7 @@ button{font-family:inherit;}
 
 /* dealer gloved hands: slide to a card, flick it, then glide back */
 .dealer-hand{
-  position:absolute;left:0;top:0;width:60px;height:60px;z-index:6;pointer-events:none;opacity:0;
+  position:absolute;left:0;top:0;width:60px;height:60px;z-index:6;pointer-events:none;opacity:1;
   --tx:0px;--ty:0px;--rot:0deg;--sc:1;
   transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(var(--sc));
   transition:transform var(--hand-dur,.3s) cubic-bezier(.22,.9,.3,1.08), opacity .22s ease;
@@ -247,7 +247,6 @@ button{font-family:inherit;}
 }
 .dealer-hand svg{display:block;width:60px;height:60px;}
 .dealer-hand .hand-tip{transform-box:fill-box;transform-origin:center;opacity:0;}
-.table.dealing .dealer-hand{opacity:1;}
 .dealer-hand.flick{
   transform:translate(var(--tx),calc(var(--ty) + 6px)) rotate(var(--rot)) scale(1.07);
   transition-duration:.1s;
@@ -1177,6 +1176,7 @@ button{font-family:inherit;}
     renderBets();
     updateButtons();
     updateChipUI();
+    placeHandsAtRest();
   }
 
   /* ======================= cards DOM ======================= */
@@ -1205,7 +1205,7 @@ button{font-family:inherit;}
     var tw = $('table').clientWidth || 368;
     var cx = tw / 2 + (side === 'P' ? -46 : 46);
     hand.style.setProperty('--tx', (cx - 30).toFixed(1) + 'px');
-    hand.style.setProperty('--ty', '48px');      // centre y = 78: resting on the rail beside the dealer
+    hand.style.setProperty('--ty', '44px');      // centre y = 74: resting on the rail beside the dealer
     hand.style.setProperty('--rot', (side === 'P' ? 14 : -14) + 'deg');
     hand.style.setProperty('--sc', '0.78');
   }
@@ -1268,6 +1268,7 @@ button{font-family:inherit;}
     $('score-B').classList.remove('preview');
     $('table').classList.remove('dealing');
     ['hand-L', 'hand-R'].forEach(function (id) { if ($(id)) $(id).classList.remove('flick'); });
+    placeHandsAtRest();
     setDealerExpr('idle');
     setDealerGaze(null);
     roundCards = { P: [], B: [] };
@@ -1988,6 +1989,10 @@ button{font-family:inherit;}
     $('btn-deal').addEventListener('click', startDeal);
     $('btn-clear').addEventListener('click', clearBets);
     $('btn-next').addEventListener('click', nextRound);
+
+    window.addEventListener('resize', function () {
+      if (phase !== 'dealing') placeHandsAtRest();
+    });
 
     // chip dock
     $('chip-main').addEventListener('click', function (e) {
