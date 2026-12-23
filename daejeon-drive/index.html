@@ -113,7 +113,7 @@
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* ---------- GEAR LEVER (top-left) ---------- */
-  #gearBox{position:absolute;left:10px;top:calc(100px + env(safe-area-inset-top,0px));z-index:25;width:70px;padding:7px 6px 6px;
+  #gearBox{position:absolute;left:10px;top:calc(100px + env(safe-area-inset-top,0px));z-index:25;width:74px;padding:7px 6px 6px;
     border-radius:16px;background:rgba(7,13,24,.76);border:1px solid rgba(125,211,252,.2);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.34)}
   #gearBox.deny{animation:denyShake .32s ease 1;border-color:#FF5A5A;box-shadow:0 0 20px rgba(255,70,70,.55)}
@@ -133,7 +133,7 @@
     transition:top .14s cubic-bezier(.3,1.5,.5,1)}
   #gearKnob::after{content:'';position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#38BDF8}
   #gearKnob.drag{transition:none;transform:scale(1.07);box-shadow:0 4px 10px rgba(0,0,0,.55), 0 0 18px rgba(56,189,248,.95)}
-  #gearHint{margin-top:3px;font-size:7.5px;font-weight:700;color:#7E9AB8;text-align:center;white-space:nowrap;letter-spacing:-.02em}
+  #gearHint{margin-top:3px;font-size:6.8px;font-weight:700;color:#7E9AB8;text-align:center;white-space:nowrap;letter-spacing:-.04em}
 
   /* ---------- RIGHT COLUMN: HUD / SIGNALS / SETTINGS ---------- */
   #rightCol{position:absolute;right:10px;top:calc(102px + env(safe-area-inset-top,0px));z-index:25;width:158px;display:flex;flex-direction:column;gap:6px}
@@ -1453,8 +1453,8 @@
     var sf = S.sf;
     if (Engine.kind === 'maplibre' && Engine.ml) {
       var follow = S.camMode === 'follow';
-      var zoom = follow ? (17.75 - 1.0 * Math.pow(sf, 1.25)) : (18.0 - 0.55 * sf);
-      var pitch = follow ? (62 + 5 * sf) : 0;
+      var zoom = follow ? (18.05 - 1.1 * Math.pow(sf, 1.25)) : (18.3 - 0.55 * sf);
+      var pitch = follow ? (64 + 4 * sf) : 0;
       var bearing = follow ? S.heading : 0;
       Engine.ml.jumpTo({ center: [S.lng, S.lat], zoom: zoom, pitch: pitch, bearing: bearing });
     } else if (Engine.kind === 'leaflet' && Engine.leaf) {
@@ -1550,7 +1550,7 @@
   function frame(ts){
     if (!lastTs) lastTs = ts;
     var dt = (ts - lastTs) / 1000; lastTs = ts;
-    if (dt > 0.12) dt = 0.12;
+    if (dt > 0.3) dt = 0.3;
     if (dt < 0.001) dt = 0.016;
 
     // pedal smoothing
@@ -1579,7 +1579,8 @@
     S.blinkOn = !!S.signal && phaseOn;
     applyBlinkLamps(S.blinkOn);
 
-    if (dt > 0.034) { step(dt / 2); step(dt / 2); } else step(dt);
+    var subN = Math.max(1, Math.ceil(dt / 0.05));
+    for (var si = 0; si < subN; si++) step(dt / subN);
     S.sf += (clamp(Math.abs(S.speed) / 260, 0, 1) - S.sf) * Math.min(1, dt * 3.2);
     var steerIn = clamp(S.wheel / 135, -1, 1);
     S.steerVis += (steerIn - S.steerVis) * Math.min(1, dt * 10);
