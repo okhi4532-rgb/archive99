@@ -25,6 +25,7 @@
   /* ---------- STAGE / MAP ---------- */
   #stage{position:absolute;inset:0;overflow:hidden;perspective:700px;perspective-origin:50% 50%;background:#0a0f1a}
   #map{position:absolute;inset:0;z-index:1;background:#dfe7ef}
+  #app.theme-night #map,#app.theme-night #stage{background:#0a1322}
   #leafWrap{position:absolute;left:50%;top:50%;width:132vmax;height:132vmax;margin-left:-66vmax;margin-top:-66vmax;transform-origin:50% 50%;will-change:transform;z-index:2}
   #leafWrap[hidden]{display:none}
   #leafMap{position:absolute;inset:0;background:#dfe7ef}
@@ -1154,14 +1155,13 @@
       if (e.pointerId !== pid) return;
       e.preventDefault();
       var dy = e.clientY - startY, dx = e.clientX - startX;
-      var r = stalkBox.getBoundingClientRect();
-      var horiz = r.width > r.height;
-      var off = horiz ? dx : dy;
+      var rot = appEl.classList.contains('force-rot');
+      var off = rot ? dx : dy;
       stalkArm.style.transition = 'none';
-      stalkArm.style.transform = 'translateY(' + clamp(horiz ? dy : dy, -12, 12).toFixed(1) + 'px)';
+      stalkArm.style.transform = 'translateY(' + clamp(off, -12, 12).toFixed(1) + 'px)';
       if (!decided && Math.abs(off) > 11){
         decided = true;
-        var up = horiz ? (appEl.classList.contains('force-rot') ? dx > 0 : dx < 0) : dy < 0;
+        var up = rot ? (dx > 0) : (dy < 0);
         S.lastStalk = { dir: up ? 'up' : 'down', t: Date.now() };
         setSignal(up ? 'right' : 'left');
       }
