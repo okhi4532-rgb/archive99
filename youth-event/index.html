@@ -376,6 +376,44 @@
     font-weight: 500;
     color: var(--ink-mute);
   }
+  .contact-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--navy-800);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .contact-id svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+  .apply-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--navy-700) 0%, var(--navy-800) 100%);
+    color: #fff;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(14, 42, 82, 0.24);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .apply-btn:hover { background: var(--navy-700); }
+  .apply-btn:active { box-shadow: 0 4px 12px rgba(14, 42, 82, 0.24); }
+  .apply-btn:focus-visible { outline: 3px solid #34D399; outline-offset: 3px; }
+  .apply-btn svg { width: 20px; height: 20px; flex: 0 0 20px; display: block; }
 
   /* footer */
   footer {
@@ -485,8 +523,16 @@
       </span>
       <h2 id="contact-title">신청·문의</h2>
     </div>
-    <p>신청 및 문의 방법은 별도 안내를 통해 확인하실 수 있습니다.</p>
-    <p class="contact-sub">선정된 분께만 개별 안내를 드립니다.</p>
+    <p>신청 및 문의는 틱톡 DM으로 받고 있습니다.</p>
+    <span class="contact-id">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-9l-4 3v-3H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z" stroke="#163B70" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="#163B70" stroke-width="1.8" stroke-linecap="round"/></svg>
+      틱톡 DM · @youth.startup0
+    </span>
+    <a class="apply-btn" href="https://www.tiktok.com/@youth.startup0" target="_blank" rel="noopener noreferrer">
+      신청·문의하기
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="contact-sub">선정된 분께만 개별 지급 안내를 드립니다.</p>
   </section>
 
   <footer>
