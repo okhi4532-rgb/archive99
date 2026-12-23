@@ -16,7 +16,7 @@
   window.__netCalls = [];
   window.__frames = [];
   window.__events = { load: 0 };
-  try { localStorage.removeItem('baccarat_sim_v1'); } catch (e) {}
+  if (!/[?&]keep=1/.test(location.search)) { try { localStorage.removeItem('baccarat_sim_v1'); } catch (e) {} }
   var frame = document.getElementById('vp');
   frame.addEventListener('load', function () {
     var f = this, d = f.contentDocument, w = f.contentWindow;

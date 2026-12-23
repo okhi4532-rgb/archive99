@@ -342,8 +342,8 @@ button{font-family:inherit;}
   padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(212,175,55,.25);
   pointer-events:none;
 }
-.chip-fan{position:absolute;bottom:62px;left:50%;width:0;height:0;pointer-events:none;}
-.chip-fan.open{pointer-events:auto;}
+.chip-fan{position:absolute;bottom:62px;left:50%;width:0;height:0;pointer-events:none;visibility:hidden;}
+.chip-fan.open{pointer-events:auto;visibility:visible;}
 
 .chip{
   --chip:#c0392b;--chipInk:#fff;--chipLight:#e0604f;
@@ -1318,14 +1318,21 @@ button{font-family:inherit;}
     var wName = r.winner === 'P' ? 'PLAYER' : (r.winner === 'B' ? 'BANKER' : 'TIE');
     var banner = $('result-banner');
     var mainText, sub = '플레이어 ' + r.p + ' · 뱅커 ' + r.b;
+    var cls;
     if (r.net > 0) {
+      cls = 'win';
       mainText = '🏆 ' + wName + ' 승리! 획득 +' + fmt(r.net) + 'P';
     } else if (r.net < 0) {
+      cls = 'lose';
       mainText = '💸 ' + wName + ' 승리 · 손익 ' + fmt(r.net) + 'P';
-    } else {
+    } else if (r.winner === 'T') {
+      cls = 'push';
       mainText = '🤝 무승부 — 베팅 원금 반환 (손익 0P)';
+    } else {
+      cls = 'push';
+      mainText = '🤝 ' + wName + ' 승리 · 손익 0P (본전)';
     }
-    banner.className = 'result-banner ' + (r.net > 0 ? 'win' : (r.net < 0 ? 'lose' : 'push'));
+    banner.className = 'result-banner ' + cls;
     void banner.offsetWidth;
     banner.innerHTML = '<span>' + mainText + '</span><span class="rb-sub">' + sub + '</span>';
 
@@ -1650,7 +1657,7 @@ button{font-family:inherit;}
           '<li>무승부가 나오면 플레이어·뱅커 베팅은 <b>원금 반환(푸시)</b>됩니다.</li>' +
         '</ul>' +
         '<h4>확률 안내 (참고)</h4>' +
-        '<p style="margin:0;font-size:12.5px;line-height:1.55">표준 바카라의 이론상 승률은 대략 <b>플레이어 44.6% · 뱅커 45.9% · 무승부 9.5%</b>입니다. 이 게임은 52장 한 덱을 매번 무작위로 섞어 그 확률을 체험하는 시뮬레이션입니다.</p>' +
+        '<p style="margin:0;font-size:12.5px;line-height:1.55">표준 바카라의 이론상 승률은 대략 <b>플레이어 44.6% · 뱅커 45.9% · 무승부 9.5%</b>입니다. 이 게임은 52장 한 덱으로 진행하며, 남은 카드가 6장 미만이 되면 새 덱으로 다시 섞어 그 확률을 체험하는 시뮬레이션입니다.</p>' +
         '<p class="rule-warn">※ 모든 포인트는 실제 가치가 없는 가상 포인트이며, 현금으로 바꾸거나 실제 금전을 걸 수 없습니다.</p>' +
       '</div>');
   }
