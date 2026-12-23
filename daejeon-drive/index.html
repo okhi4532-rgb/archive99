@@ -1810,6 +1810,7 @@
   ========================================================= */
   window.__drive = {
     map: function(){ return Engine.ml || null; },
+    pose: function(lat, lng, heading){ if (typeof lat === 'number') S.lat = lat; if (typeof lng === 'number') S.lng = lng; if (typeof heading === 'number') S.heading = normDeg(heading); S.speed = 0; lastPoseKey = ''; },
     state: function(){
       var rect = function(el){ var r = el.getBoundingClientRect(); return { x:Math.round(r.left), y:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), b:Math.round(r.bottom), r:Math.round(r.right) }; };
       return {
