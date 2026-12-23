@@ -1298,9 +1298,9 @@
   }
 
   /* 3D building height: real OSM heights where present, otherwise a 14–23 m city block with id-based variation */
-  var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 18], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 2.0]];
-  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 18, '#D8DFEA', 30, '#C4D1E3', 50, '#A9BDD8', 100, '#88A5C8', 200, '#6B8CB6'];
-  var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 18, '#22314A', 30, '#2D4260', 50, '#38557E', 100, '#4A77B8', 200, '#6297E0'];
+  var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 22], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 2.2]];
+  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 22, '#D8DFEA', 36, '#C4D1E3', 60, '#A9BDD8', 110, '#88A5C8', 200, '#6B8CB6'];
+  var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 22, '#22314A', 36, '#2D4260', 60, '#38557E', 110, '#4A77B8', 200, '#6297E0'];
 
   var SKY = {
     day: { 'sky-color':'#4E9CE0', 'sky-horizon-blend':0.55, 'horizon-color':'#D7ECFF', 'horizon-fog-blend':0.4, 'fog-color':'#D7ECFF', 'fog-ground-blend':0.06, 'atmosphere-blend':0.45 },
