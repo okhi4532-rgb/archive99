@@ -1299,7 +1299,7 @@
 
   /* 3D building height: real OSM heights where present, otherwise a 14–23 m city block with id-based variation */
   var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 22], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 2.2]];
-  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 22, '#D8DFEA', 36, '#C4D1E3', 60, '#A9BDD8', 110, '#88A5C8', 200, '#6B8CB6'];
+  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 22, '#EEF1F5', 36, '#D9E2EE', 60, '#BCCBE0', 110, '#9CB6D6', 200, '#7E9EC6'];
   var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 22, '#2F4567', 36, '#3F5B85', 60, '#4E73A8', 110, '#6696DC', 200, '#86B6F5'];
 
   var SKY = {
@@ -1320,8 +1320,27 @@
       safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-height', B_HEIGHT); });
       safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-base', ['coalesce', ['get','render_min_height'], 0]); });
       safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-color', B_COLOR_DAY); });
-      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.95); });
+      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.96); });
       safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-vertical-gradient', true); });
+      var dayPaints = [
+        ['background','background-color','#DCE3EB'],
+        ['landuse_residential','fill-color','#E4E9F0'],
+        ['park','fill-color','#CFE5C4'],
+        ['water','fill-color','#9EC4F2'],
+        ['road_minor','line-color','#F3F6FA'],
+        ['road_minor_casing','line-color','#BCC7D4'],
+        ['road_service_track','line-color','#EEF2F6'],
+        ['road_service_track_casing','line-color','#C2CCD8'],
+        ['road_secondary_tertiary','line-color','#FFE9A6'],
+        ['road_secondary_tertiary_casing','line-color','#D4B26E'],
+        ['road_trunk_primary','line-color','#FFDC8E'],
+        ['road_trunk_primary_casing','line-color','#D2A85C'],
+        ['road_motorway','line-color','#F6A85A'],
+        ['road_motorway_casing','line-color','#D98D3C'],
+        ['bridge_street','line-color','#F3F6FA'],
+        ['bridge_street_casing','line-color','#BCC7D4']
+      ];
+      dayPaints.forEach(function(p){ safe(function(){ map.setPaintProperty(p[0], p[1], p[2]); }); });
     } else {
       if (!map.getLayer('b3d-night')) {
         try {
