@@ -643,50 +643,6 @@
     font-weight: 500;
     text-align: left;
   }
-  .apply-result {
-    margin-top: 16px;
-    padding: 20px 18px 18px;
-    border-radius: var(--radius-md);
-    background: var(--green-50);
-    border: 1px solid #A9E6CF;
-    text-align: center;
-  }
-  .apply-result[hidden] { display: none; }
-  .apply-result .result-check {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 10px;
-    border-radius: 50%;
-    background: var(--green-500);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 8px 18px rgba(15, 157, 116, 0.26);
-  }
-  .apply-result .result-check svg { width: 24px; height: 24px; display: block; }
-  .apply-done {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0A5C44;
-    letter-spacing: -0.02em;
-  }
-  .apply-next {
-    margin: 8px 0 0;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--navy-800);
-    line-height: 1.6;
-  }
-  .apply-next .apply-id {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: 8px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    color: var(--navy-800);
-    letter-spacing: 0;
-  }
-  .apply-result .apply-btn { margin-top: 14px; }
 
   /* footer */
   footer {
@@ -815,18 +771,6 @@
     </div>
 
     <p class="form-privacy">입력하신 정보는 서버에 저장되거나 전송되지 않으며, 아래 틱톡 아이디로 직접 연락주셔야 신청이 완료됩니다.</p>
-
-    <div class="apply-result" id="applyResult" role="status" hidden>
-      <span class="result-check" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <p class="apply-done">감사합니다! 접수가 되었습니다.</p>
-      <p class="apply-next">틱톡 아이디 <span class="apply-id">@youth.startup0</span> 여기로 연락주세요!</p>
-      <a class="apply-btn" href="https://www.tiktok.com/@youth.startup0" target="_blank" rel="noopener noreferrer">
-        틱톡 DM 보내기
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
   </section>
 
   <section class="contact" aria-labelledby="contact-title">
@@ -910,7 +854,6 @@
   var emailInput = document.getElementById('applyEmail');
   var submitBtn = document.getElementById('applySubmit');
   var errorBox = document.getElementById('applyError');
-  var result = document.getElementById('applyResult');
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function showError(message, field) {
@@ -945,9 +888,7 @@
       return;
     }
     clearError();
-    form.hidden = true;
-    result.hidden = false;
-    result.scrollIntoView({ block: 'nearest' });
+    window.location.href = './done.html';
   }
 
   submitBtn.addEventListener('click', check);
