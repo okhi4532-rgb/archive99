@@ -19,6 +19,8 @@
   }
   button{font-family:inherit;cursor:pointer}
   #app{position:fixed;inset:0;overflow:hidden;background:#0a0f1a}
+  /* forced landscape inside a portrait viewport (fallback button) */
+  #app.force-rot{inset:auto;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:50% 50%}
 
   /* ---------- STAGE / MAP ---------- */
   #stage{position:absolute;inset:0;overflow:hidden;perspective:700px;perspective-origin:50% 50%;background:#0a0f1a}
@@ -32,227 +34,230 @@
   .maplibregl-ctrl-attrib{display:none!important}
 
   #fxBoost{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;z-index:4;
-    background:radial-gradient(ellipse at 50% 60%, rgba(56,189,248,0) 26%, rgba(56,189,248,.10) 58%, rgba(56,189,248,.30) 100%)}
+    background:radial-gradient(ellipse at 50% 76%, rgba(56,189,248,0) 26%, rgba(56,189,248,.10) 60%, rgba(56,189,248,.28) 100%)}
   #app.boosting #fxBoost{opacity:1}
 
-  /* ---------- CAR ---------- */
-  #carLayer{position:absolute;left:50%;top:60%;width:0;height:0;z-index:6;pointer-events:none}
-  #carRig{position:absolute;left:0;top:0;width:64px;height:114px;margin-left:-32px;margin-top:-57px;transform-origin:50% 50%;will-change:transform}
-  #carGlow{position:absolute;left:-34px;top:-26px;width:132px;height:166px;
-    background:radial-gradient(ellipse at 50% 56%, rgba(125,211,252,.38) 0%, rgba(125,211,252,.12) 40%, rgba(125,211,252,0) 66%)}
-  #beams{position:absolute;left:50%;top:50%;width:400px;height:420px;margin-left:-200px;margin-top:-420px;overflow:visible;opacity:.16;transition:opacity .35s;pointer-events:none}
-  #app.theme-night #beams{opacity:.82}
-  #nitro{position:absolute;left:50%;top:100%;width:0;height:0;opacity:0;transition:opacity .08s;pointer-events:none}
+  /* ---------- CAR (rear-view rig) ---------- */
+  #carLayer{position:absolute;left:50%;top:76%;width:0;height:0;z-index:6;pointer-events:none}
+  #carRig{position:absolute;left:0;top:0;width:240px;height:150px;margin-left:-120px;margin-top:-75px;transform-origin:50% 60%;will-change:transform}
+  #carGlow{position:absolute;left:-36px;top:-20px;width:312px;height:180px;
+    background:radial-gradient(ellipse at 50% 62%, rgba(125,211,252,.34) 0%, rgba(125,211,252,.10) 42%, rgba(125,211,252,0) 68%)}
+  #nitro{position:absolute;left:50%;top:84%;width:0;height:0;opacity:0;transition:opacity .08s;pointer-events:none}
   #app.boosting #nitro{opacity:1}
-  #nitro i{position:absolute;top:-8px;width:15px;height:70px;transform-origin:50% 0%;
-    border-radius:50% 50% 50% 50% / 28% 28% 72% 72%;
-    background:linear-gradient(180deg, rgba(255,255,255,.96) 0%, #BAE6FD 16%, #38BDF8 38%, #FB923C 70%, rgba(249,115,22,0) 100%);
+  #nitro i{position:absolute;top:-4px;width:17px;height:86px;transform-origin:50% 0%;
+    border-radius:50% 50% 50% 50% / 26% 26% 74% 74%;
+    background:linear-gradient(180deg, rgba(255,255,255,.96) 0%, #BAE6FD 14%, #38BDF8 36%, #FB923C 68%, rgba(249,115,22,0) 100%);
     filter:blur(1px) drop-shadow(0 0 12px rgba(56,189,248,.95));
     animation:nitroFlame .07s infinite alternate}
-  #nitro .f1{left:-17px}
-  #nitro .f2{left:2px}
-  @keyframes nitroFlame{from{transform:scaleY(.76) scaleX(.9)}to{transform:scaleY(1.24) scaleX(1.1)}}
+  #nitro .f1{left:-26px}
+  #nitro .f2{left:6px}
+  @keyframes nitroFlame{from{transform:scaleY(.74) scaleX(.9)}to{transform:scaleY(1.26) scaleX(1.1)}}
   #carBody{position:absolute;inset:0}
   .car-sprite{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:visible;
-    filter:drop-shadow(0 9px 9px rgba(0,0,0,.55))}
+    filter:drop-shadow(0 10px 9px rgba(0,0,0,.5))}
   .car-sprite.active{display:block}
-  #carBody .tl{filter:drop-shadow(0 0 3px rgba(255,60,60,.85))}
-  #app.braking #carBody .tl{filter:drop-shadow(0 0 9px rgba(255,70,70,1)) brightness(1.6)}
-  #carBody .hl{filter:drop-shadow(0 0 3px rgba(190,240,255,.8))}
-  #app.theme-night #carBody .hl{filter:drop-shadow(0 0 8px rgba(160,230,255,1)) brightness(1.3)}
+  #carBody .tl{filter:drop-shadow(0 0 3px rgba(255,50,50,.75))}
+  #app.braking #carBody .tl{filter:drop-shadow(0 0 9px rgba(255,60,60,1)) brightness(1.5)}
+  #app.theme-night #carBody .tl{filter:drop-shadow(0 0 8px rgba(255,50,50,.95)) brightness(1.15)}
   #blinkSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-  #blinkSvg circle{fill:#7A4A08;opacity:.55;transition:opacity .05s}
-  #blinkSvg.lit-l .sigL circle,#blinkSvg.lit-r .sigR circle,#blinkSvg.lit-both circle{fill:#FFB020;opacity:1;filter:drop-shadow(0 0 6px rgba(255,176,32,.98))}
-  #pulseRing{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;border:2px solid #38BDF8;opacity:0;pointer-events:none}
+  #blinkSvg .siglamp{fill:#6B4308;opacity:.6;transition:opacity .05s}
+  #blinkSvg.lit-l .sigL .siglamp,#blinkSvg.lit-r .sigR .siglamp,#blinkSvg.lit-both .siglamp{fill:#FFB020;opacity:1;filter:drop-shadow(0 0 7px rgba(255,176,32,1))}
+  #pulseRing{position:absolute;left:-70px;top:-44px;width:140px;height:88px;border-radius:50%;border:2px solid #38BDF8;opacity:0;pointer-events:none}
   #pulseRing.go{animation:pulseRing .7s ease-out 1}
-  @keyframes pulseRing{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+  @keyframes pulseRing{0%{transform:scale(.4);opacity:.95}100%{transform:scale(1.9);opacity:0}}
 
   /* ---------- TOP SEARCH ---------- */
-  #topBar{position:absolute;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:30}
-  #searchForm{display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 12px;border-radius:16px;
-    background:rgba(7,13,24,.84);border:1px solid rgba(125,211,252,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    box-shadow:0 8px 24px rgba(0,0,0,.38)}
-  #searchForm .sIcon{font-size:15px;opacity:.85;line-height:1}
+  #topBar{position:absolute;left:8px;top:calc(6px + env(safe-area-inset-top,0px));width:236px;z-index:30}
+  #searchForm{display:flex;align-items:center;gap:5px;height:36px;padding:0 4px 0 10px;border-radius:12px;
+    background:rgba(7,13,24,.88);border:1px solid rgba(125,211,252,.26);box-shadow:0 6px 18px rgba(0,0,0,.38)}
+  #searchForm .sIcon{font-size:13px;opacity:.85;line-height:1}
   #searchInput{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:none;color:#F1F7FF;
-    font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.2px;-webkit-user-select:text;user-select:text}
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.2px;-webkit-user-select:text;user-select:text}
   #searchInput::placeholder{color:#7E96B3;font-weight:500}
   #searchInput::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-  #searchGo{height:34px;padding:0 14px;border-radius:11px;border:0;background:linear-gradient(180deg,#38BDF8,#0EA5E9);
-    color:#04111f;font-weight:800;font-size:13px;letter-spacing:-.2px;flex:0 0 auto}
+  #searchGo{height:28px;padding:0 11px;border-radius:9px;border:0;background:linear-gradient(180deg,#38BDF8,#0EA5E9);
+    color:#04111f;font-weight:800;font-size:12px;letter-spacing:-.2px;flex:0 0 auto}
   #searchGo:active{filter:brightness(1.15)}
 
-  #chipRow{position:absolute;left:0;right:0;top:calc(60px + env(safe-area-inset-top,0px));z-index:30;
-    display:flex;gap:6px;padding:0 10px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;
+  #chipRow{position:absolute;left:250px;right:224px;top:calc(6px + env(safe-area-inset-top,0px));height:36px;z-index:30;
+    display:flex;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;
     scrollbar-width:none;-webkit-overflow-scrolling:touch}
   #chipRow::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;background:rgba(7,13,24,.76);color:#CFE4FA;
-    border:1px solid rgba(125,211,252,.22);font-weight:600;font-size:12px;font-family:inherit;white-space:nowrap;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .chip{flex:0 0 auto;height:32px;padding:0 11px;border-radius:999px;background:rgba(7,13,24,.84);color:#CFE4FA;
+    border:1px solid rgba(125,211,252,.22);font-weight:600;font-size:11.5px;font-family:inherit;white-space:nowrap}
   .chip:active{background:rgba(56,189,248,.3)}
-  .chip.near{border-color:#38BDF8;color:#fff;background:rgba(14,165,233,.36)}
+  .chip.near{border-color:#38BDF8;color:#fff;background:rgba(14,165,233,.4)}
 
   /* ---------- SEARCH PANEL ---------- */
-  #searchPanel{position:absolute;left:10px;right:10px;top:calc(100px + env(safe-area-inset-top,0px));z-index:40;
-    background:rgba(8,14,26,.95);border:1px solid rgba(125,211,252,.26);border-radius:16px;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.55);overflow:hidden}
+  #searchPanel{position:absolute;left:250px;width:372px;top:calc(46px + env(safe-area-inset-top,0px));z-index:40;
+    background:rgba(8,14,26,.97);border:1px solid rgba(125,211,252,.28);border-radius:14px;
+    box-shadow:0 14px 36px rgba(0,0,0,.55);overflow:hidden}
   #searchPanel[hidden]{display:none}
-  #searchHead{display:flex;justify-content:space-between;align-items:center;padding:9px 8px 6px 14px;font-size:12px;color:#8FA9C7;font-weight:700}
-  #searchClose{width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:#CFE4FA;font-size:14px;font-weight:700}
-  #searchList{max-height:44vh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:0 8px 8px}
-  .sres{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:10px 8px;border:0;border-radius:12px;
+  #searchHead{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 4px 12px;font-size:11px;color:#8FA9C7;font-weight:700}
+  #searchClose{width:28px;height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.07);color:#CFE4FA;font-size:13px;font-weight:700}
+  #searchList{max-height:230px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:0 6px 6px}
+  .sres{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 7px;border:0;border-radius:10px;
     background:transparent;color:#E6F1FF;font-family:inherit;border-top:1px solid rgba(125,211,252,.09)}
   .sres:active{background:rgba(56,189,248,.16)}
-  .sres .pin{font-size:15px;line-height:1.3;flex:0 0 auto}
+  .sres .pin{font-size:13px;line-height:1.3;flex:0 0 auto}
   .sres .stxt{min-width:0;flex:1}
-  .sres b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sres small{display:block;margin-top:2px;font-size:11px;color:#8FA9C7;line-height:1.35;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .smsg{padding:18px 10px 20px;font-size:12.5px;color:#9FB6D2;text-align:center;line-height:1.55}
-  .smsg.loading::before{content:'';display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid #38BDF8;
+  .sres b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sres small{display:block;margin-top:1px;font-size:10px;color:#8FA9C7;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .smsg{padding:14px 10px 16px;font-size:11.5px;color:#9FB6D2;text-align:center;line-height:1.5}
+  .smsg.loading::before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid #38BDF8;
     border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* ---------- GEAR LEVER (top-left) ---------- */
-  #gearBox{position:absolute;left:10px;top:calc(100px + env(safe-area-inset-top,0px));z-index:25;width:74px;padding:7px 6px 6px;
-    border-radius:16px;background:rgba(7,13,24,.76);border:1px solid rgba(125,211,252,.2);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.34)}
+  #gearBox{position:absolute;left:8px;top:calc(46px + env(safe-area-inset-top,0px));z-index:25;width:64px;padding:5px 5px 5px;
+    border-radius:13px;background:rgba(7,13,24,.86);border:1px solid rgba(125,211,252,.22);
+    box-shadow:0 8px 22px rgba(0,0,0,.36)}
   #gearBox.deny{animation:denyShake .32s ease 1;border-color:#FF5A5A;box-shadow:0 0 20px rgba(255,70,70,.55)}
   @keyframes denyShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-  #gearHead{font-size:9px;font-weight:800;letter-spacing:.06em;color:#8FB8DD;text-align:center;margin-bottom:3px}
-  #gearTrack{position:relative;height:208px;touch-action:none}
-  .gRow{display:flex;align-items:center;height:22px;padding:0 0 0 3px;width:100%;border:0;background:transparent;color:#6F8AAB;
-    font-family:inherit;font-size:11.5px;font-weight:800;text-align:left;line-height:1}
-  .gRow b{width:16px;flex:0 0 16px;text-align:center;transition:color .1s, transform .1s}
-  .gRow i{flex:1;height:3px;margin-left:3px;border-radius:2px;background:rgba(125,211,252,.14);transition:background .12s, box-shadow .12s}
-  .gRow.cur b{color:#38BDF8;transform:scale(1.15)}
+  #gearHead{font-size:8px;font-weight:800;letter-spacing:.05em;color:#8FB8DD;text-align:center;margin-bottom:1px}
+  #gearTrack{position:relative;height:144px;touch-action:none}
+  .gRow{display:flex;align-items:center;height:16px;padding:0 0 0 2px;width:100%;border:0;background:transparent;color:#6F8AAB;
+    font-family:inherit;font-size:10.5px;font-weight:800;text-align:left;line-height:1}
+  .gRow b{width:14px;flex:0 0 14px;text-align:center;transition:color .1s, transform .1s}
+  .gRow i{flex:1;height:2.5px;margin-left:2px;border-radius:2px;background:rgba(125,211,252,.15);transition:background .12s, box-shadow .12s}
+  .gRow.cur b{color:#38BDF8;transform:scale(1.18)}
   .gRow.hit i{background:#7DD3FC;box-shadow:0 0 10px rgba(56,189,248,.95)}
   .gRow[data-g="P"] b,.gRow[data-g="R"] b{color:#FF8A8A}
-  #gearKnob{position:absolute;left:21px;right:2px;height:20px;top:0;border-radius:8px;pointer-events:none;
+  #gearKnob{position:absolute;left:18px;right:1px;height:14px;top:0;border-radius:6px;pointer-events:none;
     background:linear-gradient(180deg,#F1F5F9 0%,#94A3B8 45%,#475569 100%);border:1px solid rgba(224,242,254,.9);
-    box-shadow:0 3px 8px rgba(0,0,0,.55), 0 0 12px rgba(56,189,248,.6);
+    box-shadow:0 2px 7px rgba(0,0,0,.55), 0 0 11px rgba(56,189,248,.6);
     transition:top .14s cubic-bezier(.3,1.5,.5,1)}
-  #gearKnob::after{content:'';position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#38BDF8}
-  #gearKnob.drag{transition:none;transform:scale(1.07);box-shadow:0 4px 10px rgba(0,0,0,.55), 0 0 18px rgba(56,189,248,.95)}
-  #gearHint{margin-top:3px;font-size:6.8px;font-weight:700;color:#7E9AB8;text-align:center;white-space:nowrap;letter-spacing:-.04em}
+  #gearKnob::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#38BDF8}
+  #gearKnob.drag{transition:none;transform:scale(1.07);box-shadow:0 3px 9px rgba(0,0,0,.55), 0 0 18px rgba(56,189,248,.95)}
+  #gearHint{display:none}
 
-  /* ---------- RIGHT COLUMN: HUD / SIGNALS / SETTINGS ---------- */
-  #rightCol{position:absolute;right:10px;top:calc(102px + env(safe-area-inset-top,0px));z-index:25;width:158px;display:flex;flex-direction:column;gap:6px}
-  #hud{padding:9px 11px 8px;border-radius:16px;background:rgba(7,13,24,.74);border:1px solid rgba(125,211,252,.18);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.32)}
+  /* ---------- RIGHT COLUMN: HUD / SETTINGS ---------- */
+  #rightCol{position:absolute;right:8px;top:calc(6px + env(safe-area-inset-top,0px));z-index:25;width:206px;display:flex;flex-direction:column;gap:4px}
+  #hud{padding:5px 8px 5px;border-radius:13px;background:rgba(7,13,24,.86);border:1px solid rgba(125,211,252,.2);
+    box-shadow:0 8px 22px rgba(0,0,0,.32)}
   #speedRow{display:flex;align-items:center;gap:4px}
-  #speedVal{font-size:38px;line-height:.95;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:#F5FAFF;
-    text-shadow:0 0 18px rgba(56,189,248,.45)}
-  #speedVal.boost{color:#FFD9A8;text-shadow:0 0 20px rgba(255,138,61,.75)}
-  .unit{font-size:10.5px;font-weight:700;color:#8FB8DD;margin-right:auto}
-  #gearBig{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-    font-size:22px;font-weight:900;background:#38BDF8;color:#04111f;box-shadow:0 0 14px rgba(56,189,248,.45);flex:0 0 auto}
-  #gearBig[data-g="P"]{background:#EF4444;color:#fff;box-shadow:0 0 14px rgba(239,68,68,.6)}
+  #speedVal{font-size:30px;line-height:.95;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:#F5FAFF;
+    text-shadow:0 0 14px rgba(56,189,248,.45);min-width:44px;text-align:right}
+  #speedVal.boost{color:#FFD9A8;text-shadow:0 0 18px rgba(255,138,61,.75)}
+  .unit{font-size:9.5px;font-weight:700;color:#8FB8DD;margin-right:2px}
+  #gearBig{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:900;background:#38BDF8;color:#04111f;box-shadow:0 0 12px rgba(56,189,248,.45);flex:0 0 auto}
+  #gearBig[data-g="P"]{background:#EF4444;color:#fff;box-shadow:0 0 12px rgba(239,68,68,.6)}
   #gearBig[data-g="R"]{background:#F59E0B;color:#1a0a00}
   #gearBig[data-g="N"]{background:#64748B;color:#fff;box-shadow:none}
-  #barRow{display:flex;align-items:center;gap:6px;margin-top:6px}
+  #hudMid{flex:1;min-width:0;margin-left:4px}
+  #barRow{display:flex;align-items:center;gap:5px}
   #rpmBar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
   #rpmFill{display:block;height:100%;width:10%;border-radius:2px;background:linear-gradient(90deg,#38BDF8 0%,#38BDF8 55%,#FBBF24 78%,#EF4444 100%)}
-  #blinkInd{display:flex;gap:3px;font-size:8.5px;line-height:1;flex:0 0 auto}
-  #blinkInd span{color:rgba(255,176,32,0);transition:color .05s}
-  #blinkInd.on span{color:rgba(255,176,32,.3)}
+  #blinkInd{display:flex;gap:2px;font-size:8px;line-height:1;flex:0 0 auto}
+  #blinkInd span{color:rgba(255,176,32,0)}
+  #blinkInd.on span{color:rgba(255,176,32,.32)}
   #blinkInd.on span.lit{color:#FFB020;text-shadow:0 0 7px rgba(255,176,32,.95)}
-  #hudRow{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;color:#A9C4E0;font-weight:600}
-  #compassWrap{display:flex;align-items:center;gap:3px}
-  #compassNeedle{transform-origin:50% 50%}
-  #distWrap{font-variant-numeric:tabular-nums}
-  #placeBox{margin-top:6px;padding-top:6px;border-top:1px solid rgba(125,211,252,.12);display:flex;gap:4px;align-items:center;min-width:0}
-  #placePin{font-size:10px;flex:0 0 auto}
-  #placeName{font-size:11px;font-weight:700;color:#DCEBFA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #placeCoord{margin-top:2px;font-size:9.5px;color:#7E9AB8;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-  #attrib{margin-top:3px;font-size:8.5px;color:rgba(160,186,214,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hudRow{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9.5px;color:#A9C4E0;font-weight:600;white-space:nowrap}
+  #compassWrap{display:flex;align-items:center;gap:2px}
+  #distWrap{margin-left:auto;font-variant-numeric:tabular-nums}
+  #placeRow{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:9.5px;color:#DCEBFA;font-weight:700;white-space:nowrap;overflow:hidden}
+  #placeName{overflow:hidden;text-overflow:ellipsis}
+  #placeCoord{color:#7E9AB8;font-weight:600;font-variant-numeric:tabular-nums;font-size:8.5px}
+  #attrib{margin-left:auto;color:rgba(160,186,214,.72);font-weight:600;font-size:8px;flex:0 0 auto}
 
-  /* ---------- TURN-SIGNAL STALK (above pedals, minimal) ---------- */
-  #stalkBox{position:absolute;right:12px;bottom:calc(170px + env(safe-area-inset-bottom,0px));width:122px;height:38px;z-index:27;
-    touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:14px}
-  #stalkArm{position:relative;width:114px;height:18px;border-radius:9px;
-    background:linear-gradient(180deg,#64748B 0%,#1E293B 42%,#0B1220 100%);
-    border:1px solid rgba(148,163,184,.45);
-    box-shadow:0 4px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
-    transition:transform .16s cubic-bezier(.3,1.5,.5,1), box-shadow .1s, border-color .1s;will-change:transform}
-  #stalkArm::before{content:'';position:absolute;left:10px;top:3px;bottom:3px;width:46px;border-radius:4px;
-    background:repeating-linear-gradient(90deg, rgba(226,232,240,.28) 0 2px, rgba(0,0,0,0) 2px 5px);opacity:.8}
-  #stalkTip{position:absolute;right:7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
-    background:#2a2113;border:1px solid rgba(148,163,184,.35);transition:background .05s, box-shadow .05s}
-  #stalkTip.on{background:#FFB020;border-color:#FFE08A;box-shadow:0 0 10px rgba(255,176,32,.98)}
-  #stalkBox.grab #stalkArm{box-shadow:0 4px 10px rgba(0,0,0,.55), 0 0 14px rgba(255,176,32,.45), inset 0 1px 0 rgba(255,255,255,.28)}
-  #stalkBox.active #stalkArm{border-color:rgba(255,176,32,.5)}
-
-  #settingsCol{display:flex;flex-direction:column;gap:5px}
-  .sbtn{height:30px;padding:0 10px;border-radius:10px;background:rgba(7,13,24,.74);border:1px solid rgba(125,211,252,.2);
-    color:#D6E9FC;font-weight:700;font-size:11px;font-family:inherit;text-align:left;
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
-  .sbtn[aria-pressed="true"]{border-color:#38BDF8;color:#fff;background:rgba(14,165,233,.34)}
+  #settingsCol{display:flex;gap:4px}
+  .sbtn{flex:1;height:24px;padding:0 4px;border-radius:8px;background:rgba(7,13,24,.84);border:1px solid rgba(125,211,252,.2);
+    color:#D6E9FC;font-weight:700;font-size:9.5px;font-family:inherit;white-space:nowrap;text-align:center}
+  .sbtn[aria-pressed="true"]{border-color:#38BDF8;color:#fff;background:rgba(14,165,233,.36)}
   .sbtn:active{filter:brightness(1.25)}
+  #carSwitch{display:flex;gap:4px}
+  #carSwitch button{flex:1;height:22px;border-radius:7px;border:1px solid rgba(125,211,252,.18);background:rgba(7,13,24,.84);
+    color:#9FBAD6;font-weight:700;font-size:9px;font-family:inherit;padding:0;white-space:nowrap}
+  #carSwitch button.on{background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#04111f;border-color:transparent}
 
   /* ---------- ROAD VIEW ---------- */
-  #roadviewBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(220px + env(safe-area-inset-bottom,0px));z-index:25;
-    display:flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 11px;border-radius:999px;text-decoration:none;color:#03131f;
+  #roadviewBtn{position:absolute;left:8px;bottom:calc(142px + env(safe-area-inset-bottom,0px));z-index:25;
+    display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 8px;border-radius:999px;text-decoration:none;color:#03131f;
     background:linear-gradient(180deg,#FFE08A,#FFB020);border:1px solid rgba(255,255,255,.4);
-    box-shadow:0 10px 26px rgba(255,160,20,.38), inset 0 1px 0 rgba(255,255,255,.55)}
+    box-shadow:0 8px 20px rgba(255,160,20,.34), inset 0 1px 0 rgba(255,255,255,.55)}
   #roadviewBtn:active{filter:brightness(1.08)}
-  #roadviewBtn svg{flex:0 0 auto}
-  #roadviewBtn b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-  #roadviewBtn small{display:block;font-size:9px;font-weight:700;opacity:.72;margin-top:1px;white-space:nowrap}
+  #roadviewBtn svg{flex:0 0 auto;width:16px;height:16px}
+  #roadviewBtn b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+  #roadviewBtn small{display:block;font-size:8px;font-weight:700;opacity:.72;white-space:nowrap}
 
   /* ---------- COCKPIT ---------- */
-  #wheelBox{position:absolute;left:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:144px;height:144px;z-index:26;
+  #wheelBox{position:absolute;left:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:132px;height:132px;z-index:26;
     touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:50%}
   #wheelBox.grab{filter:brightness(1.14)}
-  #wheelSvg{width:138px;height:138px;display:block;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+  #wheelSvg{width:124px;height:124px;display:block;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
 
-  #pedalBox{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:10px;align-items:flex-end}
-  .pedal{position:relative;width:56px;height:150px;border-radius:16px;overflow:hidden;touch-action:none;
-    background:repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,0) 2px 12px), linear-gradient(180deg,#101a2c,#080d18);
-    border:1.5px solid rgba(125,211,252,.3);box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)}
+  #pedalBox{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:8px;align-items:flex-end}
+  .pedal{position:relative;width:50px;height:104px;border-radius:13px;overflow:hidden;touch-action:none;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 2px, rgba(0,0,0,0) 2px 10px), linear-gradient(180deg,#101a2c,#080d18);
+    border:1.5px solid rgba(125,211,252,.3);box-shadow:0 6px 18px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)}
   .pedal.brake{border-color:rgba(255,110,110,.42)}
   .pedal .pFill{position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none;
     background:linear-gradient(180deg, rgba(56,189,248,.92), rgba(2,132,199,.55))}
   .pedal.brake .pFill{background:linear-gradient(180deg, rgba(255,96,96,.94), rgba(153,27,27,.55))}
-  .pedal .pGrip{position:absolute;left:5px;right:5px;height:16px;border-radius:6px;bottom:0;margin-bottom:-8px;pointer-events:none;
+  .pedal .pGrip{position:absolute;left:4px;right:4px;height:13px;border-radius:5px;bottom:0;margin-bottom:-6px;pointer-events:none;
     background:linear-gradient(180deg,#E2E8F0,#94A3B8 50%,#475569);border:1px solid rgba(255,255,255,.55);
-    box-shadow:0 3px 7px rgba(0,0,0,.55), 0 0 10px rgba(56,189,248,.45)}
-  .pedal.brake .pGrip{box-shadow:0 3px 7px rgba(0,0,0,.55), 0 0 10px rgba(255,80,80,.55)}
-  .pedal .pLabel{position:absolute;top:7px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;letter-spacing:.04em;color:#DCEBFA;opacity:.9;pointer-events:none}
-  .pedal .pVal{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none;font-variant-numeric:tabular-nums}
+    box-shadow:0 2px 6px rgba(0,0,0,.55), 0 0 9px rgba(56,189,248,.45)}
+  .pedal.brake .pGrip{box-shadow:0 2px 6px rgba(0,0,0,.55), 0 0 9px rgba(255,80,80,.55)}
+  .pedal .pLabel{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:800;letter-spacing:.03em;color:#DCEBFA;opacity:.9;pointer-events:none}
+  .pedal .pVal{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none;font-variant-numeric:tabular-nums}
   .pedal.act{border-color:#7DD3FC}
   .pedal.brake.flash{animation:brakeFlash .55s ease 1}
-  @keyframes brakeFlash{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.42)}25%,65%{box-shadow:0 0 0 3px rgba(255,70,70,.95), 0 0 26px rgba(255,70,70,.9);border-color:#FF5A5A}}
-  #pedalHint{margin-top:4px}
+  @keyframes brakeFlash{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.42)}25%,65%{box-shadow:0 0 0 3px rgba(255,70,70,.95), 0 0 24px rgba(255,70,70,.9);border-color:#FF5A5A}}
 
-  #btnBoost{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:26;
-    width:60px;height:66px;border-radius:18px;touch-action:none;padding:0;
+  #btnBoost{position:absolute;right:126px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:26;
+    width:56px;height:62px;border-radius:16px;touch-action:none;padding:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
-    font-family:inherit;font-weight:900;font-size:15px;color:#FFD2A6;border:1.5px solid rgba(255,138,61,.6);
-    background:rgba(44,20,6,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    box-shadow:0 8px 22px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);transition:transform .07s, filter .07s, box-shadow .07s}
-  #btnBoost small{font-size:9px;font-weight:700;margin-top:3px;opacity:.85}
-  #btnBoost.down{transform:translateX(-50%) scale(.94);border-color:#FF8A3D;background:linear-gradient(180deg,#FF8A3D,#C2410C);color:#1a0a00;box-shadow:0 0 26px rgba(255,138,61,.85)}
+    font-family:inherit;font-weight:900;font-size:13px;color:#FFD2A6;border:1.5px solid rgba(255,138,61,.6);
+    background:rgba(44,20,6,.86);box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);
+    transition:transform .07s, filter .07s, box-shadow .07s}
+  #btnBoost small{font-size:8px;font-weight:700;margin-top:3px;opacity:.85}
+  #btnBoost.down{transform:scale(.94);border-color:#FF8A3D;background:linear-gradient(180deg,#FF8A3D,#C2410C);color:#1a0a00;box-shadow:0 0 24px rgba(255,138,61,.85)}
+
+  /* ---------- TURN-SIGNAL STALK (minimal bar above pedals) ---------- */
+  #stalkBox{position:absolute;right:10px;bottom:calc(124px + env(safe-area-inset-bottom,0px));width:108px;height:30px;z-index:27;
+    touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:12px}
+  #stalkArm{position:relative;width:100px;height:16px;border-radius:8px;
+    background:linear-gradient(180deg,#64748B 0%,#1E293B 42%,#0B1220 100%);
+    border:1px solid rgba(148,163,184,.45);
+    box-shadow:0 4px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .16s cubic-bezier(.3,1.5,.5,1), box-shadow .1s, border-color .1s;will-change:transform}
+  #stalkArm::before{content:'';position:absolute;left:9px;top:3px;bottom:3px;width:40px;border-radius:3px;
+    background:repeating-linear-gradient(90deg, rgba(226,232,240,.28) 0 2px, rgba(0,0,0,0) 2px 5px);opacity:.8}
+  #stalkTip{position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+    background:#2a2113;border:1px solid rgba(148,163,184,.35);transition:background .05s, box-shadow .05s}
+  #stalkTip.on{background:#FFB020;border-color:#FFE08A;box-shadow:0 0 9px rgba(255,176,32,.98)}
+  #stalkBox.grab #stalkArm{box-shadow:0 4px 10px rgba(0,0,0,.55), 0 0 14px rgba(255,176,32,.45), inset 0 1px 0 rgba(255,255,255,.28)}
+  #stalkBox.active #stalkArm{border-color:rgba(255,176,32,.5)}
 
   /* ---------- TOAST ---------- */
-  #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-8px);z-index:45;max-width:90vw;padding:9px 15px;border-radius:999px;
-    background:rgba(6,12,22,.93);border:1px solid rgba(125,211,252,.32);color:#EAF5FF;font-size:12px;font-weight:700;text-align:center;
+  #toast{position:absolute;left:50%;top:30%;transform:translate(-50%,-8px);z-index:45;max-width:70vw;padding:7px 14px;border-radius:999px;
+    background:rgba(6,12,22,.93);border:1px solid rgba(125,211,252,.32);color:#EAF5FF;font-size:11.5px;font-weight:700;text-align:center;
     opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ---------- SHORT SCREENS ---------- */
-  @media (max-height:720px){
-    #wheelBox{width:120px;height:120px}
-    #wheelSvg{width:114px;height:114px}
-    .pedal{width:50px;height:122px}
-    #pedalBox{gap:8px}
-    #btnBoost{height:58px;width:54px}
-    #stalkBox{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
-    #roadviewBtn{bottom:calc(186px + env(safe-area-inset-bottom,0px));height:40px}
-    #placeCoord,#attrib,#gearHint{display:none}
-    #hudRow{margin-top:4px}
-  }
-  @media (min-width:720px){
-    #app{max-width:520px;left:50%;transform:translateX(-50%);box-shadow:0 0 80px rgba(0,0,0,.6)}
+  /* ---------- ROTATE OVERLAY (portrait) ---------- */
+  #rotateOverlay{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    background:radial-gradient(circle at 50% 32%, #12263f 0%, #060a12 72%);color:#E6F1FF;text-align:center;padding:24px}
+  #rotateOverlay[hidden]{display:none}
+  #rotateIcon{animation:rotPhone 2s ease-in-out infinite}
+  @keyframes rotPhone{0%,20%{transform:rotate(0deg)}55%,100%{transform:rotate(-90deg)}}
+  #rotateOverlay h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.4px}
+  #rotateOverlay p{margin:0;font-size:12px;color:#8FA9C7;line-height:1.5}
+  #portraitBtn{margin-top:8px;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(125,211,252,.35);
+    background:rgba(14,165,233,.2);color:#CFE4FA;font-weight:700;font-size:12px;font-family:inherit}
+  #portraitBtn:active{filter:brightness(1.25)}
+
+  @media (max-height:360px){
+    .pedal{height:92px;width:46px}
+    #pedalBox{gap:6px}
+    #wheelBox{width:116px;height:116px}
+    #wheelSvg{width:110px;height:110px}
+    #btnBoost{right:114px;height:54px;width:50px}
+    #stalkBox{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+    #roadviewBtn{bottom:calc(126px + env(safe-area-inset-bottom,0px));height:34px}
+    #roadviewBtn small{display:none}
   }
 </style>
 </head>
@@ -266,176 +271,170 @@
     <div id="carLayer" aria-hidden="true">
       <div id="carRig">
         <div id="carGlow"></div>
-        <svg id="beams" viewBox="-200 -420 400 420">
-          <defs>
-            <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#F0FBFF" stop-opacity=".9"/>
-              <stop offset="0.3" stop-color="#BAE6FD" stop-opacity=".34"/>
-              <stop offset="1" stop-color="#7DD3FC" stop-opacity="0"/>
-            </linearGradient>
-            <filter id="soften" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="8"/>
-            </filter>
-          </defs>
-          <g filter="url(#soften)">
-            <path d="M-25 -47 L-10 -50 L-160 -412 L-345 -412 Z" fill="url(#beamGrad)"/>
-            <path d="M25 -47 L10 -50 L160 -412 L345 -412 Z" fill="url(#beamGrad)"/>
-          </g>
-        </svg>
-
         <div id="nitro"><i class="f1"></i><i class="f2"></i></div>
-
         <div id="carBody">
-          <!-- 우라칸 (하늘색) -->
-          <svg class="car-sprite active" data-sprite="huracan" viewBox="0 0 140 250" aria-hidden="true">
+          <!-- 우라칸 (하늘색) · 후면 뷰 -->
+          <svg class="car-sprite active" data-sprite="huracan" viewBox="0 0 320 200" aria-hidden="true">
             <defs>
               <linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#9BE4FF"/>
-                <stop offset="0.3" stop-color="#38BDF8"/>
-                <stop offset="0.72" stop-color="#0EA5E9"/>
-                <stop offset="1" stop-color="#075985"/>
+                <stop offset="0" stop-color="#9BE7FF"/><stop offset="0.22" stop-color="#4CC9F8"/>
+                <stop offset="0.55" stop-color="#1BA3E3"/><stop offset="1" stop-color="#075E93"/>
               </linearGradient>
-              <linearGradient id="hGlass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1E3A5F"/>
-                <stop offset="0.5" stop-color="#0B1626"/>
-                <stop offset="1" stop-color="#0A1A2E"/>
+              <linearGradient id="hBodyDark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#064C78" stop-opacity=".8"/>
+                <stop offset="0.5" stop-color="#1BA3E3" stop-opacity=".1"/>
+                <stop offset="1" stop-color="#064C78" stop-opacity=".8"/>
               </linearGradient>
-              <linearGradient id="hSheen" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-                <stop offset="0.5" stop-color="#E0F7FF" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              <linearGradient id="hCarbon" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2C384C"/><stop offset="0.4" stop-color="#151C29"/><stop offset="1" stop-color="#070A10"/>
+              </linearGradient>
+              <linearGradient id="hGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4370A0"/><stop offset="0.5" stop-color="#12223A"/><stop offset="1" stop-color="#0A1422"/>
               </linearGradient>
             </defs>
-            <g fill="#0a0d14">
-              <rect x="18" y="92" width="12" height="40" rx="4"/>
-              <rect x="110" y="92" width="12" height="40" rx="4"/>
-              <rect x="16" y="188" width="14" height="44" rx="4"/>
-              <rect x="110" y="188" width="14" height="44" rx="4"/>
+            <!-- tires -->
+            <path d="M14 130 C14 110 28 98 50 98 L72 98 L72 196 L20 196 C16 180 14 156 14 130 Z" fill="#06080c"/>
+            <path d="M306 130 C306 110 292 98 270 98 L248 98 L248 196 L300 196 C304 180 306 156 306 130 Z" fill="#06080c"/>
+            <ellipse cx="42" cy="152" rx="23" ry="36" fill="#10141C"/>
+            <ellipse cx="278" cy="152" rx="23" ry="36" fill="#10141C"/>
+            <ellipse cx="42" cy="152" rx="12" ry="22" fill="#222B3A"/>
+            <ellipse cx="278" cy="152" rx="12" ry="22" fill="#222B3A"/>
+            <!-- wing struts -->
+            <rect x="113" y="70" width="9" height="32" rx="2" fill="#131A26"/>
+            <rect x="198" y="70" width="9" height="32" rx="2" fill="#131A26"/>
+            <!-- main body -->
+            <path d="M94 30 C112 15 208 15 226 30 L262 72 C282 84 297 102 300 126 L300 156 C298 168 286 174 268 176 L52 176 C34 174 22 168 20 156 L20 126 C23 102 38 84 58 72 Z" fill="url(#hBody)" stroke="#083C5C" stroke-width="1.5"/>
+            <path d="M20 126 C23 102 38 84 58 72 L104 80 L104 152 L20 156 Z" fill="url(#hBodyDark)" opacity=".65"/>
+            <path d="M300 126 C297 102 282 84 262 72 L216 80 L216 152 L300 156 Z" fill="url(#hBodyDark)" opacity=".65"/>
+            <!-- canopy + engine cover -->
+            <path d="M118 24 C140 16 180 16 202 24 L216 50 C182 42 138 42 104 50 Z" fill="url(#hGlass)" stroke="#0A1422" stroke-width="1"/>
+            <path d="M118 24 C134 18 150 17 160 17 L160 45 C142 45 124 46 108 48 Z" fill="#8FD4F5" opacity=".22"/>
+            <path d="M104 50 C138 42 182 42 216 50 L236 96 L84 96 Z" fill="url(#hCarbon)"/>
+            <g stroke="#3C4A60" stroke-width="2" opacity=".8" stroke-linecap="round">
+              <path d="M112 58 L208 58"/><path d="M108 66 L212 66"/><path d="M104 74 L216 74"/><path d="M100 82 L220 82"/><path d="M96 90 L224 90"/>
             </g>
-            <path d="M70 7 C83 7 91 15 95 30 L105 78 C113 92 117 112 117 140 L117 186 C117 214 113 236 101 242 C90 247 50 247 39 242 C27 236 23 214 23 186 L23 140 C23 112 27 92 35 78 L45 30 C49 15 57 7 70 7 Z" fill="url(#hBody)" stroke="#0B3B5E" stroke-width="1.2"/>
-            <path d="M23 140 L30 140 L30 200 L23 186 Z" fill="#062338" opacity=".55"/>
-            <path d="M117 140 L110 140 L110 200 L117 186 Z" fill="#062338" opacity=".55"/>
-            <path d="M52 34 L62 84 M88 34 L78 84" stroke="#0C4A6E" stroke-width="1.4" fill="none" opacity=".55"/>
-            <g fill="#07131f" opacity=".92">
-              <path d="M46 58 L57 60 L55 74 L43 70 Z"/>
-              <path d="M94 58 L83 60 L85 74 L97 70 Z"/>
+            <path d="M160 15 L160 50" stroke="#4CC9F8" stroke-width="1.6" opacity=".5"/>
+            <!-- rear mesh -->
+            <rect x="120" y="97" width="80" height="74" rx="4" fill="#0C1119"/>
+            <g stroke="#1F2938" stroke-width="1.2">
+              <path d="M126 108 L194 108"/><path d="M126 118 L194 118"/><path d="M126 128 L194 128"/><path d="M126 138 L194 138"/><path d="M126 148 L194 148"/><path d="M126 158 L194 158"/>
             </g>
-            <g class="hl" fill="none" stroke="#F0FBFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M41 24 L54 28 L50 38 L44 33"/>
-              <path d="M99 24 L86 28 L90 38 L96 33"/>
-            </g>
-            <path d="M70 86 C81 86 89 93 93 104 L99 146 C97 158 87 165 70 165 C53 165 43 158 41 146 L47 104 C51 93 59 86 70 86 Z" fill="url(#hGlass)" stroke="#0B3B5E" stroke-width="1"/>
-            <path d="M70 86 C78 86 85 90 90 99 L76 112 L52 98 C56 91 62 86 70 86 Z" fill="url(#hSheen)" opacity=".8"/>
-            <path d="M50 102 L70 112 L90 102" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity=".55"/>
-            <g stroke="#062338" stroke-width="2.4" opacity=".85" stroke-linecap="round">
-              <path d="M50 176 L90 176"/><path d="M48 184 L92 184"/><path d="M47 192 L93 192"/><path d="M47 200 L93 200"/>
-            </g>
-            <path d="M30 96 L42 100 L42 106 L29 104 Z" fill="#0EA5E9" stroke="#0B3B5E" stroke-width=".8"/>
-            <path d="M110 96 L98 100 L98 106 L111 104 Z" fill="#0EA5E9" stroke="#0B3B5E" stroke-width=".8"/>
-            <rect x="20" y="211" width="100" height="13" rx="5" fill="#0B1220" stroke="#38BDF8" stroke-opacity=".45"/>
-            <rect x="13" y="208" width="10" height="20" rx="3" fill="#0B1220"/>
-            <rect x="117" y="208" width="10" height="20" rx="3" fill="#0B1220"/>
+            <!-- rear fender panels -->
+            <path d="M26 112 C40 100 78 96 120 98 L120 170 L48 170 C34 166 26 156 24 142 Z" fill="url(#hBody)" stroke="#083C5C" stroke-width="1.2"/>
+            <path d="M294 112 C280 100 242 96 200 98 L200 170 L272 170 C286 166 294 156 296 142 Z" fill="url(#hBody)" stroke="#083C5C" stroke-width="1.2"/>
+            <!-- taillights -->
             <g class="tl">
-              <path d="M36 232 L60 234 L60 240 L38 238 Z" fill="#FF3B3B"/>
-              <path d="M104 232 L80 234 L80 240 L102 238 Z" fill="#FF3B3B"/>
+              <path d="M44 112 L92 117 L116 123 L116 137 L86 133 L48 126 Z" fill="#FF3B3B"/>
+              <path d="M276 112 L228 117 L204 123 L204 137 L234 133 L272 126 Z" fill="#FF3B3B"/>
+              <path d="M84 119 L98 132 L116 130" fill="none" stroke="#FFD9D9" stroke-width="2"/>
+              <path d="M236 119 L222 132 L204 130" fill="none" stroke="#FFD9D9" stroke-width="2"/>
             </g>
-            <rect x="52" y="240" width="36" height="7" rx="2" fill="#0a0d14"/>
-            <rect x="57" y="241" width="8" height="5" rx="2" fill="#334155"/>
-            <rect x="75" y="241" width="8" height="5" rx="2" fill="#334155"/>
+            <!-- plate -->
+            <rect x="140" y="136" width="40" height="15" rx="2.5" fill="#E9EFF6" opacity=".9"/>
+            <rect x="146" y="140" width="28" height="2.4" rx="1" fill="#35506E"/>
+            <rect x="146" y="145" width="18" height="2.4" rx="1" fill="#35506E"/>
+            <!-- bumper + diffuser -->
+            <rect x="36" y="161" width="248" height="15" rx="6" fill="#0B1018"/>
+            <path d="M72 176 L248 176 L254 196 L66 196 Z" fill="#070A10"/>
+            <g stroke="#26303F" stroke-width="3.4" stroke-linecap="round">
+              <path d="M92 178 L88 195"/><path d="M118 178 L116 195"/><path d="M146 178 L146 195"/><path d="M174 178 L174 195"/><path d="M202 178 L204 195"/><path d="M228 178 L232 195"/>
+            </g>
+            <path d="M72 176 L248 176" stroke="#303D52" stroke-width="1.6"/>
+            <!-- exhausts -->
+            <g>
+              <circle cx="144" cy="167" r="11" fill="#2B3545" stroke="#A9BDD6" stroke-width="1.6"/>
+              <circle cx="144" cy="167" r="7" fill="#05070A"/>
+              <circle cx="176" cy="167" r="11" fill="#2B3545" stroke="#A9BDD6" stroke-width="1.6"/>
+              <circle cx="176" cy="167" r="7" fill="#05070A"/>
+            </g>
+            <!-- mirrors -->
+            <path d="M62 70 L80 66 L82 74 L66 78 Z" fill="#1BA3E3" stroke="#083C5C" stroke-width="1"/>
+            <path d="M258 70 L240 66 L238 74 L254 78 Z" fill="#1BA3E3" stroke="#083C5C" stroke-width="1"/>
+            <!-- rear wing -->
+            <rect x="20" y="49" width="15" height="46" rx="3" fill="url(#hCarbon)"/>
+            <rect x="285" y="49" width="15" height="46" rx="3" fill="url(#hCarbon)"/>
+            <path d="M30 52 L290 52 L296 62 L24 62 Z" fill="#36445C"/>
+            <path d="M24 62 L296 62 L300 78 L20 78 Z" fill="url(#hCarbon)" stroke="#0A0F17" stroke-width="1"/>
+            <path d="M30 55 L290 55" stroke="#7DD3FC" stroke-width="1.6" opacity=".55"/>
           </svg>
 
-          <!-- SUV -->
-          <svg class="car-sprite" data-sprite="suv" viewBox="0 0 140 250" aria-hidden="true">
+          <!-- SUV · 후면 뷰 -->
+          <svg class="car-sprite" data-sprite="suv" viewBox="0 0 320 200" aria-hidden="true">
             <defs>
               <linearGradient id="sBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#CBD5E1"/>
-                <stop offset="0.4" stop-color="#64748B"/>
-                <stop offset="1" stop-color="#1E293B"/>
+                <stop offset="0" stop-color="#D7DEE8"/><stop offset="0.45" stop-color="#7C8BA1"/><stop offset="1" stop-color="#273548"/>
               </linearGradient>
-              <linearGradient id="sGlass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#334155"/>
-                <stop offset="1" stop-color="#0B1220"/>
+              <linearGradient id="sGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3B5675"/><stop offset="1" stop-color="#0B1626"/>
               </linearGradient>
             </defs>
-            <g fill="#0a0d14">
-              <rect x="15" y="88" width="14" height="44" rx="4"/>
-              <rect x="111" y="88" width="14" height="44" rx="4"/>
-              <rect x="13" y="186" width="15" height="46" rx="4"/>
-              <rect x="112" y="186" width="15" height="46" rx="4"/>
-            </g>
-            <path d="M70 9 C86 9 95 15 97 30 L105 70 C114 84 118 106 118 132 L118 190 C118 218 114 238 102 243 C88 248 52 248 38 243 C26 238 22 218 22 190 L22 132 C22 106 26 84 35 70 L43 30 C45 15 54 9 70 9 Z" fill="url(#sBody)" stroke="#0F172A" stroke-width="1.2"/>
-            <path d="M48 50 L92 50 L98 74 L42 74 Z" fill="#0F172A" opacity=".55"/>
-            <g class="hl" fill="#F0FBFF">
-              <rect x="38" y="30" width="16" height="7" rx="2"/>
-              <rect x="86" y="30" width="16" height="7" rx="2"/>
-            </g>
-            <rect x="42" y="80" width="56" height="100" rx="12" fill="url(#sGlass)" stroke="#0F172A" stroke-width="1"/>
-            <rect x="47" y="117" width="46" height="42" rx="5" fill="#475569"/>
-            <rect x="44" y="84" width="5" height="92" rx="2.5" fill="#0F172A"/>
-            <rect x="91" y="84" width="5" height="92" rx="2.5" fill="#0F172A"/>
-            <path d="M30 100 L43 104 L43 111 L29 108 Z" fill="#64748B" stroke="#0F172A" stroke-width=".8"/>
-            <path d="M110 100 L97 104 L97 111 L111 108 Z" fill="#64748B" stroke="#0F172A" stroke-width=".8"/>
+            <path d="M12 130 C12 112 26 100 48 98 L74 98 L74 196 L18 196 C14 180 12 156 12 130 Z" fill="#06080c"/>
+            <path d="M308 130 C308 112 294 100 272 98 L246 98 L246 196 L302 196 C306 180 308 156 308 130 Z" fill="#06080c"/>
+            <path d="M70 26 C84 14 236 14 250 26 L272 76 C292 88 302 106 302 130 L302 162 C300 174 286 180 266 182 L54 182 C34 180 20 174 18 162 L18 130 C18 106 28 88 48 76 Z" fill="url(#sBody)" stroke="#0F1A29" stroke-width="1.5"/>
+            <rect x="98" y="30" width="124" height="52" rx="8" fill="url(#sGlass)" stroke="#0F1A29"/>
+            <rect x="96" y="84" width="128" height="60" rx="6" fill="#1B2637" opacity=".7"/>
+            <rect x="42" y="112" width="171" height="18" rx="4" fill="#0D1522" opacity=".8"/>
+            <rect x="107" y="112" width="171" height="18" rx="4" fill="#0D1522" opacity=".8" transform="translate(-64 0)"/>
             <g class="tl">
-              <rect x="34" y="232" width="22" height="7" rx="2" fill="#FF3B3B"/>
-              <rect x="84" y="232" width="22" height="7" rx="2" fill="#FF3B3B"/>
+              <rect x="30" y="98" width="20" height="58" rx="4" fill="#FF3B3B"/>
+              <rect x="270" y="98" width="20" height="58" rx="4" fill="#FF3B3B"/>
             </g>
-            <rect x="50" y="240" width="40" height="7" rx="2" fill="#0a0d14"/>
-            <rect x="56" y="241" width="8" height="5" rx="2" fill="#475569"/>
-            <rect x="76" y="241" width="8" height="5" rx="2" fill="#475569"/>
+            <rect x="116" y="128" width="88" height="18" rx="2.5" fill="#E9EFF6" opacity=".92"/>
+            <rect x="128" y="133" width="64" height="3" rx="1" fill="#35506E"/>
+            <rect x="128" y="139" width="40" height="3" rx="1" fill="#35506E"/>
+            <rect x="36" y="164" width="248" height="16" rx="6" fill="#0B1018"/>
+            <rect x="74" y="176" width="172" height="18" rx="4" fill="#0A0E15"/>
+            <rect x="112" y="168" width="16" height="10" rx="3" fill="#475569"/>
+            <rect x="192" y="168" width="16" height="10" rx="3" fill="#475569"/>
+            <rect x="44" y="86" width="14" height="8" rx="3" fill="#64748B"/>
+            <rect x="262" y="86" width="14" height="8" rx="3" fill="#64748B"/>
           </svg>
 
-          <!-- 택시 -->
-          <svg class="car-sprite" data-sprite="taxi" viewBox="0 0 140 250" aria-hidden="true">
+          <!-- 택시 · 후면 뷰 -->
+          <svg class="car-sprite" data-sprite="taxi" viewBox="0 0 320 200" aria-hidden="true">
             <defs>
               <linearGradient id="tBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FDE68A"/>
-                <stop offset="0.35" stop-color="#FBBF24"/>
-                <stop offset="1" stop-color="#B45309"/>
+                <stop offset="0" stop-color="#FDE68A"/><stop offset="0.4" stop-color="#FBBF24"/><stop offset="1" stop-color="#A8520A"/>
               </linearGradient>
-              <linearGradient id="tGlass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1E3A5F"/>
-                <stop offset="1" stop-color="#0B1220"/>
+              <linearGradient id="tGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3B5675"/><stop offset="1" stop-color="#0B1626"/>
               </linearGradient>
             </defs>
-            <g fill="#0a0d14">
-              <rect x="18" y="90" width="12" height="40" rx="4"/>
-              <rect x="110" y="90" width="12" height="40" rx="4"/>
-              <rect x="16" y="186" width="14" height="44" rx="4"/>
-              <rect x="110" y="186" width="14" height="44" rx="4"/>
+            <path d="M14 132 C14 114 28 102 50 100 L72 100 L72 196 L20 196 C16 180 14 156 14 132 Z" fill="#06080c"/>
+            <path d="M306 132 C306 114 292 102 270 100 L248 100 L248 196 L300 196 C304 180 306 156 306 132 Z" fill="#06080c"/>
+            <rect x="126" y="8" width="68" height="22" rx="5" fill="#FEF9C3" stroke="#B45309" stroke-width="1.6"/>
+            <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#7C2D12" font-family="Arial,sans-serif">TAXI</text>
+            <path d="M96 30 C110 20 210 20 224 30 L258 76 C282 88 298 106 300 130 L300 160 C298 172 284 178 264 180 L56 180 C36 178 22 172 20 160 L20 130 C22 106 38 88 62 76 Z" fill="url(#tBody)" stroke="#7C2D12" stroke-width="1.5"/>
+            <path d="M112 34 C130 27 190 27 208 34 L228 64 C190 56 130 56 92 64 Z" fill="url(#tGlass)" stroke="#7C2D12"/>
+            <rect x="24" y="136" width="272" height="16" fill="#111827" opacity=".85"/>
+            <g fill="#F8FAFC">
+              <rect x="34" y="139" width="12" height="10"/><rect x="72" y="139" width="12" height="10"/><rect x="110" y="139" width="12" height="10"/>
+              <rect x="148" y="139" width="12" height="10"/><rect x="186" y="139" width="12" height="10"/><rect x="224" y="139" width="12" height="10"/><rect x="262" y="139" width="12" height="10"/>
             </g>
-            <path d="M70 10 C84 10 92 16 95 30 L104 74 C113 88 117 110 117 138 L117 186 C117 214 113 236 101 242 C90 247 50 247 39 242 C27 236 23 214 23 186 L23 138 C23 110 27 88 36 74 L45 30 C48 16 56 10 70 10 Z" fill="url(#tBody)" stroke="#7C2D12" stroke-width="1.2"/>
-            <path d="M26 150 L114 150 L114 170 L26 170 Z" fill="#111827" opacity=".78"/>
-            <g fill="#F8FAFC" opacity=".9">
-              <rect x="30" y="155" width="10" height="10"/><rect x="50" y="155" width="10" height="10"/>
-              <rect x="70" y="155" width="10" height="10"/><rect x="90" y="155" width="10" height="10"/>
-            </g>
-            <g class="hl" fill="#F0FBFF">
-              <rect x="40" y="26" width="15" height="7" rx="3"/>
-              <rect x="85" y="26" width="15" height="7" rx="3"/>
-            </g>
-            <path d="M70 82 C81 82 89 90 93 102 L98 144 C96 156 87 163 70 163 C53 163 44 156 42 144 L47 102 C51 90 59 82 70 82 Z" fill="url(#tGlass)" stroke="#7C2D12" stroke-width="1"/>
-            <rect x="52" y="112" width="36" height="16" rx="4" fill="#FEF9C3" stroke="#B45309" stroke-width="1"/>
-            <text x="70" y="124" text-anchor="middle" font-size="9" font-weight="800" fill="#7C2D12" font-family="Arial,sans-serif">TAXI</text>
-            <path d="M30 96 L42 100 L42 106 L29 104 Z" fill="#FBBF24" stroke="#7C2D12" stroke-width=".8"/>
-            <path d="M110 96 L98 100 L98 106 L111 104 Z" fill="#FBBF24" stroke="#7C2D12" stroke-width=".8"/>
             <g class="tl">
-              <rect x="36" y="231" width="20" height="7" rx="2" fill="#FF3B3B"/>
-              <rect x="84" y="231" width="20" height="7" rx="2" fill="#FF3B3B"/>
+              <rect x="30" y="102" width="34" height="16" rx="4" fill="#FF3B3B"/>
+              <rect x="256" y="102" width="34" height="16" rx="4" fill="#FF3B3B"/>
             </g>
-            <rect x="52" y="240" width="36" height="7" rx="2" fill="#0a0d14"/>
-            <rect x="57" y="241" width="8" height="5" rx="2" fill="#78350F"/>
-            <rect x="75" y="241" width="8" height="5" rx="2" fill="#78350F"/>
+            <rect x="132" y="104" width="56" height="18" rx="2.5" fill="#E9EFF6" opacity=".92"/>
+            <rect x="140" y="109" width="40" height="3" rx="1" fill="#35506E"/>
+            <rect x="140" y="115" width="26" height="3" rx="1" fill="#35506E"/>
+            <rect x="38" y="162" width="244" height="16" rx="6" fill="#0B1018"/>
+            <rect x="60" y="176" width="200" height="18" rx="4" fill="#0A0E15"/>
+            <rect x="120" y="166" width="16" height="10" rx="3" fill="#78350F"/>
+            <rect x="184" y="166" width="16" height="10" rx="3" fill="#78350F"/>
+            <path d="M64 74 L82 70 L84 78 L68 82 Z" fill="#FBBF24" stroke="#7C2D12" stroke-width="1"/>
+            <path d="M256 74 L238 70 L236 78 L252 82 Z" fill="#FBBF24" stroke="#7C2D12" stroke-width="1"/>
           </svg>
 
-          <!-- 깜빡이 램프 -->
-          <svg id="blinkSvg" viewBox="0 0 140 250">
+          <!-- 깜빡이 램프 (후방 좌/우 코너) -->
+          <svg id="blinkSvg" viewBox="0 0 320 200">
             <g class="sigL">
-              <circle cx="42" cy="19" r="6.5"/>
-              <circle cx="36" cy="238" r="6.5"/>
+              <rect class="siglamp" x="44" y="126" width="22" height="13" rx="3"/>
+              <rect class="siglamp" x="28" y="86" width="12" height="8" rx="3"/>
             </g>
             <g class="sigR">
-              <circle cx="98" cy="19" r="6.5"/>
-              <circle cx="104" cy="238" r="6.5"/>
+              <rect class="siglamp" x="254" y="126" width="22" height="13" rx="3"/>
+              <rect class="siglamp" x="280" y="86" width="12" height="8" rx="3"/>
             </g>
           </svg>
         </div>
@@ -476,26 +475,26 @@
     <div id="gearHint">브레이크 밟고 변속</div>
   </div>
 
-  <!-- 우측: HUD + 깜빡이 + 설정 -->
+  <!-- 우측: HUD + 설정 -->
   <div id="rightCol">
     <section id="hud" aria-label="주행 정보">
       <div id="speedRow">
         <span id="speedVal">0</span><span class="unit">km/h</span><span id="gearBig" data-g="P">P</span>
-      </div>
-      <div id="barRow">
-        <div id="rpmBar"><i id="rpmFill"></i></div>
-        <div id="blinkInd" aria-hidden="true"><span id="indLeft">◀</span><span id="indHaz">▲</span><span id="indRight">▶</span></div>
-      </div>
-      <div id="hudRow">
-        <div id="compassWrap">
-          <svg id="compassNeedle" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 L10.6 12 L7 9.7 L3.4 12 Z" fill="#38BDF8"/></svg>
-          <span id="headingTxt">북 000°</span>
+        <div id="hudMid">
+          <div id="barRow">
+            <div id="rpmBar"><i id="rpmFill"></i></div>
+            <div id="blinkInd" aria-hidden="true"><span id="indLeft">◀</span><span id="indHaz">▲</span><span id="indRight">▶</span></div>
+          </div>
+          <div id="hudRow">
+            <div id="compassWrap">
+              <svg id="compassNeedle" width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 L10.6 12 L7 9.7 L3.4 12 Z" fill="#38BDF8"/></svg>
+              <span id="headingTxt">북 000°</span>
+            </div>
+            <div id="distWrap">주행 <span id="distVal">0.00</span> km</div>
+          </div>
         </div>
-        <div id="distWrap">주행 <span id="distVal">0.00</span> km</div>
       </div>
-      <div id="placeBox"><span id="placePin" aria-hidden="true">📍</span><span id="placeName">대전역</span></div>
-      <div id="placeCoord">36.3325, 127.4342</div>
-      <div id="attrib">© OpenStreetMap · OpenFreeMap</div>
+      <div id="placeRow"><span id="placePin" aria-hidden="true">📍</span><span id="placeName">대전역</span><span id="placeCoord">36.3325, 127.4342</span><span id="attrib">© OSM · OpenFreeMap</span></div>
     </section>
 
     <div id="settingsCol">
@@ -503,10 +502,15 @@
       <button id="themeBtn" class="sbtn" type="button" aria-pressed="false" title="주간/야간 전환">🌙 야간</button>
       <button id="soundBtn" class="sbtn" type="button" aria-pressed="true" title="사운드 켜기/끄기">🔊 사운드 ON</button>
     </div>
+    <div id="carSwitch" role="group" aria-label="차량 선택">
+      <button type="button" data-car="huracan" class="on">우라칸</button>
+      <button type="button" data-car="suv">SUV</button>
+      <button type="button" data-car="taxi">택시</button>
+    </div>
   </div>
 
   <a id="roadviewBtn" href="https://map.kakao.com/link/roadview/36.33250,127.43420" target="_blank" rel="noopener noreferrer" title="카카오맵 로드뷰로 차의 현재 위치를 열어요">
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#03131f"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#03131f"/></svg>
     <span><b>현재 위치 로드뷰 열기</b><small>카카오맵 로드뷰로 현재 위치를 열어요</small></span>
   </a>
 
@@ -563,6 +567,18 @@
   <button id="btnBoost" type="button" aria-label="부스트">N₂O<small>부스트</small></button>
 
   <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 세로 화면 안내 -->
+<div id="rotateOverlay" hidden>
+  <svg id="rotateIcon" width="70" height="70" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+    <rect x="10" y="4.5" width="4" height="1.2" rx=".6" fill="#38BDF8"/>
+    <circle cx="12" cy="18.6" r="1" fill="#38BDF8"/>
+  </svg>
+  <h2>화면을 가로로 돌려주세요</h2>
+  <p>가로로 돌리면 대전 도로가 넓게 펼쳐져요</p>
+  <button id="portraitBtn" type="button">그래도 세로로 보기</button>
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -625,16 +641,17 @@
     lat: START.lat, lng: START.lng, heading: START.heading,
     speed: 0, dist: 0, sf: 0, steerVis: 0,
     gearIdx: 0, rpm: 900, thr: 0, boostOn: false, outWarned: false,
-    wheel: 0, wheelTarget: 0, wheelHeld: false,
+    wheel: 0, wheelHeld: false,
     blinkOn: false, signal: null,
     blockCount: 0, pHinted: false, nHintAt: 0,
     anchor: { lat: START.lat, lng: START.lng, name: START.name },
-    car: 'huracan', theme: 'day', camMode: 'follow', soundOn: true
+    car: 'huracan', theme: 'day', camMode: 'follow', soundOn: true,
+    forceRot: false
   };
   var ped = { gas: 0, brake: 0 };
   var ctl = { gasHeld: false, gasT: 0, brakeHeld: false, brakeT: 0, dragSteer: 0 };
 
-  var view = { w: 390, h: 844 };
+  var view = { w: 844, h: 390 };
   var appEl = $('app'), carLayer = $('carLayer'), carRig = $('carRig');
   var speedEl = $('speedVal'), gearBig = $('gearBig'), rpmFill = $('rpmFill'), headingEl = $('headingTxt'),
       distEl = $('distVal'), placeEl = $('placeName'), coordEl = $('placeCoord'),
@@ -649,7 +666,8 @@
       brakeFill = $('brakeFill'), brakeGrip = $('brakeGrip'), brakeValEl = $('brakeVal'),
       blinkSvg = $('blinkSvg'), boostBtn = $('btnBoost'),
       blinkInd = $('blinkInd'), indLeft = $('indLeft'), indHaz = $('indHaz'), indRight = $('indRight'),
-      stalkBox = $('stalkBox'), stalkArm = $('stalkArm'), stalkTip = $('stalkTip');
+      stalkBox = $('stalkBox'), stalkArm = $('stalkArm'), stalkTip = $('stalkTip'),
+      rotateOverlay = $('rotateOverlay');
 
   /* =========================================================
      WebAudio V10 exhaust synth + detent / relay clicks
@@ -759,7 +777,6 @@
         o.connect(og); og.connect(n.popG); o.start(t); o.stop(t + 0.14);
       }
     },
-    /* manual gear lever mechanical detent click (차락) */
     shiftClick: function(){
       if (!this.ready || !this.ctx || !this.on) return;
       var ctx = this.ctx, n = this.nodes, t = ctx.currentTime;
@@ -781,7 +798,6 @@
       og.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
       o.connect(og); og.connect(n.master); o.start(t); o.stop(t + 0.07);
     },
-    /* low double buzz when the brake interlock blocks a shift */
     deny: function(){
       if (!this.ready || !this.ctx || !this.on) return;
       var ctx = this.ctx, n = this.nodes, t = ctx.currentTime;
@@ -795,7 +811,6 @@
         o.connect(g); g.connect(n.master); o.start(tt); o.stop(tt + 0.1);
       }
     },
-    /* turn-signal relay tick-tock */
     relayTick: function(high){
       if (!this.ready || !this.ctx || !this.on) return;
       var ctx = this.ctx, n = this.nodes, t = ctx.currentTime;
@@ -913,13 +928,19 @@
   })();
 
   /* =========================================================
-     Slide pedals (bottom-right)
+     Slide pedals (bottom-right) — axis-aware for rotated fallback
   ========================================================= */
   function bindPedal(el, which){
     var pid = null;
-    function setFromY(y){
+    function setFromPoint(x, y){
       var r = el.getBoundingClientRect();
-      var v = clamp((r.bottom - 5 - y) / (r.height - 10), 0, 1);
+      var v;
+      if (r.width > r.height){
+        v = clamp((x - r.left - 5) / (r.width - 10), 0, 1);
+        if (appEl.classList.contains('force-rot')) v = 1 - v;
+      } else {
+        v = clamp((r.bottom - 5 - y) / (r.height - 10), 0, 1);
+      }
       ctl[which + 'T'] = v;
       ctl[which + 'Held'] = true;
     }
@@ -929,13 +950,13 @@
       pid = e.pointerId;
       try { el.setPointerCapture(pid); } catch(_){}
       el.classList.add('act');
-      setFromY(e.clientY);
+      setFromPoint(e.clientX, e.clientY);
       Sound.unlock();
     });
     el.addEventListener('pointermove', function(e){
       if (e.pointerId !== pid) return;
       e.preventDefault();
-      setFromY(e.clientY);
+      setFromPoint(e.clientX, e.clientY);
     });
     function end(e){
       if (e.pointerId !== pid) return;
@@ -968,14 +989,13 @@
   /* =========================================================
      Manual gear lever (top-left, draggable)
   ========================================================= */
-  var GATE_H = 22;
+  var GATE_H = 16, KNOB_H = 14;
   function gateY(i){ return i * GATE_H + GATE_H / 2; }
 
   function renderGearUI(knobTransition){
     gearKnob.style.transition = knobTransition ? '' : 'none';
-    gearKnob.style.top = (gateY(S.gearIdx) - 10) + 'px';
+    gearKnob.style.top = (gateY(S.gearIdx) - KNOB_H / 2) + 'px';
     if (!knobTransition) { void gearKnob.offsetWidth; gearKnob.style.transition = ''; }
-    else { gearKnob.style.top = (gateY(S.gearIdx) - 10) + 'px'; }
     var rows = gearTrack.querySelectorAll('.gRow');
     for (var i=0;i<rows.length;i++) rows[i].classList.toggle('cur', i === S.gearIdx);
     gearTrack.setAttribute('aria-valuenow', String(S.gearIdx));
@@ -1002,6 +1022,7 @@
     gearBox.classList.add('deny');
   }
 
+  var lastShift = null;
   function attemptGear(idx, source){
     idx = clamp(idx | 0, 0, GEARS.length - 1);
     var fromIdx = S.gearIdx, from = GEARS[fromIdx], to = GEARS[idx];
@@ -1029,55 +1050,54 @@
     else if (toNum && from === 'P') toast('1단 출발! 가속 페달을 밟아 보세요', 1500);
     return true;
   }
-  var lastShift = null;
 
   function kbShift(dir){
     var i = S.gearIdx, g = GEARS[i];
     var target = i + dir;
     if (dir > 0){
-      if (g === 'P') target = 2;          // P → N
-      else if (g === 'R') target = 2;     // R → N
-      else if (g === 'N') target = 3;     // N → 1
+      if (g === 'P') target = 2;
+      else if (g === 'R') target = 2;
+      else if (g === 'N') target = 3;
     } else {
-      if (g === '1') target = 2;          // 1 → N
-      else if (g === 'N') target = 1;     // N → R
-      else if (g === 'R') target = 0;     // R → P
+      if (g === '1') target = 2;
+      else if (g === 'N') target = 1;
+      else if (g === 'R') target = 0;
     }
     attemptGear(target, 'key');
   }
 
   (function(){
-    var pid = null, moved = false;
-    function posFromY(y){
+    var pid = null;
+    function axisPos(e){
       var r = gearTrack.getBoundingClientRect();
-      return clamp(y - r.top, gateY(0), gateY(GEARS.length - 1));
+      if (r.width > r.height){ var xx = appEl.classList.contains('force-rot') ? (r.right - e.clientX) : (e.clientX - r.left); return clamp(xx, gateY(0), gateY(GEARS.length - 1)); }
+      return clamp(e.clientY - r.top, gateY(0), gateY(GEARS.length - 1));
     }
-    function idxFromY(y){
-      var r = gearTrack.getBoundingClientRect();
-      return clamp(Math.round((y - r.top - GATE_H / 2) / GATE_H), 0, GEARS.length - 1);
+    function idxAt(e){
+      var p = axisPos(e);
+      return clamp(Math.round((p - GATE_H / 2) / GATE_H), 0, GEARS.length - 1);
     }
     gearTrack.addEventListener('pointerdown', function(e){
       e.preventDefault();
       if (pid !== null) return;
-      pid = e.pointerId; moved = false;
+      pid = e.pointerId;
       try { gearTrack.setPointerCapture(pid); } catch(_){}
       gearKnob.classList.add('drag');
       gearKnob.style.transition = 'none';
-      gearKnob.style.top = (posFromY(e.clientY) - 10) + 'px';
+      gearKnob.style.top = (axisPos(e) - KNOB_H / 2) + 'px';
       Sound.unlock();
     });
     gearTrack.addEventListener('pointermove', function(e){
       if (e.pointerId !== pid) return;
       e.preventDefault();
-      moved = true;
-      gearKnob.style.top = (posFromY(e.clientY) - 10) + 'px';
+      gearKnob.style.top = (axisPos(e) - KNOB_H / 2) + 'px';
     });
     function finish(e, cancel){
       if (e.pointerId !== pid) return;
       pid = null;
       gearKnob.classList.remove('drag');
       if (cancel){ renderGearUI(true); return; }
-      attemptGear(idxFromY(e.clientY), 'drag');
+      attemptGear(idxAt(e), 'drag');
     }
     gearTrack.addEventListener('pointerup', function(e){ finish(e, false); });
     gearTrack.addEventListener('pointercancel', function(e){ finish(e, true); });
@@ -1085,23 +1105,23 @@
   })();
 
   /* =========================================================
-     Turn signals & hazard
+     Turn signals & hazard (minimal stalk above the pedals)
   ========================================================= */
-  function setSignal(sig){
-    if (S.signal === sig) S.signal = null;
-    else S.signal = sig;
-    stalkBox.setAttribute('aria-valuetext', S.signal === 'left' ? '좌측 깜빡이' : S.signal === 'right' ? '우측 깜빡이' : S.signal === 'hazard' ? '비상등' : '꺼짐');
-    if (S.signal === 'left') toast('◀ 좌측 깜빡이', 1100);
-    else if (S.signal === 'right') toast('▶ 우측 깜빡이', 1100);
-    else if (S.signal === 'hazard') toast('▲ 비상등', 1100);
-    restStalk();
-    Sound.unlock();
-  }
   function restStalk(){
     if (!stalkArm) return;
     var off = S.signal === 'right' ? -6 : (S.signal === 'left' ? 6 : 0);
     stalkArm.style.transition = '';
     stalkArm.style.transform = 'translateY(' + off + 'px)';
+  }
+  function setSignal(sig){
+    if (S.signal === sig) S.signal = null;
+    else S.signal = sig;
+    stalkBox.setAttribute('aria-valuetext', S.signal === 'left' ? '좌측 깜빡이' : S.signal === 'right' ? '우측 깜빡이' : S.signal === 'hazard' ? '비상등' : '꺼짐');
+    if (S.signal === 'left') toast('◀ 좌측 깜빡이', 1000);
+    else if (S.signal === 'right') toast('▶ 우측 깜빡이', 1000);
+    else if (S.signal === 'hazard') toast('▲ 비상등', 1000);
+    restStalk();
+    Sound.unlock();
   }
   function applyBlinkLamps(on){
     var cls = '';
@@ -1118,13 +1138,12 @@
     stalkTip.classList.toggle('on', on && !!S.signal);
     stalkBox.classList.toggle('active', !!S.signal);
   }
-  /* flick / tap gestures on the stalk lever */
   (function(){
-    var pid = null, startY = 0, decided = false;
+    var pid = null, startY = 0, startX = 0, decided = false;
     stalkBox.addEventListener('pointerdown', function(e){
       e.preventDefault();
       if (pid !== null) return;
-      pid = e.pointerId; startY = e.clientY; decided = false;
+      pid = e.pointerId; startY = e.clientY; startX = e.clientX; decided = false;
       try { stalkBox.setPointerCapture(pid); } catch(_){}
       stalkArm.style.transition = 'none';
       stalkArm.style.transform = 'translateY(0px)';
@@ -1134,12 +1153,15 @@
     stalkBox.addEventListener('pointermove', function(e){
       if (e.pointerId !== pid) return;
       e.preventDefault();
-      var dy = clamp(e.clientY - startY, -12, 12);
+      var dy = e.clientY - startY, dx = e.clientX - startX;
+      var r = stalkBox.getBoundingClientRect();
+      var horiz = r.width > r.height;
+      var off = horiz ? dx : dy;
       stalkArm.style.transition = 'none';
-      stalkArm.style.transform = 'translateY(' + dy.toFixed(1) + 'px)';
-      if (!decided && Math.abs(e.clientY - startY) > 11){
+      stalkArm.style.transform = 'translateY(' + clamp(horiz ? dy : dy, -12, 12).toFixed(1) + 'px)';
+      if (!decided && Math.abs(off) > 11){
         decided = true;
-        var up = e.clientY < startY;
+        var up = horiz ? (appEl.classList.contains('force-rot') ? dx > 0 : dx < 0) : dy < 0;
         S.lastStalk = { dir: up ? 'up' : 'down', t: Date.now() };
         setSignal(up ? 'right' : 'left');
       }
@@ -1174,7 +1196,6 @@
 
     if (gear === 'P') {
       if (Math.abs(v) > 0.01) v -= Math.sign(v) * Math.min(Math.abs(v), 300 * dt); else v = 0;
-      if (brk > 0) { /* parked */ }
     } else if (gear === 'N') {
       var dragN = (DRAG0 + DRAGV * Math.abs(v) + 2) * dt;
       if (Math.abs(v) <= dragN) v = 0; else v -= Math.sign(v) * dragN;
@@ -1183,10 +1204,9 @@
         if (v > 0) v = Math.max(0, v - dN); else if (v < 0) v = Math.min(0, v + dN);
       }
     } else if (gear === 'R') {
-      var maxR = R_MAX * (S.boostOn ? 1.0 : 1.0);
-      var accR = ACC * 0.62 * thr * clamp(1 - Math.abs(Math.min(0, v)) / maxR, 0.03, 1);
+      var accR = ACC * 0.62 * thr * clamp(1 - Math.abs(Math.min(0, v)) / R_MAX, 0.03, 1);
       if (v <= 0.5) v -= accR * dt;
-      if (v < -maxR) v = Math.min(0, v + (OVER_DRAG + 40 * clamp((-v / maxR - 1) * 4, 0, 1)) * dt);
+      if (v < -R_MAX) v = Math.min(0, v + (OVER_DRAG + 40 * clamp((-v / R_MAX - 1) * 4, 0, 1)) * dt);
       if (v > 0) v = Math.max(0, v - 12 * dt);
       if (brk > 0){
         var dB = BRAKE * brk * dt;
@@ -1199,10 +1219,8 @@
       var accel = ACC * thr * clamp(1 - r * r * 0.92, 0.03, 1);
       if (S.boostOn) accel += ACC_BOOST * clamp(1 - v / Math.max(maxV, 240), 0, 1);
       if (v >= 0) v += accel * dt;
-      // redline / over-rev engine braking
       var lim = S.boostOn ? maxV : gmax;
       if (v > lim) v = Math.max(lim, v - (OVER_DRAG + 70 * clamp((v / lim - 1) * 4, 0, 1)) * dt);
-      // engine braking when coasting
       if (thr < 0.02 && !S.boostOn && v > 0) v = Math.max(0, v - (4.5 + 0.035 * v) * dt);
       if (v < 0) v = 0;
       if (brk > 0){
@@ -1215,14 +1233,12 @@
     S.speed = v;
     S.thr = thr;
 
-    // steering
     var spd = Math.abs(v);
     var turnFactor = Math.min(spd / 18, 1) * (1 - 0.42 * Math.min(spd / 260, 1));
     if (steer !== 0 && spd > 0.3) {
       S.heading = normDeg(S.heading + steer * STEER_MAX * turnFactor * (v < 0 ? -1 : 1) * dt);
     }
 
-    // movement
     if (spd > 0.01) {
       var meters = (v / 3.6) * dt;
       var rad = S.heading * RAD;
@@ -1231,7 +1247,6 @@
       S.dist += Math.abs(meters);
     }
 
-    // RPM
     var rpmT;
     if (gear === 'P' || gear === 'N') {
       rpmT = 900 + thr * 6300 + Math.min(spd * 12, 700);
@@ -1244,14 +1259,12 @@
     }
     S.rpm += (rpmT - S.rpm) * Math.min(1, dt * 8);
 
-    // shift pops
     if (S.boostOn && !wasBoost) Sound.pop(0.95);
     else if (!S.boostOn && wasBoost && spd > 30) Sound.pop(0.7);
 
     appEl.classList.toggle('boosting', S.boostOn && spd > 5);
     appEl.classList.toggle('braking', brk > 0.05 && v > 3);
 
-    // helpful hints when trying to drive in P / N
     if (gear === 'P' && thr > 0.35 && !S.pHinted){
       S.pHinted = true;
       toast('🅿️ P(주차) 상태예요 · 브레이크를 밟고 기어를 1단으로 옮겨 출발!', 2400);
@@ -1271,7 +1284,7 @@
   /* =========================================================
      Map engines (MapLibre GL primary, Leaflet CSS-3D fallback)
   ========================================================= */
-  var Engine = { kind: null, ml: null, leaf: null, leafLayers: null };
+  var Engine = { kind: null, ml: null, leaf: null, leafLayers: null, sky: 'day' };
 
   function hasWebGL2(){
     try {
@@ -1284,27 +1297,43 @@
     } catch(e){ return false; }
   }
 
+  /* 3D building height: real OSM heights where present, otherwise a 14–23 m city block with id-based variation */
+  var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 15], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 1.25]];
+  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 15, '#DCE2EC', 24, '#CFD8E4', 40, '#B9C7DB', 80, '#9FB6D2', 150, '#86A2C4'];
+  var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 15, '#22314A', 24, '#2C405E', 40, '#365278', 80, '#4570AE', 150, '#5E92DA'];
+
+  var SKY = {
+    day: { 'sky-color':'#4E9CE0', 'sky-horizon-blend':0.55, 'horizon-color':'#D7ECFF', 'horizon-fog-blend':0.4, 'fog-color':'#D7ECFF', 'fog-ground-blend':0.06, 'atmosphere-blend':0.45 },
+    night: { 'sky-color':'#04070f', 'sky-horizon-blend':0.45, 'horizon-color':'#16243d', 'horizon-fog-blend':0.5, 'fog-color':'#0a1322', 'fog-ground-blend':0.08, 'atmosphere-blend':0.35 }
+  };
+
+  function applySky(map, theme){
+    try { map.setSky(SKY[theme === 'night' ? 'night' : 'day']); } catch(e){ window.__errs.push('sky: ' + (e && e.message)); }
+    try { map.setLight(theme === 'night'
+      ? { anchor:'viewport', color:'#b9d2ff', intensity:0.42, position:[1.2, 70, 45] }
+      : { anchor:'viewport', color:'#ffffff', intensity:0.62, position:[1.5, 90, 60] }); } catch(e){}
+  }
+
   function applyLibPaint(map, theme){
-    function safe(fn){ try { fn(); } catch(e){} }
+    function safe(fn){ try { fn(); } catch(e){ if (window.__errs.length < 40) window.__errs.push('paint: ' + (e && e.message)); } }
     if (theme === 'day') {
-      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-color',
-        ['interpolate', ['linear'], ['coalesce', ['get','render_height'], 0],
-          0, '#F2ECE2', 12, '#E4DED3', 30, '#CBD6E2', 70, '#AFC3DB', 140, '#8FA9C9']); });
-      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-height', ['max', ['coalesce', ['get','render_height'], 0], 7]); });
+      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-height', B_HEIGHT); });
       safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-base', ['coalesce', ['get','render_min_height'], 0]); });
-      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.93); });
+      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-color', B_COLOR_DAY); });
+      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.95); });
+      safe(function(){ map.setPaintProperty('building-3d', 'fill-extrusion-vertical-gradient', true); });
     } else {
       if (!map.getLayer('b3d-night')) {
         try {
           map.addLayer({
-            id: 'b3d-night', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 13,
+            id: 'b3d-night', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 12,
             filter: ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
             paint: {
-              'fill-extrusion-height': ['max', ['coalesce', ['get','render_height'], 0], 7],
+              'fill-extrusion-height': B_HEIGHT,
               'fill-extrusion-base': ['coalesce', ['get','render_min_height'], 0],
-              'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get','render_height'], 0],
-                0, '#1A2436', 12, '#243650', 35, '#345382', 80, '#4B7BC4', 160, '#7CB6FF'],
-              'fill-extrusion-opacity': 0.96
+              'fill-extrusion-color': B_COLOR_NIGHT,
+              'fill-extrusion-opacity': 0.94,
+              'fill-extrusion-vertical-gradient': true
             }
           });
         } catch(e){ window.__errs.push('night b3d: ' + e.message); }
@@ -1345,17 +1374,18 @@
           container: 'map',
           style: OFM_DAY,
           center: [S.lng, S.lat],
-          zoom: 17.7,
-          pitch: 63,
+          zoom: 18.9,
+          pitch: 78,
           bearing: S.heading,
           attributionControl: false,
-          antialias: true,
-          maxPitch: 72,
-          maxZoom: 19,
+          antialias: false,
+          maxPitch: 85,
+          maxZoom: 20,
           minZoom: 11,
           fadeDuration: 0,
           interactive: false,
-          pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+          maxTileCacheSize: 40,
           refreshExpiredTiles: false
         });
       } catch(e){ return reject(e); }
@@ -1375,6 +1405,7 @@
       });
       map.once('load', function(){
         applyLibPaint(map, S.theme);
+        applySky(map, S.theme);
         map.once('idle', function(){
           if (finished) return;
           finished = true;
@@ -1418,7 +1449,11 @@
     if (!map) return;
     try {
       map.setStyle(theme === 'night' ? OFM_NIGHT : OFM_DAY, { diff: false });
-      map.once('style.load', function(){ applyLibPaint(map, theme); });
+      map.once('style.load', function(){
+        applyLibPaint(map, theme);
+        applySky(map, theme);
+        lastPoseKey = '';
+      });
     } catch(e){ window.__errs.push('setStyle: ' + e.message); }
   }
   function setLeafTheme(theme){
@@ -1433,36 +1468,42 @@
   /* =========================================================
      Camera / view
   ========================================================= */
-  function carYpx(){ return view.h * (S.camMode === 'follow' ? 0.60 : 0.5); }
+  function carYpx(){ return view.h * (S.camMode === 'follow' ? 0.76 : 0.5); }
   function applyPadding(){
     var map = Engine.ml;
     if (!map) return;
-    if (S.camMode === 'follow') map.setPadding({ top: Math.round(view.h * 0.20), bottom: 0, left: 0, right: 0 });
+    if (S.camMode === 'follow') map.setPadding({ top: Math.round(view.h * 0.52), bottom: 0, left: 0, right: 0 });
     else map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
   }
   function resize(){
-    view.w = window.innerWidth; view.h = window.innerHeight;
+    view.w = appEl.clientWidth || window.innerWidth;
+    view.h = appEl.clientHeight || window.innerHeight;
     carLayer.style.top = carYpx() + 'px';
     if (Engine.kind === 'maplibre' && Engine.ml) {
       try { Engine.ml.resize(); } catch(e){}
       applyPadding();
     }
+    lastPoseKey = '';
   }
 
+  var lastPoseKey = '';
   function applyPose(){
     var sf = S.sf;
     if (Engine.kind === 'maplibre' && Engine.ml) {
       var follow = S.camMode === 'follow';
-      var zoom = follow ? (18.05 - 1.1 * Math.pow(sf, 1.25)) : (18.3 - 0.55 * sf);
-      var pitch = follow ? (64 + 4 * sf) : 0;
+      var zoom = follow ? (18.95 - 1.15 * Math.pow(sf, 1.2)) : (17.7 - 0.5 * sf);
+      var pitch = follow ? (78 + 4 * sf) : 0;
       var bearing = follow ? S.heading : 0;
+      var key = S.lat.toFixed(6) + ',' + S.lng.toFixed(6) + ',' + S.heading.toFixed(1) + ',' + zoom.toFixed(3) + ',' + pitch.toFixed(1) + ',' + (follow ? 'f' : 'b');
+      if (key === lastPoseKey) return;
+      lastPoseKey = key;
       Engine.ml.jumpTo({ center: [S.lng, S.lat], zoom: zoom, pitch: pitch, bearing: bearing });
     } else if (Engine.kind === 'leaflet' && Engine.leaf) {
       Engine.leaf.setView([S.lat, S.lng], 17, { animate: false });
       var wrap = $('leafWrap');
       if (S.camMode === 'follow') {
         var sc = 1.26 - 0.52 * sf;
-        wrap.style.transform = 'translateY(' + (view.h * 0.11) + 'px) rotateX(55deg) rotateZ(' + (-S.heading) + 'deg) scale(' + sc.toFixed(4) + ')';
+        wrap.style.transform = 'translateY(' + (view.h * 0.26) + 'px) rotateX(55deg) rotateZ(' + (-S.heading) + 'deg) scale(' + sc.toFixed(4) + ')';
       } else {
         wrap.style.transform = 'translateY(0px) rotateX(0deg) rotateZ(0deg) scale(1)';
       }
@@ -1472,14 +1513,15 @@
   function applyCar(){
     var follow = S.camMode === 'follow';
     var rigRot = follow ? 0 : S.heading;
-    var lean = S.steerVis * (follow ? 7 : 0) * Math.min(1, Math.abs(S.speed) / 60);
-    carRig.style.transform = 'rotate(' + (rigRot + lean).toFixed(2) + 'deg) scale(' + (follow ? 1 : 0.86) + ')';
+    var lean = S.steerVis * (follow ? 4.5 : 0) * Math.min(1, Math.abs(S.speed) / 60);
+    var tx = follow ? S.steerVis * 7 * Math.min(1, Math.abs(S.speed) / 60) : 0;
+    carRig.style.transform = 'translateX(' + tx.toFixed(1) + 'px) rotate(' + (rigRot + lean).toFixed(2) + 'deg) scale(' + (follow ? 1 : 0.62) + ')';
   }
 
   /* =========================================================
-     HUD
+     HUD (throttled to ~10Hz)
   ========================================================= */
-  var lastSpeed = -1, lastHeading = -1, lastDist = -1, nearId = '', lastRpmPct = -1, lastGasPct = -1, lastBrakePct = -1, lastWheelDeg = 999;
+  var lastSpeed = -1, lastHeading = -1, lastDist = -1, nearId = '', lastRpmPct = -1, lastGasPct = -1, lastBrakePct = -1, lastGearBig = '';
   function updateHud(){
     var spd = Math.round(Math.abs(S.speed));
     if (spd !== lastSpeed){ speedEl.textContent = spd; lastSpeed = spd; }
@@ -1494,6 +1536,8 @@
     needleEl.style.transform = 'rotate(' + (-(S.camMode === 'follow' ? S.heading : 0)).toFixed(1) + 'deg)';
     var d10 = Math.round(S.dist / 10);
     if (d10 !== lastDist){ distEl.textContent = (S.dist / 1000).toFixed(2); lastDist = d10; }
+    var g = GEARS[S.gearIdx];
+    if (g !== lastGearBig){ lastGearBig = g; }
 
     var gp = Math.round(ped.gas * 100), bp = Math.round(ped.brake * 100);
     if (gp !== lastGasPct){
@@ -1505,12 +1549,6 @@
       brakeFill.style.height = bp + '%'; brakeGrip.style.bottom = bp + '%';
       brakeValEl.textContent = bp + '%'; pedalBrake.setAttribute('aria-valuenow', String(bp));
       lastBrakePct = bp;
-    }
-    var wd = Math.round(S.wheel * 10) / 10;
-    if (wd !== lastWheelDeg){
-      wheelSvg.style.transform = 'rotate(' + wd.toFixed(1) + 'deg)';
-      wheelBox.setAttribute('aria-valuenow', String(Math.round(wd)));
-      lastWheelDeg = wd;
     }
     boostBtn.classList.toggle('down', !!kb.boost);
   }
@@ -1546,14 +1584,13 @@
   /* =========================================================
      Main loop
   ========================================================= */
-  var lastTs = 0, slowAcc = 0, blinkPrev = false;
+  var lastTs = 0, slowAcc = 0, hudAcc = 0, blinkPrev = false, lastWheelDeg = 999;
   function frame(ts){
     if (!lastTs) lastTs = ts;
     var dt = (ts - lastTs) / 1000; lastTs = ts;
     if (dt > 0.3) dt = 0.3;
     if (dt < 0.001) dt = 0.016;
 
-    // pedal smoothing
     var gasTarget = Math.max(ctl.gasHeld ? ctl.gasT : 0, kb.gas ? 1 : 0);
     var brakeTarget = Math.max(ctl.brakeHeld ? ctl.brakeT : 0, kb.brake ? 1 : 0);
     ped.gas += (gasTarget - ped.gas) * Math.min(1, dt * (gasTarget > ped.gas ? 18 : 11));
@@ -1561,7 +1598,6 @@
     if (ped.gas < 0.004 && gasTarget === 0) ped.gas = 0;
     if (ped.brake < 0.004 && brakeTarget === 0) ped.brake = 0;
 
-    // steering wheel
     if (S.wheelHeld) {
       S.wheel = ctl.dragSteer;
     } else {
@@ -1571,7 +1607,6 @@
       if (Math.abs(S.wheel) < 0.15) S.wheel = 0;
     }
 
-    // blinkers (720ms cycle)
     var period = 720;
     var phaseOn = (Date.now() % period) < (period * 0.5);
     if (S.signal && phaseOn !== blinkPrev) Sound.relayTick(phaseOn);
@@ -1585,12 +1620,21 @@
     var steerIn = clamp(S.wheel / 135, -1, 1);
     S.steerVis += (steerIn - S.steerVis) * Math.min(1, dt * 10);
 
+    var wd = Math.round(S.wheel * 10) / 10;
+    if (wd !== lastWheelDeg){
+      wheelSvg.style.transform = 'rotate(' + wd.toFixed(1) + 'deg)';
+      wheelBox.setAttribute('aria-valuenow', String(Math.round(wd)));
+      lastWheelDeg = wd;
+    }
+
     applyPose();
     applyCar();
-    updateHud();
     Sound.update(S);
+
+    hudAcc += dt;
+    if (hudAcc > 0.1){ hudAcc = 0; updateHud(); }
     slowAcc += dt;
-    if (slowAcc > 0.15){ slowAcc = 0; updateSlow(); }
+    if (slowAcc > 0.13){ slowAcc = 0; updateSlow(); }
     requestAnimationFrame(frame);
   }
 
@@ -1740,9 +1784,26 @@
   document.querySelectorAll('#carSwitch button').forEach(function(b){
     b.addEventListener('click', function(){ setCar(b.dataset.car); });
   });
-  window.addEventListener('resize', resize);
-  window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
   window.addEventListener('pointerdown', function(){ Sound.unlock(); }, true);
+
+  /* =========================================================
+     Orientation (landscape only + portrait overlay + fallback rotate)
+  ========================================================= */
+  function syncOrientation(){
+    var portrait = window.innerHeight > window.innerWidth;
+    var showOverlay = portrait && !S.forceRot;
+    rotateOverlay.hidden = !showOverlay;
+    appEl.classList.toggle('force-rot', portrait && S.forceRot);
+    setTimeout(resize, 30);
+    resize();
+  }
+  $('portraitBtn').addEventListener('click', function(){
+    S.forceRot = true;
+    syncOrientation();
+    toast('↻ 화면을 가로로 돌렸어요', 1600);
+  });
+  window.addEventListener('resize', syncOrientation);
+  window.addEventListener('orientationchange', function(){ setTimeout(syncOrientation, 150); });
 
   /* =========================================================
      Debug snapshot (verification only)
@@ -1770,8 +1831,9 @@
         camBtn: camBtn.textContent, themeBtn: themeBtn.textContent, soundBtn: soundBtn.textContent,
         audio: Sound.info(),
         errors: window.__errs.slice(0, 16),
-        iw: window.innerWidth, ih: window.innerHeight,
+        iw: window.innerWidth, ih: window.innerHeight, vw: view.w, vh: view.h,
         sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+        overlayHidden: rotateOverlay.hidden, forceRot: appEl.classList.contains('force-rot'),
         rects: { gearBox: rect(gearBox), hud: rect($('hud')), rightCol: rect($('rightCol')), wheel: rect(wheelBox), pedalBox: rect($('pedalBox')), boost: rect(boostBtn), roadview: rect(roadEl), stalk: rect(stalkBox), car: rect(carRig), search: rect($('topBar')), chips: rect(chipRow) }
       };
     }
@@ -1782,7 +1844,7 @@
   ========================================================= */
   buildChips();
   renderGearUI(false);
-  resize();
+  syncOrientation();
   requestAnimationFrame(frame);
 
   setTimeout(function(){ toast('🅿️ 브레이크를 밟은 채로 기어를 1단으로 옮겨 출발!', 3600); }, 500);
@@ -1790,16 +1852,17 @@
   (function bootMap(){
     initMapLibre().then(function(map){
       Engine.ml = map; Engine.kind = 'maplibre';
-      attribEl.textContent = '© OpenStreetMap · OpenFreeMap';
+      attribEl.textContent = '© OSM · OpenFreeMap';
       applyPadding();
       applyLibPaint(map, S.theme);
+      applySky(map, S.theme);
       updateSlow();
     }).catch(function(err){
       window.__errs.push('maplibre→fallback: ' + (err && err.message ? err.message : String(err)));
       try { $('map').style.display = 'none'; } catch(e){}
       initLeaflet().then(function(lmap){
         Engine.leaf = lmap; Engine.kind = 'leaflet';
-        attribEl.textContent = '© OpenStreetMap · CARTO';
+        attribEl.textContent = '© OSM · CARTO';
         if (S.theme === 'night') setLeafTheme('night');
         updateSlow();
       }).catch(function(err2){
