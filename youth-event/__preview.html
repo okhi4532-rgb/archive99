@@ -11,5 +11,17 @@
 </head>
 <body>
 <iframe id="vp" src="./" width="390" height="844" title="youth-event 390x844 preview"></iframe>
+<script>
+  window.__pageErrors = [];
+  document.getElementById('vp').addEventListener('load', function () {
+    var f = this, d = f.contentDocument, w = f.contentWindow;
+    // Emulate a mobile overlay scrollbar so the layout uses the full 390px width.
+    var s = d.createElement('style');
+    s.textContent = 'html::-webkit-scrollbar{display:none}';
+    d.head.appendChild(s);
+    w.addEventListener('error', function (e) { window.__pageErrors.push(String(e.message)); });
+    w.addEventListener('unhandledrejection', function (e) { window.__pageErrors.push(String(e.reason)); });
+  });
+</script>
 </body>
 </html>
