@@ -193,13 +193,67 @@ button{font-family:inherit;}
   content:"";position:absolute;inset:5px;border-radius:17px;
   border:1px solid rgba(212,175,55,.2);pointer-events:none;
 }
-.table-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px 8px;position:relative;z-index:1;}
+.table-head{position:relative;height:88px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:0 4px;z-index:2;}
+.table-head::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(212,175,55,.45) 18%,rgba(212,175,55,.45) 82%,transparent);}
 .deck-badge,.round-badge{
   font-size:10.5px;color:#cdd9d0;padding:3px 8px;border-radius:999px;white-space:nowrap;
   background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.28);letter-spacing:-.02em;
 }
 .deck-badge strong,.round-badge strong{color:var(--gold-hi);font-variant-numeric:tabular-nums;}
-.table-name{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.32em;color:rgba(243,221,138,.9);font-weight:700;text-indent:.16em;}
+
+/* dealer character (top center of the table) */
+.dealer-bust{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:124px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2;}
+.dealer-bust svg{display:block;width:124px;height:88px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5));transform-origin:50% 100%;animation:dealerBreath 4.4s ease-in-out infinite;}
+@keyframes dealerBreath{0%,100%{transform:translateY(0) scaleY(1);}50%{transform:translateY(-1.5px) scaleY(1.018);}}
+.table.dealing .dealer-bust svg{animation-duration:1.7s;}
+.dealer-tag{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:900;letter-spacing:.28em;text-indent:.28em;color:#f3dd8a;text-shadow:0 1px 2px rgba(0,0,0,.9);opacity:.95;white-space:nowrap;}
+/* dealer face: expressions, gaze, blinking */
+.dealer-bust svg .m{display:none;}
+.dealer-bust svg.expr-idle .m-idle,
+.dealer-bust svg.expr-deal .m-deal,
+.dealer-bust svg.expr-win .m-win,
+.dealer-bust svg.expr-lose .m-lose,
+.dealer-bust svg.expr-tie .m-tie{display:block;}
+.dealer-bust svg .eye{transform-box:fill-box;transform-origin:center;transition:transform .16s ease;}
+.dealer-bust svg .pupils{transform:translate(var(--gaze-x,0px), var(--gaze-y,0px));transition:transform .2s ease;}
+.dealer-bust svg .brow{transform-box:fill-box;transform-origin:center;transition:transform .18s ease;}
+.dealer-bust svg .cheek{transition:opacity .2s ease;}
+.dealer-bust svg.expr-idle .eye{animation:dealerBlink 4.8s infinite;}
+.dealer-bust svg.expr-idle .eye-r{animation-delay:.05s;}
+@keyframes dealerBlink{0%,90%,100%{transform:scaleY(1);}93.5%{transform:scaleY(.08);}96.5%{transform:scaleY(1);}}
+.dealer-bust svg.expr-deal .eye{transform:scaleY(.82);}
+.dealer-bust svg.expr-deal .brow-l{transform:translateY(1.1px) rotate(13deg);}
+.dealer-bust svg.expr-deal .brow-r{transform:translateY(1.1px) rotate(-13deg);}
+.dealer-bust svg.expr-win .eye{transform:scaleY(.72);}
+.dealer-bust svg.expr-win .brow-l{transform:translateY(-1.3px) rotate(-3deg);}
+.dealer-bust svg.expr-win .brow-r{transform:translateY(-1.3px) rotate(3deg);}
+.dealer-bust svg.expr-win .cheek{opacity:.55;}
+.dealer-bust svg.expr-lose .eye{transform:scale(1.14);}
+.dealer-bust svg.expr-lose .brow-l{transform:translateY(-2.4px) rotate(-5deg);}
+.dealer-bust svg.expr-lose .brow-r{transform:translateY(-2.4px) rotate(5deg);}
+.dealer-bust svg.expr-tie .eye-r{transform:scaleY(.1);}
+.dealer-bust svg.expr-tie .brow-r{transform:translateY(-1.4px);}
+.dealer-bust svg.expr-tie .brow-l{transform:translateY(.8px) rotate(6deg);}
+.dealer-bust svg.expr-tie .cheek{opacity:.45;}
+
+/* dealer gloved hands: slide to a card, flick it, then glide back */
+.dealer-hand{
+  position:absolute;left:0;top:0;width:60px;height:60px;z-index:6;pointer-events:none;opacity:0;
+  --tx:0px;--ty:0px;--rot:0deg;
+  transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1);
+  transition:transform var(--hand-dur,.3s) cubic-bezier(.22,.9,.3,1.08), opacity .22s ease;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));
+  will-change:transform;
+}
+.dealer-hand svg{display:block;width:60px;height:60px;}
+.dealer-hand .hand-tip{transform-box:fill-box;transform-origin:center;opacity:0;}
+.table.dealing .dealer-hand{opacity:1;}
+.dealer-hand.flick{
+  transform:translate(var(--tx),calc(var(--ty) + 6px)) rotate(var(--rot)) scale(1.07);
+  transition-duration:.1s;
+}
+.dealer-hand.flick .hand-tip{animation:tipRing .32s ease-out;}
+@keyframes tipRing{0%{opacity:.95;transform:scale(.5);}100%{opacity:0;transform:scale(1.5);}}
 
 .bet-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:7px;position:relative;z-index:1;}
 .bet-area{
@@ -342,8 +396,8 @@ button{font-family:inherit;}
   padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(212,175,55,.25);
   pointer-events:none;
 }
-.chip-fan{position:absolute;bottom:62px;left:50%;width:0;height:0;pointer-events:none;visibility:hidden;}
-.chip-fan.open{pointer-events:auto;visibility:visible;}
+.chip-fan{position:absolute;bottom:62px;left:50%;width:0;height:0;pointer-events:none;visibility:hidden;transition:visibility 0s linear .55s;}
+.chip-fan.open{pointer-events:auto;visibility:visible;transition:visibility 0s linear 0s;}
 
 .chip{
   --chip:#c0392b;--chipInk:#fff;--chipLight:#e0604f;
@@ -369,15 +423,18 @@ button{font-family:inherit;}
 .chip.chip-main:active{transform:translateY(2px);}
 .chip.chip-main.unaffordable{filter:grayscale(.5) brightness(.75);}
 
+/* chips cascade out left->right with a springy ease, and fold back right->left */
 .fan-chip{
   position:absolute;left:-26px;top:-26px;width:52px;height:52px;
-  opacity:0;transform:translate(0,0) rotate(0deg) scale(.3);
-  transition:transform .3s cubic-bezier(.2,.8,.25,1.15), opacity .18s ease;
-  transition-delay:calc(var(--i) * 16ms);
+  opacity:0;transform:translate(0,0) rotate(0deg) scale(.25);
+  transition:transform .34s cubic-bezier(0.22,1.25,0.36,1), opacity .2s ease;
+  transition-delay:calc((8 - var(--i)) * 24ms);
   box-shadow:0 3px 7px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.4);
 }
 .chip-fan.open .fan-chip{
   opacity:1;transform:translate(var(--x), var(--y)) rotate(var(--rot)) scale(1);
+  transition:transform .42s cubic-bezier(0.22,1.25,0.36,1), opacity .14s ease;
+  transition-delay:calc(var(--i) * 30ms);
 }
 .chip-fan.open .fan-chip.selected{transform:translate(var(--x), var(--y)) rotate(var(--rot)) scale(1.12);z-index:2;}
 .chip-fan.open .fan-chip.disabled{opacity:.55;}
@@ -586,7 +643,58 @@ button{font-family:inherit;}
       <div class="table" id="table">
         <div class="table-head">
           <span class="deck-badge">덱 <strong id="deck-left">52</strong>장 남음</span>
-          <span class="table-name">BACCARAT</span>
+          <div class="dealer-bust" id="dealer-bust" aria-hidden="true">
+            <svg id="dealer-svg" class="dealer-svg expr-idle" viewBox="0 0 124 88" width="124" height="88" focusable="false">
+              <defs>
+                <linearGradient id="dgSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4438"/><stop offset="1" stop-color="#0a1410"/></linearGradient>
+                <linearGradient id="dgSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d6b6"/><stop offset="1" stop-color="#d9a47c"/></linearGradient>
+                <linearGradient id="dgHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1f"/><stop offset="1" stop-color="#140d09"/></linearGradient>
+                <radialGradient id="dgRim" cx="50%" cy="50%" r="58%"><stop offset="0" stop-color="#d4af37" stop-opacity=".3"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="62" cy="42" rx="52" ry="40" fill="url(#dgRim)"/>
+              <path d="M12 88 C14 70 28 61 46 56 L62 70 L78 56 C96 61 110 70 112 88 Z" fill="url(#dgSuit)" stroke="#c9a43a" stroke-opacity=".5" stroke-width="1"/>
+              <path d="M48 57 L62 74 L76 57 L69 55 L62 64 L55 55 Z" fill="#f3efe2"/>
+              <path d="M46 56 L61 80 L53 81 L38 63 Z" fill="#17281f" stroke="#c9a43a" stroke-opacity=".55" stroke-width=".8"/>
+              <path d="M78 56 L63 80 L71 81 L86 63 Z" fill="#17281f" stroke="#c9a43a" stroke-opacity=".55" stroke-width=".8"/>
+              <path d="M55 44 L69 44 L68 53 Q62 56 56 53 Z" fill="#d0956d"/>
+              <path d="M54 51 L62 59 L58 50 Z M70 51 L62 59 L66 50 Z" fill="#ffffff" stroke="#d8d2bf" stroke-width=".6"/>
+              <path d="M54 59 L62 63 L54 68 Z M70 59 L62 63 L70 68 Z" fill="#0b100e" stroke="#e2c15a" stroke-opacity=".85" stroke-width=".8"/>
+              <circle cx="62" cy="63.2" r="2.3" fill="#d4af37"/>
+              <path d="M50 71 l2.2 -3.4 l2.2 3.4 l-2.2 3.4 z" fill="#d4af37" opacity=".9"/>
+              <ellipse cx="45.4" cy="29.4" rx="2.5" ry="3.7" fill="#e2ae86"/>
+              <ellipse cx="78.6" cy="29.4" rx="2.5" ry="3.7" fill="#e2ae86"/>
+              <ellipse cx="62" cy="28" rx="16.5" ry="19" fill="url(#dgSkin)"/>
+              <path d="M45.3 27.5 C44.2 13.5 52 5.8 62 5.8 C72 5.8 79.8 13.5 78.7 27.5 C77.2 20.4 73.4 16.4 67.4 15.2 C62.6 14.2 58.2 15.2 54.2 17.2 C50.4 19.2 47.4 22.6 45.3 27.5 Z" fill="url(#dgHair)"/>
+              <path d="M47 20.5 C51 13.5 58 10.5 65 11.2" fill="none" stroke="#6b5140" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M55 14.6 C60 12.6 66 12.8 71 15.4" fill="none" stroke="#120c08" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+              <ellipse class="cheek" cx="51.8" cy="35" rx="3.6" ry="2.3" fill="#e5856d" opacity=".3"/>
+              <ellipse class="cheek" cx="72.2" cy="35" rx="3.6" ry="2.3" fill="#e5856d" opacity=".3"/>
+              <ellipse cx="62" cy="45.2" rx="3.2" ry="1.3" fill="#c78c66" opacity=".35"/>
+              <path class="brow brow-l" d="M50.5 21.8 Q55.8 19.9 61 21.8" fill="none" stroke="#2a1b12" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="brow brow-r" d="M63 21.8 Q68.2 19.9 73.5 21.8" fill="none" stroke="#2a1b12" stroke-width="1.6" stroke-linecap="round"/>
+              <g class="eye eye-l">
+                <ellipse cx="55.8" cy="27.4" rx="4.2" ry="3.3" fill="#fffdf8"/>
+                <g class="pupils">
+                  <circle cx="55.9" cy="27.7" r="2.05" fill="#3a2416"/>
+                  <circle cx="55.2" cy="26.9" r=".75" fill="#ffffff"/>
+                </g>
+              </g>
+              <g class="eye eye-r">
+                <ellipse cx="68.2" cy="27.4" rx="4.2" ry="3.3" fill="#fffdf8"/>
+                <g class="pupils">
+                  <circle cx="68.3" cy="27.7" r="2.05" fill="#3a2416"/>
+                  <circle cx="67.6" cy="26.9" r=".75" fill="#ffffff"/>
+                </g>
+              </g>
+              <path d="M62 28.6 C61.2 31.2 61.4 33.4 62.6 34.3 C63.4 34.8 64.3 34.5 64.8 33.8" fill="none" stroke="#b37b58" stroke-width="1.3" stroke-linecap="round"/>
+              <path class="m m-idle" d="M56.6 38.8 Q62 42.4 67.4 38.8" fill="none" stroke="#8a4638" stroke-width="1.7" stroke-linecap="round"/>
+              <path class="m m-deal" d="M57.6 39.8 Q62 41.2 66.4 39.8" fill="none" stroke="#8a4638" stroke-width="1.7" stroke-linecap="round"/>
+              <path class="m m-win" d="M55.2 38.3 Q62 46.6 68.8 38.3 Z" fill="#fffdf8" stroke="#8a4638" stroke-width="1.5" stroke-linejoin="round"/>
+              <ellipse class="m m-lose" cx="62" cy="41" rx="3.2" ry="4" fill="#7a3227" stroke="#8a4638" stroke-width="1.2"/>
+              <path class="m m-tie" d="M57 40.2 Q62.6 42.8 67.6 38.6" fill="none" stroke="#8a4638" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="dealer-tag">DEALER</span>
+          </div>
           <span class="round-badge">ROUND <strong id="round-no">1</strong></span>
         </div>
 
@@ -616,6 +724,35 @@ button{font-family:inherit;}
         </div>
 
         <div class="result-banner hint" id="result-banner" role="status" aria-live="polite">칩을 고르고 원하는 영역을 눌러 베팅하세요</div>
+
+        <div class="dealer-hand hand-l" id="hand-L" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60" focusable="false">
+            <rect x="21" y="2" width="26" height="15" rx="5" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <rect x="21" y="12" width="26" height="3.2" fill="#d4af37"/>
+            <rect x="18" y="14" width="32" height="24" rx="11" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <path d="M23 21 Q31 18 39 21" fill="none" stroke="#ddd6c1" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="8" y="22" width="14" height="9.5" rx="4.7" transform="rotate(24 15 27)" fill="#f7f4e9" stroke="#cfc8b0" stroke-width="1.1"/>
+            <rect x="43" y="18" width="10" height="7" rx="3.5" fill="#f3efe2" stroke="#cfc8b0" stroke-width="1"/>
+            <rect x="44" y="25" width="9" height="7" rx="3.5" fill="#efead9" stroke="#cfc8b0" stroke-width="1"/>
+            <rect x="27" y="32" width="11" height="29" rx="5.5" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <line x1="32.5" y1="40" x2="32.5" y2="54" stroke="#dcd6c2" stroke-width="1"/>
+            <circle class="hand-tip" cx="32.5" cy="58" r="3.4" fill="none" stroke="#f3dd8a" stroke-width="1.7"/>
+          </svg>
+        </div>
+        <div class="dealer-hand hand-r" id="hand-R" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60" focusable="false">
+            <rect x="21" y="2" width="26" height="15" rx="5" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <rect x="21" y="12" width="26" height="3.2" fill="#d4af37"/>
+            <rect x="18" y="14" width="32" height="24" rx="11" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <path d="M23 21 Q31 18 39 21" fill="none" stroke="#ddd6c1" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="8" y="22" width="14" height="9.5" rx="4.7" transform="rotate(24 15 27)" fill="#f7f4e9" stroke="#cfc8b0" stroke-width="1.1"/>
+            <rect x="43" y="18" width="10" height="7" rx="3.5" fill="#f3efe2" stroke="#cfc8b0" stroke-width="1"/>
+            <rect x="44" y="25" width="9" height="7" rx="3.5" fill="#efead9" stroke="#cfc8b0" stroke-width="1"/>
+            <rect x="27" y="32" width="11" height="29" rx="5.5" fill="#fbf9f1" stroke="#cfc8b0" stroke-width="1.2"/>
+            <line x1="32.5" y1="40" x2="32.5" y2="54" stroke="#dcd6c2" stroke-width="1"/>
+            <circle class="hand-tip" cx="32.5" cy="58" r="3.4" fill="none" stroke="#f3dd8a" stroke-width="1.7"/>
+          </svg>
+        </div>
       </div>
     </main>
 
@@ -708,7 +845,11 @@ button{font-family:inherit;}
   };
   var SUITS = ['♠', '♥', '♦', '♣'];
   var RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-  var SPEEDS = { fast: 330, normal: 640, slow: 1000 };
+  var DEAL_TIMING = {
+    fast:   { lead: 220, reach: 170, hold: 110, back: 150, tail: 160 },
+    normal: { lead: 300, reach: 300, hold: 190, back: 270, tail: 250 },
+    slow:   { lead: 380, reach: 420, hold: 260, back: 380, tail: 320 }
+  };
   var FLIP_MS = { fast: 260, normal: 420, slow: 600 };
 
   /* ======================= helpers ======================= */
@@ -1057,17 +1198,62 @@ button{font-family:inherit;}
       '</div>';
     return el;
   }
-  function revealCard(side, card) {
+  // ---- dealer hand card reveal (gloved hands slide to the card, flick, return) ----
+  function restHand(hand, side) {
+    var tw = $('table').clientWidth || 350;
+    var cx = tw / 2 + (side === 'P' ? -30 : 30);
+    hand.style.setProperty('--tx', cx.toFixed(1) + 'px');
+    hand.style.setProperty('--ty', '76px');
+    hand.style.setProperty('--rot', (side === 'P' ? 14 : -14) + 'deg');
+  }
+  function setDealerExpr(name) {
+    var svg = $('dealer-svg');
+    if (!svg) return;
+    svg.classList.remove('expr-idle', 'expr-deal', 'expr-win', 'expr-lose', 'expr-tie');
+    svg.classList.add('expr-' + name);
+  }
+  function setDealerGaze(side) {
+    var svg = $('dealer-svg');
+    if (!svg) return;
+    svg.style.setProperty('--gaze-x', side === 'P' ? '-1.7px' : (side === 'B' ? '1.7px' : '0px'));
+    svg.style.setProperty('--gaze-y', side ? '0.9px' : '0px');
+  }
+  function placeHandsAtRest() {
+    restHand($('hand-L'), 'P');
+    restHand($('hand-R'), 'B');
+    ['hand-L', 'hand-R'].forEach(function (id) { $(id).classList.remove('flick'); });
+  }
+  function dealTiming() { return DEAL_TIMING[S.settings.speed] || DEAL_TIMING.normal; }
+  async function dealerReveal(side, card) {
+    var T = dealTiming();
+    var tableEl = $('table');
     var box = $('cards-' + side);
     var el = makeCardEl(card);
     box.appendChild(el);
-    // next frame flips the card
-    setTimeout(function () { el.classList.add('flipped'); }, 30);
+    // measure the card slot relative to the table for the hand to reach it
+    var tr = tableEl.getBoundingClientRect();
+    var cr = el.getBoundingClientRect();
+    var cx = cr.left - tr.left + cr.width / 2;
+    var cy = cr.top - tr.top + cr.height / 2;
+    var hand = $('hand-' + (side === 'P' ? 'L' : 'R'));
+    setDealerGaze(side);
+    hand.style.setProperty('--tx', (cx - 1).toFixed(1) + 'px');
+    hand.style.setProperty('--ty', (cy - 25).toFixed(1) + 'px');
+    hand.style.setProperty('--rot', (side === 'P' ? -12 : 11) + 'deg');
+    await sleep(T.reach);
+    // flick / flip the card
+    el.classList.add('flipped');
     roundCards[side].push(card);
     var total = handTotal(roundCards[side]);
     var sc = $('score-' + side);
     sc.textContent = String(total);
     sc.classList.toggle('preview', roundCards[side].length < 2);
+    sfx('flip');
+    hand.classList.add('flick');
+    await sleep(T.hold);
+    hand.classList.remove('flick');
+    restHand(hand, side);
+    await sleep(T.back);
   }
   function clearTableCards() {
     $('cards-P').innerHTML = '';
@@ -1076,6 +1262,10 @@ button{font-family:inherit;}
     $('score-B').textContent = '–';
     $('score-P').classList.remove('preview');
     $('score-B').classList.remove('preview');
+    $('table').classList.remove('dealing');
+    ['hand-L', 'hand-R'].forEach(function (id) { if ($(id)) $(id).classList.remove('flick'); });
+    setDealerExpr('idle');
+    setDealerGaze(null);
     roundCards = { P: [], B: [] };
   }
   function clearAreaMarks() {
@@ -1127,10 +1317,14 @@ button{font-family:inherit;}
     buildChipFan();
     fanOpen = true;
     $('chip-backdrop').hidden = false;
-    $('chip-fan').classList.add('open');
     $('chip-fan').setAttribute('aria-hidden', 'false');
     updateChipUI();
     sfx('open');
+    // flush the collapsed state first so the staggered cascade actually animates
+    void $('chip-fan').offsetWidth;
+    requestAnimationFrame(function () {
+      if (fanOpen) $('chip-fan').classList.add('open');
+    });
   }
   function closeChipFan() {
     if (!fanOpen) return;
@@ -1239,16 +1433,23 @@ button{font-family:inherit;}
     if (p.length === 3) seq.push({ side: 'P', card: p[2] });
     if (b.length === 3) seq.push({ side: 'B', card: b[2] });
 
-    var gap = SPEEDS[S.settings.speed] || 640;
-    await sleep(180);
+    var T = dealTiming();
+    var tableEl = $('table');
+    tableEl.style.setProperty('--hand-dur', Math.max(90, T.reach - 20) + 'ms');
+    setDealerExpr('deal');
+    setDealerGaze(null);
+    placeHandsAtRest();
+    void tableEl.offsetWidth;
+    tableEl.classList.add('dealing');
+    await sleep(T.lead);
     for (var i = 0; i < seq.length; i++) {
       if (token !== roundToken) return;
-      revealCard(seq[i].side, seq[i].card);
-      sfx('flip');
-      if (i < seq.length - 1) await sleep(gap);
+      await dealerReveal(seq[i].side, seq[i].card);
+      if (token !== roundToken) return;
     }
-    await sleep(Math.max(280, gap * 0.6));
+    await sleep(T.tail);
     if (token !== roundToken) return;
+    tableEl.classList.remove('dealing');
     settleRound(p, b);
   }
 
@@ -1298,6 +1499,8 @@ button{font-family:inherit;}
     save();
     lastResult = { winner: winner, p: pT, b: bT, total: total, credit: credit, net: net };
     phase = 'result';
+    setDealerExpr(net > 0 ? 'win' : (net < 0 ? 'lose' : 'tie'));
+    setDealerGaze(null);
 
     renderResult();
     renderPoints();

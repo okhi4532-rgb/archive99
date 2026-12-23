@@ -31,6 +31,11 @@
     };
     var out = { log: [], errors: [] };
     try {
+      if ($('screen-start').classList.contains('active')) {
+        $('name-input').value = '\uac74\uc6b0';
+        $('btn-start').click();
+        await sleep(500);
+      }
       $('btn-menu').click(); await sleep(60);
       d.querySelector('.drawer-item[data-menu="settings"]').click(); await sleep(60);
       d.querySelector('#seg-speed button[data-speed="fast"]').click(); await sleep(30);
