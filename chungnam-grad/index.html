@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8FAFD">
+<title>충남중학교 졸업생 소감문</title>
+<meta name="description" content="충남중학교 3년의 시간을 한 장의 이야기로 남겨주세요. 입력하신 소감은 이 기기에만 저장되며 외부 서버로 전송되지 않습니다.">
+<link rel="icon" type="image/png" href="assets/chungnam-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E4C9A;
+    --blue-2:#163B7A;
+    --blue-3:#2B66C4;
+    --blue-soft:#EAF1FC;
+    --gold:#F5C518;
+    --gold-2:#FACC15;
+    --gold-soft:#FFF7D6;
+    --paper:#F8FAFD;
+    --ink:#16233C;
+    --muted:#5D6B84;
+    --line:#DDE6F2;
+    --white:#FFFFFF;
+    --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Pretendard",system-ui,sans-serif;
+    --round:"Gowun Dodum","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.5;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      radial-gradient(520px 360px at 10% -4%, rgba(245,197,24,.20), transparent 70%),
+      radial-gradient(520px 420px at 104% 2%, rgba(30,76,154,.13), transparent 70%),
+      radial-gradient(620px 480px at 50% 110%, rgba(250,204,21,.12), transparent 70%);
+  }
+  [hidden]{display:none!important}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  ::selection{background:rgba(245,197,24,.45);color:var(--ink)}
+
+  /* ===== confetti overlay ===== */
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150;display:none}
+
+  /* ===== sticky progress bar ===== */
+  .topbar{position:sticky;top:0;z-index:80;background:rgba(248,250,253,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,76,154,.09)}
+  .topbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px 8px}
+  .tb-brand{display:flex;align-items:center;gap:7px;min-width:0}
+  .tb-logo{width:32px;height:32px;flex:none;border-radius:9px;background:#fff;border:1px solid #E3EBF7;box-shadow:0 2px 6px rgba(22,59,122,.10);object-fit:contain}
+  .tb-title{font-size:13.5px;font-weight:800;color:var(--blue-2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .progress-count{flex:none;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .progress-count.done{background:linear-gradient(135deg,#FFE066,#F5C518);color:#4A3800}
+  .progress-track{height:4px;background:#E4EBF5;overflow:hidden}
+  .progress-fill{height:100%;width:0%;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#1E4C9A 0%,#2B66C4 55%,#F5C518 100%);transition:width .35s cubic-bezier(.22,.8,.36,1)}
+
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px 36px}
+
+  /* ===== hero ===== */
+  .hero{text-align:center;padding:22px 0 18px}
+  .hero-badge{width:110px;height:110px;margin:0 auto;background:#fff;border-radius:30px;display:grid;place-items:center;border:1px solid #E3EBF7;box-shadow:0 0 0 4px rgba(245,197,24,.32),0 14px 28px rgba(22,59,122,.14)}
+  .hero-badge img{width:96px;height:96px;object-fit:contain}
+  .hero-kicker{display:inline-block;margin-top:16px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#7A5B00;background:var(--gold-soft);border:1px solid #F3DD8A;padding:4px 12px;border-radius:999px}
+  .hero h1{font-family:var(--round);font-weight:400;font-size:28px;line-height:1.28;color:var(--blue-2);margin:10px 0 8px;letter-spacing:-.01em}
+  .hero-sub{font-size:14.5px;color:var(--muted);line-height:1.62;margin:0}
+  .hero-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .chip{font-size:11.5px;font-weight:700;color:var(--blue);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;box-shadow:0 2px 6px rgba(22,59,122,.04)}
+
+  /* ===== form ===== */
+  .edit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold-soft);border:1px solid #F0D46B;color:#6B5200;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:12px}
+  .banner-btn{flex:none;font-size:12px;font-weight:800;color:#6B5200;background:#fff;border:1px solid #EBD071;border-radius:999px;padding:5px 10px}
+  .questions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .q-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 15px;box-shadow:0 4px 14px rgba(22,59,122,.05);transition:border-color .2s,box-shadow .2s,background .2s}
+  .q-card:focus-within{border-color:rgba(30,76,154,.45);box-shadow:0 10px 24px rgba(22,59,122,.10)}
+  .q-card.invalid{border-color:#E07272;background:#FFFAFA;box-shadow:0 6px 18px rgba(196,60,60,.08)}
+  .q-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .q-num{flex:none;width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#2B66C4,#1E4C9A);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 8px rgba(30,76,154,.25);margin-top:1px}
+  .q-label{flex:1;font-size:15px;font-weight:700;color:var(--ink);line-height:1.45;padding-top:2px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:5px;vertical-align:1px;letter-spacing:.02em}
+  .tag.req{background:var(--blue-soft);color:var(--blue)}
+  .tag.opt{background:#F1F4F9;color:#7A879C}
+  .q-input{display:block;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+  .q-input::placeholder{color:#98A5BA}
+  .q-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(30,76,154,.10)}
+  textarea.q-input{min-height:104px;resize:vertical}
+  .q-card.invalid .q-input{border-color:#E07272}
+  .q-error{margin:8px 2px 0;font-size:12.5px;font-weight:700;color:#C43C3C;display:flex;align-items:center;gap:5px}
+  .q-error::before{content:"!";flex:none;width:15px;height:15px;border-radius:50%;background:#E07272;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+
+  /* radio choice cards */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice{position:relative;display:block;cursor:pointer}
+  .choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .choice-main{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:800;color:var(--ink);transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+  .choice-dot{position:relative;flex:none;width:19px;height:19px;border-radius:50%;border:2px solid #B9C6DA;background:#fff;transition:border-color .2s}
+  .choice input:checked + .choice-main{background:linear-gradient(135deg,#2B66C4 0%,#1E4C9A 100%);border-color:var(--gold);color:#fff;box-shadow:0 8px 18px rgba(22,59,122,.24)}
+  .choice input:checked + .choice-main .choice-dot{border-color:#fff}
+  .choice input:checked + .choice-main .choice-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gold)}
+  .choice input:focus-visible + .choice-main{outline:2px solid var(--blue);outline-offset:2px}
+
+  .submit-area{margin-top:16px}
+  .privacy-line{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:0 4px 12px;font-size:12.5px;line-height:1.5;color:#5E6E88;text-align:center}
+  .privacy-line svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--blue)}
+  .btn-submit{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:58px;border-radius:18px;background:linear-gradient(135deg,#2B66C4 0%,#1E4C9A 48%,#163B7A 100%);color:#fff;font-size:18px;font-weight:800;letter-spacing:.04em;box-shadow:0 12px 26px rgba(22,59,122,.28),inset 0 -4px 0 var(--gold),0 0 0 2px var(--gold);transition:transform .12s ease,filter .2s ease}
+  .btn-submit:hover{filter:brightness(1.05)}
+  .btn-submit:active{transform:scale(.985)}
+  .btn-submit .go{width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--blue-2);display:grid;place-items:center;font-size:14px;font-weight:800}
+  .page-foot{text-align:center;font-size:11.5px;color:#93A0B4;margin:18px 0 0;letter-spacing:.01em}
+
+  /* ===== complete view ===== */
+  #completeView{animation:fadeUp .55s cubic-bezier(.22,.8,.36,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .thanks{text-align:center;padding:20px 0 16px}
+  .thanks-badge{width:88px;height:88px;margin:0 auto;background:#fff;border-radius:26px;display:grid;place-items:center;border:1px solid #E3EBF7;box-shadow:0 0 0 4px rgba(245,197,24,.30),0 12px 24px rgba(22,59,122,.13)}
+  .thanks-badge img{width:76px;height:76px;object-fit:contain}
+  .thanks-kicker{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:800;color:#7A5B00;background:var(--gold-soft);border:1px solid #F3DD8A;padding:4px 12px;border-radius:999px}
+  .thanks-title{font-family:var(--round);font-weight:400;font-size:26px;line-height:1.3;color:var(--blue-2);margin:9px 0 12px;letter-spacing:-.01em}
+  .flower-card{position:relative;margin:0 0 12px;padding:15px 14px 15px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(158deg,#FFFFFF 0%,#F1F6FF 52%,#FFFAE3 100%);box-shadow:0 12px 28px rgba(22,59,122,.12),inset 0 0 0 4px #fff;text-align:center}
+  .flower-ico{display:block;font-size:26px;line-height:1;margin-bottom:7px;filter:drop-shadow(0 2px 4px rgba(247,168,196,.45))}
+  .flower-msg{margin:0;font-size:15.5px;font-weight:800;line-height:1.62;color:#1B3A73;letter-spacing:-.01em;word-break:keep-all}
+  .thanks-sub{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+
+  .keepsake{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #E1E9F5;box-shadow:0 16px 36px rgba(22,59,122,.13)}
+  .keepsake-head{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 18px;background:linear-gradient(135deg,#2B66C4 0%,#1E4C9A 55%,#163B7A 100%);color:#fff;border-bottom:4px solid var(--gold)}
+  .k-emblem{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.14)}
+  .k-emblem img{width:50px;height:50px;object-fit:contain}
+  .k-school{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);line-height:1.2}
+  .keepsake-head h2{font-family:var(--round);font-weight:400;font-size:21px;line-height:1.25;margin:2px 0 0}
+  .k-date{margin-left:auto;align-self:flex-start;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap}
+  .k-who{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px 4px}
+  .k-name{font-size:18px;font-weight:800;color:var(--ink);line-height:1.3}
+  .k-id{font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:3px 10px}
+  #kList{margin:0;padding:4px 16px 6px}
+  .k-item{padding:11px 0;border-bottom:1px dashed #E3EAF4}
+  .k-item:last-child{border-bottom:0}
+  .k-item dt{font-size:12px;font-weight:800;color:#3E69B0;line-height:1.4;margin-bottom:4px}
+  .k-item dt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--gold);margin-right:6px;vertical-align:1px}
+  .k-item dd{margin:0;font-size:14.5px;line-height:1.64;color:#23324D;white-space:pre-wrap;word-break:break-word}
+  .k-badge{display:inline-flex;align-items:center;padding:4px 13px;border-radius:999px;font-size:13px;font-weight:800;line-height:1.4}
+  .k-badge.yes{background:var(--gold-soft);color:#6B5200;border:1px solid #F0D060}
+  .k-badge.no{background:var(--blue-soft);color:var(--blue);border:1px solid #B9CDEB}
+  .k-flower{display:flex;align-items:flex-start;gap:8px;margin:2px 16px 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#FFF9E3,#EEF4FF);border:1px solid #F1DB8E;font-size:12px;line-height:1.55;color:#4A5A78;word-break:keep-all}
+  .k-flower .ico{flex:none;font-size:15px;line-height:1.35}
+  .k-foot{padding:12px 16px 14px;text-align:center;font-size:11.5px;font-weight:700;color:#8C99AD;letter-spacing:.04em;border-top:1px solid #EEF2F8}
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:.01em;transition:transform .12s ease,filter .2s ease,box-shadow .2s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-blue{background:linear-gradient(135deg,#2B66C4 0%,#1E4C9A 100%);color:#fff;box-shadow:0 8px 20px rgba(22,59,122,.24),inset 0 -3px 0 rgba(0,0,0,.12)}
+  .btn-gold{background:linear-gradient(135deg,#FFE066 0%,#F5C518 55%,#E0A800 100%);color:#3D2E00;border:1px solid #E8BC16;box-shadow:0 8px 20px rgba(245,197,24,.32),inset 0 -3px 0 rgba(0,0,0,.08)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--blue)}
+  .btn:hover{filter:brightness(1.03)}
+  .delete-zone{margin-top:2px;text-align:center}
+  .btn-link{font-size:12.5px;font-weight:600;color:#98A3B5;text-decoration:underline;text-underline-offset:3px;padding:9px 8px}
+  .confirm-box{margin:4px auto 0;max-width:340px;background:#FFF6F6;border:1px solid #F3C9C9;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;color:#8C3A3A}
+  .confirm-box p{margin:0 0 10px}
+  .confirm-actions{display:flex;gap:8px;justify-content:center}
+  .btn-mini{height:36px;padding:0 16px;border-radius:10px;font-size:13px;font-weight:800}
+  .btn-mini.ghost{background:#fff;border:1px solid #E3D2D2;color:#7A5555}
+  .btn-mini.danger{background:#C94A4A;color:#fff}
+  .saved-note{text-align:center;font-size:11.5px;color:#96A2B4;margin:10px 0 0}
+
+  #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);max-width:calc(100% - 32px);background:#16233C;color:#fff;font-size:13.5px;font-weight:700;line-height:1.4;padding:11px 17px;border-radius:999px;box-shadow:0 10px 26px rgba(22,35,60,.32);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:200;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="tb-brand">
+      <img class="tb-logo" src="assets/chungnam-logo.png" alt="충남중학교 엠블럼" width="32" height="32">
+      <span class="tb-title">충남중학교 졸업생 소감문</span>
+    </div>
+    <span class="progress-count" id="progressCount" aria-live="polite">0 / 7 필수 완료</span>
+  </div>
+  <div class="progress-track" role="progressbar" aria-label="필수 문항 작성 진행률" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ FORM VIEW ============ -->
+  <section id="formView" aria-labelledby="heroTitle">
+    <header class="hero">
+      <div class="hero-badge">
+        <img src="assets/chungnam-logo.png" alt="충남중학교 엠블럼" width="96" height="96">
+      </div>
+      <span class="hero-kicker">🎓 충남중학교 · 졸업 기념</span>
+      <h1 id="heroTitle">충남중학교<br>졸업생 소감문</h1>
+      <p class="hero-sub">3년의 시간을 한 장의 이야기로 남겨주세요.<br>졸업을 앞둔 당신의 모든 순간을 응원합니다.</p>
+      <div class="hero-chips">
+        <span class="chip">✏️ 9문항 · 약 3분</span>
+        <span class="chip">🔒 이 기기에만 저장</span>
+      </div>
+    </header>
+
+    <div class="edit-banner" id="editBanner" hidden>
+      <span>✏️ 저장된 소감문을 불러왔어요. 고친 뒤 <b>확인</b>을 눌러주세요.</span>
+      <button type="button" class="banner-btn" id="clearFormBtn">비우기</button>
+    </div>
+
+    <form id="surveyForm" novalidate autocomplete="off">
+      <ol class="questions">
+
+        <li class="q-card" data-key="studentId">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">1</span>
+            <label class="q-label" for="studentId">학번을 입력해주세요.<span class="tag req">필수</span></label>
+          </div>
+          <input class="q-input" id="studentId" name="studentId" type="text" inputmode="numeric" placeholder="예: 30101" maxlength="20" required aria-describedby="err-studentId">
+          <p class="q-error" id="err-studentId" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="name">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">2</span>
+            <label class="q-label" for="name">이름을 입력해주세요.<span class="tag req">필수</span></label>
+          </div>
+          <input class="q-input" id="name" name="name" type="text" placeholder="예: 홍길동" maxlength="30" required aria-describedby="err-name">
+          <p class="q-error" id="err-name" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="school">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">3</span>
+            <label class="q-label" for="school">충남중학교가 어땠는지 알려주세요.<span class="tag req">필수</span></label>
+          </div>
+          <textarea class="q-input" id="school" name="school" rows="4" placeholder="좋았던 기억, 아쉬웠던 순간, 우리 학교만의 매력을 자유롭게 적어주세요" required aria-describedby="err-school"></textarea>
+          <p class="q-error" id="err-school" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="friends">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">4</span>
+            <label class="q-label" for="friends">충남 중학교를 다니면서 친해진 친구가 있다면 알려주세요.<span class="tag opt">선택</span></label>
+          </div>
+          <textarea class="q-input" id="friends" name="friends" rows="3" placeholder="고마웠던 친구 이름이나 추억을 적어보세요"></textarea>
+        </li>
+
+        <li class="q-card" data-key="threeYears">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">5</span>
+            <label class="q-label" for="threeYears">3년이란 시간이 어땠나요?<span class="tag req">필수</span></label>
+          </div>
+          <textarea class="q-input" id="threeYears" name="threeYears" rows="4" placeholder="길었다면 길게, 짧았다면 짧게 — 솔직한 3년을 들려주세요" required aria-describedby="err-threeYears"></textarea>
+          <p class="q-error" id="err-threeYears" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="revisit">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">6</span>
+            <span class="q-label" id="q6-label">시간을 되돌릴 수 있다면 다시 오시겠습니까?<span class="tag req">필수</span></span>
+          </div>
+          <div class="choices" role="radiogroup" aria-labelledby="q6-label">
+            <label class="choice">
+              <input type="radio" name="revisit" id="revisitYes" value="예" required aria-describedby="err-revisit">
+              <span class="choice-main"><span class="choice-dot" aria-hidden="true"></span><span>예</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="revisit" id="revisitNo" value="아니오">
+              <span class="choice-main"><span class="choice-dot" aria-hidden="true"></span><span>아니오</span></span>
+            </label>
+          </div>
+          <p class="q-error" id="err-revisit" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="dream">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">7</span>
+            <label class="q-label" for="dream">희망 진로는 무엇입니까?<span class="tag req">필수</span></label>
+          </div>
+          <input class="q-input" id="dream" name="dream" type="text" placeholder="예: 개발자, 디자이너, 아직 고민 중" maxlength="60" required aria-describedby="err-dream">
+          <p class="q-error" id="err-dream" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="futureSelf">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">8</span>
+            <label class="q-label" for="futureSelf">앞으로 살아갈 미래의 나에게 한마디를 해주세요.<span class="tag req">필수</span></label>
+          </div>
+          <textarea class="q-input" id="futureSelf" name="futureSelf" rows="3" placeholder="고등학교에 간 나에게, 더 먼 미래의 나에게 하고 싶은 말" required aria-describedby="err-futureSelf"></textarea>
+          <p class="q-error" id="err-futureSelf" role="alert" hidden></p>
+        </li>
+
+        <li class="q-card" data-key="extra">
+          <div class="q-head">
+            <span class="q-num" aria-hidden="true">9</span>
+            <label class="q-label" for="extra">추가 건의사항이 있다면 알려주세요.<span class="tag opt">선택</span></label>
+          </div>
+          <textarea class="q-input" id="extra" name="extra" rows="3" placeholder="학교에 바라는 점, 다음 후배들에게 남기고 싶은 말이 있다면"></textarea>
+        </li>
+
+      </ol>
+
+      <div class="submit-area">
+        <p class="privacy-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14Z"/></svg>
+          <span>입력하신 소감은 이 기기에만 저장되며 외부 서버로 전송되지 않습니다.</span>
+        </p>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span>확인</span>
+          <span class="go" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </form>
+
+    <p class="page-foot">충남중학교 졸업생 소감문 · 소중한 3년의 기록</p>
+  </section>
+
+  <!-- ============ COMPLETE VIEW ============ -->
+  <section id="completeView" hidden aria-labelledby="thanksTitle">
+    <div class="thanks">
+      <div class="thanks-badge">
+        <img src="assets/chungnam-logo.png" alt="충남중학교 엠블럼" width="76" height="76">
+      </div>
+      <span class="thanks-kicker">🎓 졸업을 축하합니다</span>
+      <h1 class="thanks-title" id="thanksTitle">설문에 참여해주셔서 감사합니다.</h1>
+
+      <div class="flower-card" id="flowerCard">
+        <span class="flower-ico" aria-hidden="true">🌸</span>
+        <p class="flower-msg" id="flowerMsg">당신은 충남중학교의 꽃 한송이였습니다. 시간이 지나 꽃은 시들었고, 당신의 새로운 고등학교 생활을 응원합니다!</p>
+      </div>
+
+      <p class="thanks-sub">충남중학교에서의 3년, 소중한 추억을 응원합니다.</p>
+    </div>
+
+    <article class="keepsake" id="keepsake" aria-label="충남중학교 졸업 소감문 카드">
+      <div class="keepsake-head">
+        <div class="k-emblem"><img src="assets/chungnam-logo.png" alt="" width="50" height="50"></div>
+        <div>
+          <p class="k-school">CHUNGNAM MIDDLE SCHOOL</p>
+          <h2>졸업 소감문</h2>
+        </div>
+        <span class="k-date" id="kDate"></span>
+      </div>
+      <div class="k-who">
+        <span class="k-name" id="kName"></span>
+        <span class="k-id" id="kId"></span>
+      </div>
+      <dl id="kList"></dl>
+      <div class="k-flower">
+        <span class="ico" aria-hidden="true">🌸</span>
+        <span>당신은 충남중학교의 꽃 한송이였습니다. 시간이 지나 꽃은 시들었고, 당신의 새로운 고등학교 생활을 응원합니다!</span>
+      </div>
+      <p class="k-foot">충남중학교 · 3년의 시간을 응원합니다</p>
+    </article>
+
+    <div class="actions">
+      <button type="button" class="btn btn-blue" id="copyBtn">📋 소감문 텍스트 복사</button>
+      <button type="button" class="btn btn-gold" id="pngBtn">🖼️ 카드 이미지로 저장</button>
+      <button type="button" class="btn btn-ghost" id="editBtn">다시 작성하기</button>
+      <div class="delete-zone">
+        <button type="button" class="btn-link" id="deleteBtn">이 기기에 저장된 소감문 삭제</button>
+        <div class="confirm-box" id="deleteConfirm" hidden>
+          <p>이 기기에 저장된 소감문을 삭제할까요?<br>삭제한 내용은 되돌릴 수 없어요.</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-mini ghost" id="deleteCancel">취소</button>
+            <button type="button" class="btn-mini danger" id="deleteConfirmBtn">삭제하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="saved-note" id="savedNote"></p>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORE_KEY = 'chungnam-grad-reflection-v1';
+  var REQUIRED = ['studentId','name','school','threeYears','revisit','dream','futureSelf'];
+  var FLOWER_TEXT = '당신은 충남중학교의 꽃 한송이였습니다. 시간이 지나 꽃은 시들었고, 당신의 새로운 고등학교 생활을 응원합니다!';
+
+  var SUMMARY = [
+    { key:'studentId',  label:'학번' },
+    { key:'name',       label:'이름' },
+    { key:'school',     label:'충남중학교가 어땠는지' },
+    { key:'friends',    label:'충남중학교를 다니면서 친해진 친구' },
+    { key:'threeYears', label:'3년이란 시간이 어땠나요?' },
+    { key:'revisit',    label:'시간을 되돌릴 수 있다면 다시 오시겠습니까?' },
+    { key:'dream',      label:'희망 진로' },
+    { key:'futureSelf', label:'앞으로 살아갈 미래의 나에게 한마디' },
+    { key:'extra',      label:'추가 건의사항' }
+  ];
+
+  var ERRORS = {
+    studentId:  '학번을 입력해주세요.',
+    name:       '이름을 입력해주세요.',
+    school:     '충남중학교가 어땠는지 한 줄이라도 들려주세요.',
+    threeYears: '3년이란 시간이 어땠는지 알려주세요.',
+    revisit:    '예 또는 아니오를 선택해주세요.',
+    dream:      '희망 진로를 입력해주세요. 아직 고민 중이어도 괜찮아요.',
+    futureSelf: '미래의 나에게 한마디를 남겨주세요.'
+  };
+
+  var formView = document.getElementById('formView');
+  var completeView = document.getElementById('completeView');
+  var surveyForm = document.getElementById('surveyForm');
+  var progressCount = document.getElementById('progressCount');
+  var progressFill = document.getElementById('progressFill');
+  var progressTrack = document.getElementById('progressTrack');
+  var editBanner = document.getElementById('editBanner');
+  var clearFormBtn = document.getElementById('clearFormBtn');
+  var toastEl = document.getElementById('toast');
+  var deleteConfirm = document.getElementById('deleteConfirm');
+  var deleteBtn = document.getElementById('deleteBtn');
+
+  var currentEntry = null;
+  var toastTimer = null;
+
+  /* ---------- storage (localStorage only) ---------- */
+  function loadEntry(){
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var obj = JSON.parse(raw);
+      if(!obj || typeof obj !== 'object' || !obj.answers || typeof obj.answers !== 'object') return null;
+      return obj;
+    } catch(e){ return null; }
+  }
+  function saveEntry(entry){
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(entry)); return true; }
+    catch(e){ return false; }
+  }
+  function removeEntry(){
+    try { window.localStorage.removeItem(STORE_KEY); } catch(e){}
+  }
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function formatDate(ts){
+    var d = ts ? new Date(ts) : new Date();
+    if(isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate() + '.';
+  }
+  function formatDateTime(ts){
+    var d = ts ? new Date(ts) : new Date();
+    if(isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '. ' + pad2(d.getMonth()+1) + '. ' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+  function getFieldValue(key){
+    if(key === 'revisit'){
+      var checked = surveyForm.querySelector('input[name="revisit"]:checked');
+      return checked ? checked.value : '';
+    }
+    var el = $(key);
+    return el ? String(el.value || '').trim() : '';
+  }
+  function getAnswersFromForm(){
+    var out = {};
+    out.studentId = getFieldValue('studentId');
+    out.name = getFieldValue('name');
+    out.school = getFieldValue('school');
+    out.friends = getFieldValue('friends');
+    out.threeYears = getFieldValue('threeYears');
+    out.revisit = getFieldValue('revisit');
+    out.dream = getFieldValue('dream');
+    out.futureSelf = getFieldValue('futureSelf');
+    out.extra = getFieldValue('extra');
+    return out;
+  }
+  function fillForm(answers){
+    var a = answers || {};
+    ['studentId','name','school','friends','threeYears','dream','futureSelf','extra'].forEach(function(k){
+      var el = $(k);
+      if(el) el.value = a[k] == null ? '' : String(a[k]);
+    });
+    var radios = surveyForm.querySelectorAll('input[name="revisit"]');
+    for(var i=0;i<radios.length;i++){
+      radios[i].checked = (radios[i].value === a.revisit);
+    }
+    clearAllErrors();
+    updateProgress();
+  }
+  function clearAllErrors(){
+    REQUIRED.forEach(function(k){ setFieldError(k, ''); });
+  }
+  function setFieldError(key, msg){
+    var card = surveyForm.querySelector('.q-card[data-key="' + key + '"]');
+    var err = $('err-' + key);
+    if(!card || !err) return;
+    if(msg){
+      card.classList.add('invalid');
+      err.textContent = msg;
+      err.hidden = false;
+    } else {
+      card.classList.remove('invalid');
+      err.textContent = '';
+      err.hidden = true;
+    }
+    var targets = card.querySelectorAll('input, textarea');
+    for(var i=0;i<targets.length;i++){
+      if(msg) targets[i].setAttribute('aria-invalid', 'true');
+      else targets[i].removeAttribute('aria-invalid');
+    }
+  }
+
+  /* ---------- progress ---------- */
+  function updateProgress(){
+    var done = 0;
+    REQUIRED.forEach(function(k){ if(getFieldValue(k)) done++; });
+    progressCount.textContent = done + ' / ' + REQUIRED.length + ' 필수 완료';
+    progressCount.classList.toggle('done', done === REQUIRED.length);
+    var pct = Math.round((done / REQUIRED.length) * 100);
+    progressFill.style.width = pct + '%';
+    progressTrack.setAttribute('aria-valuenow', String(done));
+  }
+
+  /* ---------- validation ---------- */
+  function validateForm(){
+    var firstInvalid = null;
+    REQUIRED.forEach(function(k){
+      if(!getFieldValue(k)){
+        setFieldError(k, ERRORS[k]);
+        if(!firstInvalid) firstInvalid = k;
+      } else {
+        setFieldError(k, '');
+      }
+    });
+    return firstInvalid;
+  }
+  function focusInvalid(key){
+    var card = surveyForm.querySelector('.q-card[data-key="' + key + '"]');
+    if(!card) return;
+    var target = card.querySelector('input:not([type="radio"]), textarea') || card.querySelector('input[type="radio"]');
+    try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){ card.scrollIntoView(); }
+    if(target){
+      setTimeout(function(){ try { target.focus({ preventScroll:true }); } catch(e){ target.focus(); } }, 260);
+    }
+  }
+
+  surveyForm.addEventListener('input', function(e){
+    var key = e.target && e.target.name;
+    if(key && REQUIRED.indexOf(key) >= 0){
+      if(getFieldValue(key)) setFieldError(key, '');
+      else if(e.target.closest('.q-card.invalid')){ /* keep error visible until fixed */ }
+    }
+    updateProgress();
+  });
+  surveyForm.addEventListener('change', function(e){
+    var key = e.target && e.target.name;
+    if(key && REQUIRED.indexOf(key) >= 0 && getFieldValue(key)) setFieldError(key, '');
+    updateProgress();
+  });
+
+  /* ---------- views ---------- */
+  function showForm(){
+    completeView.hidden = true;
+    formView.hidden = false;
+    deleteConfirm.hidden = true;
+    deleteBtn.hidden = false;
+  }
+  function showComplete(){
+    formView.hidden = true;
+    completeView.hidden = false;
+    deleteConfirm.hidden = true;
+    deleteBtn.hidden = false;
+  }
+
+  /* ---------- summary rendering ---------- */
+  function getSummaryItems(answers){
+    var a = answers || {};
+    var items = [];
+    SUMMARY.forEach(function(s){
+      var raw = a[s.key] == null ? '' : String(a[s.key]).trim();
+      if(!raw) return;
+      items.push({ key:s.key, label:s.label, value:raw });
+    });
+    return items;
+  }
+
+  function renderComplete(entry){
+    var a = entry.answers || {};
+    $('kDate').textContent = formatDate(entry.savedAt);
+    $('kName').textContent = String(a.name || '').trim() || '졸업생';
+    $('kId').textContent = '학번 ' + (String(a.studentId || '').trim() || '-');
+
+    var list = $('kList');
+    while(list.firstChild) list.removeChild(list.firstChild);
+    getSummaryItems(a).forEach(function(it){
+      if(it.key === 'studentId' || it.key === 'name') return;
+      var wrapEl = document.createElement('div');
+      wrapEl.className = 'k-item';
+      var dt = document.createElement('dt');
+      dt.textContent = it.label;
+      var dd = document.createElement('dd');
+      if(it.key === 'revisit'){
+        var badge = document.createElement('span');
+        badge.className = 'k-badge ' + (it.value === '예' ? 'yes' : 'no');
+        badge.textContent = it.value;
+        dd.appendChild(badge);
+      } else {
+        dd.textContent = it.value;
+      }
+      wrapEl.appendChild(dt);
+      wrapEl.appendChild(dd);
+      list.appendChild(wrapEl);
+    });
+    $('savedNote').textContent = '이 소감문은 이 기기에만 저장되었어요 · ' + formatDateTime(entry.savedAt);
+  }
+
+  function buildCopyText(entry){
+    var a = entry.answers || {};
+    var lines = [];
+    lines.push('🌸 충남중학교 졸업 소감문');
+    lines.push('설문에 참여해주셔서 감사합니다.');
+    lines.push('');
+    lines.push('이름: ' + String(a.name || '').trim());
+    lines.push('학번: ' + String(a.studentId || '').trim());
+    getSummaryItems(a).forEach(function(it){
+      if(it.key === 'studentId' || it.key === 'name') return;
+      lines.push('');
+      lines.push('Q. ' + it.label);
+      lines.push('A. ' + it.value);
+    });
+    lines.push('');
+    lines.push(FLOWER_TEXT);
+    lines.push('');
+    lines.push('충남중학교에서의 3년, 소중한 추억을 응원합니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- submit ---------- */
+  surveyForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var firstInvalid = validateForm();
+    if(firstInvalid){
+      focusInvalid(firstInvalid);
+      toast('아직 비어 있는 문항이 있어요. 확인해주세요!');
+      return;
+    }
+    var entry = {
+      id: (currentEntry && currentEntry.id) || ('cn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8)),
+      savedAt: Date.now(),
+      answers: getAnswersFromForm()
+    };
+    var persisted = saveEntry(entry);
+    currentEntry = entry;
+    editBanner.hidden = true;
+    renderComplete(entry);
+    showComplete();
+    window.scrollTo(0, 0);
+    launchConfetti();
+    if(persisted){
+      toast('감사합니다! 소감문이 이 기기에 저장되었어요 🌸');
+    } else {
+      toast('저장 공간이 부족해 이번 화면에서만 보여드려요.');
+    }
+  });
+
+  /* ---------- edit / clear / delete ---------- */
+  $('editBtn').addEventListener('click', function(){
+    if(!currentEntry) return;
+    fillForm(currentEntry.answers);
+    editBanner.hidden = false;
+    showForm();
+    window.scrollTo(0, 0);
+    toast('저장된 소감문을 불러왔어요 ✏️');
+  });
+
+  clearFormBtn.addEventListener('click', function(){
+    surveyForm.reset();
+    clearAllErrors();
+    updateProgress();
+    toast('입력한 내용을 비웠어요. 저장된 소감문은 그대로 있어요.');
+  });
+
+  deleteBtn.addEventListener('click', function(){
+    deleteConfirm.hidden = false;
+    deleteBtn.hidden = true;
+  });
+  $('deleteCancel').addEventListener('click', function(){
+    deleteConfirm.hidden = true;
+    deleteBtn.hidden = false;
+  });
+  $('deleteConfirmBtn').addEventListener('click', function(){
+    removeEntry();
+    currentEntry = null;
+    surveyForm.reset();
+    clearAllErrors();
+    editBanner.hidden = true;
+    updateProgress();
+    showForm();
+    window.scrollTo(0, 0);
+    toast('이 기기의 저장된 소감문을 삭제했어요.');
+  });
+
+  /* ---------- copy ---------- */
+  function copyViaExecCommand(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){
+        return copyViaExecCommand(text);
+      });
+    }
+    return Promise.resolve(copyViaExecCommand(text));
+  }
+  $('copyBtn').addEventListener('click', function(){
+    if(!currentEntry) return;
+    copyText(buildCopyText(currentEntry)).then(function(ok){
+      if(ok) toast('소감문 텍스트를 클립보드에 복사했어요 📋');
+      else toast('복사가 막혀 있으면 길게 눌러 직접 복사해주세요.');
+    });
+  });
+
+  /* ---------- keepsake PNG (canvas) ---------- */
+  function loadImage(src){
+    return new Promise(function(resolve){
+      var img = new Image();
+      img.onload = function(){ resolve(img); };
+      img.onerror = function(){ resolve(null); };
+      img.src = src;
+    });
+  }
+  function roundRectPath(ctx, x, y, w, h, r){
+    var rr = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+  function makeWrapper(ctx){
+    return function wrap(text, font, maxWidth){
+      ctx.font = font;
+      var out = [];
+      var paras = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+      for(var pi=0; pi<paras.length; pi++){
+        var para = paras[pi];
+        if(!para.trim()){ out.push(''); continue; }
+        var words = para.split(' ');
+        var line = '';
+        for(var wi=0; wi<words.length; wi++){
+          var word = words[wi];
+          var candidate = line ? line + ' ' + word : word;
+          if(ctx.measureText(candidate).width <= maxWidth){ line = candidate; continue; }
+          if(line){ out.push(line); line = ''; }
+          while(ctx.measureText(word).width > maxWidth && word.length > 1){
+            var cut = 1;
+            while(cut < word.length && ctx.measureText(word.slice(0, cut + 1)).width <= maxWidth) cut++;
+            out.push(word.slice(0, cut));
+            word = word.slice(cut);
+          }
+          line = word;
+        }
+        if(line) out.push(line);
+      }
+      return out.length ? out : [''];
+    };
+  }
+  function drawFlower(ctx, cx, cy, scale){
+    var s = scale || 1;
+    ctx.save();
+    for(var i=0; i<5; i++){
+      var ang = (Math.PI * 2 / 5) * i - Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ang) * 21 * s, cy + Math.sin(ang) * 21 * s, 17 * s, 0, Math.PI * 2);
+      ctx.fillStyle = '#F7A8C4';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, 13 * s, 0, Math.PI * 2);
+    ctx.fillStyle = '#F5C518';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function buildKeepsakeCanvas(entry){
+    return Promise.resolve().then(function(){
+      if(document.fonts && document.fonts.ready){ return document.fonts.ready; }
+    }).catch(function(){}).then(function(){
+      return loadImage('assets/chungnam-logo.png');
+    }).then(function(logo){
+      var F = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      var H = '"Gowun Dodum", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      var W = 1080;
+      var frameInset = 36;
+      var M = 74;                       // card panel inset
+      var contentX = 116;
+      var contentW = W - contentX * 2;  // 848
+      var a = entry.answers || {};
+      var name = String(a.name || '').trim() || '졸업생';
+      var sid = String(a.studentId || '').trim() || '-';
+      var dateStr = formatDate(entry.savedAt);
+
+      var meas = document.createElement('canvas').getContext('2d');
+      var wrap = makeWrapper(meas);
+
+      var qFont = '700 30px ' + F;
+      var aFont = '400 33px ' + F;
+      var qLineH = 44, aLineH = 54, itemGap = 32;
+
+      // ---- measure ----
+      var flowerFont = '700 32px ' + F;
+      var flowerIconCx = M + 78;
+      var flowerTextX = M + 136;
+      var flowerTextW = W - M - 44 - flowerTextX;
+      var flowerLines = wrap(FLOWER_TEXT, flowerFont, flowerTextW);
+      var flowerLineH = 48;
+      var flowerH = flowerLines.length * flowerLineH + 56;
+
+      var items = getSummaryItems(a).filter(function(it){ return it.key !== 'studentId' && it.key !== 'name'; });
+      var laid = items.map(function(it){
+        return {
+          key: it.key,
+          label: it.label,
+          value: it.value,
+          qLines: wrap(it.label, qFont, contentW - 30),
+          aLines: (it.key === 'revisit') ? [] : wrap(it.value, aFont, contentW)
+        };
+      });
+
+      var headerY = frameInset + 36;     // 72
+      var headerH = 252;
+      var y = headerY + headerH + 28;
+      var flowerY = y;
+      y += flowerH + 34;
+
+      // name row
+      var whoY = y;
+      var whoH = 74;
+      y += whoH + 18;
+      var dividerY = y;
+      y += 36;
+
+      for(var i=0; i<laid.length; i++){
+        var it = laid[i];
+        it.qTop = y;
+        y += it.qLines.length * qLineH + 6;
+        it.aTop = y;
+        if(it.key === 'revisit') y += 58;
+        else y += it.aLines.length * aLineH;
+        if(i < laid.length - 1) y += itemGap;
+      }
+      y += 40;
+      var footerY = y;
+      y += 70;
+      var Ht = Math.round(y + 46);
+
+      var canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = Ht;
+      var ctx = canvas.getContext('2d');
+
+      // ---- background ----
+      var bg = ctx.createLinearGradient(0, 0, W, Ht);
+      bg.addColorStop(0, '#F8FAFD');
+      bg.addColorStop(0.5, '#FFFFFF');
+      bg.addColorStop(1, '#F7FAFF');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, Ht);
+      var glow1 = ctx.createRadialGradient(W - 80, 40, 10, W - 80, 40, 420);
+      glow1.addColorStop(0, 'rgba(245,197,24,0.20)');
+      glow1.addColorStop(1, 'rgba(245,197,24,0)');
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, W, Ht);
+      var glow2 = ctx.createRadialGradient(60, Ht - 40, 10, 60, Ht - 40, 460);
+      glow2.addColorStop(0, 'rgba(30,76,154,0.14)');
+      glow2.addColorStop(1, 'rgba(30,76,154,0)');
+      ctx.fillStyle = glow2;
+      ctx.fillRect(0, 0, W, Ht);
+
+      // ---- frame ----
+      roundRectPath(ctx, frameInset, frameInset, W - frameInset*2, Ht - frameInset*2, 46);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#1E4C9A';
+      ctx.stroke();
+      roundRectPath(ctx, frameInset + 20, frameInset + 20, W - (frameInset+20)*2, Ht - (frameInset+20)*2, 32);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#F5C518';
+      ctx.stroke();
+
+      // ---- header ----
+      var panelX = M, panelW = W - M*2;
+      roundRectPath(ctx, panelX, headerY, panelW, headerH, 30);
+      var hg = ctx.createLinearGradient(panelX, headerY, panelX + panelW, headerY + headerH);
+      hg.addColorStop(0, '#2B66C4');
+      hg.addColorStop(0.55, '#1E4C9A');
+      hg.addColorStop(1, '#163B7A');
+      ctx.fillStyle = hg;
+      ctx.fill();
+      ctx.save();
+      roundRectPath(ctx, panelX, headerY, panelW, headerH, 30);
+      ctx.clip();
+      ctx.fillStyle = '#F5C518';
+      ctx.fillRect(panelX, headerY + headerH - 12, panelW, 12);
+      ctx.restore();
+
+      // emblem box
+      var emX = panelX + 38, emY = headerY + 34, emS = 176;
+      roundRectPath(ctx, emX, emY, emS, emS, 30);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      if(logo){ ctx.drawImage(logo, emX, emY, emS, emS); }
+      roundRectPath(ctx, emX, emY, emS, emS, 30);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#F5C518';
+      ctx.stroke();
+
+      var txX = emX + emS + 36;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#F5C518';
+      ctx.font = '700 34px ' + F;
+      ctx.fillText('충남중학교', txX, headerY + 86);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '400 68px ' + H;
+      ctx.fillText('졸업 소감문', txX, headerY + 168);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(255,255,255,0.86)';
+      ctx.font = '500 27px ' + F;
+      ctx.fillText(dateStr, panelX + panelW - 42, headerY + 72);
+      ctx.fillStyle = '#F5C518';
+      ctx.font = '700 25px ' + F;
+      ctx.fillText('GRADUATION', panelX + panelW - 42, headerY + 116);
+
+      // ---- flower message card ----
+      roundRectPath(ctx, panelX, flowerY, panelW, flowerH, 28);
+      var fg = ctx.createLinearGradient(panelX, flowerY, panelX + panelW, flowerY + flowerH);
+      fg.addColorStop(0, '#FFFDF2');
+      fg.addColorStop(0.55, '#FFF8DF');
+      fg.addColorStop(1, '#EEF4FF');
+      ctx.fillStyle = fg;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#F5C518';
+      ctx.stroke();
+
+      drawFlower(ctx, flowerIconCx, flowerY + flowerH / 2, 1.05);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#1B3A73';
+      ctx.font = flowerFont;
+      var blockH = flowerLines.length * flowerLineH;
+      var fy = flowerY + (flowerH - blockH) / 2 + flowerLineH / 2;
+      for(var fi=0; fi<flowerLines.length; fi++){
+        ctx.fillText(flowerLines[fi], flowerTextX, fy + fi * flowerLineH);
+      }
+
+      // ---- name row ----
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#16233C';
+      ctx.font = '800 46px ' + F;
+      var nameY = whoY + whoH / 2;
+      ctx.fillText(name, contentX, nameY);
+      var nameW = Math.min(ctx.measureText(name).width, contentW - 220);
+      // id pill
+      var pillText = '학번 ' + sid;
+      ctx.font = '700 28px ' + F;
+      var pillTW = ctx.measureText(pillText).width;
+      var pillW = pillTW + 44;
+      var pillX = contentX + nameW + 22;
+      if(pillX + pillW > W - contentX) pillX = W - contentX - pillW;
+      var pillH = 54;
+      var pillY = nameY - pillH / 2;
+      roundRectPath(ctx, pillX, pillY, pillW, pillH, 27);
+      ctx.fillStyle = '#EAF1FC';
+      ctx.fill();
+      ctx.fillStyle = '#1E4C9A';
+      ctx.textAlign = 'center';
+      ctx.fillText(pillText, pillX + pillW / 2, nameY + 1);
+
+      // ---- divider ----
+      var dg = ctx.createLinearGradient(contentX, 0, W - contentX, 0);
+      dg.addColorStop(0, '#1E4C9A');
+      dg.addColorStop(0.6, '#7FA7E2');
+      dg.addColorStop(1, '#F5C518');
+      ctx.fillStyle = dg;
+      roundRectPath(ctx, contentX, dividerY, contentW, 5, 2.5);
+      ctx.fill();
+
+      // ---- Q&A items ----
+      for(var q=0; q<laid.length; q++){
+        var item = laid[q];
+        // gold marker dot
+        roundRectPath(ctx, contentX, item.qTop + 11, 13, 13, 4);
+        ctx.fillStyle = '#F5C518';
+        ctx.fill();
+        ctx.fillStyle = '#3E69B0';
+        ctx.font = qFont;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        for(var ql=0; ql<item.qLines.length; ql++){
+          ctx.fillText(item.qLines[ql], contentX + 28, item.qTop + qLineH/2 + ql * qLineH - 1);
+        }
+        if(item.key === 'revisit'){
+          var isYes = item.value === '예';
+          var bFont = '800 32px ' + F;
+          ctx.font = bFont;
+          var bTW = ctx.measureText(item.value).width;
+          var bW = Math.max(bTW + 64, 150);
+          var bH = 58;
+          var bY = item.aTop + 4;
+          roundRectPath(ctx, contentX, bY, bW, bH, 29);
+          ctx.fillStyle = isYes ? '#FFF3BF' : '#EAF1FC';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = isYes ? '#F0C63A' : '#9DB8E4';
+          ctx.stroke();
+          ctx.fillStyle = isYes ? '#6B5200' : '#1E4C9A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(item.value, contentX + bW/2, bY + bH/2 + 1);
+          ctx.textAlign = 'left';
+        } else {
+          ctx.fillStyle = '#23324D';
+          ctx.font = aFont;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          for(var al=0; al<item.aLines.length; al++){
+            ctx.fillText(item.aLines[al], contentX, item.aTop + aLineH/2 + al * aLineH);
+          }
+        }
+        // dashed separator
+        if(q < laid.length - 1){
+          var sepY = item.aTop + (item.key === 'revisit' ? 58 : item.aLines.length * aLineH) + itemGap/2;
+          ctx.save();
+          ctx.setLineDash([4, 12]);
+          ctx.strokeStyle = '#DCE5F0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(contentX, sepY);
+          ctx.lineTo(W - contentX, sepY);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // ---- footer ----
+      roundRectPath(ctx, W/2 - 34, footerY, 68, 6, 3);
+      ctx.fillStyle = '#F5C518';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#7C8BA3';
+      ctx.font = '400 30px ' + H;
+      ctx.fillText('충남중학교 · 3년의 시간을 응원합니다', W/2, footerY + 44);
+
+      return canvas;
+    });
+  }
+
+  function downloadCard(){
+    if(!currentEntry) return;
+    toast('카드 이미지를 만들고 있어요…');
+    buildKeepsakeCanvas(currentEntry).then(function(canvas){
+      return new Promise(function(resolve, reject){
+        canvas.toBlob(function(blob){
+          if(blob) resolve(blob); else reject(new Error('toBlob returned null'));
+        }, 'image/png');
+      });
+    }).then(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var safe = String(currentEntry.answers.name || '소감문').replace(/[\\/:*?"<>|\s]/g, '').slice(0, 20) || '소감문';
+      a.href = url;
+      a.download = '충남중학교-졸업소감문-' + safe + '.png';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 4000);
+      toast('카드 이미지를 저장했어요 🖼️');
+    }).catch(function(err){
+      if(window.console && console.error) console.error(err);
+      toast('이미지를 저장하지 못했어요. 다시 시도해주세요.');
+    });
+  }
+  $('pngBtn').addEventListener('click', downloadCard);
+
+  /* ---------- confetti ---------- */
+  var confettiState = { raf: 0 };
+  function launchConfetti(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = $('confetti');
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+    if(confettiState.raf) cancelAnimationFrame(confettiState.raf);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.display = 'block';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var colors = ['#1E4C9A', '#2B66C4', '#5C8FE0', '#F5C518', '#FACC15', '#FFE066', '#F7A8C4', '#FFFFFF'];
+    var parts = [];
+    var COUNT = 140;
+    for(var i=0; i<COUNT; i++){
+      var left = (i % 2 === 0);
+      var ang = left ? (-Math.PI/2 + (Math.random()*0.62 - 0.10)) : (-Math.PI/2 - (Math.random()*0.62 - 0.10));
+      var spd = 9 + Math.random() * 11;
+      parts.push({
+        x: left ? -6 : W + 6,
+        y: H * (0.78 + Math.random() * 0.14),
+        vx: Math.cos(ang) * spd * (0.85 + Math.random() * 0.5),
+        vy: Math.sin(ang) * spd * (0.85 + Math.random() * 0.5),
+        w: 6 + Math.random() * 7,
+        h: 9 + Math.random() * 9,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        round: Math.random() > 0.72,
+        delay: Math.random() * 160,
+        born: 0
+      });
+    }
+    var start = performance.now();
+    var DURATION = 2800;
+    function frame(now){
+      var t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      var alive = 0;
+      for(var p=0; p<parts.length; p++){
+        var pt = parts[p];
+        if(t < pt.delay) { alive++; continue; }
+        if(!pt.born) pt.born = now;
+        var age = now - pt.born;
+        pt.vy += 0.30;
+        pt.vx *= 0.992;
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.rot += pt.vr;
+        var alpha = Math.max(0, 1 - Math.max(0, age - 1400) / 1300);
+        if(alpha > 0 && pt.y < H + 40 && t < DURATION){ alive++; }
+        if(alpha <= 0 || t >= DURATION) continue;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.color;
+        if(pt.round){
+          ctx.beginPath();
+          ctx.arc(0, 0, pt.w * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-pt.w/2, -pt.h/2, pt.w, pt.h);
+        }
+        ctx.restore();
+      }
+      if(t < DURATION && alive > 0){
+        confettiState.raf = requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        canvas.style.display = 'none';
+        confettiState.raf = 0;
+      }
+    }
+    confettiState.raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- init ---------- */
+  function init(){
+    updateProgress();
+    var saved = loadEntry();
+    if(saved){
+      currentEntry = saved;
+      renderComplete(saved);
+      showComplete();
+    } else {
+      showForm();
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
