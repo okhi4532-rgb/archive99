@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중학생 창업가 5만원 지원 이벤트 · 청소년 창업가 지원단</title>
+<meta name="description" content="청소년 창업가 지원단이 중학생 창업가를 응원하기 위해 진행하는 5만원 지원 이벤트 안내 페이지입니다. 2027년 5월 1일까지 진행됩니다.">
+<meta name="theme-color" content="#0E2A52">
+<meta property="og:title" content="중학생 창업가 5만원 지원 이벤트 · 청소년 창업가 지원단">
+<meta property="og:description" content="중학생 창업가분들을 응원하기 위한 5만원 지원 이벤트를 진행 중입니다. ~ 2027년 5월 1일까지.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E2A52'/%3E%3Cpath d='M32 14l5.4 11 12.1 1.8-8.8 8.5 2.1 12.1L32 41.7l-10.8 5.7 2.1-12.1-8.8-8.5 12.1-1.8z' fill='%2334D399'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy-900: #0B2244;
+    --navy-800: #0E2A52;
+    --navy-700: #163B70;
+    --navy-600: #1E4E8F;
+    --blue-100: #E6EEFA;
+    --blue-50: #F1F6FD;
+    --green-600: #0F9D74;
+    --green-500: #12B886;
+    --green-100: #D9F5EA;
+    --green-50: #ECFBF4;
+    --ink: #10213A;
+    --ink-soft: #43546E;
+    --ink-mute: #6B7A90;
+    --line: #DDE5F0;
+    --paper: #F4F7FB;
+    --white: #FFFFFF;
+    --amber-bg: #FFF8E8;
+    --amber-line: #F3D48A;
+    --amber-ink: #6B4A07;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --shadow-card: 0 10px 30px rgba(14, 42, 82, 0.08), 0 2px 6px rgba(14, 42, 82, 0.05);
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 18px 36px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 4px 14px;
+  }
+  .emblem {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: var(--navy-800);
+    display: grid;
+    place-items: center;
+  }
+  .emblem svg { width: 20px; height: 20px; display: block; }
+  .topbar-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-800);
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 48%, var(--navy-700) 100%);
+    color: #fff;
+    padding: 30px 24px 28px;
+    box-shadow: 0 18px 40px rgba(11, 34, 68, 0.22);
+  }
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::before {
+    width: 240px;
+    height: 240px;
+    right: -90px;
+    top: -110px;
+    background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.34), rgba(52, 211, 153, 0) 70%);
+  }
+  .hero::after {
+    width: 200px;
+    height: 200px;
+    left: -80px;
+    bottom: -110px;
+    background: radial-gradient(circle at 60% 40%, rgba(96, 165, 250, 0.28), rgba(96, 165, 250, 0) 70%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #E8F1FF;
+  }
+  .badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  }
+
+  .hero h1 {
+    margin: 18px 0 0;
+    font-size: 30px;
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .accent { color: #5EEAD4; }
+
+  .hero-sub {
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #C9D8EE;
+    font-weight: 400;
+  }
+
+  .period-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    color: #D6FFF2;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .period-chip svg { width: 18px; height: 18px; flex: 0 0 18px; }
+
+  /* ---------- section card ---------- */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    margin-top: 16px;
+    padding: 24px 22px 22px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .section-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: var(--blue-100);
+    display: grid;
+    place-items: center;
+  }
+  .section-icon svg { width: 19px; height: 19px; display: block; }
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy-800);
+    letter-spacing: -0.02em;
+  }
+
+  /* info rows */
+  .info-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .info-row:first-child { border-top: 0; }
+  .info-key {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-mute);
+    padding-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .info-val {
+    font-size: 15.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .info-val .sub { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+
+  .amount {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy-700);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .amount .unit { font-size: 15px; font-weight: 700; color: var(--navy-700); }
+  .amount-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    color: var(--green-600);
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  /* steps */
+  .steps {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: var(--navy-800);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .step-body { flex: 1 1 auto; min-width: 0; }
+  .step-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .step-note { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-mute); font-weight: 500; }
+  .step-arrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 22px;
+    color: var(--ink-mute);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .step-arrow svg { width: 16px; height: 16px; margin-left: 5px; display: block; }
+
+  /* notice box */
+  .notice {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-line);
+    border-radius: var(--radius-md);
+    padding: 20px 20px 18px;
+    margin-top: 16px;
+  }
+  .notice-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .notice-head .shield {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 9px;
+    background: #FCE7B2;
+    display: grid;
+    place-items: center;
+  }
+  .notice-head .shield svg { width: 17px; height: 17px; display: block; }
+  .notice-head h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--amber-ink);
+    letter-spacing: -0.01em;
+  }
+  .notice ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .notice li {
+    position: relative;
+    padding: 6px 0 6px 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4E3B12;
+    font-weight: 500;
+  }
+  .notice li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #C98F1B;
+  }
+
+  /* contact (no link) */
+  .contact {
+    margin-top: 16px;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--blue-50) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 24px 22px;
+    text-align: center;
+  }
+  .contact .section-head { justify-content: center; margin-bottom: 10px; }
+  .contact p {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--navy-800);
+    line-height: 1.65;
+  }
+  .contact .contact-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mute);
+  }
+
+  /* footer */
+  footer {
+    margin-top: 24px;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-mute);
+  }
+
+  @media (min-width: 480px) {
+    .hero { padding: 36px 30px 32px; }
+    .hero h1 { font-size: 34px; }
+    .card { padding: 28px 26px 24px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="topbar" aria-label="청소년 창업가 지원단">
+    <span class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2l2.3 4.9 5.3.8-3.8 3.7.9 5.3L12 15.4l-4.7 2.5.9-5.3L4.4 8.9l5.3-.8z" fill="#34D399"/></svg>
+    </span>
+    <span class="topbar-name">청소년 창업가 지원단</span>
+  </div>
+
+  <header class="hero">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>청소년 창업가 지원단</span>
+    <h1>중학생 창업가<br><span class="accent">5만원 지원</span> 이벤트</h1>
+    <p class="hero-sub">안녕하세요! 청소년 창업가 지원단입니다. 중학생 창업가분들을 응원하기 위한 5만원 지원 이벤트를 진행 중입니다.</p>
+    <span class="period-chip">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#D6FFF2" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#D6FFF2" stroke-width="1.8" stroke-linecap="round"/></svg>
+      ~ 2027년 5월 1일까지
+    </span>
+  </header>
+
+  <section class="card" aria-labelledby="info-title">
+    <div class="section-head">
+      <span class="section-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v15H5z" stroke="#1E4E8F" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#1E4E8F" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <h2 id="info-title">이벤트 안내</h2>
+    </div>
+
+    <ul class="info-list">
+      <li class="info-row">
+        <span class="info-key">지원 대상</span>
+        <span class="info-val">중학생 창업가<span class="sub">아이디어·초기 창업 준비생 포함</span></span>
+      </li>
+      <li class="info-row">
+        <span class="info-key">지원 내용</span>
+        <span class="info-val"><span class="amount">5만원<span class="unit">지원</span></span></span>
+      </li>
+      <li class="info-row">
+        <span class="info-key">진행 기간</span>
+        <span class="info-val">2027년 5월 1일까지</span>
+      </li>
+      <li class="info-row">
+        <span class="info-key">진행 절차</span>
+        <div class="info-val">
+          <ol class="steps" aria-label="진행 절차">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div class="step-body"><span class="step-title">신청·문의</span></div>
+            </li>
+            <li class="step-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div class="step-body"><span class="step-title">선정 여부 확인</span></div>
+            </li>
+            <li class="step-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div class="step-body"><span class="step-title">선정된 분께만 별도 지급 안내</span></div>
+            </li>
+          </ol>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="notice" aria-labelledby="notice-title">
+    <div class="notice-head">
+      <span class="shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.4-2.9 8.1-7 9.5-4.1-1.4-7-5.1-7-9.5V6z" stroke="#8A5A06" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1 3.9-4" stroke="#8A5A06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 id="notice-title">안전·유의사항</h2>
+    </div>
+    <ul>
+      <li>본 페이지는 이벤트 안내용 페이지이며, 페이지 내에서 계좌번호 등 금융정보를 직접 수집하지 않습니다.</li>
+      <li>지원금 지급을 위한 정보는 대상자 선정 후 개별 안내를 통해 별도로 확인합니다.</li>
+      <li>만 14세 미만 청소년은 법정대리인(보호자) 동의가 필요할 수 있습니다.</li>
+      <li>기간 내 조기 마감되거나 세부 일정이 변경될 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="section-head">
+      <span class="section-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="#1E4E8F" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7l8 6 8-6" stroke="#1E4E8F" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 id="contact-title">신청·문의</h2>
+    </div>
+    <p>신청 및 문의 방법은 별도 안내를 통해 확인하실 수 있습니다.</p>
+    <p class="contact-sub">선정된 분께만 개별 안내를 드립니다.</p>
+  </section>
+
+  <footer>
+    © 청소년 창업가 지원단 · 본 이벤트는 2027년 5월 1일까지 진행됩니다.
+  </footer>
+
+</main>
+</body>
+</html>
