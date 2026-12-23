@@ -123,7 +123,7 @@ button{font-family:inherit;}
 .start-foot{margin:0;font-size:11px;color:#7d9288;text-align:center;letter-spacing:-.01em;}
 
 /* ============ game screen: top ============ */
-.app{max-width:520px;margin:0 auto;padding:0 10px 130px;}
+.app{max-width:520px;margin:0 auto;padding:0 10px 130px;min-height:100dvh;display:flex;flex-direction:column;}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 6px;}
 .topbar-left{display:flex;align-items:center;gap:8px;min-width:0;}
 .hamburger{
@@ -178,8 +178,9 @@ button{font-family:inherit;}
 .stat-value.zero{color:#d8d2bf !important;}
 
 /* ============ table ============ */
-.table-wrap{margin-top:2px;}
+.table-wrap{margin-top:2px;flex:1;display:flex;flex-direction:column;min-height:0;}
 .table{
+  flex:1;display:flex;flex-direction:column;
   position:relative;border-radius:22px;padding:10px 9px 11px;
   background:
     radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.11), transparent 55%),
@@ -200,7 +201,7 @@ button{font-family:inherit;}
 .deck-badge strong,.round-badge strong{color:var(--gold-hi);font-variant-numeric:tabular-nums;}
 .table-name{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.32em;color:rgba(243,221,138,.9);font-weight:700;text-indent:.16em;}
 
-.bet-grid{display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:7px;position:relative;z-index:1;}
+.bet-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:7px;position:relative;z-index:1;}
 .bet-area{
   position:relative;border-radius:14px;padding:8px 5px 8px;min-height:182px;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
@@ -367,11 +368,6 @@ button{font-family:inherit;}
 .chip.chip-main .chip-val{font-size:14px;}
 .chip.chip-main:active{transform:translateY(2px);}
 .chip.chip-main.unaffordable{filter:grayscale(.5) brightness(.75);}
-.chip.chip-main::after{
-  content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-  border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid #f0d885;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));
-}
 
 .fan-chip{
   position:absolute;left:-26px;top:-26px;width:52px;height:52px;
@@ -619,7 +615,7 @@ button{font-family:inherit;}
           </div>
         </div>
 
-        <div class="result-banner hint" id="result-banner" role="status" aria-live="polite">칩을 선택하고 PLAYER · TIE · BANKER 영역을 눌러 베팅하세요</div>
+        <div class="result-banner hint" id="result-banner" role="status" aria-live="polite">칩을 고르고 원하는 영역을 눌러 베팅하세요</div>
       </div>
     </main>
 
@@ -993,10 +989,10 @@ button{font-family:inherit;}
     });
     var total = pendingTotal();
     if (phase === 'idle') {
-      if (total > 0) setBanner('hint', '베팅 ' + fmt(total) + 'P · [베팅 확정]을 눌러 베팅을 잠그세요');
-      else setBanner('hint', '칩을 선택하고 PLAYER · TIE · BANKER 영역을 눌러 베팅하세요');
+      if (total > 0) setBanner('hint', '베팅 ' + fmt(total) + 'P · [베팅 확정]을 눌러 주세요');
+      else setBanner('hint', '칩을 고르고 원하는 영역을 눌러 베팅하세요');
     } else if (phase === 'locked') {
-      setBanner('hint', '베팅 확정 완료 (' + fmt(total) + 'P) · [게임 시작]을 눌러 주세요');
+      setBanner('hint', '확정 완료 (' + fmt(total) + 'P) · [게임 시작]을 눌러 주세요');
     } else if (phase === 'dealing') {
       setBanner('hint', '카드를 공개하는 중...');
     }
