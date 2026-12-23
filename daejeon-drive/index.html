@@ -622,7 +622,7 @@
     { id:'chungnam',   name:'충남중학교',       lat:36.32520, lng:127.44436 },
     { id:'terminal',   name:'대전복합터미널',   lat:36.35146, lng:127.43738 }
   ];
-  var START = { lat:36.33250, lng:127.43420, heading:215, name:'대전역' };
+  var START = { lat:36.33250, lng:127.43420, heading:0, name:'대전역' };
   var BOUNDS = { minLat:36.15, maxLat:36.55, minLng:127.20, maxLng:127.62 };
 
   var OFM_DAY   = 'https://tiles.openfreemap.org/styles/liberty';
@@ -1641,6 +1641,38 @@
   /* =========================================================
      Teleport / presets / search
   ========================================================= */
+  /* if a teleport lands inside an extruded building footprint, slide the car to the nearest open spot */
+  var nudgeTimer = 0;
+  function scheduleNudge(){
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(nudgeOutOfBuilding, 900);
+  }
+  function nudgeOutOfBuilding(){
+    if (Engine.kind !== 'maplibre' || !Engine.ml || Math.abs(S.speed) > 1) return;
+    var map = Engine.ml;
+    try {
+      var layers = (S.theme === 'night' && map.getLayer('b3d-night')) ? ['b3d-night'] : ['building-3d'];
+      if (!map.getLayer(layers[0])) return;
+      var P = map.project([S.lng, S.lat]);
+      if (!map.queryRenderedFeatures(P, { layers: layers }).length) return;
+      for (var d = 1; d <= 3; d++){
+        var dist = d * 15;
+        for (var a = 0; a < 8; a++){
+          var hd = (S.heading + a * 45) * RAD;
+          var la = S.lat + (dist * Math.cos(hd)) / 111320;
+          var lo = S.lng + (dist * Math.sin(hd)) / (111320 * Math.cos(S.lat * RAD));
+          var sp = map.project([lo, la]);
+          if (sp.x < 24 || sp.x > view.w - 24 || sp.y < 60 || sp.y > view.h - 24) continue;
+          if (!map.queryRenderedFeatures(sp, { layers: layers }).length){
+            S.lat = la; S.lng = lo; lastPoseKey = '';
+            updateSlow();
+            return;
+          }
+        }
+      }
+    } catch(e){}
+  }
+
   function teleport(lat, lng, name){
     S.lat = lat; S.lng = lng; S.speed = 0; S.sf = 0;
     S.anchor = { lat: lat, lng: lng, name: name };
@@ -1648,6 +1680,7 @@
     try { pulseEl.classList.remove('go'); void pulseEl.offsetWidth; pulseEl.classList.add('go'); } catch(e){}
     toast('📍 ' + name + '(으)로 이동했어요');
     updateSlow();
+    scheduleNudge();
   }
 
   function buildChips(){
@@ -1858,6 +1891,7 @@
       applyLibPaint(map, S.theme);
       applySky(map, S.theme);
       updateSlow();
+      scheduleNudge();
     }).catch(function(err){
       window.__errs.push('maplibre→fallback: ' + (err && err.message ? err.message : String(err)));
       try { $('map').style.display = 'none'; } catch(e){}
