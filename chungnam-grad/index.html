@@ -55,7 +55,8 @@
   [hidden]{display:none!important}
   img{max-width:100%;display:block}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  input:focus-visible,textarea:focus-visible{outline:none}
   ::selection{background:rgba(245,197,24,.45);color:var(--ink)}
 
   /* ===== confetti overlay ===== */
@@ -132,7 +133,7 @@
   .thanks-badge{width:88px;height:88px;margin:0 auto;background:#fff;border-radius:26px;display:grid;place-items:center;border:1px solid #E3EBF7;box-shadow:0 0 0 4px rgba(245,197,24,.30),0 12px 24px rgba(22,59,122,.13)}
   .thanks-badge img{width:76px;height:76px;object-fit:contain}
   .thanks-kicker{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:800;color:#7A5B00;background:var(--gold-soft);border:1px solid #F3DD8A;padding:4px 12px;border-radius:999px}
-  .thanks-title{font-family:var(--round);font-weight:400;font-size:26px;line-height:1.3;color:var(--blue-2);margin:9px 0 12px;letter-spacing:-.01em}
+  .thanks-title{font-family:var(--round);font-weight:400;font-size:24px;line-height:1.32;color:var(--blue-2);margin:9px 0 12px;letter-spacing:-.01em;word-break:keep-all}
   .flower-card{position:relative;margin:0 0 12px;padding:15px 14px 15px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(158deg,#FFFFFF 0%,#F1F6FF 52%,#FFFAE3 100%);box-shadow:0 12px 28px rgba(22,59,122,.12),inset 0 0 0 4px #fff;text-align:center}
   .flower-ico{display:block;font-size:26px;line-height:1;margin-bottom:7px;filter:drop-shadow(0 2px 4px rgba(247,168,196,.45))}
   .flower-msg{margin:0;font-size:15.5px;font-weight:800;line-height:1.62;color:#1B3A73;letter-spacing:-.01em;word-break:keep-all}
@@ -142,7 +143,7 @@
   .keepsake-head{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 18px;background:linear-gradient(135deg,#2B66C4 0%,#1E4C9A 55%,#163B7A 100%);color:#fff;border-bottom:4px solid var(--gold)}
   .k-emblem{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.14)}
   .k-emblem img{width:50px;height:50px;object-fit:contain}
-  .k-school{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);line-height:1.2}
+  .k-school{margin:0;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--gold);line-height:1.2;white-space:nowrap}
   .keepsake-head h2{font-family:var(--round);font-weight:400;font-size:21px;line-height:1.25;margin:2px 0 0}
   .k-date{margin-left:auto;align-self:flex-start;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap}
   .k-who{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px 4px}
@@ -372,9 +373,9 @@
     </article>
 
     <div class="actions">
-      <button type="button" class="btn btn-blue" id="copyBtn">📋 소감문 텍스트 복사</button>
-      <button type="button" class="btn btn-gold" id="pngBtn">🖼️ 카드 이미지로 저장</button>
-      <button type="button" class="btn btn-ghost" id="editBtn">다시 작성하기</button>
+      <button type="button" class="btn btn-blue" id="copyBtn"><span aria-hidden="true">📋</span><span>소감문 텍스트 복사</span></button>
+      <button type="button" class="btn btn-gold" id="pngBtn"><span aria-hidden="true">🖼️</span><span>카드 이미지로 저장</span></button>
+      <button type="button" class="btn btn-ghost" id="editBtn"><span>다시 작성하기</span></button>
       <div class="delete-zone">
         <button type="button" class="btn-link" id="deleteBtn">이 기기에 저장된 소감문 삭제</button>
         <div class="confirm-box" id="deleteConfirm" hidden>
@@ -895,7 +896,7 @@
       y += 40;
       var footerY = y;
       y += 70;
-      var Ht = Math.round(y + 46);
+      var Ht = Math.round(y + 86);
 
       var canvas = document.createElement('canvas');
       canvas.width = W;
@@ -1219,8 +1220,10 @@
     var saved = loadEntry();
     if(saved){
       currentEntry = saved;
+      fillForm(saved.answers);
       renderComplete(saved);
       showComplete();
+      window.scrollTo(0, 0);
     } else {
       showForm();
     }
