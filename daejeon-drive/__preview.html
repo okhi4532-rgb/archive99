@@ -9,10 +9,11 @@
 </style>
 </head>
 <body>
-<iframe id="vp" width="390" height="844" src="index.html" title="daejeon-drive 390x844 preview"></iframe>
+<iframe id="vp" width="390" height="844" src="about:blank" title="daejeon-drive 390x844 preview"></iframe>
 <script>
 (function(){
   var frame = document.getElementById('vp');
+  frame.src = 'index.html?b=' + Date.now();
   var W = function(){
     var w = frame.contentWindow, d = frame.contentDocument;
     return { w: w, d: d };
