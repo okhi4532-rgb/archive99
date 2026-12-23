@@ -239,8 +239,8 @@ button{font-family:inherit;}
 /* dealer gloved hands: slide to a card, flick it, then glide back */
 .dealer-hand{
   position:absolute;left:0;top:0;width:60px;height:60px;z-index:6;pointer-events:none;opacity:0;
-  --tx:0px;--ty:0px;--rot:0deg;
-  transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1);
+  --tx:0px;--ty:0px;--rot:0deg;--sc:1;
+  transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(var(--sc));
   transition:transform var(--hand-dur,.3s) cubic-bezier(.22,.9,.3,1.08), opacity .22s ease;
   filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));
   will-change:transform;
@@ -1199,12 +1199,15 @@ button{font-family:inherit;}
     return el;
   }
   // ---- dealer hand card reveal (gloved hands slide to the card, flick, return) ----
+  // NOTE: absolutely positioned .dealer-hand uses the table's padding box as origin;
+  // translate() moves its top-left, so the hand's centre is (30 + tx, 30 + ty).
   function restHand(hand, side) {
-    var tw = $('table').clientWidth || 350;
-    var cx = tw / 2 + (side === 'P' ? -30 : 30);
-    hand.style.setProperty('--tx', cx.toFixed(1) + 'px');
-    hand.style.setProperty('--ty', '76px');
+    var tw = $('table').clientWidth || 368;
+    var cx = tw / 2 + (side === 'P' ? -36 : 36);
+    hand.style.setProperty('--tx', (cx - 30).toFixed(1) + 'px');
+    hand.style.setProperty('--ty', '28px');      // centre y = 58 (above the rail line)
     hand.style.setProperty('--rot', (side === 'P' ? 14 : -14) + 'deg');
+    hand.style.setProperty('--sc', '0.82');
   }
   function setDealerExpr(name) {
     var svg = $('dealer-svg');
@@ -1230,16 +1233,17 @@ button{font-family:inherit;}
     var box = $('cards-' + side);
     var el = makeCardEl(card);
     box.appendChild(el);
-    // measure the card slot relative to the table for the hand to reach it
+    // measure the card slot in the table's padding-box coords for the hand to reach it
     var tr = tableEl.getBoundingClientRect();
     var cr = el.getBoundingClientRect();
-    var cx = cr.left - tr.left + cr.width / 2;
-    var cy = cr.top - tr.top + cr.height / 2;
+    var cx = cr.left - (tr.left + tableEl.clientLeft) + cr.width / 2;
+    var cy = cr.top - (tr.top + tableEl.clientTop) + cr.height / 2;
     var hand = $('hand-' + (side === 'P' ? 'L' : 'R'));
     setDealerGaze(side);
-    hand.style.setProperty('--tx', (cx - 1).toFixed(1) + 'px');
-    hand.style.setProperty('--ty', (cy - 25).toFixed(1) + 'px');
+    hand.style.setProperty('--tx', (cx - 29).toFixed(1) + 'px');   // fingertip above the card top
+    hand.style.setProperty('--ty', (cy - 70).toFixed(1) + 'px');
     hand.style.setProperty('--rot', (side === 'P' ? -12 : 11) + 'deg');
+    hand.style.setProperty('--sc', '1');
     await sleep(T.reach);
     // flick / flip the card
     el.classList.add('flipped');
