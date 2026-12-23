@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080809">
+<title>CHROME HEARTS Virtual Showroom — Virtual Demo · No Real Contract or Payment</title>
+<meta name="description" content="CHROME HEARTS Virtual Showroom · 925 스털링 실버 아틀리에 컬렉션 · Virtual Demo · No Real Contract or Payment">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080809;
+    --bg-2:#0C0C0F;
+    --card:#121215;
+    --card-2:#17171B;
+    --line:rgba(200,204,212,.14);
+    --line-soft:rgba(200,204,212,.08);
+    --line-strong:rgba(200,204,212,.30);
+    --silver:#C8CCD4;
+    --silver-2:#E5E7EB;
+    --silver-3:#9AA0AA;
+    --text:#F2F3F5;
+    --muted:#9A9CA5;
+    --muted-2:#6C6E77;
+    --font:"Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --serif:"Cinzel", "Times New Roman", Georgia, serif;
+    --gothic:"UnifrakturMaguntia", "Pirata One", "Cinzel", Georgia, serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  [hidden]{display:none!important}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:2px solid var(--silver-2);outline-offset:2px}
+  html.locked,html.locked body{overflow:hidden;height:100%}
+  ::selection{background:rgba(200,204,212,.35);color:#fff}
+  .ico{width:22px;height:22px;display:block}
+
+  .cframe{position:relative;padding:1px;background:linear-gradient(135deg, rgba(229,231,235,.62) 0%, rgba(255,255,255,.14) 28%, rgba(255,255,255,.05) 68%, rgba(200,204,212,.42) 100%)}
+  .cframe,.cframe-in{clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));border-radius:0}
+  .cframe-in{background:#111114;clip-path:polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px))}
+  .carbon{background-color:#111114;background-image:linear-gradient(27deg, rgba(255,255,255,.022) 4px, transparent 4px), linear-gradient(207deg, rgba(255,255,255,.022) 4px, transparent 4px);background-size:8px 8px}
+
+  .btn-silver{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,#FBFCFD 0%,#DDE1E7 26%,#AEB4BE 58%,#E7EAEF 80%,#8F95A0 100%);color:#0b0b0d;font-weight:800;letter-spacing:.08em;border:0;cursor:pointer;clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));transition:filter .2s ease, transform .12s ease}
+  .btn-silver:hover{filter:brightness(1.06)}
+  .btn-silver:active{transform:scale(.985)}
+  .btn-silver:focus-visible{outline:none;filter:brightness(1.1)}
+  .btn-outline{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:1px solid rgba(200,204,212,.42);color:var(--silver-2);font-size:13px;font-weight:700;letter-spacing:.08em;background:rgba(200,204,212,.04);clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));transition:background .2s, border-color .2s}
+  .btn-outline:hover{background:rgba(200,204,212,.1);border-color:rgba(200,204,212,.7)}
+
+  /* ===== top notice + header ===== */
+  .notice-bar{background:#050506;color:#8D9099;font-size:9.5px;letter-spacing:.08em;text-align:center;padding:7px 10px;border-bottom:1px solid var(--line-soft)}
+  .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(8,8,9,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .tb-brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .crest{display:block;flex:none}
+  .tb-crest{width:28px;height:32px}
+  .tb-text{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+  .tb-en{font-family:var(--gothic);font-size:19px;letter-spacing:.04em;color:var(--silver-2);white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.18), 0 -1px 0 rgba(0,0,0,.6)}
+  .tb-sub{font-family:var(--serif);font-size:7.5px;letter-spacing:.34em;color:var(--silver-3);margin-top:3px;text-indent:.06em}
+  .tb-chip{flex:none;font-family:var(--serif);font-size:9px;font-weight:600;letter-spacing:.18em;color:var(--silver-2);border:1px solid rgba(200,204,212,.42);padding:5px 8px;background:rgba(200,204,212,.05)}
+
+  /* ===== hero ===== */
+  .hero{position:relative;overflow:hidden;min-height:432px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px 22px}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 78% 48% at 50% 28%, rgba(200,204,212,.14), transparent 66%), linear-gradient(180deg, rgba(8,8,9,.5) 0%, rgba(8,8,9,.16) 30%, rgba(8,8,9,.66) 72%, #080809 100%), radial-gradient(ellipse 120% 92% at 50% 50%, transparent 42%, rgba(0,0,0,.6) 100%);pointer-events:none}
+  .hero-top{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .hero-crest{width:64px;height:72px;filter:drop-shadow(0 0 18px rgba(200,204,212,.35))}
+  .hero-black{font-family:var(--gothic);font-size:37px;letter-spacing:.04em;line-height:1.02;color:var(--silver-2);text-shadow:0 1px 0 rgba(255,255,255,.25), 0 -1px 0 rgba(0,0,0,.7), 0 0 24px rgba(200,204,212,.25)}
+  .hero-sub{font-family:var(--serif);font-size:9px;letter-spacing:.44em;color:var(--silver-3);text-indent:.12em}
+  .hero-inner{position:relative;z-index:1;margin-top:24px}
+  .hero-kicker{font-family:var(--serif);font-size:8.5px;letter-spacing:.24em;color:var(--silver-2);opacity:.88;margin:0 0 9px}
+  .hero-title{margin:0;font-size:28px;line-height:1.22;font-weight:800;letter-spacing:-.015em;color:#F7F8FA}
+  .hero-desc{margin:9px 0 0;font-size:12px;line-height:1.66;color:#AFB1B9;word-break:keep-all}
+
+  /* ===== controls ===== */
+  .controls{padding:14px 16px 4px}
+  .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .filter{height:42px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#A9ABB3;font-size:12.5px;font-weight:700;letter-spacing:.01em;border-radius:3px;transition:.2s;white-space:nowrap}
+  .filter.active{background:linear-gradient(135deg,#FBFCFD 0%,#D5D9E0 42%,#A9AFB9 100%);color:#0b0b0d;border-color:transparent;font-weight:800}
+  .sorts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .sort{height:38px;border:1px solid var(--line);background:rgba(255,255,255,.015);color:#A9ABB3;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:3px;transition:.2s}
+  .sort small{font-size:9.5px;font-weight:700;opacity:.85}
+  .sort.active{border-color:rgba(200,204,212,.62);color:#F5F6F8;background:rgba(200,204,212,.10)}
+  .sort.active small{color:var(--silver-2)}
+  .sort-hint{margin:9px 0 0;font-size:9.5px;color:var(--muted-2);text-align:center;letter-spacing:.01em}
+
+  /* ===== lineup ===== */
+  .lineup{padding:12px 16px 44px;display:flex;flex-direction:column;gap:16px}
+  .lineup-empty{padding:40px 0;text-align:center;color:var(--muted);font-size:12px}
+  .card-in{background:linear-gradient(180deg,#141418 0%,#0e0e11 100%)}
+  .card-media{position:relative;aspect-ratio:4/3;background:#0a0a0c;overflow:hidden}
+  .card-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform .5s ease}
+  .card:hover .card-media img{transform:scale(1.03)}
+  .chip{position:absolute;top:10px;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:5px 8px;background:rgba(8,8,9,.72);border:1px solid rgba(200,204,212,.35);color:var(--silver-2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .cat-chip{left:10px}
+  .rank-badge{right:10px;border-color:rgba(200,204,212,.52)}
+  .card-body{padding:13px 14px 12px}
+  .card-en{font-family:var(--serif);font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--silver-3);margin:0 0 5px;text-transform:uppercase}
+  .card-ko{font-size:19px;font-weight:800;margin:0;color:#F6F7F9;letter-spacing:-.015em;line-height:1.28}
+  .card-metal{margin:5px 0 0;font-size:11px;color:var(--silver-3);letter-spacing:.02em}
+  .card-desc{margin:9px 0 0;font-size:12px;line-height:1.64;color:#A8AAB2;word-break:keep-all}
+  .chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .chip-row span{font-size:9.5px;color:#C5C8CF;border:1px solid var(--line);padding:4px 7px;background:rgba(255,255,255,.02);letter-spacing:.02em}
+  .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .price-block{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .basis{display:inline-block;align-self:flex-start;font-size:9px;font-weight:700;letter-spacing:.05em;color:#D5D9E0;border:1px solid rgba(200,204,212,.4);padding:3px 6px;background:rgba(200,204,212,.06);white-space:nowrap}
+  .price{font-size:21px;font-weight:800;letter-spacing:-.01em;color:#F7F8FA;line-height:1.1}
+  .btn-comp{height:40px;padding:0 13px;font-size:12px;flex:none}
+  .btn-comp i{font-style:normal;font-size:15px;line-height:1;margin-left:2px}
+
+  /* ===== footer ===== */
+  .footer{padding:28px 18px 40px;text-align:center;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;align-items:center;gap:7px}
+  .foot-crest{width:30px;height:34px;opacity:.9}
+  .foot-brand{font-family:var(--gothic);font-size:21px;margin:0;color:var(--silver);letter-spacing:.04em;line-height:1.05}
+  .foot-brand span{display:block;font-family:var(--serif);font-size:8.5px;letter-spacing:.34em;color:var(--silver-3);margin-top:5px}
+  .foot-notice{font-size:10px;letter-spacing:.04em;color:#9A9CA5;margin:2px 0 0}
+  .foot-fine{font-size:9.5px;line-height:1.62;color:var(--muted-2);margin:2px 0 0;word-break:keep-all}
+
+  /* ===== configurator ===== */
+  .config{position:fixed;inset:0;z-index:200;background:#080809}
+  .cfg-panel{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#0b0b0e;position:relative}
+  @media (min-width:521px){.cfg-panel{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+  .cfg-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(8,8,9,.96)}
+  .icon-btn{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--silver-2);border-radius:3px;transition:background .2s}
+  .icon-btn:hover{background:rgba(200,204,212,.08)}
+  .cfg-top-mid{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+  .cfg-top-mid span{font-family:var(--serif);font-size:11px;letter-spacing:.26em;color:var(--silver-2)}
+  .cfg-top-mid small{font-size:8px;letter-spacing:.14em;color:var(--muted-2);margin-top:2px;text-transform:uppercase}
+  .cfg-top-crest{width:26px;height:30px}
+  .cfg-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(200,204,212,.35) transparent}
+  .cfg-scroll::-webkit-scrollbar{width:5px}
+  .cfg-scroll::-webkit-scrollbar-thumb{background:rgba(200,204,212,.3)}
+  .cfg-media{position:relative;aspect-ratio:4/3;background:#0a0a0c;overflow:hidden}
+  .cfg-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:filter .35s ease}
+  .cfg-media-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(8,8,9,.16) 0%, transparent 28%, transparent 60%, rgba(8,8,9,.86) 100%);pointer-events:none}
+  .cfg-color-cap{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:7px;padding:6px 10px;background:rgba(8,8,9,.72);border:1px solid var(--line);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);max-width:calc(100% - 24px)}
+  .cap-swatch{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(229,231,235,.45), inset 0 0 2px rgba(0,0,0,.6);flex:none;background:#C8CCD4}
+  .cfg-color-cap #cfgColorName{font-size:11px;font-weight:700;color:#EDEFF3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cfg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 0}
+  .cfg-head-names{min-width:0}
+  .cfg-head-names h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.015em;color:#F6F7F9;line-height:1.25}
+  .cfg-head-names p{margin:4px 0 0;font-family:var(--serif);font-size:10px;font-weight:600;letter-spacing:.15em;color:var(--silver-3);text-transform:uppercase}
+  .cfg-specs{margin:9px 16px 0;font-size:11.5px;color:#A8AAB2;line-height:1.55}
+  .cfg-desc{margin:7px 16px 0;font-size:12px;line-height:1.62;color:#9FA1A9;word-break:keep-all}
+  .cfg-base-row{display:flex;justify-content:space-between;align-items:center;margin:12px 16px 0;padding:10px 12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);font-size:11.5px;color:#9A9CA5}
+  .cfg-base-row strong{font-size:15px;color:#F0F1F4}
+  .opt-section{padding:16px 16px 0}
+  .opt-head{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+  .opt-num{font-family:var(--serif);font-size:10px;color:var(--silver-3);letter-spacing:.08em}
+  .opt-head h3{margin:0;font-size:13.5px;font-weight:800;color:#F0F1F4;letter-spacing:.01em}
+  .opt-en{margin-left:auto;font-family:var(--serif);font-size:8.5px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase}
+  .size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .size-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .size-grid.cols-1{grid-template-columns:1fr}
+  .size-cell{height:44px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#B7B9C0;font-size:12.5px;font-weight:700;border-radius:3px;transition:.18s;display:flex;align-items:center;justify-content:center}
+  .size-cell.selected{border-color:rgba(229,231,235,.85);background:rgba(200,204,212,.13);color:#fff;box-shadow:0 0 0 1px rgba(229,231,235,.2) inset}
+  .color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .color-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .color-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 6px 9px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:3px;transition:.18s;min-height:90px}
+  .color-cell.selected{border-color:rgba(229,231,235,.85);background:rgba(200,204,212,.13);box-shadow:0 0 0 1px rgba(229,231,235,.2) inset}
+  .color-swatch{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(229,231,235,.35), 0 0 0 2.5px rgba(0,0,0,.6), inset 0 0 4px rgba(0,0,0,.45);flex:none;display:block}
+  .color-name{font-size:10.5px;font-weight:700;color:#E7E9ED;text-align:center;line-height:1.25;word-break:keep-all}
+  .color-add{font-size:9.5px;color:#9A9CA5}
+  .color-cell.selected .color-add{color:#D5D9E0}
+  .opt-list{display:flex;flex-direction:column;gap:7px}
+  .opt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 12px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:3px;text-align:left;transition:.18s}
+  .opt-row.selected{border-color:rgba(229,231,235,.85);background:rgba(200,204,212,.13);box-shadow:0 0 0 1px rgba(229,231,235,.2) inset}
+  .opt-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .radio{width:15px;height:15px;border-radius:50%;border:1px solid rgba(200,204,212,.55);display:flex;align-items:center;justify-content:center;flex:none}
+  .opt-row.selected .radio{border-color:#E5E7EB}
+  .opt-row.selected .radio::after{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#fff,#C8CCD4)}
+  .opt-name{display:block;font-size:12.5px;font-weight:700;color:#E7E9ED;line-height:1.3}
+  .opt-en2{display:block;font-family:var(--serif);font-size:8.5px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;margin-top:2px}
+  .opt-price{font-size:11.5px;color:#C8CCD4;font-weight:700;flex:none}
+  .cfg-note{margin:18px 16px 12px;padding-top:12px;border-top:1px solid var(--line-soft);text-align:center;font-size:9.5px;letter-spacing:.05em;color:var(--muted-2)}
+  .cfg-bar{flex:none;border-top:1px solid rgba(200,204,212,.25);background:linear-gradient(180deg,#121215 0%,#080809 100%);padding:9px 14px calc(12px + env(safe-area-inset-bottom))}
+  .cfg-live{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#B0B2BA;margin-bottom:7px;min-width:0}
+  .cfg-live #cfgBarSummary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot-swatch{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px rgba(229,231,235,.45), inset 0 0 2px rgba(0,0,0,.5);display:inline-block;flex:none;background:#C8CCD4}
+  .cfg-bar-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cfg-sum{display:flex;flex-direction:column;min-width:0}
+  .cfg-sum-label{font-size:10px;letter-spacing:.08em;color:#9A9CA5;font-weight:700}
+  .cfg-sum strong{font-size:21px;font-weight:800;color:#F7F8FA;letter-spacing:-.01em;line-height:1.22;white-space:nowrap}
+  .cfg-sum-sub{font-size:9px;color:var(--muted-2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cfg-pay{width:128px;height:48px;font-size:14px;letter-spacing:.16em;flex:none}
+
+  /* ===== processing overlay ===== */
+  .processing{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:rgba(6,6,8,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px}
+  .spinner{position:relative;width:74px;height:74px;display:flex;align-items:center;justify-content:center}
+  .spinner::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, transparent 0 16%, rgba(200,204,212,.16) 40%, #C8CCD4 80%, #ffffff 96%, transparent 100%);-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));animation:ch-spin .9s linear infinite}
+  .spinner .crest{width:34px;height:38px;opacity:.95}
+  @keyframes ch-spin{to{transform:rotate(360deg)}}
+  .proc-title{margin:0;font-size:17px;font-weight:800;letter-spacing:.06em;color:#F5F6F8}
+  .progress{width:190px;height:3px;background:rgba(200,204,212,.16);overflow:hidden;border-radius:2px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6f757f,#C8CCD4 45%,#fff);animation:ch-prog 2s cubic-bezier(.25,.6,.25,1) forwards}
+  @keyframes ch-prog{0%{width:0}60%{width:72%}100%{width:100%}}
+  .proc-sub{margin:0;font-size:10px;letter-spacing:.05em;color:#9A9CA5;text-align:center}
+  @media (prefers-reduced-motion: reduce){.spinner::before{animation-duration:2.4s}}
+
+  /* ===== confirmation ===== */
+  .confirm{position:fixed;inset:0;z-index:250;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#080809}
+  .confirm-bg{position:fixed;inset:0;background:radial-gradient(ellipse 90% 42% at 50% 0%, rgba(200,204,212,.14), transparent 70%), linear-gradient(180deg,#0b0b0e 0%, #080809 55%);pointer-events:none}
+  .confirm-inner{position:relative;max-width:420px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .confirm-crest{width:46px;height:52px;filter:drop-shadow(0 0 16px rgba(200,204,212,.3))}
+  .confirm-black{font-family:var(--gothic);font-size:26px;letter-spacing:.04em;color:var(--silver-2);margin-top:8px;line-height:1.04;text-shadow:0 1px 0 rgba(255,255,255,.2), 0 -1px 0 rgba(0,0,0,.6)}
+  .confirm-sub{font-family:var(--serif);font-size:8.5px;letter-spacing:.42em;color:var(--silver-3);margin-top:5px;text-indent:.1em}
+  .confirm-kicker{margin:13px 0 0;font-family:var(--serif);font-size:9px;letter-spacing:.34em;color:var(--silver-2)}
+  .confirm-title{margin:6px 0 0;font-size:30px;font-weight:800;letter-spacing:-.01em;color:#F8F9FB}
+  .confirm-card{width:100%;margin-top:15px;text-align:left}
+  .confirm-card-in{overflow:hidden}
+  .sum-head{display:flex;gap:12px;align-items:center;padding:13px 13px 12px;border-bottom:1px solid var(--line-soft)}
+  .sum-thumb{width:72px;height:72px;flex:none;overflow:hidden;background:#0a0a0c;border:1px solid var(--line)}
+  .sum-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .sum-head-txt{min-width:0}
+  .sum-en{font-family:var(--serif);font-size:9.5px;font-weight:600;letter-spacing:.13em;color:var(--silver-3);margin:0;text-transform:uppercase}
+  .sum-ko{margin:4px 0 0;font-size:16.5px;font-weight:800;color:#F6F7F9;line-height:1.25}
+  .sum-ref{margin:5px 0 0;font-size:10px;color:#9A9CA5}
+  .sum-ref strong{color:var(--silver-2);letter-spacing:.04em;font-weight:700}
+  .sum-list{margin:0;padding:5px 13px 2px}
+  .sum-list > div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .sum-list dt{font-size:10.5px;color:#9A9CA5;flex:none;letter-spacing:.02em}
+  .sum-list dd{margin:0;font-size:11.5px;font-weight:700;color:#E9EBEF;text-align:right;display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap;min-width:0}
+  .sum-price{padding:9px 13px 12px}
+  .sum-price-row{display:flex;justify-content:space-between;font-size:11px;color:#A8AAB2;padding:3px 0}
+  .sum-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;padding-top:9px;border-top:1px solid var(--line)}
+  .sum-total-row span{font-size:11px;font-weight:700;color:#D5D9E0;letter-spacing:.04em}
+  .sum-total-row strong{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .sum-basis-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+  .sum-basis{font-size:9px;color:var(--muted-2);text-align:right}
+  .confirm-detail-btn{width:100%;height:48px;margin-top:13px;font-size:13.5px;letter-spacing:.14em}
+  .detail-card{width:100%;margin-top:11px;text-align:left}
+  .detail-in{padding:13px 14px 11px}
+  .detail-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .detail-crest{width:26px;height:30px;flex:none}
+  .detail-kicker{display:block;font-family:var(--serif);font-size:8.5px;letter-spacing:.22em;color:var(--silver-3)}
+  .detail-head h3{margin:3px 0 0;font-size:14px;font-weight:800;color:#F2F3F5}
+  .detail-lines p{position:relative;margin:0 0 7px;padding-left:13px;font-size:11.5px;line-height:1.6;color:#C4C6CD;word-break:keep-all;text-align:left}
+  .detail-lines p::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;background:linear-gradient(135deg,#fff,#9AA0AA);transform:rotate(45deg)}
+  .detail-lines strong.hl{color:#fff;font-weight:800}
+  .detail-demo-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-soft);font-size:9px;letter-spacing:.05em;color:var(--muted-2);text-align:center}
+  .confirm-browse{width:100%;margin-top:11px}
+  .confirm-foot{margin:12px 0 0;font-size:9.5px;letter-spacing:.04em;color:var(--muted-2)}
+</style>
+</head>
+<body>
+
+<!-- shared svg symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="silverV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFBFC"/>
+      <stop offset=".36" stop-color="#D2D6DD"/>
+      <stop offset=".72" stop-color="#8B9099"/>
+      <stop offset="1" stop-color="#C9CDD5"/>
+    </linearGradient>
+    <linearGradient id="silverD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#D7DBE1"/>
+      <stop offset=".55" stop-color="#8E949E"/>
+      <stop offset=".78" stop-color="#E9EBEF"/>
+      <stop offset="1" stop-color="#6F757F"/>
+    </linearGradient>
+  </defs>
+  <!-- custom geometric gothic-silver cross & shield crest (original vector, not an official mark) -->
+  <symbol id="crest" viewBox="0 0 64 72">
+    <path d="M32 2 L60 9.5 V34 C60 50 48 62 32 70 C16 62 4 50 4 34 V9.5 Z" fill="#0A0A0D" stroke="url(#silverV)" stroke-width="2"/>
+    <path d="M32 7.5 L55 13.8 V33.5 C55 47 45 57.2 32 64 C19 57.2 9 47 9 33.5 V13.8 Z" fill="none" stroke="url(#silverV)" stroke-width=".9" opacity=".68"/>
+    <path d="M32 12.5 L36.6 20.5 V24.5 L50 24.5 L50 20 L56.5 28.5 L50 37 L50 32.5 L36.6 32.5 V45.5 L41.5 50.5 L32 60.5 L22.5 50.5 L27.4 45.5 V32.5 L14 32.5 V37 L7.5 28.5 L14 20 L14 24.5 L27.4 24.5 V20.5 Z" fill="url(#silverD)"/>
+    <path d="M32 25.2 L35.8 28.5 L32 31.8 L28.2 28.5 Z" fill="#0A0A0D"/>
+    <circle cx="16.2" cy="18.4" r="1.15" fill="url(#silverV)" opacity=".85"/>
+    <circle cx="47.8" cy="18.4" r="1.15" fill="url(#silverV)" opacity=".85"/>
+    <path d="M32 39.2 L34.2 41.4 L32 43.6 L29.8 41.4 Z" fill="#0A0A0D" opacity=".85"/>
+  </symbol>
+</svg>
+
+<!-- ============ SHOWROOM ============ -->
+<div id="app" class="app">
+  <div class="notice-bar" role="note">Virtual Demo · No Real Contract or Payment</div>
+  <header class="topbar">
+    <div class="tb-brand">
+      <svg class="crest tb-crest" aria-hidden="true"><use href="#crest"/></svg>
+      <div class="tb-text">
+        <span class="tb-en">CHROME HEARTS</span>
+        <span class="tb-sub">VIRTUAL SHOWROOM</span>
+      </div>
+    </div>
+    <span class="tb-chip">2026</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-img" src="assets/hero.jpg" alt="" aria-hidden="true" width="960" height="540">
+      <div class="hero-top">
+        <svg class="crest hero-crest" aria-hidden="true"><use href="#crest"/></svg>
+        <div class="hero-black">CHROME HEARTS</div>
+        <div class="hero-sub">VIRTUAL SHOWROOM</div>
+      </div>
+      <div class="hero-inner">
+        <p class="hero-kicker">2026 COLLECTION · SILVER ATELIER</p>
+        <h2 class="hero-title">은빛 고딕 각인,<br>당신의 스타일로.</h2>
+        <p class="hero-desc">925 스털링 실버 수작업 각인과 옥시다이즈드 음영 마감, 헤비 코튼 플리스와 램스킨 레더 패치워크까지 — 10점의 컬렉션을 살펴보세요.</p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="filters" role="tablist" aria-label="상품 분류">
+        <button type="button" class="filter active" role="tab" aria-selected="true" data-filter="all">전체</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="apparel">의류</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="jewelry">주얼리</button>
+        <button type="button" class="filter" role="tab" aria-selected="false" data-filter="acc">모자 · 안경</button>
+      </div>
+      <div class="sorts" role="group" aria-label="정렬">
+        <button type="button" class="sort" data-sort="price" aria-pressed="false"><span id="priceSortLabel">가격순</span><small id="priceSortDir">낮은순</small></button>
+        <button type="button" class="sort active" data-sort="popular" aria-pressed="true">인기순</button>
+        <button type="button" class="sort" data-sort="design" aria-pressed="false">디자인순</button>
+      </div>
+      <p class="sort-hint">가격순은 실시간 정렬 · 인기순·디자인순은 에디터 큐레이션 기준입니다.</p>
+    </div>
+
+    <section class="lineup" id="lineup" aria-label="컬렉션 라인업"></section>
+  </main>
+
+  <footer class="footer">
+    <svg class="crest foot-crest" aria-hidden="true"><use href="#crest"/></svg>
+    <p class="foot-brand">CHROME HEARTS<span>VIRTUAL SHOWROOM</span></p>
+    <p class="foot-notice">Virtual Demo · No Real Contract or Payment</p>
+    <p class="foot-fine">Unofficial concept showroom · Not affiliated with Chrome Hearts LLC.<br>표시된 가격은 부티크·리셀 참고가를 바탕으로 한 예시이며, 시점과 유통 경로에 따라 달라질 수 있습니다.</p>
+  </footer>
+</div>
+
+<!-- ============ CONFIGURATOR ============ -->
+<div id="configurator" class="config" hidden role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+  <div class="cfg-panel">
+    <header class="cfg-top">
+      <button type="button" id="cfgClose" class="icon-btn" aria-label="쇼룸으로 돌아가기">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="cfg-top-mid"><span>ATELIER CONFIGURATOR</span><small>Virtual Order Builder</small></div>
+      <svg class="crest cfg-top-crest" aria-hidden="true"><use href="#crest"/></svg>
+    </header>
+    <div class="cfg-scroll" id="cfgScroll">
+      <div class="cfg-media">
+        <img id="cfgImg" alt="">
+        <div class="cfg-media-shade" aria-hidden="true"></div>
+        <span class="chip cat-chip" id="cfgCat">주얼리</span>
+        <div class="cfg-color-cap"><span class="cap-swatch" id="cfgCapSwatch"></span><span id="cfgColorName">925 스털링 실버</span></div>
+      </div>
+      <div class="cfg-head">
+        <div class="cfg-head-names">
+          <h2 id="cfgTitle">CH 포에버 링 (6mm)</h2>
+          <p id="cfgSub">CH Forever Ring (6mm)</p>
+        </div>
+        <span class="basis" id="cfgBasis">부티크·리셀 참고가</span>
+      </div>
+      <p class="cfg-specs" id="cfgSpecs"></p>
+      <p class="cfg-desc" id="cfgDesc"></p>
+      <div class="cfg-base-row"><span>기본가</span><strong id="cfgBasePrice">720,000원</strong></div>
+
+      <div id="cfgOptions">
+        <section class="opt-section">
+          <div class="opt-head"><span class="opt-num">01</span><h3 id="sizeHead">사이즈 / 규격</h3><span class="opt-en" id="sizeEn">SIZE</span></div>
+          <div class="size-grid" id="optSize" role="radiogroup" aria-label="사이즈 / 규격"></div>
+        </section>
+        <section class="opt-section">
+          <div class="opt-head"><span class="opt-num">02</span><h3>색상</h3><span class="opt-en">COLOR &amp; FINISH</span></div>
+          <div class="color-grid" id="optColor" role="radiogroup" aria-label="색상"></div>
+        </section>
+        <section class="opt-section">
+          <div class="opt-head"><span class="opt-num">03</span><h3>패키징</h3><span class="opt-en">PACKAGING</span></div>
+          <div class="opt-list" id="optPack" role="radiogroup" aria-label="패키징"></div>
+        </section>
+        <p class="cfg-note">Virtual Demo · No Real Contract or Payment</p>
+      </div>
+    </div>
+    <div class="cfg-bar">
+      <div class="cfg-live">
+        <span class="dot-swatch" id="cfgBarSwatch"></span>
+        <span id="cfgBarSummary">17호 · 925 스털링 실버 · 기본 더스트백</span>
+      </div>
+      <div class="cfg-bar-row">
+        <div class="cfg-sum">
+          <span class="cfg-sum-label">최종 결제 합계</span>
+          <strong id="cfgTotal">720,000원</strong>
+          <span class="cfg-sum-sub" id="cfgSumSub">기본가 720,000원 + 옵션 0원</span>
+        </div>
+        <button type="button" id="payBtn" class="btn-silver cfg-pay">결제하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROCESSING OVERLAY ============ -->
+<div id="processing" class="processing" hidden role="alert" aria-live="assertive">
+  <div class="spinner"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg></div>
+  <p class="proc-title">결제정보 확인 중...</p>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <p class="proc-sub">Virtual Demo · No Real Contract or Payment</p>
+</div>
+
+<!-- ============ CONFIRMATION ============ -->
+<section id="confirmation" class="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-bg" aria-hidden="true"></div>
+  <div class="confirm-inner">
+    <svg class="crest confirm-crest" aria-hidden="true"><use href="#crest"/></svg>
+    <p class="confirm-black">CHROME HEARTS</p>
+    <p class="confirm-sub">VIRTUAL SHOWROOM</p>
+    <p class="confirm-kicker">ORDER COMPLETE</p>
+    <h2 id="confirmTitle" class="confirm-title">결제 완료!</h2>
+
+    <div class="confirm-card cframe">
+      <div class="cframe-in carbon confirm-card-in">
+        <div class="sum-head">
+          <div class="sum-thumb"><img id="sumImg" alt=""></div>
+          <div class="sum-head-txt">
+            <p class="sum-en" id="sumEn">CH Forever Ring (6mm)</p>
+            <h3 class="sum-ko" id="sumKo">CH 포에버 링 (6mm)</h3>
+            <p class="sum-ref">주문번호 <strong id="sumRef">CH-DEMO-2026-0000</strong></p>
+          </div>
+        </div>
+        <dl class="sum-list">
+          <div><dt>카테고리</dt><dd id="sumCat">주얼리 · 925 스털링 실버</dd></div>
+          <div><dt>사이즈 / 규격</dt><dd id="sumSize">17호</dd></div>
+          <div><dt>색상</dt><dd><span class="dot-swatch" id="sumColorSwatch"></span><span id="sumColor">925 스털링 실버</span></dd></div>
+          <div><dt>패키징</dt><dd id="sumPack">기본 더스트백</dd></div>
+        </dl>
+        <div class="sum-price">
+          <div class="sum-price-row"><span>기본가</span><span id="sumBase">720,000원</span></div>
+          <div class="sum-price-row"><span>옵션 합계</span><span id="sumOpts">+0원</span></div>
+          <div class="sum-total-row"><span>최종 결제 합계</span><strong id="sumTotal">720,000원</strong></div>
+          <div class="sum-basis-row"><span class="basis">부티크·리셀 참고가</span><span class="sum-basis">* 참고가 기준 · 견적 예시입니다.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="detailBtn" class="btn-silver confirm-detail-btn" aria-expanded="false" aria-controls="detailPanel">상세정보 보기</button>
+
+    <div id="detailPanel" class="detail-card cframe" hidden>
+      <div class="cframe-in carbon detail-in">
+        <div class="detail-head">
+          <svg class="crest detail-crest" aria-hidden="true"><use href="#crest"/></svg>
+          <div><span class="detail-kicker">ORDER DETAILS</span><h3>결제 안내 상세</h3></div>
+        </div>
+        <div class="detail-lines" id="detailLines"></div>
+        <p class="detail-demo-note">Virtual Demo · No Real Contract or Payment</p>
+      </div>
+    </div>
+
+    <button type="button" id="browseBtn" class="btn-outline confirm-browse">다른 상품 둘러보기</button>
+    <p class="confirm-foot" id="confirmFoot">Virtual Demo · No Real Contract or Payment</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- formatting ---------- */
+  function fmt(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  /* ---------- option palettes ---------- */
+  var JEWELRY_COLORS = [
+    { name: '925 스털링 실버', sw: 'radial-gradient(circle at 32% 28%, #ffffff 0%, #d5d9e0 32%, #8f95a0 62%, #e9ebef 82%, #6e747e 100%)', add: 0, filter: 'none' },
+    { name: '빈티지 옥시다이즈드', sw: 'radial-gradient(circle at 32% 28%, #a9aeb7 0%, #565a63 40%, #23252a 72%, #6d727c 100%)', add: 0, filter: 'contrast(1.1) brightness(.84)' },
+    { name: '22K 골드 도금', sw: 'radial-gradient(circle at 32% 28%, #fff3c4 0%, #d9b655 38%, #8f6b1e 70%, #f0d98b 100%)', add: 1200000, filter: 'sepia(.85) saturate(1.5) brightness(1.04)' }
+  ];
+  var APPAREL_COLORS = [
+    { name: '블랙 & 실버 패치', sw: 'radial-gradient(circle at 32% 28%, #4a4d55 0%, #17181b 48%, #050506 100%)', add: 0, filter: 'none' },
+    { name: '화이트 & 실버 패치', sw: 'radial-gradient(circle at 32% 28%, #ffffff 0%, #dfe2e7 45%, #a9aeb7 100%)', add: 200000, filter: 'brightness(1.7) contrast(.85) saturate(.4)' },
+    { name: '차콜 그레이', sw: 'radial-gradient(circle at 32% 28%, #8b8f98 0%, #4d5058 50%, #26282d 100%)', add: 0, filter: 'brightness(1.18) saturate(.75)' },
+    { name: '카모', sw: 'radial-gradient(circle at 25% 25%, #6e6a4c 0%, #3c3f2c 35%, #6c7054 60%, #2a2c22 100%)', add: 200000, filter: 'sepia(.35) hue-rotate(35deg) saturate(.85) brightness(1.05)' }
+  ];
+  var CAP_COLORS = [
+    { name: '블랙', sw: 'radial-gradient(circle at 32% 28%, #4a4d55 0%, #17181b 48%, #050506 100%)', add: 0, filter: 'none' },
+    { name: '화이트', sw: 'radial-gradient(circle at 32% 28%, #ffffff 0%, #dfe2e7 45%, #a9aeb7 100%)', add: 0, filter: 'brightness(1.7) contrast(.85) saturate(.4)' },
+    { name: '차콜 그레이', sw: 'radial-gradient(circle at 32% 28%, #8b8f98 0%, #4d5058 50%, #26282d 100%)', add: 0, filter: 'brightness(1.18) saturate(.75)' },
+    { name: '카모', sw: 'radial-gradient(circle at 25% 25%, #6e6a4c 0%, #3c3f2c 35%, #6c7054 60%, #2a2c22 100%)', add: 0, filter: 'sepia(.35) hue-rotate(35deg) saturate(.85) brightness(1.05)' }
+  ];
+  var EYEWEAR_COLORS = [
+    { name: '블랙 / 실버', sw: 'radial-gradient(circle at 32% 28%, #4a4d55 0%, #17181b 48%, #050506 100%)', add: 0, filter: 'none' },
+    { name: '톨토이즈 / 실버', sw: 'radial-gradient(circle at 30% 30%, #c98b3f 0%, #7a4a1d 45%, #2a170a 100%)', add: 0, filter: 'sepia(.55) saturate(1.2) brightness(1.05)' },
+    { name: '클리어 / 실버', sw: 'radial-gradient(circle at 30% 30%, #ffffff 0%, #d9dde3 40%, #9aa0aa 75%, #f4f5f7 100%)', add: 0, filter: 'brightness(1.5) saturate(.35) contrast(.95)' }
+  ];
+  var PACKS = [
+    { name: '기본 더스트백', en: 'Dust Bag', add: 0 },
+    { name: '풀 기프트 박스 + 쇼퍼백', en: 'Full Gift Box + Shopper', add: 80000 },
+    { name: '레더 파우치 추가', en: 'Leather Pouch', add: 150000 }
+  ];
+
+  /* ---------- curated lineup ---------- */
+  var ITEMS = [
+    { id: 'forever-ring', cat: 'jewelry', catKo: '주얼리', en: 'CH Forever Ring (6mm)', ko: 'CH 포에버 링 (6mm)', material: '925 스털링 실버', base: 720000, img: 'assets/ring-forever.jpg', pop: 2, design: 8, particle: '은',
+      desc: '6mm 밴드에 925 스털링 실버를 단조하고 플로럴 스크롤을 수작업 각인한 클래식 링. 옥시다이즈드 음영 마감이 고딕 라인의 깊이를 더합니다.',
+      chips: ['925 스털링 실버', '수작업 각인', '6mm 밴드'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['15호', '17호', '19호', '21호'], sizeDef: 1, colors: JEWELRY_COLORS },
+    { id: 'stud-earring', cat: 'jewelry', catKo: '주얼리', en: 'CH Plus Stud Earring', ko: 'CH 플러스 스터드 이어링', material: '925 실버', base: 620000, img: 'assets/stud-earring.jpg', pop: 10, design: 10, particle: '은',
+      desc: '플러스 크로스 실루엣을 작은 스터드로 옮긴 925 실버 이어링. 미러 폴리시 마감이 은빛 각인을 또렷하게 살립니다.',
+      chips: ['925 실버', '미러 폴리시', '플러스 크로스'], sizeLabel: '규격', sizeEn: 'SPEC', sizes: ['FREE'], sizeDef: 0, colors: JEWELRY_COLORS },
+    { id: 'keeper-ring', cat: 'jewelry', catKo: '주얼리', en: 'Keeper Ring', ko: '키퍼 링', material: '925 스털링 실버', base: 1680000, img: 'assets/keeper-ring.jpg', pop: 3, design: 6, particle: '은',
+      desc: '두꺼운 숄더에 스크롤과 다이아몬드 컷 패턴을 새긴 시그니처 밴드. 925 스털링 실버를 겹겹이 수작업 각인하고 옥시다이즈드 음영으로 마감했습니다.',
+      chips: ['925 스털링 실버', '수작업 각인', '옥시다이즈드 마감'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['15호', '17호', '19호', '21호'], sizeDef: 1, colors: JEWELRY_COLORS },
+    { id: 'floral-cross-ring', cat: 'jewelry', catKo: '주얼리', en: 'Double Floral Cross Ring', ko: '더블 플로럴 크로스 링', material: '925 스털링 실버', base: 1850000, img: 'assets/floral-cross-ring.jpg', pop: 9, design: 1, particle: '은',
+      desc: '두 개의 크로스를 플로럴 스크롤이 감싸는 오벌 페이스 링. 수작업 각인의 깊이와 옥시다이즈드 음영이 고딕 대비를 이룹니다.',
+      chips: ['925 스털링 실버', '수작업 각인', '옥시다이즈드 마감'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['15호', '17호', '19호', '21호'], sizeDef: 1, colors: JEWELRY_COLORS },
+    { id: 'paper-chain', cat: 'jewelry', catKo: '주얼리', en: 'Paper Chain Necklace (20")', ko: '페이퍼 체인 네크리스 (20")', material: '925 실버 / 14K 클래스프', base: 1980000, img: 'assets/paper-chain.jpg', pop: 6, design: 4, particle: '는',
+      desc: '두툼한 페이퍼 링크를 촘촘히 이어 만든 20인치 네크리스. 925 실버 체인에 14K 골드 클래스프를 더해 목선에서 묵직하게 떨어집니다.',
+      chips: ['925 스털링 실버', '14K 골드 클래스프', '20인치'], sizeLabel: '길이', sizeEn: 'LENGTH', sizes: ['18"', '20"', '24"'], sizeDef: 1, colors: JEWELRY_COLORS },
+    { id: 'floral-zip-hoodie', cat: 'apparel', catKo: '의류', en: 'Floral Cross Zip Hoodie', ko: '플로럴 크로스 집 후디', material: '헤비 코튼 플리스', base: 1650000, img: 'assets/floral-zip-hoodie.jpg', pop: 1, design: 5, particle: '는',
+      desc: '헤비 코튼 플리스에 플로럴 크로스 자수를 얹은 집업 후디. 두꺼운 원단 위로 실버 톤 자수와 하드웨어가 고딕 무드를 완성합니다.',
+      chips: ['헤비 코튼 플리스', '플로럴 크로스 자수', '실버 톤 하드웨어'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['S', 'M', 'L', 'XL'], sizeDef: 1, colors: APPAREL_COLORS },
+    { id: 'cemetery-hoodie', cat: 'apparel', catKo: '의류', en: 'Cemetery Cross Leather Patch Hoodie', ko: '세미터리 크로스 레더 패치 후디', material: '코튼 / 램스킨 패치', base: 2850000, img: 'assets/cemetery-hoodie.jpg', pop: 4, design: 2, particle: '는',
+      desc: '헤비 코튼 바디에 램스킨 레더 패치를 이어 붙이고 고딕 크로스를 엠보싱한 후디. 레더 패치워크와 코튼의 질감 대비가 돋보입니다.',
+      chips: ['헤비 코튼', '램스킨 레더 패치', '엠보싱 크로스'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['S', 'M', 'L', 'XL'], sizeDef: 1, colors: APPAREL_COLORS },
+    { id: 'matty-boy-hoodie', cat: 'apparel', catKo: '의류', en: 'Matty Boy Graphic Hoodie', ko: '매티 보이 그래픽 후디', material: '리미티드 코튼', base: 1450000, img: 'assets/matty-boy-hoodie.jpg', pop: 8, design: 7, particle: '는',
+      desc: '그래피티 무드의 그래픽을 앞판 가득 얹은 리미티드 후디. 헤비 코튼 바디 위 화이트·레드 프린트가 강렬하게 대비합니다.',
+      chips: ['리미티드 코튼', '그래픽 프린트', '헤비 플리스'], sizeLabel: '사이즈', sizeEn: 'SIZE', sizes: ['S', 'M', 'L', 'XL'], sizeDef: 1, colors: APPAREL_COLORS },
+    { id: 'trucker-cap', cat: 'cap', catKo: '모자', en: 'CH Trucker Cap', ko: 'CH 트러커 캡', material: '메쉬 / 실버 버튼', base: 590000, img: 'assets/trucker-cap.jpg', pop: 5, design: 9, particle: '은',
+      desc: '메쉬 백 패널과 실버 메탈 버튼을 조합한 트러커 캡. 정면의 실버 크로스 엠블럼이 담백한 실루엣에 포인트를 줍니다.',
+      chips: ['메쉬 백 패널', '실버 메탈 버튼', '크로스 엠블럼'], sizeLabel: '규격', sizeEn: 'SPEC', sizes: ['FREE'], sizeDef: 0, colors: CAP_COLORS },
+    { id: 'eyewear', cat: 'eyewear', catKo: '안경', en: 'Cox Ucker Eyewear', ko: '콕스 어커 아이웨어', material: '아세테이트 / 925 실버 장식', base: 1920000, img: 'assets/eyewear.jpg', pop: 7, design: 3, particle: '는',
+      desc: '두꺼운 아세테이트 스퀘어 프레임에 925 실버 크로스 템플 디테일을 장착한 아이웨어. 힌지와 템플의 실버 장식이 각도에 따라 은은하게 빛을 받습니다.',
+      chips: ['아세테이트 프레임', '925 실버 템플', '크로스 힌지 디테일'], sizeLabel: '규격', sizeEn: 'SPEC', sizes: ['FREE'], sizeDef: 0, colors: EYEWEAR_COLORS }
+  ];
+
+  var state = { filter: 'all', sort: 'popular', priceDir: 'asc' };
+  var cfg = { item: null, sizeIdx: 0, colorIdx: 0, packIdx: 0 };
+
+  /* ---------- elements ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var lineup = $('lineup');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.sort'));
+  var priceSortDir = $('priceSortDir');
+  var configurator = $('configurator');
+  var cfgClose = $('cfgClose');
+  var cfgScroll = $('cfgScroll');
+  var cfgImg = $('cfgImg');
+  var cfgTitle = $('cfgTitle');
+  var cfgSub = $('cfgSub');
+  var cfgCat = $('cfgCat');
+  var cfgSpecs = $('cfgSpecs');
+  var cfgDesc = $('cfgDesc');
+  var cfgBasis = $('cfgBasis');
+  var cfgBasePrice = $('cfgBasePrice');
+  var cfgCapSwatch = $('cfgCapSwatch');
+  var cfgColorName = $('cfgColorName');
+  var sizeHead = $('sizeHead');
+  var sizeEn = $('sizeEn');
+  var optSize = $('optSize');
+  var optColor = $('optColor');
+  var optPack = $('optPack');
+  var cfgTotal = $('cfgTotal');
+  var cfgSumSub = $('cfgSumSub');
+  var cfgBarSwatch = $('cfgBarSwatch');
+  var cfgBarSummary = $('cfgBarSummary');
+  var payBtn = $('payBtn');
+  var processing = $('processing');
+  var confirmation = $('confirmation');
+  var sumImg = $('sumImg');
+  var sumEn = $('sumEn');
+  var sumKo = $('sumKo');
+  var sumRef = $('sumRef');
+  var sumCat = $('sumCat');
+  var sumSize = $('sumSize');
+  var sumColorSwatch = $('sumColorSwatch');
+  var sumColor = $('sumColor');
+  var sumPack = $('sumPack');
+  var sumBase = $('sumBase');
+  var sumOpts = $('sumOpts');
+  var sumTotal = $('sumTotal');
+  var detailBtn = $('detailBtn');
+  var detailPanel = $('detailPanel');
+  var detailLines = $('detailLines');
+  var browseBtn = $('browseBtn');
+  var confirmFoot = $('confirmFoot');
+
+  /* ---------- lineup ---------- */
+  function matchesFilter(it) {
+    if (state.filter === 'all') return true;
+    if (state.filter === 'acc') return it.cat === 'cap' || it.cat === 'eyewear';
+    return it.cat === state.filter;
+  }
+
+  function sortedItems() {
+    var arr = ITEMS.filter(matchesFilter);
+    return arr.sort(function (a, b) {
+      if (state.sort === 'price') return state.priceDir === 'asc' ? a.base - b.base : b.base - a.base;
+      if (state.sort === 'popular') return a.pop - b.pop;
+      return a.design - b.design;
+    });
+  }
+
+  function rankBadge(i) {
+    if (state.sort === 'popular') return '인기 #' + (i + 1);
+    if (state.sort === 'design') return '디자인 #' + (i + 1);
+    return '가격 #' + (i + 1);
+  }
+
+  function renderLineup() {
+    var arr = sortedItems();
+    if (!arr.length) {
+      lineup.innerHTML = '<p class="lineup-empty">해당 카테고리의 상품이 없습니다.</p>';
+      return;
+    }
+    lineup.innerHTML = arr.map(function (it, i) {
+      return '' +
+        '<article class="card cframe" data-id="' + it.id + '" data-cat="' + it.cat + '">' +
+          '<div class="cframe-in card-in">' +
+            '<div class="card-media">' +
+              '<img src="' + it.img + '" alt="' + esc(it.ko) + '" width="960" height="720" decoding="async">' +
+              '<span class="chip cat-chip">' + esc(it.catKo) + '</span>' +
+              '<span class="chip rank-badge">' + rankBadge(i) + '</span>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<p class="card-en">' + esc(it.en) + '</p>' +
+              '<h3 class="card-ko">' + esc(it.ko) + '</h3>' +
+              '<p class="card-metal">' + esc(it.catKo + ' · ' + it.material) + '</p>' +
+              '<p class="card-desc">' + esc(it.desc) + '</p>' +
+              '<div class="chip-row">' + it.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+              '<div class="card-foot">' +
+                '<div class="price-block">' +
+                  '<span class="basis">부티크·리셀 참고가</span>' +
+                  '<strong class="price">' + fmt(it.base) + '</strong>' +
+                '</div>' +
+                '<button type="button" class="btn-silver btn-comp" data-id="' + it.id + '">구성하기 <i aria-hidden="true">›</i></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function syncFilterUI() {
+    filterBtns.forEach(function (b) {
+      var on = b.dataset.filter === state.filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function syncSortUI() {
+    sortBtns.forEach(function (b) {
+      var on = b.dataset.sort === state.sort;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    priceSortDir.textContent = state.priceDir === 'asc' ? '낮은순' : '높은순';
+  }
+
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.filter = b.dataset.filter;
+      syncFilterUI();
+      renderLineup();
+    });
+  });
+
+  sortBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = b.dataset.sort;
+      if (s === 'price') {
+        if (state.sort === 'price') state.priceDir = state.priceDir === 'asc' ? 'desc' : 'asc';
+        else { state.sort = 'price'; state.priceDir = 'asc'; }
+      } else {
+        state.sort = s;
+      }
+      syncSortUI();
+      renderLineup();
+    });
+  });
+
+  lineup.addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn-comp');
+    if (!btn) return;
+    openConfigurator(btn.dataset.id);
+  });
+
+  /* ---------- configurator ---------- */
+  function openConfigurator(id) {
+    var it = null;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) it = ITEMS[i];
+    if (!it) return;
+
+    cfg.item = it;
+    cfg.sizeIdx = it.sizeDef;
+    cfg.colorIdx = 0;
+    cfg.packIdx = 0;
+
+    cfgImg.src = it.img;
+    cfgImg.alt = it.ko;
+    cfgTitle.textContent = it.ko;
+    cfgSub.textContent = it.en;
+    cfgCat.textContent = it.catKo;
+    cfgSpecs.textContent = it.catKo + ' · ' + it.material;
+    cfgDesc.textContent = it.desc;
+    cfgBasis.textContent = '부티크·리셀 참고가';
+    cfgBasePrice.textContent = fmt(it.base);
+    sizeHead.textContent = it.sizeLabel;
+    sizeEn.textContent = it.sizeEn;
+
+    optSize.className = 'size-grid' + (it.sizes.length === 1 ? ' cols-1' : (it.sizes.length === 3 ? ' cols-3' : ''));
+    optSize.innerHTML = it.sizes.map(function (s, i) {
+      return '<button type="button" class="size-cell" role="radio" aria-checked="false" data-i="' + i + '">' + esc(s) + '</button>';
+    }).join('');
+
+    optColor.className = 'color-grid' + (it.colors.length === 4 ? ' cols-2' : '');
+    optColor.innerHTML = it.colors.map(function (c, i) {
+      return '<button type="button" class="color-cell" role="radio" aria-checked="false" data-i="' + i + '">' +
+        '<span class="color-swatch" style="background:' + c.sw + '"></span>' +
+        '<span class="color-name">' + esc(c.name) + '</span>' +
+        '<span class="color-add">' + (c.add > 0 ? '+' + c.add.toLocaleString('ko-KR') + '원' : '+0원') + '</span>' +
+      '</button>';
+    }).join('');
+
+    optPack.innerHTML = PACKS.map(function (p, i) {
+      return '<button type="button" class="opt-row" role="radio" aria-checked="false" data-i="' + i + '">' +
+        '<span class="opt-left"><span class="radio"></span><span><span class="opt-name">' + esc(p.name) + '</span><span class="opt-en2">' + esc(p.en) + '</span></span></span>' +
+        '<span class="opt-price">' + (p.add > 0 ? '+' + p.add.toLocaleString('ko-KR') + '원' : '+0원') + '</span>' +
+      '</button>';
+    }).join('');
+
+    syncCfg();
+    configurator.hidden = false;
+    document.documentElement.classList.add('locked');
+    cfgScroll.scrollTop = 0;
+    setTimeout(function () { cfgClose.focus({ preventScroll: true }); }, 40);
+  }
+
+  function closeConfigurator() {
+    configurator.hidden = true;
+    document.documentElement.classList.remove('locked');
+  }
+
+  function markSelected(container, idx) {
+    Array.prototype.forEach.call(container.children, function (el, i) {
+      var on = i === idx;
+      el.classList.toggle('selected', on);
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function syncCfg() {
+    var it = cfg.item;
+    if (!it) return;
+    var c = it.colors[cfg.colorIdx];
+    var pk = PACKS[cfg.packIdx];
+    var optSum = c.add + pk.add;
+
+    cfgImg.style.filter = c.filter;
+    cfgCapSwatch.style.background = c.sw;
+    cfgColorName.textContent = c.name;
+
+    markSelected(optSize, cfg.sizeIdx);
+    markSelected(optColor, cfg.colorIdx);
+    markSelected(optPack, cfg.packIdx);
+
+    cfgTotal.textContent = fmt(it.base + optSum);
+    cfgBarSwatch.style.background = c.sw;
+    cfgBarSummary.textContent = it.sizes[cfg.sizeIdx] + ' · ' + c.name + ' · ' + pk.name;
+    cfgSumSub.textContent = '기본가 ' + fmt(it.base) + ' + 옵션 ' + (optSum > 0 ? '+' + fmt(optSum) : '0원');
+  }
+
+  optSize.addEventListener('click', function (e) {
+    var b = e.target.closest('.size-cell');
+    if (!b) return;
+    cfg.sizeIdx = Number(b.dataset.i);
+    syncCfg();
+  });
+  optColor.addEventListener('click', function (e) {
+    var b = e.target.closest('.color-cell');
+    if (!b) return;
+    cfg.colorIdx = Number(b.dataset.i);
+    syncCfg();
+  });
+  optPack.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt-row');
+    if (!b) return;
+    cfg.packIdx = Number(b.dataset.i);
+    syncCfg();
+  });
+
+  cfgClose.addEventListener('click', closeConfigurator);
+
+  /* ---------- order flow (simulated, no payment/personal input) ---------- */
+  var procTimer = null;
+  var orderRef = '';
+  var lastSnap = null;
+
+  payBtn.addEventListener('click', function () {
+    if (procTimer !== null) return;
+    var it = cfg.item;
+    if (!it) return;
+    var c = it.colors[cfg.colorIdx];
+    var pk = PACKS[cfg.packIdx];
+    var optSum = c.add + pk.add;
+    lastSnap = {
+      item: it,
+      size: it.sizes[cfg.sizeIdx],
+      color: c,
+      pack: pk,
+      optSum: optSum,
+      total: it.base + optSum
+    };
+    orderRef = 'CH-DEMO-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+
+    var oldBar = processing.querySelector('.progress i');
+    var newBar = oldBar.cloneNode(true);
+    oldBar.parentNode.replaceChild(newBar, oldBar);
+
+    processing.hidden = false;
+    document.documentElement.classList.add('locked');
+    procTimer = setTimeout(function () {
+      procTimer = null;
+      processing.hidden = true;
+      configurator.hidden = true;
+      showConfirmation(lastSnap);
+    }, 2000);
+  });
+
+  function showConfirmation(snap) {
+    var it = snap.item;
+    sumImg.src = it.img;
+    sumImg.alt = it.ko;
+    sumImg.style.filter = snap.color.filter;
+    sumEn.textContent = it.en;
+    sumKo.textContent = it.ko;
+    sumRef.textContent = orderRef;
+    sumCat.textContent = it.catKo + ' · ' + it.material;
+    sumSize.textContent = snap.size;
+    sumColorSwatch.style.background = snap.color.sw;
+    sumColor.textContent = snap.color.name;
+    sumPack.textContent = snap.pack.name;
+    sumBase.textContent = fmt(it.base);
+    sumOpts.textContent = snap.optSum > 0 ? '+' + fmt(snap.optSum) : '+0원';
+    sumTotal.textContent = fmt(snap.total);
+
+    detailLines.innerHTML = '' +
+      '<p>결제정보는 법에 따라 안전하게 보호됩니다.</p>' +
+      '<p>주문하신 크롬하츠 <strong class="hl">' + esc(it.en + it.particle) + '</strong> 꼼꼼한 검수 및 패키징 후 2~4일 내 출고 예정입니다.</p>' +
+      '<p>상품 특성상 착용·훼손 또는 단순 변심·사이즈 미스로 인한 환불·교환이 어렵습니다.</p>' +
+      '<p>출고 및 배송 시작 시 따로 안내 드리겠습니다.</p>' +
+      '<p>주문해 주셔서 정말 감사합니다.</p>';
+
+    detailPanel.hidden = true;
+    detailBtn.setAttribute('aria-expanded', 'false');
+    detailBtn.textContent = '상세정보 보기';
+    confirmFoot.hidden = false;
+
+    confirmation.hidden = false;
+    confirmation.scrollTop = 0;
+    document.documentElement.classList.add('locked');
+    setTimeout(function () { detailBtn.focus({ preventScroll: true }); }, 40);
+  }
+
+  detailBtn.addEventListener('click', function () {
+    var open = detailPanel.hidden;
+    detailPanel.hidden = !open;
+    detailBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    detailBtn.textContent = open ? '상세정보 접기' : '상세정보 보기';
+    /* when expanded, the footnote inside the panel replaces the outer footnote */
+    confirmFoot.hidden = open;
+    if (open) {
+      setTimeout(function () {
+        try { detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) { detailPanel.scrollIntoView(false); }
+      }, 40);
+    }
+  });
+
+  browseBtn.addEventListener('click', function () {
+    confirmation.hidden = true;
+    document.documentElement.classList.remove('locked');
+    try { lineup.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { lineup.scrollIntoView(true); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    if (procTimer !== null) return;
+    if (!confirmation.hidden) return;
+    if (!configurator.hidden) closeConfigurator();
+  });
+
+  /* ---------- init ---------- */
+  syncFilterUI();
+  syncSortUI();
+  renderLineup();
+})();
+</script>
+</body>
+</html>

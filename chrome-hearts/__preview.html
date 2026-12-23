@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>preview 390x844 (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #080809; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="chrome-hearts 390x844 preview"></iframe>
+<script>
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__ready = false;
+
+  var frame = document.getElementById('vp');
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '<' + '/script>';
+
+  window.__r = function () {
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      var t = function (sel) { var el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; };
+      var vis = function (sel) { var el = d.querySelector(sel); return !!(el && !el.hidden); };
+      var cards = Array.prototype.map.call(d.querySelectorAll('.card'), function (c) {
+        var im = c.querySelector('img');
+        return {
+          id: c.dataset.id,
+          cat: (c.querySelector('.cat-chip') || {}).textContent,
+          ko: (c.querySelector('.card-ko') || {}).textContent,
+          en: (c.querySelector('.card-en') || {}).textContent,
+          price: (c.querySelector('.price') || {}).textContent,
+          basis: (c.querySelector('.basis') || {}).textContent,
+          rank: (c.querySelector('.rank-badge') || {}).textContent || null,
+          img: im ? im.getAttribute('src') : null,
+          imgOk: !!(im && im.complete && im.naturalWidth > 0)
+        };
+      });
+      var imgs = Array.prototype.map.call(d.querySelectorAll('img'), function (im) {
+        return { src: (im.getAttribute('src') || '').split('/').pop(), ok: im.complete && im.naturalWidth > 0, w: im.naturalWidth };
+      });
+      return {
+        ready: window.__ready,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        fonts: { gothic: d.fonts.check('16px UnifrakturMaguntia'), cinzel: d.fonts.check('16px Cinzel') },
+        iw: w.innerWidth, ih: w.innerHeight,
+        sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth,
+        bodySw: d.body.scrollWidth, sh: d.documentElement.scrollHeight,
+        scrollY: Math.round(w.scrollY * 100) / 100,
+        inputCount: d.querySelectorAll('input,textarea,select').length,
+        filter: (d.querySelector('.filter.active') || {}).dataset ? d.querySelector('.filter.active').dataset.filter : null,
+        sort: (d.querySelector('.sort.active') || {}).dataset ? d.querySelector('.sort.active').dataset.sort : null,
+        priceDir: t('#priceSortDir'),
+        sortHint: t('.sort-hint'),
+        cards: cards,
+        cfgOpen: vis('#configurator'),
+        cfgTitle: t('#cfgTitle'), cfgSub: t('#cfgSub'), cfgCat: t('#cfgCat'),
+        cfgSpecs: t('#cfgSpecs'), cfgDesc: t('#cfgDesc'), cfgBasis: t('#cfgBasis'),
+        cfgBase: t('#cfgBasePrice'), cfgTotal: t('#cfgTotal'), cfgSumSub: t('#cfgSumSub'),
+        cfgColor: t('#cfgColorName'), cfgBarSummary: t('#cfgBarSummary'),
+        cfgSwatches: Array.prototype.map.call(d.querySelectorAll('#optColor .color-swatch'), function (s) { return s.style.background ? 'ok' : 'none'; }),
+        cfgColorsCount: d.querySelectorAll('#optColor .color-cell').length,
+        cfgSizeCount: d.querySelectorAll('#optSize .size-cell').length,
+        cfgPackCount: d.querySelectorAll('#optPack .opt-row').length,
+        cfgSelected: {
+          size: (d.querySelector('#optSize .size-cell.selected') || {}).textContent || null,
+          color: (d.querySelector('#optColor .color-cell.selected .color-name') || {}).textContent || null,
+          pack: (d.querySelector('#optPack .opt-row.selected .opt-name') || {}).textContent || null
+        },
+        processingOpen: vis('#processing'),
+        procTitle: t('.proc-title'),
+        procSub: t('.proc-sub'),
+        confirmOpen: vis('#confirmation'),
+        confirmTitle: t('#confirmTitle'),
+        sum: {
+          en: t('#sumEn'), ko: t('#sumKo'), ref: t('#sumRef'), cat: t('#sumCat'),
+          size: t('#sumSize'), color: t('#sumColor'), pack: t('#sumPack'),
+          base: t('#sumBase'), opts: t('#sumOpts'), total: t('#sumTotal')
+        },
+        detailOpen: vis('#detailPanel'),
+        detailLines: Array.prototype.map.call(d.querySelectorAll('#detailLines p'), function (p) { return p.textContent; }),
+        detailNote: t('.detail-demo-note'),
+        detailBtnText: t('#detailBtn'),
+        confirmFootHidden: d.getElementById('confirmFoot').hidden,
+        footNotice: t('.foot-notice'),
+        noticeBar: t('.notice-bar'),
+        cfgNote: t('.cfg-note'),
+        bannedWords: (function () {
+          var txt = d.body.innerText || '';
+          return ['가상', '체험', '데모', '실제'].filter(function (x) { return txt.indexOf(x) >= 0; });
+        })(),
+        imgs: imgs
+      };
+    } catch (e) { return { error: String(e) }; }
+  };
+
+  window.__click = function (sel) {
+    var el = frame.contentDocument.querySelector(sel);
+    if (el) { el.click(); return true; }
+    return false;
+  };
+  window.__scrollTo = function (sel) {
+    var d = frame.contentDocument;
+    var el = typeof sel === 'number' ? null : d.querySelector(sel);
+    if (typeof sel === 'number') d.getElementById('confirmation').scrollTop = sel;
+    else if (el) el.scrollIntoView({ block: 'start' });
+  };
+
+  fetch('index.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+    html = html.replace('<head>', '<head>' + prelude);
+    frame.addEventListener('load', function () { window.__ready = true; });
+    frame.srcdoc = html;
+  }).catch(function (e) { window.__pageErrors.push('harness fetch: ' + e); });
+</script>
+</body>
+</html>
