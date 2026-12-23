@@ -29,6 +29,8 @@
       while (!fn()) { if (Date.now() - t0 > ms) return false; await sleep(60); }
       return true;
     };
+    var svg = function () { return d.getElementById('dealer-svg'); };
+    var exprOf = function () { return String(svg().className.baseVal || svg().className || '').replace('dealer-svg', '').trim(); };
     var out = { log: [], errors: [] };
     try {
       if ($('screen-start').classList.contains('active')) {
@@ -54,6 +56,10 @@
         $('btn-confirm').click();
         var dealOk = !$('btn-deal').disabled;
         $('btn-deal').click();
+        var dealExpr = exprOf();
+        await sleep(280);
+        var gazeX = svg().style.getPropertyValue('--gaze-x');
+        var dealingCls = $('table').classList.contains('dealing');
         var settled = await wait(function () { return !$('btn-next').disabled; }, 9000);
         var pT = Number($('score-P').textContent), bT = Number($('score-B').textContent);
         var after = pts();
@@ -62,16 +68,21 @@
         var win = d.querySelector('.bet-area.win');
         var expWin = pT > bT ? 'area-P' : (bT > pT ? 'area-B' : 'area-T');
         var banner = $('result-banner').innerText.replace(/\s+/g, ' ').trim();
+        var expExpr = delta > 0 ? 'expr-win' : (delta < 0 ? 'expr-lose' : 'expr-tie');
         var rec = {
           i: i, pT: pT, bT: bT, delta: delta, expected: expected, ok: delta === expected,
           settled: settled, dealOk: dealOk, betOk: afterBet === before - 3000, bets: bets,
           gamesOk: num($('st-games')) === g0 + 1,
           winOk: !!win && win.id === expWin,
+          dealExprOk: dealExpr === 'expr-deal', gazeX: gazeX, dealingCls: dealingCls,
+          expr: exprOf(), exprOk: exprOf() === expExpr,
+          handReset: !$('table').classList.contains('dealing') && !d.getElementById('hand-L').classList.contains('flick'),
           deck: num($('deck-left')), banner: banner
         };
         out.log.push(rec);
         if (!settled) break;
         $('btn-next').click(); await sleep(40);
+        rec.idleExprOk = exprOf() === 'expr-idle';
       }
       out.summary = {
         rounds: out.log.length,
@@ -81,6 +92,11 @@
         betErrors: out.log.filter(function (x) { return !x.betOk; }).length,
         gamesErrors: out.log.filter(function (x) { return !x.gamesOk; }).length,
         winAreaErrors: out.log.filter(function (x) { return !x.winOk; }).length,
+        dealExprErrors: out.log.filter(function (x) { return !x.dealExprOk; }).length,
+        exprErrors: out.log.filter(function (x) { return !x.exprOk; }).length,
+        handResetErrors: out.log.filter(function (x) { return !x.handReset; }).length,
+        idleExprErrors: out.log.filter(function (x) { return !x.idleExprOk; }).length,
+        exprs: out.log.map(function (x) { return x.expr; }).join(','),
         winners: out.log.map(function (x) { return x.pT > x.bT ? 'P' : (x.bT > x.pT ? 'B' : 'T'); }).join(''),
         deckTrack: out.log.map(function (x) { return x.deck; }).join(','),
         finalPoints: $('points').textContent,
