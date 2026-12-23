@@ -150,10 +150,11 @@
   #barRow{display:flex;align-items:center;gap:5px}
   #rpmBar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
   #rpmFill{display:block;height:100%;width:10%;border-radius:2px;background:linear-gradient(90deg,#38BDF8 0%,#38BDF8 55%,#FBBF24 78%,#EF4444 100%)}
-  #blinkInd{display:flex;gap:2px;font-size:8px;line-height:1;flex:0 0 auto}
-  #blinkInd span{color:rgba(255,176,32,0)}
-  #blinkInd.on span{color:rgba(255,176,32,.32)}
-  #blinkInd.on span.lit{color:#FFB020;text-shadow:0 0 7px rgba(255,176,32,.95)}
+  #blinkInd{display:flex;gap:3px;line-height:1;flex:0 0 auto;align-items:center}
+  #blinkInd span{display:inline-block;width:7px;height:8px;background:rgba(255,176,32,.12);clip-path:polygon(0 0, 100% 50%, 0 100%)}
+  #blinkInd #indHaz{clip-path:polygon(50% 0, 100% 100%, 0 100%)}
+  #blinkInd.on span{background:rgba(255,176,32,.4)}
+  #blinkInd.on span.lit{background:#FFB020;filter:drop-shadow(0 0 4px rgba(255,176,32,.95))}
   #hudRow{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9.5px;color:#A9C4E0;font-weight:600;white-space:nowrap}
   #compassWrap{display:flex;align-items:center;gap:2px}
   #distWrap{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -173,14 +174,14 @@
   #carSwitch button.on{background:linear-gradient(180deg,#38BDF8,#0EA5E9);color:#04111f;border-color:transparent}
 
   /* ---------- ROAD VIEW ---------- */
-  #roadviewBtn{position:absolute;left:8px;bottom:calc(142px + env(safe-area-inset-bottom,0px));z-index:25;
-    display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 8px;border-radius:999px;text-decoration:none;color:#03131f;
+  #roadviewBtn{position:absolute;left:8px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:25;
+    display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;border-radius:999px;text-decoration:none;color:#03131f;
     background:linear-gradient(180deg,#FFE08A,#FFB020);border:1px solid rgba(255,255,255,.4);
     box-shadow:0 8px 20px rgba(255,160,20,.34), inset 0 1px 0 rgba(255,255,255,.55)}
   #roadviewBtn:active{filter:brightness(1.08)}
   #roadviewBtn svg{flex:0 0 auto;width:16px;height:16px}
   #roadviewBtn b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-  #roadviewBtn small{display:block;font-size:8px;font-weight:700;opacity:.72;white-space:nowrap}
+  #roadviewBtn small{display:none}
 
   /* ---------- COCKPIT ---------- */
   #wheelBox{position:absolute;left:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:132px;height:132px;z-index:26;
@@ -256,8 +257,7 @@
     #wheelSvg{width:110px;height:110px}
     #btnBoost{right:114px;height:54px;width:50px}
     #stalkBox{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
-    #roadviewBtn{bottom:calc(126px + env(safe-area-inset-bottom,0px));height:34px}
-    #roadviewBtn small{display:none}
+    #roadviewBtn{bottom:calc(128px + env(safe-area-inset-bottom,0px));height:32px}
   }
 </style>
 </head>
@@ -483,7 +483,7 @@
         <div id="hudMid">
           <div id="barRow">
             <div id="rpmBar"><i id="rpmFill"></i></div>
-            <div id="blinkInd" aria-hidden="true"><span id="indLeft">◀</span><span id="indHaz">▲</span><span id="indRight">▶</span></div>
+            <div id="blinkInd" aria-hidden="true"><span id="indLeft"></span><span id="indHaz"></span><span id="indRight"></span></div>
           </div>
           <div id="hudRow">
             <div id="compassWrap">
@@ -622,7 +622,7 @@
     { id:'chungnam',   name:'충남중학교',       lat:36.32520, lng:127.44436 },
     { id:'terminal',   name:'대전복합터미널',   lat:36.35146, lng:127.43738 }
   ];
-  var START = { lat:36.33250, lng:127.43420, heading:0, name:'대전역' };
+  var START = { lat:36.33250, lng:127.43420, heading:215, name:'대전역' };
   var BOUNDS = { minLat:36.15, maxLat:36.55, minLng:127.20, maxLng:127.62 };
 
   var OFM_DAY   = 'https://tiles.openfreemap.org/styles/liberty';
@@ -1298,9 +1298,9 @@
   }
 
   /* 3D building height: real OSM heights where present, otherwise a 14–23 m city block with id-based variation */
-  var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 15], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 1.25]];
-  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 15, '#DCE2EC', 24, '#CFD8E4', 40, '#B9C7DB', 80, '#9FB6D2', 150, '#86A2C4'];
-  var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 15, '#22314A', 24, '#2C405E', 40, '#365278', 80, '#4570AE', 150, '#5E92DA'];
+  var B_HEIGHT = ['+', ['max', ['coalesce', ['get','render_height'], 0], 18], ['*', ['%', ['to-number', ['coalesce', ['id'], 1]], 7], 2.0]];
+  var B_COLOR_DAY = ['interpolate', ['linear'], B_HEIGHT, 18, '#D8DFEA', 30, '#C4D1E3', 50, '#A9BDD8', 100, '#88A5C8', 200, '#6B8CB6'];
+  var B_COLOR_NIGHT = ['interpolate', ['linear'], B_HEIGHT, 18, '#22314A', 30, '#2D4260', 50, '#38557E', 100, '#4A77B8', 200, '#6297E0'];
 
   var SKY = {
     day: { 'sky-color':'#4E9CE0', 'sky-horizon-blend':0.55, 'horizon-color':'#D7ECFF', 'horizon-fog-blend':0.4, 'fog-color':'#D7ECFF', 'fog-ground-blend':0.06, 'atmosphere-blend':0.45 },
