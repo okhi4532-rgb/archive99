@@ -1203,11 +1203,11 @@ button{font-family:inherit;}
   // translate() moves its top-left, so the hand's centre is (30 + tx, 30 + ty).
   function restHand(hand, side) {
     var tw = $('table').clientWidth || 368;
-    var cx = tw / 2 + (side === 'P' ? -36 : 36);
+    var cx = tw / 2 + (side === 'P' ? -46 : 46);
     hand.style.setProperty('--tx', (cx - 30).toFixed(1) + 'px');
-    hand.style.setProperty('--ty', '28px');      // centre y = 58 (above the rail line)
+    hand.style.setProperty('--ty', '48px');      // centre y = 78: resting on the rail beside the dealer
     hand.style.setProperty('--rot', (side === 'P' ? 14 : -14) + 'deg');
-    hand.style.setProperty('--sc', '0.82');
+    hand.style.setProperty('--sc', '0.78');
   }
   function setDealerExpr(name) {
     var svg = $('dealer-svg');
