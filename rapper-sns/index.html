@@ -492,6 +492,7 @@ svg{display:block; flex:0 0 auto;}
 .sv-bars i{flex:1 1 0; height:2.5px; border-radius:99px; background:rgba(255,255,255,.22); overflow:hidden; position:relative;}
 .sv-bars i.done{background:#FAFAFA;}
 .sv-bars i.now::after{content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:#FAFAFA; animation:svBar 6s linear forwards;}
+.sv.paused .sv-bars i.now::after{animation-play-state:paused;}
 .sv-head{display:flex; align-items:center; gap:8px; padding:0 2px;}
 .sv-who{min-width:0; flex:1 1 auto;}
 .sv-name{display:flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800;}
@@ -1819,6 +1820,24 @@ function refreshCommentsOnly(){
    ========================================================= */
 var svTimer = null, storyReplyText = '', liveChatDraft = '';
 function storyById(id){ for (var i = 0; i < state.stories.length; i++) if (state.stories[i].id === id) return state.stories[i]; return null; }
+function syncStoryRings(){
+  $$('.story [data-sid]').forEach(function(el){
+    var sid = el.getAttribute('data-sid');
+    var st = storyById(sid); if (!st) return;
+    var ring = el.classList.contains('s-ring') ? el : el.querySelector('.s-ring');
+    if (ring) ring.classList.toggle('seen', !!st.seen);
+  });
+}
+function pauseStoryTimer(){
+  if (svTimer){ clearTimeout(svTimer); svTimer = null; }
+  var sv = $('#storyViewer'); if (sv) sv.classList.add('paused');
+}
+function resumeStoryTimer(){
+  if (!S.storyView || svTimer) return;
+  if (storyReplyText.trim()) return;
+  svTimer = setTimeout(function(){ storyNext(); }, 6000);
+  var sv = $('#storyViewer'); if (sv) sv.classList.remove('paused');
+}
 
 function openStoryView(sid, idx){
   var st = storyById(sid); if (!st || !st.items.length) return;
@@ -1827,7 +1846,7 @@ function openStoryView(sid, idx){
   storyReplyText = '';
   save();
   renderStoryViewer();
-  refreshUI();
+  syncStoryRings();
 }
 
 function renderStoryViewer(){
@@ -1871,11 +1890,12 @@ function renderStoryViewer(){
         + '<input id="storyReplyInput" type="text" maxlength="140" placeholder="' + esc(p.name) + '에게 스토리 답장…" value="' + esc(storyReplyText) + '" aria-label="스토리 답장">'
         + '<button type="button" class="sv-heart ' + (item.liked ? 'on' : '') + '" data-action="story-like" aria-label="스토리 좋아요">' + ic('heart', 20) + '</button>'
         + '<button type="submit" class="sv-send" id="storySendBtn" ' + (storyReplyText.trim() ? '' : 'disabled') + ' aria-label="답장 보내기">' + ic('send', 18) + '</button></form>');
-  svTimer = setTimeout(function(){ storyNext(); }, 6000);
+  sv.classList.remove('paused');
+  if (!storyReplyText.trim()) svTimer = setTimeout(function(){ storyNext(); }, 6000);
 }
 
-function storyNext(){ if (!S.storyView) return; S.storyView.idx++; renderStoryViewer(); }
-function storyPrev(){ if (!S.storyView) return; if (S.storyView.idx <= 0){ S.storyView.idx = 0; return renderStoryViewer(); } S.storyView.idx--; renderStoryViewer(); }
+function storyNext(){ if (!S.storyView) return; storyReplyText = ''; if (svTimer){ clearTimeout(svTimer); svTimer = null; } S.storyView.idx++; renderStoryViewer(); }
+function storyPrev(){ if (!S.storyView) return; storyReplyText = ''; if (svTimer){ clearTimeout(svTimer); svTimer = null; } if (S.storyView.idx <= 0){ S.storyView.idx = 0; return renderStoryViewer(); } S.storyView.idx--; renderStoryViewer(); }
 
 function toggleStoryLike(){
   if (!S.storyView) return;
@@ -1891,7 +1911,7 @@ function closeStoryViewer(){
   S.storyView = null;
   if (svTimer){ clearTimeout(svTimer); svTimer = null; }
   var sv = $('#storyViewer'); sv.hidden = true; sv.innerHTML = '';
-  refreshUI();
+  syncStoryRings();
 }
 
 function sendStoryReplyFromInput(){
@@ -1913,6 +1933,7 @@ function sendStoryReply(st, text){
   storyReplyText = '';
   var inp = $('#storyReplyInput'); if (inp) inp.value = '';
   var sb = $('#storySendBtn'); if (sb) sb.disabled = true;
+  resumeStoryTimer();
   save();
   toast(p.name + ' 님에게 스토리 답장을 보냈습니다 · DM 전송');
   later(1300, function(){
@@ -2589,7 +2610,8 @@ function pushFanDm(fk, text){
   }
   save();
   if (S.openThread === t.id) refreshThreadMsgs(t);
-  refreshUI();
+  renderTabbar();
+  if (S.tab === 'dm' && !S.openThread) renderTab({ keep: true });
 }
 
 /* ---------- DM ---------- */
@@ -2732,7 +2754,7 @@ function startAutoDm(){
     if (!state.settings.autoFanDm) return;
     var row = AUTO_DM_POOL[autoDmIdx % AUTO_DM_POOL.length]; autoDmIdx++;
     pushFanDm(row[0], row[1]);
-    toast('새 팬 DM이 도착했습니다');
+    if (!live && !S.storyView) toast('새 팬 DM이 도착했습니다');
   }, 26000);
 }
 function stopAutoDm(){ if (autoDmTimer){ clearInterval(autoDmTimer); autoDmTimer = null; } }
@@ -3104,7 +3126,7 @@ function bindEvents(){
     else if (el.id === 'editArea'){ if (editDraft) editDraft.area = el.value; }
     else if (el.id === 'editStatus'){ if (editDraft) editDraft.status = el.value; }
     else if (el.id === 'storyText'){ if (storyDraft) storyDraft.text = el.value; updateStoryDraftUI(); }
-    else if (el.id === 'storyReplyInput'){ storyReplyText = el.value; var sb = $('#storySendBtn'); if (sb) sb.disabled = !el.value.trim(); }
+    else if (el.id === 'storyReplyInput'){ storyReplyText = el.value; var sb = $('#storySendBtn'); if (sb) sb.disabled = !el.value.trim(); if (storyReplyText.trim()) pauseStoryTimer(); else resumeStoryTimer(); }
     else if (el.id === 'liveInput'){ liveChatDraft = el.value; var lb = $('#liveSend'); if (lb) lb.disabled = !el.value.trim(); }
   });
 
@@ -3120,6 +3142,13 @@ function bindEvents(){
   $('#settleBanner').addEventListener('click', function(e){
     if (e.target && e.target.closest && e.target.closest('.sban-x')){ e.stopPropagation(); hideBanner('x'); }
   }, true);
+
+  app.addEventListener('focusin', function(e){
+    if (e.target && e.target.id === 'storyReplyInput') pauseStoryTimer();
+  });
+  app.addEventListener('focusout', function(e){
+    if (e.target && e.target.id === 'storyReplyInput' && !storyReplyText.trim()) resumeStoryTimer();
+  });
 }
 
 /* =========================================================
