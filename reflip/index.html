@@ -496,7 +496,7 @@ svg{display:block; flex:0 0 auto;}
 .kpi{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:12px 12px 11px;}
 .kpi span{display:block; font-size:11px; color:var(--muted);}
 .kpi b{display:block; font-size:17px; font-weight:800; letter-spacing:-0.035em; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap;}
-.kpi em{display:block; font-style:normal; font-size:10.5px; color:var(--faint); margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.kpi em{display:block; font-style:normal; font-size:10.5px; color:var(--faint); margin-top:2px; font-variant-numeric:tabular-nums; white-space:normal; line-height:1.35; word-break:keep-all;}
 .card{background:var(--card); border:1px solid var(--line); border-radius:17px; padding:14px; margin-top:10px;}
 .cc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
 .cc-head h3{margin:0; font-size:14px; font-weight:800; letter-spacing:-0.025em;}
@@ -2644,7 +2644,7 @@ function viewStock(){
     + '<div class="wallet-strip">'
     + '<div class="ws-cell"><span>보유 현금</span><b class="num" id="stCash">' + won(state.cash) + '</b></div>'
     + '<div class="ws-cell"><span>주식 평가금액</span><b class="num" id="stEval">' + won(sum.evalSum) + '</b></div>'
-    + '<div class="ws-cell"><span>평가손익</span><b class="num ' + clsChg(sum.pnl) + '" id="stPnl">' + signedWon(sum.pnl) + ' (' + (sum.pct >= 0 ? '+' : '') + sum.pct.toFixed(2) + '%)</b></div>'
+    + '<div class="ws-cell"><span>평가손익</span><b class="num ' + clsChg(sum.pnl) + '" id="stPnl">' + signedWon(sum.pnl) + '</b></div>'
     + '</div>'
     + '<div class="live-row"><span class="live-dot' + (live ? '' : ' off') + '"></span><span>' + (live ? '가상 시세 실시간 변동 중' : '가상 시세 일시정지됨') + '</span><span class="sp"></span>'
     + '<button class="mini-btn" data-act="toggleStockLive">' + (live ? I.pause + '일시정지' : I.play + '재생') + '</button></div>'
@@ -2779,7 +2779,7 @@ function patchStockLive(){
   const sum = stockSummary();
   const c1 = document.getElementById('stCash'); if (c1) c1.textContent = won(state.cash);
   const c2 = document.getElementById('stEval'); if (c2) c2.textContent = won(sum.evalSum);
-  const c3 = document.getElementById('stPnl'); if (c3) { c3.textContent = signedWon(sum.pnl) + ' (' + (sum.pct >= 0 ? '+' : '') + sum.pct.toFixed(2) + '%)'; c3.className = 'num ' + clsChg(sum.pnl); }
+  const c3 = document.getElementById('stPnl'); if (c3) { c3.textContent = signedWon(sum.pnl); c3.className = 'num ' + clsChg(sum.pnl); }
   updateTradeEstimate();
   drawStockChart();
 }
