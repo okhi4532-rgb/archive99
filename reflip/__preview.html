@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RE:FLIP preview 390x844 (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #F5F6F8; }
+  #tools { position: fixed; left: 420px; top: 8px; width: 420px; font: 12px sans-serif; color: #ddd; background: #222; padding: 8px; border-radius: 8px; }
+  #tools button { margin: 2px; padding: 6px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="reflip 390x844 preview"></iframe>
+<div id="tools">
+  <div>harness controls (outside 390x844 preview frame)</div>
+  <button type="button" id="btnSwipe">simulate swipe-up on settle banner</button>
+  <button type="button" id="btnReset">clear localStorage + reload preview</button>
+  <button type="button" id="btnReload">reload preview</button>
+  <div id="toolState"></div>
+</div>
+<script>
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__netCalls = [];
+  window.__ready = false;
+  window.__bannerLog = [];
+  window.__toastLog = [];
+
+  var frame = document.getElementById('vp');
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '(function(){try{var of=window.fetch;window.fetch=function(u){try{parent.__netCalls.push("fetch "+String(u));}catch(_){}return of.apply(this,arguments);};}catch(_){}' +
+    'var ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{parent.__netCalls.push("xhr "+String(u));}catch(_){}return ox.apply(this,arguments);};' +
+    'try{var OW=window.WebSocket;window.WebSocket=function(u){try{parent.__netCalls.push("ws "+String(u));}catch(_){}return new OW(u);};}catch(_){}' +
+    'try{var OE=window.EventSource;window.EventSource=function(u){try{parent.__netCalls.push("sse "+String(u));}catch(_){}return new OE(u);};}catch(_){}' +
+    '})();' +
+    'window.addEventListener("DOMContentLoaded",function(){' +
+    'try{var lt="";new MutationObserver(function(){try{var t=document.getElementById("toastRoot");var cur=t?t.textContent.replace(/\\s+/g," ").trim():"";if(cur&&cur!==lt){lt=cur;parent.__toastLog.push({t:Date.now(),txt:cur});}if(!cur){lt="";}}catch(_){}}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(_){}' +
+    '});' +
+    '<' + '/script>';
+
+  function tx(sel, d){ var el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; }
+
+  window.__r = function(){
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      if (!d || !d.getElementById('view')) return { ready: window.__ready };
+      var app = w.__reflip;
+      var st = app ? app.state : null;
+      var ui = app ? app.ui : null;
+      var res = [];
+      try { w.performance.getEntriesByType('resource').forEach(function(r){ res.push(r.name); }); } catch(_){}
+      var banner = d.getElementById('settleBanner');
+      var b = banner ? {
+        show: banner.classList.contains('show'),
+        out: banner.classList.contains('out'),
+        dragging: banner.classList.contains('dragging'),
+        ariaHidden: banner.getAttribute('aria-hidden'),
+        body: tx('#sbBody', d), sub: tx('#sbSub', d), badge: tx('#sbBadge', d),
+        progressRun: d.getElementById('sbProgress').classList.contains('run'),
+        inlineTransform: banner.style.transform || '',
+        rectTop: Math.round(banner.getBoundingClientRect().top),
+        rectBottom: Math.round(banner.getBoundingClientRect().bottom)
+      } : null;
+      var thEl = d.getElementById('thread');
+      var modalText = tx('#modalRoot', d);
+      return {
+        ready: window.__ready,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        netCalls: window.__netCalls.slice(),
+        resources: res.slice(),
+        iw: w.innerWidth, ih: w.innerHeight,
+        sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth,
+        bodySw: d.body.scrollWidth,
+        tab: ui ? ui.tab : null,
+        topCash: tx('#topCash', d),
+        tabs: Array.prototype.map.call(d.querySelectorAll('.tab'), function(el){ return el.textContent.replace(/\s+/g, ' ').trim(); }),
+        badge: tx('.tbadge', d),
+        modal: modalText ? modalText.slice(0, 420) : null,
+        sheetKind: app && app.rt.sheet ? app.rt.sheet.kind : null,
+        threadOpen: thEl ? !thEl.hidden : false,
+        thread: (!thEl || thEl.hidden) ? null : {
+          head: tx('.th-head', d),
+          msgCount: d.querySelectorAll('.th-msgs .msg, .th-msgs .m-sys').length,
+          lastMsg: (function(){ var k = d.querySelectorAll('.th-msgs > *'); return k.length ? k[k.length-1].textContent.replace(/\s+/g, ' ').trim().slice(0, 200) : null; })(),
+          foot: tx('.th-foot', d) ? tx('.th-foot', d).slice(0, 300) : null,
+          quick: Array.prototype.map.call(d.querySelectorAll('.th-quick .qchip'), function(x){ return x.textContent.trim(); }),
+          actions: Array.prototype.map.call(d.querySelectorAll('.th-foot [data-act]'), function(x){ return x.getAttribute('data-act') + ':' + x.textContent.replace(/\s+/g, ' ').trim(); })
+        },
+        banner: b,
+        bannerLog: window.__bannerLog.slice(-12),
+        toastLog: window.__toastLog.slice(-8),
+        state: st ? {
+          cash: st.cash,
+          inv: st.inventory.map(function(i){ return i.status + ':' + Math.round(i.buyPrice) + ':' + (i.listPrice || 0) + ':' + i.title.slice(0, 16); }),
+          sales: st.sales.map(function(s){ return (s.settled ? 'S' : 'U') + ':' + s.price + ':' + s.cost; }),
+          settlements: st.settlements.map(function(x){ return x.count + ':' + x.gross + ':' + x.fee + ':' + x.net; }),
+          chats: st.chats.map(function(c){ return c.type + ':' + c.status + ':' + c.unread + ':' + c.counterpart.name + ':' + c.messages.length + ':' + (c.meta.pendingOffer || 0) + ':' + (c.meta.acceptedAmount || 0); }),
+          holdings: st.stock.holdings,
+          trades: st.stock.trades.map(function(t){ return t.side + ':' + t.sid + ':' + t.qty + ':' + Math.round(t.amount); }),
+          px: st.stock.px,
+          settings: st.settings,
+          theme: st.theme
+        } : null,
+        marketCards: d.querySelectorAll('.item-card').length,
+        marketCount: tx('#marketCount', d),
+        invCards: d.querySelectorAll('.inv-card').length,
+        chatRows: d.querySelectorAll('.chat-row').length,
+        kpis: Array.prototype.map.call(d.querySelectorAll('.kpi'), function(el){ return el.textContent.replace(/\s+/g, ' ').trim(); }),
+        chartAlphaHits: (function(){
+          try {
+            var c = d.getElementById('salesChart') || d.getElementById('stockChart');
+            if (!c) return null;
+            var x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; var n = 0;
+            for (var i = 3; i < x.length; i += 4 * 97) { if (x[i]) n++; }
+            return n;
+          } catch (e) { return 'err:' + e; }
+        })(),
+        viewScrollTop: d.getElementById('view') ? d.getElementById('view').scrollTop : null,
+        viewScrollH: d.getElementById('view') ? d.getElementById('view').scrollHeight : null
+      };
+    } catch (e) { return { error: String(e) }; }
+  };
+
+  window.__doc = function(){ return frame.contentDocument; };
+  window.__win = function(){ return frame.contentWindow; };
+  window.__click = function(sel, idx){
+    var d = frame.contentDocument; var els = d.querySelectorAll(sel); var el = els[idx || 0];
+    if (!el) return 'noel:' + sel;
+    el.click(); return 'ok';
+  };
+  window.__swipeBanner = function(){
+    try {
+      var w = frame.contentWindow, d = frame.contentDocument;
+      var el = d.getElementById('settleBanner');
+      var PE = w.PointerEvent || w.MouseEvent;
+      function fire(type, y){ el.dispatchEvent(new PE(type, { bubbles: true, cancelable: true, clientX: 195, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0 })); }
+      fire('pointerdown', 100);
+      [90, 80, 70, 58, 46, 36].forEach(function(y){ fire('pointermove', y); });
+      fire('pointerup', 30);
+      return 'fired';
+    } catch (e) { window.__pageErrors.push('swipe sim: ' + e); return String(e); }
+  };
+
+  document.getElementById('btnSwipe').addEventListener('click', function(){ window.__swipeBanner(); });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    try { frame.contentWindow.localStorage.removeItem('reflip_v1'); } catch (e) {}
+    loadFrame();
+  });
+  document.getElementById('btnReload').addEventListener('click', loadFrame);
+
+  var lastBanner = '';
+  setInterval(function(){
+    try {
+      var d = frame.contentDocument; if (!d) return;
+      var el = d.getElementById('settleBanner'); if (!el) return;
+      var st = el.classList.contains('dragging') ? 'dragging' : (el.classList.contains('show') ? 'show' : (el.classList.contains('out') ? 'out' : 'hidden'));
+      if (st !== lastBanner) {
+        lastBanner = st;
+        window.__bannerLog.push({ t: Date.now(), st: st });
+        var ts = document.getElementById('toolState');
+        if (ts) ts.textContent = 'banner: ' + st + ' @ ' + new Date().toLocaleTimeString('ko-KR');
+      }
+    } catch (_) {}
+  }, 80);
+
+  frame.addEventListener('load', function(){ window.__ready = true; });
+
+  function loadFrame(){
+    window.__ready = false;
+    fetch('index.html?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(html){
+      html = html.replace('<head>', '<head>' + prelude);
+      frame.srcdoc = html;
+    }).catch(function(e){ window.__pageErrors.push('harness fetch: ' + e); });
+  }
+  loadFrame();
+</script>
+</body>
+</html>
