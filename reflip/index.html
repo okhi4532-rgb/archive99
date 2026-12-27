@@ -563,6 +563,56 @@ svg{display:block; flex:0 0 auto;}
 .toast.out{animation:toastOut .25s ease both;}
 @keyframes toastIn{from{opacity:0; transform:translateY(8px) scale(.97)} to{opacity:1; transform:none}}
 @keyframes toastOut{to{opacity:0; transform:translateY(6px)}}
+
+/* ---------- risk & inspection ---------- */
+.tmp.low{color:var(--red);}
+.sm-tag{height:16px; padding:0 4px; font-size:9px; border-radius:4px; margin-left:2px;}
+.sc-name .tag{height:19px; padding:0 5px; font-size:10px;}
+.amber-t{color:var(--amber);}
+.lr-amt.red-t{color:var(--red);} .lr-amt.amber-t{color:var(--amber);} .lr-amt.green-t{color:var(--green);}
+.report-link{display:inline-flex; align-items:center; gap:5px; margin-top:14px; padding:6px 2px; font-size:11.5px; font-weight:600; color:var(--faint);}
+.report-link .ico{width:14px; height:14px;}
+.th-report{display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 9px; border-radius:9px; background:var(--chip); color:var(--muted); font-size:11px; font-weight:700; flex:0 0 auto;}
+.th-report .ico{width:13px; height:13px;}
+.th-action .btn{min-width:0; overflow:hidden; text-overflow:ellipsis;}
+
+.alert-modal{width:calc(100% - 32px); background:var(--card); border-radius:22px; padding:22px 18px 18px; box-shadow:var(--sheet-shadow); animation:sheetUp .26s cubic-bezier(.2,.95,.3,1) forwards; position:relative; max-height:88%; overflow-y:auto; scrollbar-width:none;}
+.alert-modal::-webkit-scrollbar{display:none;}
+.am-icon{width:54px; height:54px; border-radius:17px; display:grid; place-items:center; margin:0 auto 12px;}
+.am-icon.green{background:var(--green-bg); color:var(--green);}
+.am-icon.red{background:var(--red-bg); color:var(--red);}
+.am-icon.amber{background:var(--amber-bg); color:var(--amber);}
+.am-icon .ico{width:29px; height:29px; stroke-width:1.9;}
+.am-kicker{text-align:center; font-size:11px; font-weight:800; letter-spacing:0.01em; color:var(--muted);}
+.am-title{text-align:center; font-size:19px; font-weight:800; letter-spacing:-0.035em; margin-top:3px;}
+.am-body{font-size:12.8px; color:var(--ink2); line-height:1.58; margin-top:10px; text-align:center; word-break:keep-all;}
+.am-subhead{font-size:11.5px; font-weight:800; color:var(--ink2); margin:14px 2px 6px;}
+.am-list{margin:12px 0 0; padding:10px 12px; border-radius:13px; background:var(--bg); border:1px solid var(--line); display:flex; flex-direction:column; gap:7px;}
+.am-li{display:flex; gap:7px; font-size:12px; color:var(--ink2); line-height:1.42; word-break:keep-all;}
+.am-li .ico{width:15px; height:15px; color:var(--red); flex:0 0 auto; margin-top:1px;}
+.am-li.ok .ico{color:var(--green);}
+.am-rows{margin-top:12px; border-top:1px solid var(--line); padding-top:4px;}
+.am-row{display:flex; justify-content:space-between; align-items:center; padding:6px 2px; font-size:12.5px; font-variant-numeric:tabular-nums;}
+.am-row span{color:var(--muted);}
+.am-row b{font-weight:800;}
+.am-actions{display:flex; gap:8px; margin-top:16px;}
+.am-actions .btn{flex:1 1 0; height:44px; font-size:13.5px; padding:0 8px;}
+.am-actions .btn.wide{flex:1.5 1 0;}
+.pc-stats{flex:1 1 100%; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:4px;}
+.pcs{display:flex; align-items:center; gap:7px; padding:8px 8px; border-radius:12px; background:var(--bg); border:1px solid var(--line); min-width:0;}
+.pcs-ico{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; flex:0 0 auto;}
+.pcs-ico .ico{width:15px; height:15px; stroke-width:2;}
+.pcs-ico.green{background:var(--green-bg); color:var(--green);}
+.pcs-ico.red{background:var(--red-bg); color:var(--red);}
+.pcs-ico.amber{background:var(--amber-bg); color:var(--amber);}
+.pcs div{min-width:0;}
+.pcs b{display:block; font-size:15px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums;}
+.pcs span:not(.pcs-ico){display:block; font-size:9.5px; font-weight:600; color:var(--muted); white-space:nowrap; margin-top:1px; letter-spacing:-0.03em;}
+.incident-card{border-color:var(--red);}
+.inc-head{display:flex; align-items:center; gap:6px; color:var(--red);}
+.inc-head .ico{width:17px; height:17px;}
+.inc-head h3{color:var(--ink);}
+.inc-note{margin:6px 0 10px; font-size:12px; color:var(--muted); line-height:1.5;}
 </style>
 </head>
 <body>
@@ -649,7 +699,11 @@ const I = {
   edit: svg('<path d="M4 20h4.2L19 9.2 14.8 5 4 15.8V20z"/><path d="m12.8 7 4.2 4.2"/>'),
   tag: svg('<path d="M11.2 3.5H20v8.8l-8.4 8.4a1.4 1.4 0 0 1-2 0L3.3 14.4a1.4 1.4 0 0 1 0-2L11.2 3.5z"/><circle cx="15.6" cy="8" r="1.2"/>'),
   wallet: svg('<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9z"/><path d="M4 9h16"/><circle cx="16" cy="13.5" r="1"/>'),
-  bolt: svg('<path d="M13 3 5 13.4h5.4L10 21l8-10.6h-5.4L13 3z"/>')
+  bolt: svg('<path d="M13 3 5 13.4h5.4L10 21l8-10.6h-5.4L13 3z"/>'),
+  shield: svg('<path d="M12 3 5 6v5.6c0 4.2 2.8 7.6 7 9.4 4.2-1.8 7-5.2 7-9.4V6l-7-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>'),
+  alert: svg('<path d="M12 4.2 3.2 19.4h17.6L12 4.2z"/><path d="M12 10v4.3"/><path d="M12 17h.01" stroke-width="2.4"/>'),
+  flag: svg('<path d="M5.5 21V4.5"/><path d="M5.5 5.2h11l-2.2 3.5 2.2 3.5h-11"/>'),
+  badge: svg('<path d="M12 3.2 14.6 6l3.7.5-1.9 3.3 1.9 3.3-3.7.5L12 16.4 9.4 13.6l-3.7-.5 1.9-3.3L5.7 6.5 9.4 6 12 3.2z"/><path d="M9 19.6h6M10.2 21.8h3.6"/>')
 };
 
 /* ---------------- product line-art (24-grid, scaled into 48 box) ---------------- */
@@ -725,7 +779,20 @@ const CATALOG = [
   { id: 'c_chrome', brand: 'Chrome Hearts', title: 'Chrome Hearts 실버 크로스 펜던트 925', category: '시계·액세서리', cond: 'S급', size: 'ONE', retail: 890000, price: 520000, ref: 605000, seller: '정하율', temp: 41.4, region: '서울 강남구', rate: 98, art: 'necklace', ageH: 82,
     desc: '925 실버, 정품 각인 확인 가능합니다. 체인 별도.' },
   { id: 'c_rayban', brand: 'Ray-Ban', title: 'Ray-Ban Wayfarer Classic RB2140', category: '시계·액세서리', cond: 'A급', size: 'ONE', retail: 219000, price: 118000, ref: 142000, seller: '김나윤', temp: 37.1, region: '경기 수원시', rate: 92, art: 'glasses', ageH: 86,
-    desc: '렌즈 스크래치 없습니다. 케이스 포함.' }
+    desc: '렌즈 스크래치 없습니다. 케이스 포함.' },
+  /* --- risk listings: hidden flags, revealed only by 검수 / 신고 / 구매 사고 --- */
+  { id: 'c_fake_chrome', brand: 'Chrome Hearts', title: 'Chrome Hearts 실버 크로스 펜던트 (풀세트)', category: '시계·액세서리', cond: '새상품', size: 'ONE', retail: 890000, price: 145000, ref: 605000, seller: '김성민', temp: 36.8, region: '서울 중구', rate: 92, art: 'necklace', ageH: 2.6, risk: 'fake',
+    desc: '사진과 동일합니다. 환불 불가, 택배만 가능해요.' },
+  { id: 'c_fake_stussy', brand: 'Stüssy', title: 'Stüssy 8 Ball Hoodie Black [새상품]', category: '스트릿 의류', cond: '새상품', size: 'L', retail: 189000, price: 39000, ref: 152000, seller: '최현우', temp: 35.4, region: '경기 부천시', rate: 88, art: 'hoodie', ageH: 6.2, risk: 'fake',
+    desc: '사진과 동일, 환불 불가. 빠른 거래 원해요.' },
+  { id: 'c_fake_nb', brand: 'New Balance', title: 'New Balance 992 Grey (270) 새상품', category: '스니커즈', cond: '새상품', size: '270', retail: 299000, price: 89000, ref: 262000, seller: '장민수', temp: 36.1, region: '대전 중구', rate: 90, art: 'sneaker', ageH: 9.4, risk: 'fake',
+    desc: '박스 없음. 사진과 동일, 환불 불가입니다.' },
+  { id: 'c_scam_airpods', brand: 'Apple', title: 'Apple AirPods Pro 2 (USB-C) 미개봉', category: '전자기기', cond: '미개봉', size: 'ONE', retail: 359000, price: 129000, ref: 288000, seller: '박정우', temp: 31.2, region: '서울 관악구', rate: 71, art: 'earbuds', ageH: 3.4, risk: 'scam', newbie: true,
+    desc: '급하게 정리해요. 오늘 입금되면 바로 발송해 드릴게요.' },
+  { id: 'c_scam_ultra', brand: 'Apple', title: 'Apple Watch Ultra 2 49mm (미개봉)', category: '전자기기', cond: '미개봉', size: 'ONE', retail: 1149000, price: 410000, ref: 955000, seller: '이민규', temp: 30.4, region: '인천 남동구', rate: 64, art: 'watch', ageH: 12, risk: 'scam', newbie: true,
+    desc: '시세보다 많이 저렴하게 드려요. 선입금 부탁드립니다.' },
+  { id: 'c_scam_switch', brand: 'Nintendo', title: '닌텐도 스위치 OLED 화이트 (풀박)', category: '전자기기', cond: 'S급', size: 'ONE', retail: 470000, price: 149000, ref: 348000, seller: '한지우', temp: 33.1, region: '광주 서구', rate: 68, art: 'console', ageH: 18.5, risk: 'scam', newbie: true,
+    desc: '이사 가서 급처분해요. 입금 확인되면 발송할게요.' }
 ];
 
 /* ---------------- virtual stocks (가상 시세 · 모의투자) ---------------- */
@@ -852,14 +919,18 @@ function defaultState(){
     settings: { autoChat: true, stockLive: true },
     soldCatalog: {},
     inventory: [], sales: [], settlements: [], chats: [],
+    stats: { inspected: 0, fakesCaught: 0, scamsHandled: 0 },
+    incidents: [], reports: [],
     stock: { holdings: {}, trades: [], px: {} }
   };
 
   st.inventory = [
     { id: 'inv_seed_1', brand: 'Nike', title: 'Nike Dunk Low Retro "Panda"', category: '스니커즈', cond: '새상품', size: '270', art: 'sneaker', ref: 139000, retail: 139000,
-      buyPrice: 129000, boughtAt: now - 2 * D, status: 'holding', listPrice: null, note: '', listedAt: null, sold: null, saleId: null },
+      buyPrice: 129000, boughtAt: now - 2 * D, status: 'holding', listPrice: null, note: '', listedAt: null, sold: null, saleId: null,
+      fake: false, inspected: false, pass: null, sellerName: '김도현', sellerTemp: 38.2 },
     { id: 'inv_seed_2', brand: 'Stüssy', title: 'Stüssy 8 Ball Hoodie Black', category: '스트릿 의류', cond: 'S급', size: 'L', art: 'hoodie', ref: 189000, retail: 189000,
-      buyPrice: 112000, boughtAt: now - 4 * D, status: 'listing', listPrice: 155000, note: '두 번 입었고 상태 깨끗합니다. 택배·직거래 모두 가능해요.', listedAt: now - 1.5 * H, sold: null, saleId: null },
+      buyPrice: 112000, boughtAt: now - 4 * D, status: 'listing', listPrice: 155000, note: '두 번 입었고 상태 깨끗합니다. 택배·직거래 모두 가능해요.', listedAt: now - 1.5 * H, sold: null, saleId: null,
+      fake: false, inspected: true, pass: true, sellerName: '한지민', sellerTemp: 37.8 },
     { id: 'inv_seed_3', brand: 'New Balance', title: 'New Balance 992 Grey', category: '스니커즈', cond: 'A급', size: '270', art: 'sneaker', ref: 262000, retail: 299000,
       buyPrice: 215000, boughtAt: now - 6 * D, status: 'sold', listPrice: 258000, note: '', listedAt: now - 3 * D, sold: { price: 258000, ts: now - 2 * D, buyer: '최유진', chatId: null }, saleId: 'sale_seed_2' },
     { id: 'inv_seed_4', brand: 'Casio', title: 'Casio G-Shock GA-2100-1A1', category: '시계·액세서리', cond: '새상품', size: 'ONE', art: 'watch', ref: 112000, retail: 139000,
@@ -909,6 +980,14 @@ function fixLoadedState(s){
   if (!s.soldCatalog) s.soldCatalog = {};
   if (!s.settlements) s.settlements = [];
   if (!s.chats) s.chats = [];
+  if (!s.stats) s.stats = { inspected: 0, fakesCaught: 0, scamsHandled: 0 };
+  if (!s.incidents) s.incidents = [];
+  if (!s.reports) s.reports = [];
+  s.inventory.forEach(function(i){
+    if (i.fake == null) i.fake = false;
+    if (i.inspected == null) i.inspected = false;
+    if (i.pass == null) i.pass = null;
+  });
   if (!s.stock) s.stock = { holdings: {}, trades: [], px: {} };
   if (!s.stock.holdings) s.stock.holdings = {};
   if (!s.stock.trades) s.stock.trades = [];
@@ -961,12 +1040,14 @@ function mySellerTemp(){
   const cnt = state.sales.length;
   return Math.round((38.2 + Math.min(6, cnt * 0.45)) * 10) / 10;
 }
+function catalogEntry(id){ for (let i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }
+function catalogRisk(id){ const c = catalogEntry(id); return c && c.risk ? c.risk : null; }
 function listingFromCatalog(c){
   return {
     key: 'c:' + c.id, source: 'catalog', refId: c.id, brand: c.brand, title: c.title, category: c.category,
     cond: c.cond, size: c.size, retail: c.retail, price: c.price, ref: c.ref, art: c.art, desc: c.desc,
     seller: { name: c.seller, temp: c.temp, region: c.region, rate: c.rate },
-    createdAt: Date.now() - c.ageH * 3600000, mine: false
+    createdAt: Date.now() - c.ageH * 3600000, mine: false, newbie: !!c.newbie
   };
 }
 function listingFromInv(inv){
@@ -975,7 +1056,7 @@ function listingFromInv(inv){
     cond: inv.cond, size: inv.size, retail: inv.retail || inv.ref, price: inv.listPrice, ref: inv.ref, art: inv.art,
     desc: inv.note || '상태 좋은 상품입니다. 편하게 문의 주세요.',
     seller: { name: OWNER.name, temp: mySellerTemp(), region: OWNER.region, rate: 97 },
-    createdAt: inv.listedAt || Date.now(), mine: true
+    createdAt: inv.listedAt || Date.now(), mine: true, inspected: inv.pass === true
   };
 }
 function getListing(key){
@@ -1015,7 +1096,8 @@ function settleCalc(){
   return { list: list, count: list.length, gross: gross, fee: fee, net: gross - fee };
 }
 function inventoryValue(){
-  return state.inventory.filter(function(i){ return i.status !== 'sold'; }).reduce(function(a, i){ return a + i.buyPrice; }, 0);
+  return state.inventory.filter(function(i){ return i.status !== 'sold' && i.status !== 'disposed'; })
+    .reduce(function(a, i){ return a + ((i.fake && i.inspected) ? 0 : i.buyPrice); }, 0);
 }
 function tierInfo(){
   const g = salesTotals().gross;
@@ -1189,7 +1271,7 @@ function itemCard(l){
     + '<div class="ic-title">' + esc(l.title) + '</div>'
     + '<div class="ic-price">' + num(l.price) + '<small>원</small></div>'
     + '<div class="ic-meta">' + meta + '</div>'
-    + '<div class="ic-seller"><b>' + esc(l.seller.name) + '</b><span>·</span><span class="tmp">' + Number(l.seller.temp).toFixed(1) + '°C</span></div>'
+    + '<div class="ic-seller"><b>' + esc(l.seller.name) + '</b><span>·</span><span class="tmp' + (l.seller.temp < 34 ? ' low' : '') + '">' + Number(l.seller.temp).toFixed(1) + '°C</span>' + (l.newbie ? '<span class="tag amber sm-tag">신규</span>' : '') + '</div>'
     + '</div></article>';
 }
 
@@ -1288,13 +1370,220 @@ function renderSheet(){
   const root = document.getElementById('modalRoot');
   if (!root) return;
   if (!rt.sheet) { root.innerHTML = ''; return; }
+  const k = rt.sheet.kind;
   let html = '';
-  if (rt.sheet.kind === 'detail') html = sheetDetail(rt.sheet.key);
-  else if (rt.sheet.kind === 'list') html = sheetList(rt.sheet.invId);
-  else if (rt.sheet.kind === 'settle') html = sheetSettle();
-  else if (rt.sheet.kind === 'profile') html = modalProfile();
+  if (k === 'detail') html = sheetDetail(rt.sheet.key);
+  else if (k === 'list') html = sheetList(rt.sheet.invId);
+  else if (k === 'settle') html = sheetSettle();
+  else if (k === 'profile') html = modalProfile();
+  else if (k === 'inspectPass') html = modalInspectPass(rt.sheet.invId);
+  else if (k === 'inspectFail') html = modalInspectFail(rt.sheet.invId);
+  else if (k === 'compensate') html = modalCompensate(rt.sheet.invId);
+  else if (k === 'compensateDone') html = modalCompensateDone(rt.sheet.invId, rt.sheet.amount);
+  else if (k === 'scam') html = modalScam(rt.sheet.incidentId);
+  else if (k === 'reportConfirm') html = modalReportConfirm(rt.sheet.key);
+  else if (k === 'reportResult') html = modalReportResult(rt.reportResult);
   root.innerHTML = html;
   if (rt.sheet && rt.sheet.kind === 'list') updateListPreview();
+}
+
+/* ---------------- risk & inspection modals ---------------- */
+function alertModal(inner){
+  return '<div class="overlay center" data-act="backdrop"><div class="modal alert-modal" role="dialog" aria-modal="true">' + inner + '</div></div>';
+}
+function modalInspectPass(invId){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  if (!inv) return '';
+  return alertModal('<div class="am-icon green">' + I.shield + '</div>'
+    + '<div class="am-kicker">정품 검수 완료</div>'
+    + '<div class="am-title">검수 통과 · 정품 확인</div>'
+    + '<div class="am-body"><b>' + esc(inv.title) + '</b><br>영수증·정품 택·각인 대조 결과 정품으로 확인되었습니다.</div>'
+    + '<div class="am-list"><div class="am-li ok">' + I.check + '<span>리셀 등록 시 ‘검수 통과’ 배지가 붙어요</span></div>'
+    + '<div class="am-li ok">' + I.check + '<span>가품·사기 위험 없음</span></div></div>'
+    + '<div class="am-actions"><button class="btn btn-primary wide" data-act="closeSheet">확인</button></div>');
+}
+function modalInspectFail(invId){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  if (!inv) return '';
+  const reportNote = /사진과 동일|환불 불가/.test(inv.note || '') || true;
+  const comp = Math.round(inv.buyPrice * 0.5);
+  return alertModal('<div class="am-icon red">' + I.alert + '</div>'
+    + '<div class="am-kicker">정품 검수 결과</div>'
+    + '<div class="am-title">검수 실패 · 가품 판정</div>'
+    + '<div class="am-body"><b>' + esc(inv.title) + '</b><br>유사품(레플리카)으로 판정되었습니다. 이 상품은 재판매할 수 없어요.</div>'
+    + '<div class="am-list"><div class="am-li">' + I.alert + '<span>시세 대비 지나치게 낮은 가격이었어요</span></div>'
+    + '<div class="am-li">' + I.alert + '<span>‘사진과 동일 · 환불 불가’ 문구에 영수증·택이 없었어요</span></div>'
+    + '<div class="am-li">' + I.alert + '<span>구매가 ' + won(inv.buyPrice) + ' → 가치 0원</span></div></div>'
+    + '<div class="am-actions"><button class="btn btn-ghost" data-act="closeSheet">그냥 보관</button>'
+    + '<button class="btn btn-primary" data-act="openCompensate" data-inv="' + inv.id + '">신고·보상 신청(가상)</button></div>');
+}
+function modalCompensate(invId){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  if (!inv) return '';
+  const comp = Math.round(inv.buyPrice * 0.5);
+  return alertModal('<div class="am-icon amber">' + I.shield + '</div>'
+    + '<div class="am-kicker">가상 거래 보호 기금</div>'
+    + '<div class="am-title">신고·보상 신청(가상)</div>'
+    + '<div class="am-body"><b>' + esc(inv.title) + '</b><br>가품 판정을 신고하면 가상 보호 기금에서 구매가의 50%를 보상받아요. 보상 후 상품은 폐기 처리됩니다.</div>'
+    + '<div class="am-rows"><div class="am-row"><span>구매가</span><b>' + won(inv.buyPrice) + '</b></div>'
+    + '<div class="am-row"><span>가상 보상 (50%)</span><b class="green-t">+' + num(comp) + '원</b></div></div>'
+    + '<div class="am-actions"><button class="btn btn-ghost" data-act="closeSheet">취소</button>'
+    + '<button class="btn btn-primary" data-act="confirmCompensate" data-inv="' + inv.id + '">보상 신청</button></div>');
+}
+function modalCompensateDone(invId, amount){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  return alertModal('<div class="am-icon green">' + I.check + '</div>'
+    + '<div class="am-kicker">신고 접수 완료</div>'
+    + '<div class="am-title">가상 보상금 입금</div>'
+    + '<div class="am-body"><b>' + esc(inv ? inv.title : '가품 상품') + '</b><br>가상 거래 보호 기금에서 보상금 <b>' + won(amount || 0) + '</b>이 보유 현금에 입금되었어요.</div>'
+    + '<div class="am-actions"><button class="btn btn-primary wide" data-act="closeSheet">확인</button></div>');
+}
+function incidentFlags(inc){
+  const out = [];
+  if (inc.temp < 34) out.push('매너온도 ' + Number(inc.temp).toFixed(1) + '°C · 대부분 판매자는 36.5°C 이상이에요');
+  if (inc.ref && inc.amount / inc.ref <= 0.75) out.push('시세 ' + won(inc.ref) + ' 대비 ' + Math.round(inc.amount / inc.ref * 100) + '% · 지나치게 저렴한 가격');
+  if (inc.newbie) out.push('신규 가입 계정');
+  if (inc.rate && inc.rate < 80) out.push('응답률 ' + inc.rate + '% · 응답 이력이 적어요');
+  out.push('‘안전결제’ 거부 · 즉시 입금 재촉');
+  return out;
+}
+function modalScam(incidentId){
+  const inc = state.incidents.find(function(x){ return x.id === incidentId; });
+  if (!inc) return '';
+  if (inc.reported) {
+    return alertModal('<div class="am-icon green">' + I.shield + '</div>'
+      + '<div class="am-kicker">가상 신고 접수 완료</div>'
+      + '<div class="am-title">가상 보상금 입금</div>'
+      + '<div class="am-body"><b>' + esc(inc.title) + '</b><br>가상 거래 보호 기금에서 결제 금액의 60%인 <b>' + won(inc.refund) + '</b>이 보상으로 입금되었어요. 판매자 계정은 가상 거래 보호 시스템에서 차단됐습니다.</div>'
+      + '<div class="am-actions"><button class="btn btn-primary wide" data-act="closeSheet">확인</button></div>');
+  }
+  const flags = incidentFlags(inc).map(function(f){ return '<div class="am-li">' + I.alert + '<span>' + esc(f) + '</span></div>'; }).join('');
+  const comp = Math.round(inc.amount * 0.6);
+  return alertModal('<div class="am-icon red">' + I.alert + '</div>'
+    + '<div class="am-kicker">가상 거래 사고</div>'
+    + '<div class="am-title">판매자 연락 두절</div>'
+    + '<div class="am-body"><b>' + esc(inc.title) + '</b><br>결제한 <b>' + won(inc.amount) + '</b>을 돌려받지 못했어요. 판매자 ‘' + esc(inc.seller) + '’와 연락이 끊겼습니다.</div>'
+    + '<div class="am-subhead">놓친 위험 신호</div>'
+    + '<div class="am-list">' + flags + '</div>'
+    + '<div class="am-rows"><div class="am-row"><span>결제 금액</span><b class="red-t">-' + num(inc.amount) + '원</b></div>'
+    + '<div class="am-row"><span>가상 신고 시 보상 (60%)</span><b class="green-t">+' + num(comp) + '원</b></div></div>'
+    + '<div class="am-actions"><button class="btn btn-ghost" data-act="closeSheet">닫기</button>'
+    + '<button class="btn btn-primary wide" data-act="reportScam" data-inc="' + inc.id + '">가상 신고 접수</button></div>');
+}
+function modalReportConfirm(key){
+  const l = getListing(key);
+  if (!l) return '';
+  return alertModal('<div class="am-icon amber">' + I.flag + '</div>'
+    + '<div class="am-kicker">가상 거래 보호 센터</div>'
+    + '<div class="am-title">이 매물을 신고할까요?</div>'
+    + '<div class="am-body"><b>' + esc(l.title) + '</b><br>판매자 ‘' + esc(l.seller.name) + '’ · ' + won(l.price) + '<br>신고하면 가상 검수팀이 가품·사기 여부를 확인합니다.</div>'
+    + '<div class="am-actions"><button class="btn btn-ghost" data-act="closeSheet">취소</button>'
+    + '<button class="btn btn-primary" data-act="confirmReport" data-key="' + l.key + '">신고 접수</button></div>');
+}
+function modalReportResult(res){
+  if (!res) return '';
+  const tone = res.type === 'none' ? 'green' : 'red';
+  const icon = res.type === 'none' ? I.shield : (res.type === 'scam' ? I.alert : I.badge);
+  const title = res.type === 'scam' ? '사기 의심 계정 차단' : res.type === 'fake' ? '가품 확인 · 매물 차단' : '검수 결과 · 이상 없음';
+  return alertModal('<div class="am-icon ' + tone + '">' + icon + '</div>'
+    + '<div class="am-kicker">신고 접수 완료</div>'
+    + '<div class="am-title">' + title + '</div>'
+    + '<div class="am-body"><b>' + esc(res.title) + '</b><br>' + esc(res.message) + '</div>'
+    + (res.flags && res.flags.length ? '<div class="am-list">' + res.flags.map(function(f){ return '<div class="am-li">' + I.alert + '<span>' + esc(f) + '</span></div>'; }).join('') + '</div>' : '')
+    + '<div class="am-actions"><button class="btn btn-primary wide" data-act="closeSheet">확인</button></div>');
+}
+
+function openCompensate(invId){ rt.sheet = { kind: 'compensate', invId: invId }; renderSheet(); }
+function confirmCompensate(invId){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  if (!inv || inv.status === 'disposed') return;
+  const amount = Math.round(inv.buyPrice * 0.5);
+  state.cash += amount;
+  inv.status = 'disposed'; inv.disposedAt = Date.now(); inv.compensated = amount;
+  const prevRep = state.reports.find(function(r){ return r.type === 'fake' && r.title === inv.title && !r.refund; });
+  if (prevRep) { prevRep.refund = amount; prevRep.note = '가품 판정 · 신고·보상 50%'; prevRep.ts = Date.now(); }
+  else state.reports.unshift({ id: uid('rp_'), ts: Date.now(), type: 'fake', title: inv.title, seller: inv.sellerName || '판매자', amount: inv.buyPrice, refund: amount, note: '가품 판정 · 신고·보상 50%' });
+  rt.sheet = { kind: 'compensateDone', invId: invId, amount: amount };
+  save(); renderAll();
+  toast('가상 보상금 ' + won(amount) + '이 입금되었어요');
+}
+
+function blockListing(l, sysText){
+  const ts = Date.now();
+  state.soldCatalog[l.refId] = ts;
+  state.chats.forEach(function(c){
+    if (c.listingKey === l.key && c.status === 'open') {
+      c.status = 'closed'; c.unread = 0; c.meta.acceptedAmount = null; c.meta.pendingOffer = null;
+      pushMsg(c, { from: 'sys', text: sysText, ts: ts });
+    }
+  });
+}
+
+function openReportConfirm(key){ if (!getListing(key)) return; rt.sheet = { kind: 'reportConfirm', key: key }; renderSheet(); }
+function confirmReport(key){
+  const l = getListing(key);
+  if (!l) { rt.sheet = null; renderSheet(); return; }
+  const risk = catalogRisk(l.refId);
+  let result;
+  if (risk === 'scam') {
+    blockListing(l, '신고된 매물이 차단되었어요.');
+    state.stats.scamsHandled++;
+    state.reports.unshift({ id: uid('rp_'), ts: Date.now(), type: 'scam', title: l.title, seller: l.seller.name, amount: 0, refund: 0, note: '사기 의심 신고 · 구매 전 회피' });
+    result = { type: 'scam', title: l.title, message: '사기 의심 계정으로 확인되어 매물이 차단되고 판매자가 차단되었어요. 구매 전에 신고해서 피해를 막았어요.', flags: incidentFlags({ temp: l.seller.temp, ref: l.ref, amount: l.price, newbie: l.newbie, rate: l.seller.rate }) };
+  } else if (risk === 'fake') {
+    blockListing(l, '신고된 매물이 차단되었어요.');
+    state.stats.fakesCaught++;
+    state.reports.unshift({ id: uid('rp_'), ts: Date.now(), type: 'fake', title: l.title, seller: l.seller.name, amount: l.price, refund: 0, note: '가품 의심 신고 · 적발' });
+    result = { type: 'fake', title: l.title, message: '검수 결과 가품(위조품)으로 확인되어 매물이 차단되었어요. 가품 적발이 기록되었습니다.', flags: ['시세 대비 ' + Math.round(l.price / l.ref * 100) + '% · 지나치게 낮은 가격', '‘사진과 동일 · 환불 불가’ 문구', '영수증·택 증빙 없음'] };
+  } else {
+    result = { type: 'none', title: l.title, message: '검수 결과 정품·정상 매물로 확인되었습니다. 매물은 그대로 유지돼요.' };
+  }
+  rt.reportResult = result;
+  rt.sheet = { kind: 'reportResult' };
+  save(); renderAll();
+  renderSheet();
+}
+
+function reportScam(incidentId){
+  const inc = state.incidents.find(function(x){ return x.id === incidentId; });
+  if (!inc || inc.reported) return;
+  inc.reported = true; inc.reportedAt = Date.now();
+  inc.refund = Math.round(inc.amount * 0.6);
+  state.cash += inc.refund;
+  state.stats.scamsHandled++;
+  state.reports.unshift({ id: uid('rp_'), ts: Date.now(), type: 'scam', title: inc.title, seller: inc.seller, amount: inc.amount, refund: inc.refund, note: '사기 피해 신고 · 보상 60%' });
+  save(); renderAll();
+  toast('가상 신고 접수 완료 · 보상 ' + won(inc.refund) + ' 입금');
+}
+
+function inspectItem(invId, forList){
+  const inv = state.inventory.find(function(i){ return i.id === invId; });
+  if (!inv) return;
+  if (inv.inspected) {
+    if (inv.pass) { if (forList) openListSheet(invId); else toast('이미 검수 통과한 상품이에요'); }
+    else { if (forList) toast('가품 판정 상품은 리셀 등록할 수 없어요'); rt.sheet = { kind: 'inspectFail', invId: invId }; renderSheet(); }
+    return;
+  }
+  toast('정품 검수 진행 중...');
+  setTimeout(function(){
+    const cur = state.inventory.find(function(i){ return i.id === invId; });
+    if (!cur || cur.status !== 'holding') return;
+    cur.inspected = true;
+    if (cur.fake) {
+      cur.pass = false;
+      state.stats.fakesCaught++;
+      state.reports.unshift({ id: uid('rp_'), ts: Date.now(), type: 'fake', title: cur.title, seller: cur.sellerName || '판매자', amount: cur.buyPrice, refund: 0, note: '정품 검수 · 가품 판정' });
+      save(); renderAll();
+      rt.sheet = { kind: 'inspectFail', invId: cur.id };
+      renderSheet();
+    } else {
+      cur.pass = true;
+      state.stats.inspected++;
+      save(); renderAll();
+      if (forList) { toast('검수 통과 · 정품 확인'); openListSheet(invId); }
+      else { rt.sheet = { kind: 'inspectPass', invId: cur.id }; renderSheet(); }
+    }
+  }, 700);
 }
 
 function openDetail(key){ rt.sheet = { kind: 'detail', key: key }; renderSheet(); }
@@ -1348,16 +1637,18 @@ function sheetDetail(key){
     + '<div class="d-top">'
     + '<div class="d-brand">' + esc(l.brand) + ' · ' + esc(l.category) + '</div>'
     + '<h2 class="d-title">' + esc(l.title) + '</h2>'
-    + '<div class="d-tags"><span class="tag">' + esc(l.cond) + '</span><span class="tag">사이즈 ' + esc(l.size) + '</span>' + (l.mine ? '<span class="tag dark">내 판매글</span>' : '<span class="tag blue">정품 보장</span>') + '</div>'
+    + '<div class="d-tags"><span class="tag">' + esc(l.cond) + '</span><span class="tag">사이즈 ' + esc(l.size) + '</span>'
+    + (l.mine ? '<span class="tag dark">내 판매글</span>' + (l.inspected ? '<span class="tag green">검수 통과</span>' : '') : '<span class="tag blue">정품 보장</span>') + '</div>'
     + '<div class="d-price num">' + num(l.price) + '<small>원</small></div>'
     + '<div class="d-sub">' + sub + '</div>'
     + '<div class="seller-card">'
     + '<span class="avatar" style="--h:' + hueOf(l.seller.name) + '">' + esc(l.seller.name.slice(0, 1)) + '</span>'
-    + '<div class="sc-main"><div class="sc-name">' + esc(l.seller.name) + '</div><div class="sc-meta">' + esc(l.seller.region) + ' · 응답률 ' + l.seller.rate + '%</div></div>'
-    + '<div class="sc-temp"><b>' + Number(l.seller.temp).toFixed(1) + '°C</b><span>매너온도</span></div>'
+    + '<div class="sc-main"><div class="sc-name">' + esc(l.seller.name) + (l.newbie ? '<span class="tag amber">신규 가입</span>' : '') + '</div><div class="sc-meta">' + esc(l.seller.region) + ' · 응답률 ' + l.seller.rate + '%</div></div>'
+    + '<div class="sc-temp"><b' + (l.seller.temp < 34 ? ' style="color:var(--red)"' : '') + '>' + Number(l.seller.temp).toFixed(1) + '°C</b><span>매너온도</span></div>'
     + '</div>'
     + '<p class="d-desc">' + esc(l.desc) + '</p>'
     + '<div class="d-rows">' + rows + '</div>'
+    + (l.mine ? '' : '<button class="report-link" data-act="openReport" data-key="' + l.key + '">' + I.flag + '이 매물 신고하기</button>')
     + '</div></div>'
     + '<div class="d-sticky">' + actions + '</div>'
     + '</div></div>';
@@ -1574,6 +1865,17 @@ function closeThread(){
   renderTabbar();
 }
 
+function buyGreeting(l){
+  const risk = catalogRisk(l.refId);
+  if (risk === 'scam') return '안녕하세요! ' + shortTitle(l.title) + ' 보고 오셨죠? 지금 바로 입금하시면 싸게 드릴게요!';
+  if (risk === 'fake') return '안녕하세요! ' + shortTitle(l.title) + ' 상태 좋아요. 사진과 동일합니다 :)';
+  return '안녕하세요! ' + shortTitle(l.title) + ' 문의해 주셔서 감사합니다. 상태는 ' + l.cond + '이고 궁금한 점 편하게 물어보세요 :)';
+}
+function chatRisk(chat){
+  if (!chat || chat.type !== 'buy') return null;
+  return catalogRisk(chat.itemRefId);
+}
+
 function startBuyChat(key){
   const l = getListing(key);
   if (!l || l.source !== 'catalog') return;
@@ -1583,7 +1885,7 @@ function startBuyChat(key){
       id: uid('ch_'), type: 'buy', listingKey: key, itemRefId: l.refId,
       item: { title: l.title, brand: l.brand, category: l.category, cond: l.cond, size: l.size, art: l.art, price: l.price, ref: l.ref },
       counterpart: { name: l.seller.name, temp: l.seller.temp, region: l.seller.region },
-      messages: [ { from: 'them', text: '안녕하세요! ' + shortTitle(l.title) + ' 문의해 주셔서 감사합니다. 상태는 ' + l.cond + '이고 궁금한 점 편하게 물어보세요 :)', ts: Date.now() } ],
+      messages: [ { from: 'them', text: buyGreeting(l), ts: Date.now() } ],
       status: 'open', unread: 0, createdAt: Date.now(), meta: { acceptedAmount: null, finalPrice: null }
     };
     state.chats.unshift(chat);
@@ -1643,7 +1945,7 @@ function renderThread(){
   if (chat.type === 'sell') {
     if (open) {
       if (pending) {
-        foot += '<div class="th-action"><button class="btn btn-primary" data-act="acceptOffer" data-chat="' + chat.id + '">제안 수락 · ' + won(pending) + ' 판매 완료</button>'
+        foot += '<div class="th-action"><button class="btn btn-primary" data-act="acceptOffer" data-chat="' + chat.id + '">수락하고 판매 완료</button>'
           + '<button class="btn btn-ghost" data-act="declineOffer" data-chat="' + chat.id + '" style="flex:0 0 62px">거절</button></div>';
       } else if (l) {
         foot += '<div class="th-action"><button class="btn btn-outline-dark" data-act="sellAtList" data-chat="' + chat.id + '">정가 ' + won(l.price) + '에 판매 완료</button></div>';
@@ -1679,7 +1981,7 @@ function renderThread(){
           + '<div class="ob-presets">' + presets + '</div>'
           + '<div class="ob-hint" id="offerHint">' + offerHintHtml(base) + '</div></div>';
       }
-      foot += '<div class="th-quick">' + ['상태 어떤가요?', '정품인가요?', '직거래 가능한가요?', '택배 되나요?', '사이즈 정보'].map(function(q){
+      foot += '<div class="th-quick">' + ['영수증/택 사진 요청', '안전결제 가능할까요?', '상태 어떤가요?', '정품인가요?', '직거래 가능한가요?', '택배 되나요?'].map(function(q){
         return '<button class="qchip" data-act="sendChip" data-text="' + esc(q) + '">' + q + '</button>';
       }).join('') + '</div>';
       foot += '<form class="th-input" id="thForm" autocomplete="off"><input id="thInput" type="text" placeholder="메시지 입력" autocomplete="off" enterkeyhint="send"><button type="submit" class="send-btn" aria-label="보내기">' + I.send + '</button></form>';
@@ -1696,6 +1998,7 @@ function renderThread(){
     + '<span class="tmp">' + Number(chat.counterpart.temp).toFixed(1) + '°C</span>'
     + '<span class="th-kind ' + chat.type + '">' + (chat.type === 'sell' ? '판매 문의' : '구매 문의') + '</span></div>'
     + '<div class="th-sub">' + esc(item.title) + ' · ' + won(item.price) + '</div></div>'
+    + (chat.type === 'buy' && l ? '<button class="th-report" data-act="openReport" data-key="' + chat.listingKey + '" aria-label="매물 신고">' + I.flag + '<span>신고</span></button>' : '')
     + '</header>'
     + '<div class="th-strip"><span class="mini-art" style="' + catVars(item.category) + '">' + productArt(item.art) + '</span>'
     + '<span class="ts-main"><span class="ts-title">' + esc(item.title) + '</span>'
@@ -1769,7 +2072,7 @@ function buyerRespond(chat, userText){
     return clamp(amt, 1000, listPrice);
   };
   if (meta.pendingOffer) {
-    incoming(chat, { from: 'them', text: pick([won(meta.pendingOffer) + '원에 가능하실까요? 답변 기다릴게요 :)', '혹시 확인 가능하신가요? 급하게 구하고 있어서요!']) });
+    incoming(chat, { from: 'them', text: pick([won(meta.pendingOffer) + '에 가능하실까요? 답변 기다릴게요 :)', '혹시 확인 가능하신가요? 급하게 구하고 있어서요!']) });
     return;
   }
   if (/네,?\s*바로\s*거래|바로\s*거래\s*가능|거래\s*가능합니다/.test(t)) {
@@ -1779,13 +2082,13 @@ function buyerRespond(chat, userText){
   }
   if (/쿨거래|소폭\s*할인|할인\s*가능/.test(t)) {
     const a = mkOffer();
-    offerMsg(chat, a, (listPrice / ref > 1.3 ? '감사합니다! 그럼 ' : '오 감사합니다! 그럼 ') + won(a) + '원에 거래할 수 있을까요?');
+    offerMsg(chat, a, (listPrice / ref > 1.3 ? '감사합니다! 그럼 ' : '오 감사합니다! 그럼 ') + won(a) + '에 거래할 수 있을까요?');
     return;
   }
   if (/택배|배송/.test(t)) {
     if (meta.awaitOffer || meta.offerShown) {
       const a = mkOffer();
-      offerMsg(chat, a, '네 좋아요! 안전하게 포장해서 부탁드려요. 그럼 ' + won(a) + '원에 거래해요!');
+      offerMsg(chat, a, '네 좋아요! 안전하게 포장해서 부탁드려요. 그럼 ' + won(a) + '에 거래해요!');
     } else {
       incoming(chat, { from: 'them', text: '네, 택배 거래 가능합니다! 안전하게 포장해서 보내드릴게요.' });
       meta.awaitOffer = true;
@@ -1801,7 +2104,7 @@ function buyerRespond(chat, userText){
     meta.awaitOffer = true;
   } else {
     const a = mkOffer();
-    offerMsg(chat, a, pick(['혹시 ' + won(a) + '원에 거래 가능하실까요?', '그럼 ' + won(a) + '원에 가능할까요? ㅎㅎ']));
+    offerMsg(chat, a, pick(['혹시 ' + won(a) + '에 거래 가능하실까요?', '그럼 ' + won(a) + '에 가능할까요? ㅎㅎ']));
     meta.awaitOffer = false;
   }
 }
@@ -1826,7 +2129,7 @@ function declineOffer(chatId){
   const raised = Math.min(l.price, roundUnit(prev + (l.price - prev) * 0.55, unit));
   if ((chat.meta.declined || 0) === 0 && raised > prev) {
     chat.meta.declined = 1;
-    offerMsg(chat, raised, '아쉽네요 ㅠㅠ 그럼 ' + won(raised) + '원은 어떠세요? 이 이상은 어려워요.');
+    offerMsg(chat, raised, '아쉽네요 ㅠㅠ 그럼 ' + won(raised) + '은 어떠세요? 이 이상은 어려워요.');
   } else {
     incoming(chat, { from: 'them', text: '아쉽지만 다른 매물 찾아볼게요. 좋은 거래 하세요!' });
     chat.status = 'declined';
@@ -1875,19 +2178,47 @@ function completeSale(invId, price, chat, buyerName){
 function sellerRespond(chat, userText){
   const t = String(userText || '');
   const it = chat.item;
-  if (/상태|깨끗|급|사용감/.test(t)) {
-    const d = (it.cond === '새상품' || it.cond === '미개봉') ? '미개봉 새상품 그대로예요.' : (it.cond === 'S급' ? '사용감 거의 없이 깨끗합니다.' : '몇 번 사용했고 오염은 없어요.');
-    incoming(chat, { from: 'them', text: '상태는 ' + it.cond + '입니다. ' + d });
-  } else if (/정품|가품|영수증|병행/.test(t)) {
-    incoming(chat, { from: 'them', text: '네, 당연히 정품입니다. 구매 영수증과 태그도 같이 드려요.' });
-  } else if (/직거래|대면/.test(t)) {
-    incoming(chat, { from: 'them', text: '직거래 가능합니다! ' + chat.counterpart.region + ' 쪽이고 평일 저녁이 편해요.' });
+  const risk = chatRisk(chat);
+  if (risk === 'fake') {
+    if (/안전결제|에스크로|결제/.test(t)) { incoming(chat, { from: 'them', text: pick(['안전결제는 수수료가 아까워서요~ 그냥 계좌이체로 바로 주시면 돼요', '안전결제는 어렵고요, 입금 확인되면 바로 보내드릴게요!']) }); return; }
+    if (/택배|배송/.test(t)) { incoming(chat, { from: 'them', text: '택배만 가능해요. 입금 확인되면 보내드릴게요.' }); return; }
+    if (/직거래|대면/.test(t)) { incoming(chat, { from: 'them', text: '직거래는 어렵고 택배만 가능해요.' }); return; }
+    if (/영수증|택|사진|각인|보증|정품|가품/.test(t)) { incoming(chat, { from: 'them', text: pick(['영수증은 오래돼서 버렸어요 ㅎㅎ 사진과 동일하니까 걱정 마세요!', '택은 없어요~ 상태는 사진 그대로예요', '정품 태그는 시세 방어 때문에 따로 안 보여드려요. 사진과 동일해요', '사진으로 확인하시면 돼요! 환불은 안 되니까 참고해 주세요']) }); return; }
+    if (/사이즈|크기/.test(t)) { incoming(chat, { from: 'them', text: '사이즈는 ' + it.size + '입니다. 사진과 동일해요.' }); return; }
+    if (/상태|깨끗|급|사용감/.test(t)) { incoming(chat, { from: 'them', text: '상태 좋아요! 사진과 동일합니다. 환불 불가인 점만 참고해 주세요.' }); return; }
+    if (/가격|할인|네고|조정|제안/.test(t)) { incoming(chat, { from: 'them', text: '네, 가격 조정 가능해요! 원하시는 가격을 제안해 주세요.' }); return; }
+    incoming(chat, { from: 'them', text: pick(['사진과 동일합니다! 환불 불가인 점만 참고해 주세요.', '네 문의 감사합니다. 사진 보시면 아시겠지만 상태 좋아요 :)']) });
+    return;
+  }
+  if (risk === 'scam') {
+    if (/안전결제|에스크로/.test(t)) { incoming(chat, { from: 'them', text: pick(['안전결제는 복잡해서요~ 계좌로 바로 입금해 주세요. 시세보다 훨씬 싸게 드리는 거예요', '안전결제는 수수료가 붙어서 어려워요. 그냥 송금해 주시면 바로 발송합니다', '지금 바쁘게 나가야 해서요. 입금 먼저 해주시면 바로 보내드릴게요']) }); return; }
+    if (/택배|배송/.test(t)) { incoming(chat, { from: 'them', text: '네, 오늘 입금하시면 바로 발송해 드려요!' }); return; }
+    if (/직거래|대면/.test(t)) { incoming(chat, { from: 'them', text: '직거래는 안 돼요. 택배만 가능합니다.' }); return; }
+    if (/영수증|택|사진|각인|보증|정품|가품/.test(t)) { incoming(chat, { from: 'them', text: '네 있죠! 입금 확인되면 사진이랑 같이 보내드릴게요' }); return; }
+    if (/사이즈|크기/.test(t)) { incoming(chat, { from: 'them', text: '사이즈는 ' + it.size + '입니다. 급하게 넘계서 가격도 낮췄어요.' }); return; }
+    if (/상태|깨끗|급|사용감/.test(t)) { incoming(chat, { from: 'them', text: '상태 최상입니다. 급하게 넘계서 가격도 많이 낮춘 거예요.' }); return; }
+    if (/가격|할인|네고|조정|제안/.test(t)) { incoming(chat, { from: 'them', text: '가격은 이미 최저예요! 지금 바로 입금하시면 그대로 드릴게요.' }); return; }
+    incoming(chat, { from: 'them', text: pick(['지금 바로 입금하시면 싸게 드릴게요! 5분 안에 입금 가능하시죠?', '오늘 입금되면 바로 보내드릴게요. 계좌 알려드릴게요!']) });
+    return;
+  }
+  if (/안전결제|에스크로/.test(t)) {
+    incoming(chat, { from: 'them', text: '네, 안전결제 가능합니다! 편하신 방식으로 진행하세요.' });
   } else if (/택배|배송/.test(t)) {
     incoming(chat, { from: 'them', text: '택배 가능합니다. 안전하게 포장해서 보내드릴게요.' });
+  } else if (/직거래|대면/.test(t)) {
+    incoming(chat, { from: 'them', text: '직거래 가능합니다! ' + chat.counterpart.region + ' 쪽이고 평일 저녁이 편해요.' });
+  } else if (/영수증|택|사진|각인|보증/.test(t)) {
+    incoming(chat, { from: 'them', text: '네! 영수증과 정품 택 사진 지금 보내드릴게요. 각인까지 확인 가능합니다.' });
+    chat.meta.proofShown = true;
+  } else if (/정품|가품|병행/.test(t)) {
+    incoming(chat, { from: 'them', text: '네, 당연히 정품입니다. 구매 영수증과 태그도 같이 드려요.' });
   } else if (/사이즈|크기/.test(t)) {
     incoming(chat, { from: 'them', text: '사이즈는 ' + it.size + '입니다. 정사이즈로 나왔어요.' });
   } else if (/가격|할인|네고|조정|제안/.test(t)) {
     incoming(chat, { from: 'them', text: '현재 가격에서 최대 5% 정도까지 조정 가능해요. 원하시는 가격을 제안해 주세요!' });
+  } else if (/상태|깨끗|급|사용감/.test(t)) {
+    const d = (it.cond === '새상품' || it.cond === '미개봉') ? '미개봉 새상품 그대로예요.' : (it.cond === 'S급' ? '사용감 거의 없이 깨끗합니다.' : '몇 번 사용했고 오염은 없어요.');
+    incoming(chat, { from: 'them', text: '상태는 ' + it.cond + '입니다. ' + d });
   } else if (/사진|추가/.test(t)) {
     incoming(chat, { from: 'them', text: '사진 더 보내드릴게요! 상태 확인되시면 말씀 주세요.' });
   } else if (/네|감사|좋|알겠/.test(t)) {
@@ -1926,16 +2257,22 @@ function submitBuyOffer(amount){
     const c = chatById(chat.id);
     if (!c || c.status !== 'open') return;
     const cur = getListing(c.listingKey); if (!cur) return;
+    const risk = catalogRisk(c.itemRefId);
+    if (risk === 'scam') {
+      c.meta.acceptedAmount = amount;
+      incoming(c, { from: 'them', kind: 'sellerAccept', amount: amount, text: '좋아요! ' + won(amount) + '에 드릴게요. 바로 입금해 주시면 돼요!' });
+      save(); refreshChatUI(c); return;
+    }
     if (ratio >= 0.90) {
       c.meta.acceptedAmount = amount;
-      incoming(c, { from: 'them', kind: 'sellerAccept', amount: amount, text: '네, ' + won(amount) + '원이면 거래 가능합니다!' });
+      incoming(c, { from: 'them', kind: 'sellerAccept', amount: amount, text: '네, ' + won(amount) + '이면 거래 가능합니다!' });
     } else if (ratio >= 0.80) {
       const counter = Math.min(cur.price, roundUnit(Math.max(amount * 1.05, (amount + cur.price) / 2), priceUnit(cur.price)));
       c.meta.acceptedAmount = counter;
-      incoming(c, { from: 'them', kind: 'sellerAccept', amount: counter, text: '그 가격은 어려워요 ㅠㅠ ' + won(counter) + '원이면 바로 가능합니다.' });
+      incoming(c, { from: 'them', kind: 'sellerAccept', amount: counter, text: '그 가격은 어려워요 ㅠㅠ ' + won(counter) + '이면 바로 가능합니다.' });
     } else {
       const floorAmt = roundUnit(cur.price * 0.92, priceUnit(cur.price));
-      incoming(c, { from: 'them', text: '죄송하지만 그 가격은 어렵습니다. 최대한 ' + won(floorAmt) + '원까지 가능해요.' });
+      incoming(c, { from: 'them', text: '죄송하지만 그 가격은 어렵습니다. 최대한 ' + won(floorAmt) + '까지 가능해요.' });
     }
     save();
     refreshChatUI(c);
@@ -1947,9 +2284,31 @@ function buyFromChat(chatId){
   if (!chat || chat.type !== 'buy' || chat.status !== 'open') return;
   const l = getListing(chat.listingKey);
   if (!l) { toast('이미 판매된 상품이에요'); return; }
-  const price = chat.meta.acceptedAmount || l.price;
+  purchaseListing(l, chat.meta.acceptedAmount || l.price, chat.id);
+}
+
+function purchaseListing(l, price, chatId){
   if (state.cash < price) { toast('보유 현금이 부족해요'); return; }
-  completePurchase(l, price, chat.id);
+  if (catalogRisk(l.refId) === 'scam') { triggerScam(l, price, chatId); return; }
+  completePurchase(l, price, chatId);
+}
+
+function triggerScam(l, price, chatId){
+  const ts = Date.now();
+  state.cash -= price;
+  state.soldCatalog[l.refId] = ts;
+  state.chats.forEach(function(c){
+    if (c.listingKey !== l.key || c.status !== 'open') return;
+    c.unread = 0; c.meta.acceptedAmount = null; c.status = 'closed';
+    pushMsg(c, { from: 'sys', text: '판매자와 연락이 끊겼습니다.', ts: ts });
+  });
+  const inc = { id: uid('inc_'), ts: ts, listingKey: l.key, refId: l.refId, title: l.title, seller: l.seller.name, amount: price, ref: l.ref, temp: l.seller.temp, newbie: !!l.newbie, rate: l.seller.rate, reported: false, refund: 0 };
+  state.incidents.unshift(inc);
+  rt.sheet = null;
+  save();
+  renderAll();
+  rt.sheet = { kind: 'scam', incidentId: inc.id };
+  renderSheet();
 }
 
 function completePurchase(l, price, chatId){
@@ -1957,7 +2316,8 @@ function completePurchase(l, price, chatId){
   state.cash -= price;
   state.soldCatalog[l.refId] = ts;
   const inv = { id: uid('inv_'), brand: l.brand, title: l.title, category: l.category, cond: l.cond, size: l.size, art: l.art, ref: l.ref, retail: l.retail,
-    buyPrice: price, boughtAt: ts, status: 'holding', listPrice: null, note: '', listedAt: null, sold: null, saleId: null };
+    buyPrice: price, boughtAt: ts, status: 'holding', listPrice: null, note: '', listedAt: null, sold: null, saleId: null,
+    fake: catalogRisk(l.refId) === 'fake', inspected: false, pass: null, sellerName: l.seller.name, sellerTemp: l.seller.temp };
   state.inventory.unshift(inv);
   state.chats.forEach(function(c){
     if (c.listingKey !== l.key || c.status !== 'open') return;
@@ -1973,14 +2333,13 @@ function completePurchase(l, price, chatId){
   if (rt.sheet && rt.sheet.kind === 'detail') rt.sheet = null;
   save();
   renderAll();
-  toast('구매 완료! 내 보관함에 담았어요');
+  toast('구매 완료! 내 보관함에서 정품 검수를 해보세요');
 }
 
 function buyNow(key){
   const l = getListing(key);
   if (!l || l.source !== 'catalog') return;
-  if (state.cash < l.price) { toast('보유 현금이 부족해요'); return; }
-  completePurchase(l, l.price, null);
+  purchaseListing(l, l.price, null);
 }
 
 /* ---------------- auto buyer chat scheduler ---------------- */
@@ -2037,21 +2396,31 @@ function spawnBuyerChat(){
 /* ============================================================
    VIEW — 보관·판매
    ============================================================ */
-function invTopRow(inv){
+function invTopRow(inv, extraTags){
   return '<div class="ic-top">'
     + '<div class="inv-art" style="' + catVars(inv.category) + '">' + productArt(inv.art) + '</div>'
     + '<div class="inv-main">'
     + '<div class="inv-brand">' + esc(inv.brand) + ' · ' + esc(inv.category) + '</div>'
     + '<div class="inv-title">' + esc(inv.title) + '</div>'
-    + '<div class="inv-tags"><span class="tag">' + esc(inv.cond) + '</span><span class="tag">' + esc(inv.size) + '</span></div>'
+    + '<div class="inv-tags"><span class="tag">' + esc(inv.cond) + '</span><span class="tag">' + esc(inv.size) + '</span>' + (extraTags || '') + '</div>'
     + '</div></div>';
 }
 function invHoldingCard(inv){
   const est = inv.ref - inv.buyPrice;
-  return '<article class="inv-card">' + invTopRow(inv)
-    + '<div class="inv-nums"><span>사입가 <b>' + won(inv.buyPrice) + '</b></span><span>시세 ' + won(inv.ref) + '</span><span>시세 차익 <b class="' + (est >= 0 ? 'gain' : 'loss') + '">' + signedWon(est) + '</b></span></div>'
-    + '<div class="inv-extra"><span>' + ago(inv.boughtAt) + ' 사입</span><span>보관 중</span></div>'
-    + '<div class="inv-foot"><button class="btn btn-primary" data-act="openList" data-inv="' + inv.id + '">리셀 등록</button></div>'
+  const inspected = inv.inspected === true;
+  const isFake = inspected && inv.fake === true;
+  const tags = isFake ? '<span class="tag red">가품 판정</span>' : (inspected && inv.pass ? '<span class="tag green">검수 통과</span>' : '');
+  const nums = isFake
+    ? '<div class="inv-nums"><span>사입가 <b>' + won(inv.buyPrice) + '</b></span><span>가치 <b class="loss">0원</b></span><span>재판매 불가</span></div>'
+    : '<div class="inv-nums"><span>사입가 <b>' + won(inv.buyPrice) + '</b></span><span>시세 ' + won(inv.ref) + '</span><span>시세 차익 <b class="' + (est >= 0 ? 'gain' : 'loss') + '">' + signedWon(est) + '</b></span></div>';
+  const foot = isFake
+    ? '<div class="inv-foot"><button class="btn btn-danger" data-act="openCompensate" data-inv="' + inv.id + '">' + I.shield + '신고·보상 신청(가상)</button></div>'
+    : '<div class="inv-foot"><button class="btn btn-outline" data-act="inspectItem" data-inv="' + inv.id + '">' + I.shield + (inspected ? '검수 완료' : '정품 검수') + '</button>'
+      + '<button class="btn btn-primary" data-act="openList" data-inv="' + inv.id + '">리셀 등록</button></div>';
+  return '<article class="inv-card">' + invTopRow(inv, tags)
+    + nums
+    + '<div class="inv-extra"><span>' + ago(inv.boughtAt) + ' 사입</span><span>' + (isFake ? '가품 · 보상 신청 가능' : '보관 중') + '</span></div>'
+    + foot
     + '</article>';
 }
 function invListingCard(inv){
@@ -2060,7 +2429,7 @@ function invListingCard(inv){
   const inq = state.chats.filter(function(c){ return c.listingKey === 'u:' + inv.id && c.status === 'open'; }).length;
   const r = inv.ref ? inv.listPrice / inv.ref * 100 : 100;
   const speed = r <= 105 ? '빠른 판매 예상' : r <= 125 ? '적정 가격' : r <= 150 ? '다소 높은 가격' : '높은 가격';
-  return '<article class="inv-card">' + invTopRow(inv)
+  return '<article class="inv-card">' + invTopRow(inv, inv.pass ? '<span class="tag green">검수 통과</span>' : '')
     + '<div class="inv-nums"><span>희망가 <b>' + won(inv.listPrice) + '</b></span><span>사입가 ' + won(inv.buyPrice) + '</span><span>예상 마진 <b class="' + (profit >= 0 ? 'gain' : 'loss') + '">' + signedWon(profit) + '</b> (' + signedPct(rate) + ')</span></div>'
     + '<div class="inv-extra"><span>시세 대비 <b>' + Math.round(r) + '%</b> · ' + speed + '</span><span><b>' + inq + '</b>건 문의</span><span>' + ago(inv.listedAt) + ' 등록</span></div>'
     + (inv.note ? '<div class="inv-note">' + esc(inv.note) + '</div>' : '')
@@ -2254,10 +2623,11 @@ function holdRow(x){
 
 function tradeRow(t){
   const s = stockById(t.sid);
+  const detail = t.qty + '주 · ' + fmtStockPrice(s, t.price) + (t.side === 'sell' && t.pnl != null ? ' · 실현 ' + signedWon(t.pnl) : '');
   return '<div class="tl-row">'
     + '<span class="side ' + t.side + '">' + (t.side === 'buy' ? '매수' : '매도') + '</span>'
     + '<span class="tl-name">' + esc(s ? s.name : t.sid) + '</span>'
-    + '<span class="tl-detail">' + t.qty + '주 · ' + fmtStockPrice(s, t.price) + ' · ' + won(t.amount) + (t.side === 'sell' && t.pnl != null ? ' · 실현 ' + signedWon(t.pnl) : '') + '</span>'
+    + '<span class="tl-detail" title="' + won(t.amount) + '">' + detail + '</span>'
     + '<span class="tl-time num">' + hmt(t.ts) + '</span>'
     + '</div>';
 }
@@ -2414,11 +2784,18 @@ function patchStockLive(){
   drawStockChart();
 }
 
+function compactShort(v){
+  v = Number(v) || 0; const a = Math.abs(v);
+  if (a >= 100000000) return (v / 100000000).toFixed(1).replace(/\.0$/, '') + '억';
+  if (a >= 10000) return num(Math.round(v / 10000)) + '만';
+  return num(v);
+}
+
 function patchSalesLive(){
   const el = document.querySelector('[data-kpi="assets"]');
   if (el) el.textContent = won(totalAssets());
   const sub = document.querySelector('[data-kpi-sub="assets"]');
-  if (sub) sub.textContent = '현금 ' + compactWon(state.cash) + ' · 재고 ' + compactWon(inventoryValue()) + ' · 주식 ' + compactWon(stockSummary().evalSum);
+  if (sub) sub.textContent = '현금 ' + compactShort(state.cash) + ' · 재고 ' + compactShort(inventoryValue()) + ' · 주식 ' + compactShort(stockSummary().evalSum);
 }
 
 function stockTick(){
@@ -2455,7 +2832,7 @@ function applyQtyPct(pct){
   const maxQ = ui.tradeMode === 'buy' ? Math.floor(state.cash / pkrw) : ((hold && hold.qty) || 0);
   let q = Math.floor(maxQ * pct / 100);
   if (pct >= 100) q = maxQ;
-  if (q === 0 && maxQ > 0 && pct >= 100) q = maxQ;
+  if (q === 0 && maxQ > 0) q = 1;
   ui.qty = String(q);
   const inp = document.getElementById('qtyInput');
   if (inp) inp.value = ui.qty;
@@ -2505,6 +2882,8 @@ function viewSales(){
   const invVal = inventoryValue();
   const ss = stockSummary();
   const dark = state.theme === 'dark';
+  const stt = state.stats || { inspected: 0, fakesCaught: 0, scamsHandled: 0 };
+  const pendingIncs = (state.incidents || []).filter(function(i){ return !i.reported; });
   const sortedSales = state.sales.slice().sort(function(a, b){ return a.ts - b.ts; });
   const lastSale = sortedSales.length ? sortedSales[sortedSales.length - 1].ts : null;
   const peak = ui.chartMetric === 'profit' ? Math.max(0, tot.profit) : tot.gross;
@@ -2527,13 +2906,22 @@ function viewSales(){
     + '<div class="pc-tier"><div class="tb-labels"><span>' + (ti.next ? '다음 등급 · ' + ti.next.name + '까지 ' + won(ti.remain) : '최고 등급 달성') + '</span>'
     + '<span><b>' + num(ti.gross) + '원</b>' + (ti.next ? ' / ' + num(ti.next.min) + '원' : '') + '</span></div>'
     + '<div class="bar"><i style="width:' + ti.pct.toFixed(1) + '%"></i></div></div>'
+    + '<div class="pc-stats">'
+    + '<div class="pcs"><span class="pcs-ico green">' + I.shield + '</span><div><b class="num">' + stt.inspected + '</b><span>검수 통과</span></div></div>'
+    + '<div class="pcs"><span class="pcs-ico red">' + I.badge + '</span><div><b class="num">' + stt.fakesCaught + '</b><span>가품 적발</span></div></div>'
+    + '<div class="pcs"><span class="pcs-ico amber">' + I.flag + '</span><div><b class="num">' + stt.scamsHandled + '</b><span>사기 회피·신고</span></div></div>'
+    + '</div>'
     + '</section>'
+
+    + (pendingIncs.length ? '<section class="card incident-card"><div class="inc-head">' + I.alert + '<h3>미신고 사고 ' + pendingIncs.length + '건</h3></div>'
+      + '<p class="inc-note">판매자 연락 두절 사고가 아직 신고되지 않았어요. 신고하면 가상 보상금을 받을 수 있어요.</p>'
+      + '<button class="btn btn-primary btn-block" data-act="openScam" data-inc="' + pendingIncs[0].id + '">신고하고 보상받기</button></section>' : '')
 
     + '<div class="kpis">'
     + '<div class="kpi"><span>총 리셀 매출</span><b class="num">' + won(tot.gross) + '</b><em>판매 ' + tot.cnt + '건 · 정산 완료 ' + compactWon(settledTotal) + '원</em></div>'
     + '<div class="kpi"><span>순수익 (마진)</span><b class="num ' + (tot.profit >= 0 ? 'green-t' : 'red-t') + '">' + signedWon(tot.profit) + '</b><em>원가 대비 ' + signedPct(tot.rate) + '</em></div>'
     + '<div class="kpi"><span>정산 가능 금액</span><b class="num">' + won(sc.net) + '</b><em>미정산 매출 ' + won(sc.gross) + ' · ' + sc.count + '건</em></div>'
-    + '<div class="kpi"><span>총 자산</span><b class="num" data-kpi="assets">' + won(assets) + '</b><em data-kpi-sub="assets">현금 ' + compactWon(state.cash) + ' · 재고 ' + compactWon(invVal) + ' · 주식 ' + compactWon(ss.evalSum) + '</em></div>'
+    + '<div class="kpi"><span>총 자산</span><b class="num" data-kpi="assets">' + won(assets) + '</b><em data-kpi-sub="assets">현금 ' + compactShort(state.cash) + ' · 재고 ' + compactShort(invVal) + ' · 주식 ' + compactShort(ss.evalSum) + '</em></div>'
     + '</div>'
 
     + '<section class="card">'
@@ -2556,6 +2944,17 @@ function viewSales(){
 
     + '<section class="card"><h3>정산 내역</h3>'
     + (logRows || '<p class="hint-note" style="margin:10px 2px 0">아직 정산 내역이 없어요. ‘정산하기’를 눌러 미정산 매출을 입금받아 보세요.</p>')
+    + '</section>'
+
+    + '<section class="card"><h3>검수·신고 기록</h3>'
+    + (state.reports.length ? state.reports.slice(0, 6).map(function(rp){
+        const tone = rp.type === 'fake' ? 'red-t' : rp.type === 'scam' ? 'amber-t' : 'green-t';
+        const label = rp.type === 'fake' ? '가품 적발' : rp.type === 'scam' ? '사기 신고' : '이상 없음';
+        return '<div class="log-row"><div class="lr-main"><b>' + esc(shortTitle(rp.title, 24)) + '</b>'
+          + '<span>' + md(rp.ts) + ' ' + hmt(rp.ts) + ' · ' + esc(rp.note) + (rp.seller ? ' · ' + esc(rp.seller) : '') + '</span></div>'
+          + '<div class="lr-amt ' + tone + '">' + label + (rp.refund ? '<small>+' + num(rp.refund) + '원 보상</small>' : '') + '</div></div>';
+      }).join('')
+      : '<p class="hint-note" style="margin:10px 2px 0">아직 검수·신고 기록이 없어요. 보관함에서 ‘정품 검수’를 해보세요.</p>')
     + '</section>'
 
     + '<section class="card settings-card"><h3>설정</h3>'
@@ -2682,13 +3081,9 @@ function toggleTheme(){
 function toggleSetting(key){
   state.settings[key] = !state.settings[key];
   save();
-  if (key === 'autoChat') {
-    if (ui.tab === 'stock' || ui.tab === 'sales') renderAll(); else renderAll();
-    toast(state.settings.autoChat ? '자동 채팅 수신을 켰어요' : '자동 채팅 수신을 껐어요 · 새 문의가 오지 않아요');
-  } else {
-    renderAll();
-    toast(state.settings.stockLive ? '가상 시세를 다시 재생했어요' : '가상 시세를 일시정지했어요');
-  }
+  renderAll();
+  if (key === 'autoChat') toast(state.settings.autoChat ? '자동 채팅 수신을 켰어요' : '자동 채팅 수신을 껐어요 · 새 문의가 오지 않아요');
+  else toast(state.settings.stockLive ? '가상 시세를 다시 재생했어요' : '가상 시세를 일시정지했어요');
 }
 
 function resetData(){
@@ -2736,7 +3131,14 @@ document.addEventListener('click', function(e){
     case 'openItem': openDetail(t.getAttribute('data-key')); break;
     case 'openBuyChat': startBuyChat(t.getAttribute('data-key')); break;
     case 'buyNow': buyNow(t.getAttribute('data-key')); break;
-    case 'openList': openListSheet(t.getAttribute('data-inv')); break;
+    case 'openList': inspectItem(t.getAttribute('data-inv'), true); break;
+    case 'inspectItem': inspectItem(t.getAttribute('data-inv'), false); break;
+    case 'openCompensate': openCompensate(t.getAttribute('data-inv')); break;
+    case 'confirmCompensate': confirmCompensate(t.getAttribute('data-inv')); break;
+    case 'openReport': openReportConfirm(t.getAttribute('data-key')); break;
+    case 'confirmReport': confirmReport(t.getAttribute('data-key')); break;
+    case 'reportScam': reportScam(t.getAttribute('data-inc')); break;
+    case 'openScam': rt.sheet = { kind: 'scam', incidentId: t.getAttribute('data-inc') }; renderSheet(); break;
     case 'openEdit': openEditSheet(t.getAttribute('data-inv')); break;
     case 'listPreset': applyListPreset(t); break;
     case 'submitListing': submitListing(); break;
