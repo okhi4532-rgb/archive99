@@ -781,9 +781,7 @@
   var detailLines = $('#detailLines');
   var browseBtn = $('#browseBtn');
 
-  /* ---------- login gate (in-memory only, never persisted) ---------- */
-  var GATE_ID = 'pkg1415';
-  var GATE_PW = 'opk14151415';
+  /* ---------- login gate (in-memory only, never persisted; any non-empty ID + password enters) ---------- */
   var pwVisible = false;
 
   function clearLoginError() {
@@ -809,7 +807,7 @@
     e.preventDefault();
     var id = loginId.value.trim();
     var pw = loginPw.value.trim();
-    if (id === GATE_ID && pw === GATE_PW) {
+    if (id && pw) {
       clearLoginError();
       gate.classList.add('leaving');
       app.hidden = false;
@@ -820,12 +818,13 @@
       document.documentElement.classList.remove('locked');
       window.scrollTo(0, 0);
     } else {
-      loginError.textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
+      loginError.textContent = (!id && !pw) ? '아이디와 비밀번호를 모두 입력해 주세요.'
+        : (!id ? '아이디를 입력해 주세요.' : '비밀번호를 입력해 주세요.');
       loginError.classList.add('show');
       gateCard.classList.remove('shake');
       void gateCard.offsetWidth;
       gateCard.classList.add('shake');
-      if (id !== GATE_ID) {
+      if (!id) {
         loginId.focus({ preventScroll: true });
         loginId.select();
       } else {
