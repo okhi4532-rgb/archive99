@@ -2944,7 +2944,7 @@ function startStorm(p, c){
         cc.stormActive = false;
         pp.stormActive = false;
         delete stormRunners[token];
-        toast('답글 폭주 · 총 ' + (replyCount + 1) + '개의 답글이 달렸습니다');
+        toast('답글 폭주 · 총 ' + replyCount + '개의 답글이 달렸습니다');
       }
       save();
       if (S.sheet === 'comments' && S.commentPost === pp.id) refreshCommentsOnly();
@@ -3052,8 +3052,8 @@ function bindEvents(){
       case 'upload-post': uploadPost(); break;
       case 'like': toggleLike(id); break;
       case 'comments': openSheet('comments', id); break;
-      case 'clike': toggleCommentLike(id); break;
-      case 'reply-to': setReplyTarget(id); break;
+      case 'clike': toggleCommentLike(el.getAttribute('data-cid')); break;
+      case 'reply-to': setReplyTarget(el.getAttribute('data-cid')); break;
       case 'cancel-reply': S.replyTarget = null; renderSheet(); break;
       case 'bookmark': toggleBookmark(id); break;
       case 'share': sharePost(id); break;
@@ -3078,7 +3078,7 @@ function bindEvents(){
       case 'play-track': toggleTrack(parseInt(el.getAttribute('data-i'), 10)); break;
       case 'reset': handleReset(); break;
       case 'banner-close': hideBanner('x'); break;
-      case 'story-open': openStoryView(id); break;
+      case 'story-open': openStoryView(el.getAttribute('data-sid')); break;
       case 'story-add': if (S.storyView) closeStoryViewer(); openSheet('addstory'); break;
       case 'story-close': closeStoryViewer(); break;
       case 'story-next': storyNext(); break;
