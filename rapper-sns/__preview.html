@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>rapper-sns preview 390x844 (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #09090B; }
+  #tools { position: fixed; left: 410px; top: 8px; width: 460px; font: 12px/1.5 monospace; color: #ddd; background: #222; padding: 10px; border-radius: 8px; }
+  #tools button { margin: 2px; padding: 6px 10px; cursor: pointer; }
+  #toolState { white-space: pre-wrap; word-break: break-all; max-height: 760px; overflow: auto; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="rapper-sns 390x844 preview"></iframe>
+<div id="tools">
+  <div>harness controls (outside 390x844 preview frame)</div>
+  <button type="button" id="btnClear">clear localStorage + reload (fresh seed)</button>
+  <button type="button" id="btnReload">reload preview</button>
+  <button type="button" id="btnSwipe">simulate swipe-up on settle banner</button>
+  <div id="toolState"></div>
+</div>
+<script>
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__netCalls = [];
+  window.__ready = false;
+  window.__bannerLog = [];
+  window.__toastLog = [];
+
+  var frame = document.getElementById('vp');
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '(function(){try{var of=window.fetch;window.fetch=function(u){try{parent.__netCalls.push("fetch "+String(u));}catch(_){}return of.apply(this,arguments);};}catch(_){}' +
+    'var ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{parent.__netCalls.push("xhr "+String(u));}catch(_){}return ox.apply(this,arguments);};' +
+    'try{var OW=window.WebSocket;window.WebSocket=function(u){try{parent.__netCalls.push("ws "+String(u));}catch(_){}return new OW(u);};}catch(_){}' +
+    'try{var OE=window.EventSource;window.EventSource=function(u){try{parent.__netCalls.push("sse "+String(u));}catch(_){}return new OE(u);};}catch(_){}' +
+    '})();' +
+    'window.addEventListener("DOMContentLoaded",function(){' +
+    'try{var lt="";new MutationObserver(function(){try{var t=document.getElementById("toastRoot");var cur=t?t.textContent.replace(/\\s+/g," ").trim():"";if(cur&&cur!==lt){lt=cur;parent.__toastLog.push({t:Date.now(),txt:cur.slice(0,200)});}if(!cur){lt="";}}catch(_){}}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(_){}' +
+    '});' +
+    '<' + '/script>';
+
+  function tx(sel, d){ var el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; }
+  function txAll(sel, d){ return Array.prototype.map.call(d.querySelectorAll(sel), function(el){ return el.textContent.replace(/\s+/g, ' ').trim(); }); }
+
+  window.__r = function(){
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      if (!d || !w) return { ready: false };
+      var app = w.__stage;
+      if (!app) return { ready: window.__ready, pageErrors: window.__pageErrors.slice(), consoleErrors: window.__consoleErrors.slice() };
+      var st = app.state, ui = app.ui;
+      var res = [];
+      try { w.performance.getEntriesByType('resource').forEach(function(r){ res.push(r.name); }); } catch(_){}
+      var banner = d.getElementById('settleBanner');
+      var b = banner ? {
+        show: banner.classList.contains('show'),
+        out: banner.classList.contains('out'),
+        dragging: banner.classList.contains('dragging'),
+        ariaHidden: banner.getAttribute('aria-hidden'),
+        won: tx('#sbWon', d), main: tx('#sbMain', d), sub: tx('#sbSub', d),
+        progressRun: d.getElementById('sbProgress').classList.contains('run'),
+        progressWidth: d.getElementById('sbProgress').style.width || '',
+        inlineTransform: banner.style.transform || '',
+        rectTop: Math.round(banner.getBoundingClientRect().top),
+        rectBottom: Math.round(banner.getBoundingClientRect().bottom)
+      } : null;
+      var sc = d.getElementById('scroll');
+      var sv = d.getElementById('storyViewer');
+      var lv = d.getElementById('liveOverlay');
+      var svEl = ui.storyView ? {
+        sid: ui.storyView.sid, idx: ui.storyView.idx, hidden: sv.hidden,
+        text: tx('.sv-text', d), bars: d.querySelectorAll('.sv-bars i').length,
+        time: tx('.sv-time', d), heartOn: !!d.querySelector('.sv-heart.on'),
+        foot: tx('.sv-foot', d)
+      } : null;
+      var pl = app.player;
+      var au = app.audio();
+      var myPosts = st.posts.filter(function(p){ return p.who === 'artist'; });
+      var tagged = st.posts.filter(function(p){ return p.taggedMe; });
+      var cats = {};
+      st.notifs.forEach(function(n){ cats[n.cat] = (cats[n.cat] || 0) + 1; });
+      var curPostId = ui.commentPost || null;
+      var curPost = curPostId ? st.posts.filter(function(p){ return p.id === curPostId; })[0] : null;
+      return {
+        ready: true,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        netCalls: window.__netCalls.slice(),
+        resources: res.slice(),
+        iw: w.innerWidth, ih: w.innerHeight,
+        docSw: d.documentElement.scrollWidth, docCw: d.documentElement.clientWidth,
+        bodySw: d.body.scrollWidth,
+        appSw: d.getElementById('app').scrollWidth,
+        scrollSw: sc ? sc.scrollWidth : null, scrollCw: sc ? sc.clientWidth : null,
+        tab: ui.tab,
+        tabBadges: { alerts: tx('#badgeAlerts', d), dm: tx('#badgeDm', d) },
+        topbar: tx('#topbar', d),
+        posts: d.querySelectorAll('.post').length,
+        stories: d.querySelectorAll('.story').length,
+        storyNames: txAll('.story .s-name', d),
+        feedFirstCap: (function(){ var p = d.querySelector('.post .p-cap'); return p ? p.textContent.replace(/\s+/g, ' ').trim().slice(0, 140) : null; })(),
+        feedFirstMeta: (function(){ var p = d.querySelector('.post .p-sub'); return p ? p.textContent.replace(/\s+/g, ' ').trim().slice(0, 140) : null; })(),
+        feedTagmePosts: d.querySelectorAll('.p-tagme').length,
+        feedStormPills: d.querySelectorAll('.post .storm-pill').length,
+        dmRows: d.querySelectorAll('.dmi').length,
+        dmRowNames: txAll('.dmi .dmi-name', d).slice(0, 20),
+        notifRows: d.querySelectorAll('.nt').length,
+        notifUnread: d.querySelectorAll('.nt.unread').length,
+        notifTitles: txAll('.nt .nt-title', d).slice(0, 8),
+        schedCards: d.querySelectorAll('.scard').length,
+        schedPending: d.querySelectorAll('.scard:not(.done)').length,
+        schedDone: d.querySelectorAll('.scard.done').length,
+        schedTexts: txAll('.scard .s-title', d),
+        sheet: ui.sheet,
+        sheetTitle: tx('#sheet .sh-title', d),
+        sheetText: tx('#sheet', d) ? tx('#sheet', d).slice(0, 260) : null,
+        sheetSw: d.getElementById('sheet') ? d.getElementById('sheet').scrollWidth : null,
+        sheetCw: d.getElementById('sheet') ? d.getElementById('sheet').clientWidth : null,
+        threadOpen: !d.getElementById('threadPanel').hidden,
+        threadHead: tx('.t-head', d),
+        threadBubbles: d.querySelectorAll('#tMsgs .bubble').length,
+        threadLastBubble: (function(){ var l = d.querySelectorAll('#tMsgs .bubble'); return l.length ? l[l.length - 1].textContent.replace(/\s+/g, ' ').trim() : null; })(),
+        offerCard: (function(){ var oc = d.querySelector('.ocard'); return oc ? oc.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) : null; })(),
+        offerButtons: txAll('.ocard button', d),
+        commentItems: d.querySelectorAll('#cList .c-item').length,
+        commentAuthors: txAll('#cList .c-item > .c-body > .c-top', d),
+        commentReplies: d.querySelectorAll('#cList .c-reply').length,
+        commentReplyTexts: txAll('#cList .c-reply .c-txt', d).slice(0, 30),
+        pinnedItems: d.querySelectorAll('#cList .c-item.pinned').length,
+        pinnedBadges: txAll('#cList .c-item.pinned .badge-artist', d),
+        pinnedLikes: txAll('#cList .c-item.pinned .c-like', d),
+        stormPillHidden: d.getElementById('stormPill') ? d.getElementById('stormPill').hidden : null,
+        cListText: tx('#cList', d) ? tx('#cList', d).slice(0, 500) : null,
+        commentCountLabel: tx('#cCount', d),
+        banner: b,
+        bannerLog: window.__bannerLog.slice(-14),
+        toastLog: window.__toastLog.slice(-10),
+        storyView: svEl,
+        live: app.live ? {
+          viewers: app.live.viewers, peak: app.live.peak, chats: app.live.chats.length, gift: app.live.giftTotal,
+          ended: app.live.ended, sent: app.live.sent, domViewers: tx('#liveViewers', d), domGift: tx('#liveGift', d),
+          lastChats: app.live.chats.slice(-7).map(function(c){ return (c.me ? 'ME:' : '') + c.text; }),
+          summary: tx('#liveSummary', d) ? tx('#liveSummary', d).slice(0, 400) : null,
+          overlayHidden: lv.hidden
+        } : { overlayHidden: lv.hidden },
+        player: { idx: pl.idx, playing: pl.playing, elapsed: Math.round(pl.elapsed * 100) / 100, ctxState: au.ctxState, bus: au.bus,
+          eqOn: !!d.querySelector('.pl-eq.on'), prog: d.getElementById('trackProg') ? d.getElementById('trackProg').style.width : null,
+          time: tx('#trkTime', d), curTrack: tx('.trk.cur .trk-t b', d) },
+        state: {
+          followers: st.followers, following: st.following, listeners: st.listeners, wallet: st.wallet,
+          postCount: st.posts.length, artistPosts: myPosts.length,
+          unreadNotifs: st.notifs.filter(function(n){ return !n.read; }).length,
+          unreadDms: st.threads.reduce(function(a, t){ return a + (t.unread || 0); }, 0),
+          threads: st.threads.length,
+          fanThreads: st.threads.filter(function(t){ return t.cat === 'fan'; }).length,
+          offerThreads: st.threads.filter(function(t){ return t.cat === 'offer'; }).length,
+          featThreads: st.threads.filter(function(t){ return t.cat === 'feat'; }).length,
+          pendingOffers: st.threads.filter(function(t){ return t.offer && t.offer.status === 'pending'; }).length,
+          acceptedOffers: st.threads.filter(function(t){ return t.offer && t.offer.status === 'accepted'; }).length,
+          declinedOffers: st.threads.filter(function(t){ return t.offer && t.offer.status === 'declined'; }).length,
+          notifCount: st.notifs.length,
+          notifCats: cats,
+          schedules: st.schedules.map(function(s){ return s.status + '|' + s.kind + '|' + s.fee + '|' + s.title.slice(0, 22) + '|' + (s.from || ''); }),
+          earnings: st.earnings.length,
+          earningsTop: st.earnings[0] ? (st.earnings[0].label + ' +' + st.earnings[0].amount) : null,
+          stories: st.stories.map(function(s){ return s.id + ':' + s.items.length + ':' + (s.seen ? 'seen' : 'new'); }),
+          mineStoryItems: (function(){ var m = st.stories.filter(function(s){ return s.mine; })[0]; return m ? m.items.map(function(i){ return i.text.slice(0, 24) + '|' + i.theme; }) : []; })(),
+          autoFanDm: st.settings.autoFanDm,
+          profile: st.profile,
+          tagged: tagged.map(function(p){ return p.id + '|likes:' + p.likes + '|c:' + p.comments.length + '|r:' + p.comments.reduce(function(n, c){ return n + (c.replies ? c.replies.length : 0); }, 0) + '|storm:' + (p.stormActive ? 'Y' : 'N') + '|done:' + (p.stormDone ? 'Y' : 'N'); }),
+          latestArtist: myPosts.sort(function(a, b){ return b.ts - a.ts; })[0] ? (function(){ var p = myPosts[0]; return p.id + '|likes:' + p.likes + '|c:' + p.comments.length; })() : null,
+          curPost: curPost ? curPost.id + '|likes:' + curPost.likes + '|c:' + curPost.comments.length + '|tagged:' + (curPost.taggedMe ? 'Y' : 'N') : null
+        }
+      };
+    } catch (e) { return { error: String(e) + ' ' + (e && e.stack ? String(e.stack).slice(0, 300) : '') }; }
+  };
+
+  window.__doc = function(){ return frame.contentDocument; };
+  window.__win = function(){ return frame.contentWindow; };
+  window.__click = function(sel, idx){
+    var d = frame.contentDocument; var els = d.querySelectorAll(sel); var el = els[idx || 0];
+    if (!el) return 'noel:' + sel;
+    el.click(); return 'ok:' + sel + '[' + (idx || 0) + ']';
+  };
+  window.__clickText = function(sel, text, idx){
+    var d = frame.contentDocument; var els = Array.prototype.slice.call(d.querySelectorAll(sel));
+    var hits = els.filter(function(el){ return el.textContent.replace(/\s+/g, ' ').indexOf(text) !== -1; });
+    var el = hits[idx || 0]; if (!el) return 'noel:' + sel + ':' + text;
+    el.click(); return 'ok:' + sel + ':' + text;
+  };
+  window.__type = function(sel, value){
+    var d = frame.contentDocument, w = frame.contentWindow;
+    var el = d.querySelector(sel); if (!el) return 'noel:' + sel;
+    el.focus();
+    var proto = (el.tagName === 'TEXTAREA') ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+    var setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+    setter.call(el, value);
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    return 'typed:' + sel;
+  };
+  window.__submit = function(sel){
+    var d = frame.contentDocument, w = frame.contentWindow;
+    var f = d.querySelector(sel); if (!f) return 'noform:' + sel;
+    f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    return 'submitted:' + sel;
+  };
+  window.__swipeBanner = function(){
+    try {
+      var w = frame.contentWindow, d = frame.contentDocument;
+      var el = d.getElementById('settleBanner');
+      var PE = w.PointerEvent || w.MouseEvent;
+      function fire(type, y){ el.dispatchEvent(new PE(type, { bubbles: true, cancelable: true, clientX: 195, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0 })); }
+      fire('pointerdown', 110);
+      [100, 88, 76, 62, 50, 40, 30].forEach(function(y){ fire('pointermove', y); });
+      fire('pointerup', 24);
+      return 'fired-swipe';
+    } catch (e) { window.__pageErrors.push('swipe sim: ' + e); return String(e); }
+  };
+  window.__lsKey = 'stage_rapper_geonu_v1';
+  window.__clearLS = function(){
+    try { frame.contentWindow.localStorage.removeItem(window.__lsKey); return 'cleared'; } catch (e) { return 'err:' + e; }
+  };
+
+  document.getElementById('btnSwipe').addEventListener('click', function(){ window.__swipeBanner(); });
+  document.getElementById('btnClear').addEventListener('click', function(){ window.__clearLS(); loadFrame(); });
+  document.getElementById('btnReload').addEventListener('click', function(){ loadFrame(); });
+
+  var lastBanner = '';
+  setInterval(function(){
+    try {
+      var d = frame.contentDocument; if (!d) return;
+      var el = d.getElementById('settleBanner'); if (!el) return;
+      var stt = el.classList.contains('dragging') ? 'dragging' : (el.classList.contains('show') ? 'show' : (el.classList.contains('out') ? 'out' : 'hidden'));
+      if (stt !== lastBanner){
+        lastBanner = stt;
+        window.__bannerLog.push({ t: Date.now(), st: stt });
+        var ts = document.getElementById('toolState');
+        if (ts) ts.textContent = 'banner: ' + stt + ' @ ' + new Date().toLocaleTimeString('ko-KR');
+      }
+    } catch (_) {}
+  }, 60);
+
+  frame.addEventListener('load', function(){ window.__ready = true; });
+
+  function loadFrame(){
+    window.__ready = false;
+    fetch('index.html?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(html){
+      html = html.replace('<head>', '<head>' + prelude);
+      frame.srcdoc = html;
+    }).catch(function(e){ window.__pageErrors.push('harness fetch: ' + e); });
+  }
+  // start fresh: clear persisted seed once, then load
+  try { var probe = frame.contentWindow; } catch (e) {}
+  window.__clearLS = function(){
+    try { frame.contentWindow.localStorage.removeItem(window.__lsKey); return 'cleared'; } catch (e) { return 'err:' + e; }
+  };
+  loadFrame();
+</script>
+</body>
+</html>
