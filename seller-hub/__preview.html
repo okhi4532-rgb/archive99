@@ -6,15 +6,25 @@
 <style>
   html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
   iframe { display: block; width: 390px; height: 844px; border: 0; background: #F4F5F7; }
+  #tools { position: fixed; left: 420px; top: 8px; font: 12px sans-serif; color: #ddd; background: #222; padding: 8px; border-radius: 8px; }
+  #tools button { margin: 2px; padding: 6px 10px; cursor: pointer; }
 </style>
 </head>
 <body>
 <iframe id="vp" width="390" height="844" title="seller-hub 390x844 preview"></iframe>
+<div id="tools">
+  <div>harness test controls (outside preview frame)</div>
+  <button type="button" id="btnSwipe">simulate swipe-up on settle alert</button>
+  <div id="toolState"></div>
+</div>
 <script>
   window.__pageErrors = [];
   window.__consoleErrors = [];
   window.__netCalls = [];
   window.__ready = false;
+  window.__phaseLog = [];
+  window.__alertLog = [];
+  window.__toastLog = [];
 
   var frame = document.getElementById('vp');
   var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
@@ -27,6 +37,18 @@
     'var OW=window.WebSocket;window.WebSocket=function(u){try{parent.__netCalls.push("ws "+String(u));}catch(_){}return new OW(u);};' +
     'try{var ob=window.EventSource;window.EventSource=function(u){try{parent.__netCalls.push("sse "+String(u));}catch(_){}return new ob(u);};}catch(_){}' +
     '})();' +
+    'window.addEventListener("DOMContentLoaded",function(){' +
+      'try{' +
+        'var last={};' +
+        'var snap=function(){' +
+          'try{ var btns=document.querySelectorAll("#listNew .order-card .oc-foot .btn"); for(var i=0;i<btns.length;i++){ var card=btns[i].closest(".order-card"); var id=card?card.dataset.id:"?"; var txt=btns[i].textContent.replace(/\\s+/g," ").trim()+(btns[i].disabled?" [off]":""); if(last[id]!==txt){ last[id]=txt; parent.__phaseLog.push({t:Date.now(), id:id, txt:txt}); } } }catch(_){}' +
+        '};' +
+        'new MutationObserver(snap).observe(document.body,{childList:true,subtree:true,characterData:true}); snap();' +
+        'var lt=null; new MutationObserver(function(){' +
+          'try{ var t=document.getElementById("toastStack"); var cur=t?t.textContent.replace(/\\s+/g," ").trim():""; if(cur && cur!==lt){ lt=cur; parent.__toastLog.push({t:Date.now(), txt:cur}); } if(!cur){ lt=""; } }catch(_){}' +
+        '}).observe(document.body,{childList:true,subtree:true,characterData:true});' +
+      '}catch(_){}' +
+    '});' +
     '<' + '/script>';
 
   function tx(d, sel) {
@@ -52,6 +74,7 @@
         iw: w.innerWidth, ih: w.innerHeight,
         sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth,
         bodySw: d.body.scrollWidth,
+        scrollY: w.scrollY,
         status: tx(d, '#statusText'),
         paused: d.getElementById('controlStrip').classList.contains('paused'),
         pauseBtn: tx(d, '#controlStrip [data-pause-btn]'),
@@ -76,10 +99,13 @@
         activeStageCol: (d.querySelector('#pipeline .col.active') || {}).dataset ? d.querySelector('#pipeline .col.active').dataset.stage : null,
         modalOpen: !!d.querySelector('.modal-backdrop:not([hidden])'),
         settleModalOpen: !d.getElementById('settleModal').hidden,
+        profileModalText: d.getElementById('profileModal').hidden ? null : d.getElementById('pmBody').textContent.replace(/\s+/g, ' ').trim(),
+        invoiceText: d.getElementById('invoiceModal').hidden ? null : d.getElementById('invBody').textContent.replace(/\s+/g, ' ').trim().slice(0, 240),
         settleModalText: { count: tx(d, '#mCount'), gross: tx(d, '#mGross'), fee: tx(d, '#mFee'), net: tx(d, '#mNet') },
         alert: {
           hidden: d.getElementById('settleAlert').hidden,
           show: d.getElementById('settleAlert').classList.contains('show'),
+          dragging: d.getElementById('settleAlert').classList.contains('dragging'),
           text: tx(d, '#saText'), sub: tx(d, '#saSub'), badge: tx(d, '.sa-badge')
         },
         listNew: Array.prototype.map.call(d.querySelectorAll('#listNew .order-card'), function (n) { return n.dataset.id; }),
@@ -88,13 +114,47 @@
         packingBtns: Array.prototype.map.call(d.querySelectorAll('#listNew .oc-foot .btn'), function (b) { return b.textContent.replace(/\s+/g, ' ').trim() + (b.disabled ? ' [off]' : ''); }),
         packedTexts: Array.prototype.map.call(d.querySelectorAll('#listPacked .order-card'), function (n) { return n.textContent.replace(/\s+/g, ' ').trim().slice(0, 220); }),
         shippedTexts: Array.prototype.map.call(d.querySelectorAll('#listShipped .order-card'), function (n) { return n.textContent.replace(/\s+/g, ' ').trim().slice(0, 260); }),
-        ls: (function () { try { return Object.keys(w.localStorage); } catch (e) { return ['err:' + e]; } })()
+        phaseLog: window.__phaseLog.slice(-14),
+        alertLog: window.__alertLog.slice(-10),
+        toastLog: window.__toastLog.slice(-8),
+        ls: (function () { try { return Object.keys(w.localStorage).filter(function (k) { return k.indexOf('studio99') >= 0; }); } catch (e) { return ['err:' + e]; } })()
       };
     } catch (e) { return { error: String(e) }; }
   };
 
   window.__doc = function () { return frame.contentDocument; };
   window.__win = function () { return frame.contentWindow; };
+
+  var lastAlert = null;
+  setInterval(function () {
+    try {
+      var d = frame.contentDocument;
+      if (!d) return;
+      var el = d.getElementById('settleAlert');
+      if (!el) return;
+      var st = el.hidden ? 'hidden' : (el.classList.contains('dragging') ? 'dragging' : (el.classList.contains('show') ? 'show' : 'leaving'));
+      if (st !== lastAlert) {
+        lastAlert = st;
+        window.__alertLog.push({ t: Date.now(), st: st });
+        var ts = document.getElementById('toolState');
+        if (ts) ts.textContent = 'alert: ' + st + ' @ ' + new Date().toLocaleTimeString('ko-KR');
+      }
+    } catch (_) {}
+  }, 80);
+
+  document.getElementById('btnSwipe').addEventListener('click', function () {
+    try {
+      var w = frame.contentWindow, d = frame.contentDocument;
+      var el = d.getElementById('settleAlert');
+      var PE = w.PointerEvent || w.MouseEvent;
+      function fire(type, y) {
+        el.dispatchEvent(new PE(type, { bubbles: true, cancelable: true, clientX: 200, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0 }));
+      }
+      fire('pointerdown', 170);
+      [150, 130, 110, 90, 70].forEach(function (y) { fire('pointermove', y); });
+      fire('pointerup', 60);
+    } catch (e) { window.__pageErrors.push('swipe sim: ' + e); }
+  });
 
   fetch('index.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
     html = html.replace('<head>', '<head>' + prelude);
