@@ -1,0 +1,3158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
+<title>STAGE — 박건우 · @geonu.wav | 가상 래퍼 SNS 체험</title>
+<meta name="description" content="가상 래퍼 박건우(@geonu.wav)의 SNS 체험 시뮬레이터 — 피드, 스토리, 라이브, DM 섭외, 일정, 가상 정산. 모든 내용은 체험용 가상 데이터입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Cpath d='M6 25h20M8 25V13l8-6 8 6v12M13 25v-6h6v6' fill='none' stroke='%23FAFAFA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='8' r='2.4' fill='%2310B981'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#09090B; --card:#111114; --card2:#15151A;
+  --line:#27272A; --line2:#34343B;
+  --ink:#FAFAFA; --ink2:#D4D4D8; --muted:#A1A1AA; --faint:#71717A;
+  --em:#10B981; --em-bg:rgba(16,185,129,.12); --em-line:rgba(16,185,129,.38);
+  --blue:#3B82F6; --blue-bg:rgba(59,130,246,.14); --blue-line:rgba(59,130,246,.36);
+  --amber:#F59E0B; --amber-bg:rgba(245,158,11,.12); --amber-line:rgba(245,158,11,.36);
+  --red:#F43F5E; --red-bg:rgba(244,63,94,.13); --red-line:rgba(244,63,94,.4);
+  --nav-h:60px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; height:100%;}
+body{
+  background:#050506; color:var(--ink); overflow:hidden;
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size:14px; line-height:1.4; letter-spacing:-0.012em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  display:flex; justify-content:center;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; letter-spacing:inherit; text-align:left;}
+input,textarea{font:inherit; color:inherit; letter-spacing:inherit;}
+input:focus,textarea:focus{outline:none;}
+[hidden]{display:none !important;}
+.num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum";}
+.mono{font-variant-numeric:tabular-nums;}
+svg{display:block; flex:0 0 auto;}
+.ico{width:22px; height:22px;}
+.vbadge{color:var(--blue);}
+
+/* ---------- app shell ---------- */
+#app{
+  position:relative; width:100%; max-width:430px; height:100vh; height:100dvh;
+  display:flex; flex-direction:column; background:var(--bg); overflow:hidden;
+}
+@media (min-width:520px){
+  #app{border-left:1px solid var(--line); border-right:1px solid var(--line); box-shadow:0 0 80px rgba(0,0,0,.6);}
+}
+.top{
+  flex:0 0 auto; height:54px; display:flex; align-items:center; gap:8px; padding:0 12px 0 14px;
+  background:rgba(9,9,11,.94); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line); z-index:20;
+}
+.brand{display:flex; align-items:center; gap:8px; flex:0 0 auto;}
+.bmark{width:26px; height:26px; border-radius:8px; background:var(--ink); color:#09090B; display:grid; place-items:center;}
+.bmark .ico{width:16px; height:16px; stroke-width:2;}
+.bname{font-size:16px; font-weight:900; letter-spacing:.15em; color:var(--ink);}
+.bdot{width:5px; height:5px; border-radius:50%; background:var(--em); margin-left:1px; margin-top:7px;}
+.sp{flex:1 1 auto;}
+.tb-title{font-size:19px; font-weight:800; letter-spacing:-0.035em; white-space:nowrap;}
+.chip-count{height:24px; display:inline-flex; align-items:center; padding:0 9px; border-radius:99px; background:var(--card2); border:1px solid var(--line); font-size:10.5px; font-weight:600; color:var(--muted); white-space:nowrap; flex:0 0 auto;}
+.tb-link{height:30px; display:inline-flex; align-items:center; gap:5px; padding:0 10px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:11.5px; font-weight:600; color:var(--ink2); white-space:nowrap; flex:0 0 auto;}
+.tb-link .ico{width:14px; height:14px;}
+.tb-link:active{background:var(--card2);}
+.icon-btn{width:34px; height:34px; border-radius:99px; display:grid; place-items:center; color:var(--ink2); flex:0 0 auto;}
+.icon-btn:active{background:var(--card2);}
+.icon-btn.sm{width:30px; height:30px;}
+.btn-white{display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 12px; border-radius:99px; background:var(--ink); color:#09090B; font-size:12px; font-weight:800; white-space:nowrap; letter-spacing:-0.02em; flex:0 0 auto;}
+.btn-white:active{opacity:.85;}
+.btn-white.lg{width:100%; height:44px; border-radius:13px; font-size:13.5px;}
+.btn-white .ico{width:15px; height:15px; stroke-width:2.1;}
+.live-pill{display:inline-flex; align-items:center; gap:5px; height:32px; padding:0 11px; border-radius:99px; background:var(--red-bg); border:1px solid var(--red-line); color:#FDA4AF; font-size:11px; font-weight:800; letter-spacing:.04em; white-space:nowrap; flex:0 0 auto;}
+.live-pill i{width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 0 3px rgba(244,63,94,.25); animation:pulse 1.6s ease-in-out infinite;}
+.wallet-mini{display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 10px; border-radius:99px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; font-size:11.5px; font-weight:700; white-space:nowrap; flex:0 0 auto;}
+.wallet-mini .ico{width:13px; height:13px;}
+
+.scroll{flex:1 1 auto; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+
+.tabbar{flex:0 0 auto; height:calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:rgba(9,9,11,.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); z-index:30;}
+.tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--faint); padding-top:4px;}
+.tab .tw{position:relative; display:grid; place-items:center; width:34px; height:26px;}
+.tab .ico{width:23px; height:23px;}
+.tab .tl{font-size:9.5px; font-weight:600; letter-spacing:-0.01em;}
+.tab.on{color:var(--ink);}
+.tab.on .tl{font-weight:800;}
+.tbadge{position:absolute; top:-4px; right:-7px; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:var(--red); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:2px solid #09090B; line-height:1;}
+
+.av{display:inline-grid; place-items:center; border-radius:50%; flex:0 0 auto; font-weight:800; letter-spacing:-0.04em; color:hsl(var(--h) 90% 84%); background:linear-gradient(140deg, hsl(var(--h) 52% 30%), hsl(calc(var(--h) + 45) 58% 15%)); border:1px solid hsl(var(--h) 60% 45% / .55); overflow:hidden; line-height:1;}
+.av.artist{color:#ECFDF5; background:radial-gradient(circle at 30% 24%, #34D399 0%, #0E7490 40%, #0B0B0E 100%); border-color:rgba(52,211,153,.55);}
+
+/* ---------- feed ---------- */
+.disclaim{display:flex; align-items:center; justify-content:center; gap:5px; padding:7px 12px; font-size:10px; color:var(--faint); letter-spacing:-0.02em; border-bottom:1px solid #18181B; background:#0B0B0D;}
+.disclaim .ico{width:11px; height:11px;}
+.stories{display:flex; gap:13px; padding:13px 14px 11px; overflow-x:auto; border-bottom:1px solid var(--line); scrollbar-width:none;}
+.stories::-webkit-scrollbar{display:none;}
+.story{display:flex; flex-direction:column; align-items:center; gap:5px; width:66px; flex:0 0 auto; position:relative;}
+.s-ring{position:relative; width:62px; height:62px; border-radius:50%; padding:2.5px; background:linear-gradient(135deg, var(--em), var(--blue) 55%, #A78BFA); display:grid; place-items:center;}
+.s-ring.seen{background:#2E2E35;}
+.s-ring .av{width:100%!important; height:100%!important; border:2px solid var(--bg)!important; font-size:17px!important;}
+.s-name{font-size:10.5px; color:var(--ink2); max-width:66px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; letter-spacing:-0.03em;}
+.s-add{position:absolute; right:1px; top:41px; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#09090B; display:grid; place-items:center; border:2px solid var(--bg);}
+.s-add .ico{width:11px; height:11px; stroke-width:2.6;}
+.story.mine .s-name{color:var(--ink); font-weight:700;}
+
+.post{padding:12px 0 12px; border-bottom:1px solid var(--line);}
+.post.flash{animation:flash 1.6s ease-out;}
+.p-head{display:flex; align-items:center; gap:10px; padding:0 14px;}
+.p-who{min-width:0; flex:1 1 auto;}
+.p-name{display:flex; align-items:center; gap:4px; font-size:13.5px; font-weight:700; letter-spacing:-0.02em; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.p-name .vbadge{width:13px; height:13px;}
+.p-sub{display:flex; align-items:center; gap:5px; font-size:11px; color:var(--faint); letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.p-tagme{display:inline-flex; align-items:center; gap:3px; color:#93C5FD; font-weight:700; flex:0 0 auto;}
+.p-tagme .ico{width:10px; height:10px;}
+.p-cover{position:relative; margin-top:10px; width:100%; aspect-ratio:1/1; background:#0B0B0E; overflow:hidden;}
+.cv{display:block; width:100%; height:100%;}
+.p-type{position:absolute; left:10px; top:10px; display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 9px; border-radius:99px; background:rgba(9,9,11,.62); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-size:10px; font-weight:700; color:#F4F4F5; letter-spacing:-0.01em;}
+.p-type .ico{width:12px; height:12px;}
+.p-actions{display:flex; align-items:center; gap:3px; padding:8px 9px 0 7px;}
+.act{width:36px; height:36px; border-radius:99px; display:grid; place-items:center; color:var(--ink); flex:0 0 auto;}
+.act:active{background:var(--card2);}
+.act .ico{width:22px; height:22px;}
+.act.liked{color:var(--red);}
+.act.liked .ico{fill:var(--red); stroke:var(--red); animation:pop .28s ease;}
+.act.saved .ico{fill:var(--ink);}
+.cnt{font-size:12px; font-weight:700; color:var(--ink); min-width:12px; margin-right:5px;}
+.p-cap{padding:4px 14px 0; font-size:13px; line-height:1.5; color:var(--ink2); overflow-wrap:anywhere; letter-spacing:-0.015em;}
+.p-cap b{color:var(--ink); font-weight:700; margin-right:4px;}
+.tag{color:#93C5FD; font-weight:600;}
+.p-loc{display:flex; align-items:center; gap:4px; padding:4px 14px 0; font-size:11px; color:var(--muted);}
+.p-loc .ico{width:12px; height:12px;}
+.p-last{padding:6px 14px 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.p-last b{color:var(--ink); font-weight:600;}
+.p-more{display:inline-flex; align-items:center; gap:6px; margin:7px 14px 0; font-size:12px; color:var(--muted); font-weight:500;}
+.p-more .ico{width:12px; height:12px;}
+.p-stormrow{display:flex; align-items:center; gap:7px; padding:8px 14px 0; flex-wrap:wrap;}
+.storm-pill{display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 9px; border-radius:99px; background:var(--red-bg); border:1px solid var(--red-line); color:#FDA4AF; font-size:10px; font-weight:700; white-space:nowrap;}
+.storm-pill i{width:5px; height:5px; border-radius:50%; background:var(--red); animation:pulse 1s ease-in-out infinite;}
+.pin-mini{display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px; border-radius:99px; background:var(--blue-bg); border:1px solid var(--blue-line); color:#93C5FD; font-size:10px; font-weight:700; white-space:nowrap;}
+.pin-mini .ico{width:10px; height:10px;}
+.feed-end{display:flex; align-items:center; justify-content:center; gap:5px; padding:18px 14px 24px; font-size:11px; color:var(--faint);}
+.feed-end .ico{width:12px; height:12px;}
+
+/* ---------- chips ---------- */
+.fchips{display:flex; gap:7px; padding:11px 14px 9px; overflow-x:auto; scrollbar-width:none;}
+.fchips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:31px; padding:0 12px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap;}
+.chip.active{background:var(--ink); border-color:var(--ink); color:#09090B; font-weight:800;}
+.chip .chip-n{font-size:10px; font-weight:700; opacity:.7;}
+.chip .ico{width:12px; height:12px;}
+
+/* ---------- alerts ---------- */
+.nt-sec{display:flex; align-items:center; gap:6px; padding:10px 16px 5px; font-size:10.5px; font-weight:700; letter-spacing:.04em; color:var(--muted);}
+.nt-sec .num{color:var(--blue);}
+.nt{width:100%; display:flex; align-items:flex-start; gap:11px; padding:11px 14px; border-bottom:1px solid #18181B; position:relative;}
+.nt.unread{background:linear-gradient(90deg, rgba(59,130,246,.085), rgba(59,130,246,0) 72%);}
+.nt:active{background:var(--card);}
+.nt-ico{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; border:1px solid var(--line); background:var(--card2); color:var(--ink2);}
+.nt-ico .ico{width:17px; height:17px;}
+.nt-ico.tag{color:#60A5FA; background:var(--blue-bg); border-color:var(--blue-line);}
+.nt-ico.comment{color:#C4B5FD; background:rgba(139,92,246,.14); border-color:rgba(139,92,246,.35);}
+.nt-ico.like{color:#FDA4AF; background:var(--red-bg); border-color:var(--red-line);}
+.nt-ico.follow{color:#6EE7B7; background:var(--em-bg); border-color:var(--em-line);}
+.nt-ico.offer{color:#FCD34D; background:var(--amber-bg); border-color:var(--amber-line);}
+.nt-ico.money{color:#6EE7B7; background:var(--em-bg); border-color:var(--em-line);}
+.nt-body{min-width:0; flex:1 1 auto; display:block;}
+.nt-title{display:block; font-size:12.5px; line-height:1.45; color:var(--ink2); letter-spacing:-0.015em; overflow-wrap:anywhere;}
+.nt-title b{color:var(--ink); font-weight:700;}
+.nt.unread .nt-title{color:var(--ink);}
+.nt-sub{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; overflow-wrap:anywhere;}
+.nt-time{display:block; font-size:10px; color:var(--faint); margin-top:4px;}
+.nt-dot{width:7px; height:7px; border-radius:50%; background:var(--blue); flex:0 0 auto; margin-top:6px;}
+.nt.unread .nt-dot{animation:pulse 1.8s ease-in-out infinite;}
+.empty{display:flex; flex-direction:column; align-items:center; gap:8px; padding:50px 20px; color:var(--faint); font-size:12px;}
+.empty.sm{padding:20px; font-size:11.5px;}
+
+/* ---------- schedule ---------- */
+.stat-strip{display:grid; grid-template-columns:1fr 1fr 1.25fr; margin:12px 14px 0; border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden;}
+.ss{padding:11px 8px; display:flex; flex-direction:column; align-items:center; gap:2px; border-right:1px solid var(--line); min-width:0;}
+.ss:last-child{border-right:0;}
+.ss b{font-size:16px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; white-space:nowrap;}
+.ss b.em{color:var(--em); font-size:12.5px;}
+.ss span{font-size:9.5px; color:var(--muted); white-space:nowrap;}
+.s-hint{display:flex; align-items:center; gap:5px; padding:9px 16px 2px; font-size:10.5px; color:var(--faint);}
+.s-hint .ico{width:12px; height:12px;}
+.s-sec{display:flex; align-items:center; gap:6px; padding:14px 16px 7px; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted);}
+.s-sec .num{color:var(--ink2);}
+.scard{margin:0 14px 11px; padding:13px 14px 14px; border:1px solid var(--line); border-radius:16px; background:var(--card);}
+.scard.done{background:#0D0D10; border-color:#1F1F24;}
+.scard.flash{animation:flash 1.6s ease-out;}
+.s-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.kind{display:inline-flex; align-items:center; gap:5px; height:23px; padding:0 8px; border-radius:99px; background:var(--card2); border:1px solid var(--line); font-size:10px; font-weight:700; color:var(--ink2); white-space:nowrap;}
+.kind .ico{width:12px; height:12px;}
+.badge{display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:99px; font-size:10px; font-weight:800; white-space:nowrap; background:var(--card2); color:var(--muted); border:1px solid var(--line);}
+.badge.am{background:var(--amber-bg); border-color:var(--amber-line); color:#FCD34D;}
+.badge.em{background:var(--em-bg); border-color:var(--em-line); color:#6EE7B7;}
+.s-title{font-size:14.5px; font-weight:800; letter-spacing:-0.03em; margin-top:9px; line-height:1.35;}
+.s-party{font-size:11.5px; color:var(--muted); margin-top:2px;}
+.s-rows{margin-top:10px; display:flex; flex-direction:column; gap:6px;}
+.s-row{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2);}
+.s-row .ico{width:13px; height:13px; color:var(--muted);}
+.s-row b{margin-left:auto; font-size:15px; font-weight:800; letter-spacing:-0.02em;}
+.s-row b.em{color:var(--em);}
+.btn-done{width:100%; height:42px; margin-top:12px; border-radius:12px; background:var(--ink); color:#09090B; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px; letter-spacing:-0.02em;}
+.btn-done .ico{width:15px; height:15px; stroke-width:2.1;}
+.btn-done:active{opacity:.86;}
+.btn-done.working{background:#232329; color:var(--ink);}
+.btn-done.doneflash{background:var(--em); color:#04231A;}
+.spin{width:14px; height:14px; border-radius:50%; border:2px solid rgba(250,250,250,.25); border-top-color:#FAFAFA; animation:spin .7s linear infinite;}
+.s-done{display:flex; align-items:center; gap:5px; margin-top:11px; padding-top:10px; border-top:1px solid #1D1D22; font-size:10.5px; color:#6EE7B7; font-weight:600;}
+.s-done .ico{width:12px; height:12px;}
+
+/* ---------- DM list ---------- */
+.auto-row{display:flex; align-items:center; gap:10px; margin:11px 14px 0; padding:10px 12px; border:1px solid var(--line); border-radius:14px; background:var(--card);}
+.auto-row>div{min-width:0; flex:1 1 auto;}
+.auto-t{font-size:12.5px; font-weight:700;}
+.auto-s{font-size:10.5px; color:var(--muted); margin-top:1px;}
+.switch{width:42px; height:25px; border-radius:99px; background:#2A2A30; border:1px solid #3A3A42; position:relative; flex:0 0 auto; transition:background .2s, border-color .2s;}
+.switch i{position:absolute; left:2px; top:2px; width:19px; height:19px; border-radius:50%; background:#A1A1AA; transition:transform .2s, background .2s;}
+.switch.on{background:var(--em-bg); border-color:var(--em-line);}
+.switch.on i{transform:translateX(17px); background:var(--em);}
+.dmi{width:100%; display:flex; align-items:center; gap:11px; padding:11px 14px; border-bottom:1px solid #18181B; position:relative;}
+.dmi:active{background:#101013;}
+.dmi-body{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px;}
+.dmi-top{display:flex; align-items:center; gap:4px;}
+.dmi-name{font-size:13px; font-weight:700; letter-spacing:-0.02em; display:inline-flex; align-items:center; gap:3px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.dmi-name .vbadge{width:12px; height:12px; flex:0 0 auto;}
+.dmi-time{margin-left:auto; font-size:10px; color:var(--faint); flex:0 0 auto; padding-left:6px;}
+.dmi-mid{display:flex; align-items:center; gap:4px;}
+.dmi-prev{font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.dmi.unread .dmi-prev{color:var(--ink); font-weight:600;}
+.dmi.unread .dmi-name{font-weight:800;}
+.ttag{display:inline-flex; align-items:center; height:17px; padding:0 5px; border-radius:5px; font-size:9px; font-weight:700; white-space:nowrap; letter-spacing:-0.01em; background:var(--card2); border:1px solid var(--line); color:var(--muted); flex:0 0 auto;}
+.ttag.am{background:var(--amber-bg); border-color:var(--amber-line); color:#FCD34D;}
+.ttag.em{background:var(--em-bg); border-color:var(--em-line); color:#6EE7B7;}
+.ttag.subtle{background:transparent; border-color:#2A2A31; color:var(--faint);}
+.ubadge{min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:var(--red); color:#fff; font-size:9.5px; font-weight:800; display:grid; place-items:center; flex:0 0 auto;}
+
+/* ---------- thread panel ---------- */
+.thread{position:absolute; inset:0; z-index:40; background:var(--bg); display:flex; flex-direction:column; animation:slidein .26s cubic-bezier(.32,.72,0,1);}
+.t-head{flex:0 0 auto; height:56px; display:flex; align-items:center; gap:9px; padding:0 12px 0 4px; border-bottom:1px solid var(--line); background:rgba(9,9,11,.96);}
+.t-who{min-width:0; flex:1 1 auto;}
+.t-name{display:flex; align-items:center; gap:4px; font-size:13.5px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.t-name .vbadge{width:12px; height:12px;}
+.t-handle{font-size:10.5px; color:var(--faint);}
+.t-msgs{flex:1 1 auto; overflow-y:auto; padding:12px 14px 6px; display:flex; flex-direction:column; gap:7px; scrollbar-width:none;}
+.t-msgs::-webkit-scrollbar{display:none;}
+.t-day{align-self:center; font-size:10px; color:var(--faint); padding:2px 10px; border-radius:99px; background:var(--card); border:1px solid var(--line); margin-bottom:4px;}
+.t-stamp{align-self:center; font-size:9.5px; color:var(--faint); margin:4px 0 1px;}
+.bubble{max-width:80%; padding:9px 13px; font-size:13px; line-height:1.48; border-radius:18px; letter-spacing:-0.015em; overflow-wrap:anywhere; white-space:pre-line;}
+.bubble.them{align-self:flex-start; background:var(--card2); border:1px solid var(--line); border-bottom-left-radius:6px; color:var(--ink);}
+.bubble.me{align-self:flex-end; background:var(--ink); color:#09090B; font-weight:600; border-bottom-right-radius:6px;}
+.bubble.sys{align-self:center; background:transparent; border:1px dashed #2E2E36; color:var(--muted); font-size:10.5px; padding:5px 11px; border-radius:99px; max-width:92%; text-align:center;}
+.t-quick{flex:0 0 auto; display:flex; gap:7px; overflow-x:auto; padding:7px 12px 0; scrollbar-width:none;}
+.t-quick::-webkit-scrollbar{display:none;}
+.qchip{flex:0 0 auto; height:29px; display:inline-flex; align-items:center; padding:0 11px; border-radius:99px; border:1px solid #2E2E36; background:var(--card); font-size:11px; color:var(--ink2); font-weight:500; white-space:nowrap;}
+.qchip:active{background:var(--card2);}
+.t-compose{flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); margin-top:8px; background:rgba(9,9,11,.96);}
+.t-compose input{flex:1 1 auto; min-width:0; height:42px; border-radius:99px; border:1px solid var(--line); background:var(--card2); padding:0 16px; font-size:13px;}
+.send{width:42px; height:42px; border-radius:50%; background:var(--ink); color:#09090B; display:grid; place-items:center; flex:0 0 auto;}
+.send:disabled{opacity:.28;}
+.send .ico{width:19px; height:19px; stroke-width:2.1;}
+.ocard{align-self:stretch; margin:8px 0 4px; border:1px solid #31313A; border-radius:16px; background:#0D0D11; padding:13px 13px 13px; max-width:100%;}
+.ocard.accepted{border-color:var(--em-line);}
+.ocard.declined{opacity:.74;}
+.oc-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.oc-title{font-size:14px; font-weight:800; letter-spacing:-0.025em; margin-top:9px; line-height:1.35;}
+.oc-grid{display:grid; grid-template-columns:46px 1fr; gap:6px 8px; margin-top:10px;}
+.oc-k{font-size:10.5px; color:var(--faint); padding-top:1px;}
+.oc-v{font-size:11.5px; color:var(--ink2); line-height:1.45; overflow-wrap:anywhere;}
+.oc-v.fee{font-size:14.5px; font-weight:800; color:#6EE7B7; letter-spacing:-0.02em;}
+.oc-actions{display:flex; gap:7px; margin-top:12px;}
+.btn-accept{flex:1.55; height:40px; border-radius:11px; background:var(--em); color:#04231A; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; letter-spacing:-0.02em;}
+.btn-accept .ico{width:14px; height:14px; stroke-width:2.2;}
+.btn-decline{flex:1; height:40px; border-radius:11px; border:1px solid var(--line); color:var(--muted); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+.oc-link{width:100%; height:38px; margin-top:11px; border-radius:11px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:5px;}
+.oc-link .ico{width:13px; height:13px;}
+
+/* ---------- profile ---------- */
+.pf-hero{display:flex; align-items:center; gap:16px; padding:18px 16px 0;}
+.pf-stats{flex:1 1 auto; display:grid; grid-template-columns:repeat(3,1fr); min-width:0;}
+.pf-stats>div{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0;}
+.pf-stats b{font-size:16px; font-weight:800; letter-spacing:-0.03em; line-height:1.2;}
+.pf-stats span{font-size:10.5px; color:var(--muted);}
+.pf-id{padding:12px 16px 0;}
+.pf-name{display:flex; align-items:center; gap:5px; font-size:19px; font-weight:800; letter-spacing:-0.035em; line-height:1.2;}
+.pf-name .vbadge{width:17px; height:17px;}
+.pf-handle{font-size:11.5px; color:var(--muted); margin-top:2px;}
+.pf-cat{font-size:12px; color:var(--ink2); margin-top:7px; font-weight:600; line-height:1.45; overflow-wrap:anywhere;}
+.pf-cat b{color:var(--ink);}
+.pf-status{display:flex; align-items:center; gap:6px; margin-top:8px; padding:8px 11px; border:1px solid var(--line); border-radius:11px; background:var(--card); font-size:11.5px; color:var(--ink2);}
+.pf-status i{width:6px; height:6px; border-radius:50%; background:var(--em); flex:0 0 auto;}
+.pf-status span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pf-edit{display:inline-flex; align-items:center; gap:4px; margin-top:9px; height:29px; padding:0 10px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:11px; font-weight:600; color:var(--ink2);}
+.pf-edit .ico{width:12px; height:12px;}
+.wallet-card{margin:13px 14px 0; padding:13px 15px 13px; border-radius:18px; border:1px solid var(--em-line); background:linear-gradient(135deg, rgba(16,185,129,.15), rgba(17,17,20,.9) 58%);}
+.wc-top{display:flex; align-items:center; justify-content:space-between;}
+.wc-lab{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; color:#6EE7B7; letter-spacing:.02em;}
+.wc-lab .ico{width:12px; height:12px;}
+.wc-chip{font-size:9px; font-weight:700; padding:3px 7px; border-radius:99px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7;}
+.wc-val{font-size:27px; font-weight:800; letter-spacing:-0.035em; margin-top:4px; line-height:1.15;}
+.wc-bot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px;}
+.wc-bot>span{font-size:9.5px; color:var(--muted); min-width:0;}
+.wc-btn{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; height:28px; padding:0 8px 0 10px; border-radius:99px; border:1px solid var(--em-line); background:var(--em-bg); color:#6EE7B7; font-size:10.5px; font-weight:700;}
+.wc-btn .ico{width:12px; height:12px;}
+.listen-strip{display:flex; align-items:center; gap:8px; margin:10px 14px 0; padding:10px 13px; border:1px solid var(--line); border-radius:14px; background:var(--card);}
+.listen-strip .ico{width:15px; height:15px; color:#93C5FD;}
+.listen-strip .ll{font-size:11px; color:var(--muted); font-weight:600;}
+.listen-strip b{font-size:14px; font-weight:800; letter-spacing:-0.02em;}
+.listen-strip .lg{margin-left:auto; font-size:9.5px; color:#6EE7B7; font-weight:700; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;}
+.listen-strip .lg .ico{width:11px; height:11px; color:#6EE7B7;}
+.player{margin:9px 14px 0; border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden;}
+.pl-head{display:flex; align-items:center; gap:6px; padding:10px 13px 8px; font-size:11px; font-weight:700; color:var(--ink2);}
+.pl-head .ico{width:14px; height:14px; color:var(--muted);}
+.pl-head .sp{flex:1 1 auto;}
+.pl-eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px;}
+.pl-eq i{width:2.5px; height:3px; background:#3F3F46; border-radius:1px;}
+.pl-eq.on i{background:var(--em); animation:eq .9s ease-in-out infinite;}
+.pl-eq.on i:nth-child(2){animation-delay:.15s;}
+.pl-eq.on i:nth-child(3){animation-delay:.3s;}
+.pl-eq.on i:nth-child(4){animation-delay:.45s;}
+.trk{width:100%; display:flex; align-items:center; gap:10px; padding:8px 13px; border-top:1px solid #19191D;}
+.trk:active{background:#131317;}
+.trk-btn{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line); background:var(--card2); color:var(--ink); flex:0 0 auto;}
+.trk-btn .ico{width:13px; height:13px;}
+.trk.cur .trk-btn{background:var(--ink); color:#09090B; border-color:var(--ink);}
+.trk-t{min-width:0; flex:1 1 auto; display:flex; flex-direction:column;}
+.trk-t b{font-size:12px; font-weight:700; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.trk.cur .trk-t b{color:var(--em);}
+.trk-t span{font-size:10px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.trk-d{font-size:10px; color:var(--faint); flex:0 0 auto;}
+.pl-prog{display:flex; align-items:center; gap:8px; padding:8px 13px 10px; border-top:1px solid #19191D;}
+.pl-bar{flex:1 1 auto; height:3px; border-radius:99px; background:#27272A; overflow:hidden;}
+.pl-bar i{display:block; height:100%; width:0%; background:var(--em); border-radius:99px;}
+.pl-time{font-size:9.5px; color:var(--faint); flex:0 0 auto;}
+.pf-kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px 14px 0;}
+.kpi{padding:10px 8px 9px; border:1px solid var(--line); border-radius:13px; background:var(--card); display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0;}
+.kpi b{font-size:17px; font-weight:800; letter-spacing:-0.03em; line-height:1.2;}
+.kpi span{font-size:9.5px; color:var(--muted); white-space:nowrap;}
+.pf-cta{display:grid; grid-template-columns:1.5fr 1fr; gap:8px; padding:11px 14px 0;}
+.btn-live{height:44px; border-radius:13px; border:1px solid var(--red-line); background:var(--red-bg); color:#FDA4AF; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; letter-spacing:-0.02em;}
+.btn-live i{width:6px; height:6px; border-radius:50%; background:var(--red); animation:pulse 1.6s infinite;}
+.pf-hl-title{display:flex; align-items:center; gap:6px; padding:15px 16px 8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted);}
+.hl-row{display:flex; gap:14px; padding:0 16px 4px; overflow-x:auto; scrollbar-width:none;}
+.hl-row::-webkit-scrollbar{display:none;}
+.hl{display:flex; flex-direction:column; align-items:center; gap:5px; width:66px; flex:0 0 auto;}
+.hl-ring{width:60px; height:60px; border-radius:50%; padding:2.5px; background:linear-gradient(135deg, #3F3F46, #27272A);}
+.hl-ring>span{display:grid; place-items:center; width:100%; height:100%; border-radius:50%; border:2px solid var(--bg); font-size:9px; font-weight:800; letter-spacing:.04em; color:#fff;}
+.hl-n{font-size:9px; font-weight:700; color:var(--ink2); letter-spacing:.01em;}
+.pf-sec{display:flex; align-items:center; justify-content:space-between; padding:14px 16px 8px; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted);}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:2px;}
+.grid-it{position:relative; aspect-ratio:1/1; background:#0B0B0E; overflow:hidden; display:block;}
+.grid-ty{position:absolute; left:6px; top:6px; width:21px; height:21px; border-radius:7px; display:grid; place-items:center; background:rgba(9,9,11,.58); border:1px solid rgba(255,255,255,.14); color:#F4F4F5;}
+.grid-ty .ico{width:11px; height:11px;}
+.pf-foot{display:flex; flex-direction:column; align-items:center; gap:7px; padding:16px 16px 22px;}
+.pf-foot .disclaim{border:0; background:transparent; padding:0;}
+.reset-btn{font-size:10.5px; color:var(--faint); text-decoration:underline; text-underline-offset:3px; padding:5px 8px;}
+.reset-btn.armed{color:#FCD34D; font-weight:700; text-decoration:none; border:1px solid var(--amber-line); border-radius:9px; background:var(--amber-bg); padding:7px 11px;}
+
+/* ---------- sheets ---------- */
+.sheet-wrap{position:absolute; inset:0; z-index:60; pointer-events:none;}
+.sheet-bd{position:absolute; inset:0; background:rgba(0,0,0,.66); opacity:0; transition:opacity .24s; pointer-events:auto;}
+.sheet-wrap.open .sheet-bd{opacity:1;}
+.sheet{position:absolute; left:0; right:0; bottom:0; background:#0F0F12; border-top:1px solid #2B2B32; border-radius:22px 22px 0 0; padding:8px 16px calc(16px + env(safe-area-inset-bottom)); transform:translateY(103%); transition:transform .32s cubic-bezier(.32,.72,0,1); pointer-events:auto; max-height:90%; overflow-y:auto; scrollbar-width:none; box-shadow:0 -18px 50px rgba(0,0,0,.55);}
+.sheet::-webkit-scrollbar{display:none;}
+.sheet-wrap.open .sheet{transform:translateY(0);}
+.sheet.comments{display:flex; flex-direction:column; overflow:hidden; height:78vh; max-height:78vh; padding-bottom:0;}
+.sh-grab{width:38px; height:4px; border-radius:99px; background:#3F3F46; margin:0 auto 10px; flex:0 0 auto;}
+.sh-head{display:flex; align-items:center; gap:8px; margin-bottom:10px; flex:0 0 auto;}
+.sh-title{font-size:16px; font-weight:800; letter-spacing:-0.03em; flex:1 1 auto; display:flex; align-items:center; gap:7px; min-width:0;}
+.sh-title .muted{color:var(--muted); font-weight:600; font-size:11px;}
+.c-mini{display:flex; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--line); border-radius:14px; background:var(--card); margin-bottom:8px; flex:0 0 auto;}
+.c-mini-cover{width:44px; height:44px; border-radius:10px; overflow:hidden; flex:0 0 auto; background:#0B0B0E;}
+.c-mini-txt{min-width:0; flex:1 1 auto;}
+.c-mini-txt b{display:flex; align-items:center; gap:4px; font-size:12px; font-weight:700;}
+.c-mini-txt b .vbadge{width:11px; height:11px;}
+.c-mini-txt span{display:block; font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.c-mini-chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:8px; background:var(--blue-bg); border:1px solid var(--blue-line); color:#93C5FD; font-size:10px; font-weight:700; white-space:nowrap;}
+.c-mini-chip .ico{width:11px; height:11px;}
+.c-list{flex:1 1 auto; min-height:0; overflow-y:auto; margin:0 -16px; padding:0 16px 4px; scrollbar-width:none;}
+.c-list::-webkit-scrollbar{display:none;}
+.c-item{display:flex; gap:10px; padding:9px 0; border-bottom:1px solid #18181B;}
+.c-item.pinned{background:linear-gradient(180deg, rgba(59,130,246,.11), rgba(16,185,129,.06)); margin:0 -10px 4px; padding:11px 10px 10px; border-radius:14px; border:1px solid rgba(59,130,246,.34);}
+.c-item.by-artist:not(.pinned){background:rgba(59,130,246,.06); margin:0 -10px; padding:10px; border-radius:12px; border:1px solid rgba(59,130,246,.2);}
+.c-body{min-width:0; flex:1 1 auto;}
+.c-top{display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:12px;}
+.c-top b{font-weight:700;}
+.c-top .vbadge{width:12px; height:12px;}
+.badge-artist{display:inline-flex; align-items:center; gap:3px; height:19px; padding:0 6px; border-radius:6px; background:var(--blue); color:#fff; font-size:9.5px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap;}
+.badge-artist .ico{width:10px; height:10px;}
+.pin-tag{display:inline-flex; align-items:center; gap:2px; height:19px; padding:0 6px; border-radius:6px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; font-size:9.5px; font-weight:700;}
+.pin-tag .ico{width:10px; height:10px;}
+.c-own{display:inline-flex; align-items:center; height:17px; padding:0 5px; border-radius:5px; background:var(--amber-bg); border:1px solid var(--amber-line); color:#FCD34D; font-size:9px; font-weight:700;}
+.c-txt{font-size:12.5px; line-height:1.5; color:var(--ink2); margin-top:2px; overflow-wrap:anywhere;}
+.c-meta{display:flex; align-items:center; gap:12px; margin-top:4px; font-size:10.5px; color:var(--faint);}
+.c-like{display:inline-flex; align-items:center; gap:3px; color:var(--faint); font-size:10.5px; font-weight:600;}
+.c-like .ico{width:13px; height:13px;}
+.c-like.on{color:var(--red);}
+.c-like.on .ico{fill:var(--red); stroke:var(--red);}
+.c-reply-btn{font-size:10.5px; font-weight:600; color:var(--muted);}
+.c-replies{margin-top:7px; padding-left:10px; border-left:2px solid #27272A; display:flex; flex-direction:column; gap:8px;}
+.c-reply{display:flex; gap:7px;}
+.c-reply.artist .c-txt{color:var(--ink);}
+.c-storm{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; color:#FDA4AF;}
+.c-storm i{width:5px; height:5px; border-radius:50%; background:var(--red); animation:pulse 1s infinite;}
+.c-empty{padding:26px 0; text-align:center; font-size:12px; color:var(--muted);}
+.c-form{flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:9px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); margin:0 -16px; background:#0F0F12;}
+.c-form input{flex:1 1 auto; min-width:0; height:40px; border-radius:99px; border:1px solid var(--line); background:var(--card2); padding:0 14px; font-size:12.5px;}
+.c-send{flex:0 0 auto; height:34px; padding:0 12px; border-radius:99px; background:var(--ink); color:#09090B; font-size:12px; font-weight:800;}
+.c-send:disabled{opacity:.3;}
+.reply-chip{flex:0 0 auto; display:flex; align-items:center; gap:6px; margin-bottom:8px; padding:6px 10px; border-radius:10px; background:var(--blue-bg); border:1px solid var(--blue-line); font-size:11px; color:#BFDBFE; font-weight:600;}
+.reply-chip button{color:#BFDBFE; display:grid; place-items:center;}
+.reply-chip .ico{width:12px; height:12px;}
+
+/* ---------- composer / edit / earnings / highlight ---------- */
+.f-lab{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin:12px 0 6px;}
+.comp-preview{position:relative; aspect-ratio:16/10; border-radius:15px; overflow:hidden; border:1px solid var(--line); background:#0B0B0E; margin-top:2px;}
+.ta-wrap{position:relative;}
+.ta-wrap textarea{width:100%; min-height:74px; border-radius:13px; border:1px solid var(--line); background:var(--card2); padding:11px 12px 20px; font-size:12.5px; line-height:1.5; resize:none; display:block;}
+.ta-count{position:absolute; right:11px; bottom:8px; font-size:9.5px; color:var(--faint);}
+.chips.wrap{display:flex; flex-wrap:wrap; gap:6px;}
+.chips.wrap .chip{height:30px; padding:0 10px; font-size:11px;}
+.swatches{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none;}
+.swatches::-webkit-scrollbar{display:none;}
+.sw{width:30px; height:30px; border-radius:50%; flex:0 0 auto; border:2px solid transparent; box-shadow:0 0 0 1px rgba(255,255,255,.14);}
+.sw.active{border-color:#09090B; box-shadow:0 0 0 2px #FAFAFA;}
+.tg-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 8px; border-top:1px solid #1B1B20; margin-top:10px;}
+.tg-t{font-size:12.5px; font-weight:600;}
+.tg-s{font-size:10.5px; color:var(--muted);}
+.tg-sub{padding-bottom:4px;}
+.tg-sub input{width:100%; height:38px; border-radius:11px; border:1px solid var(--line); background:var(--card2); padding:0 12px; font-size:12px;}
+.btn-upload{width:100%; height:46px; margin-top:12px; border-radius:13px; background:var(--ink); color:#09090B; font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px;}
+.btn-upload .ico{width:16px; height:16px; stroke-width:2.2;}
+.f-in{width:100%; height:40px; border-radius:11px; border:1px solid var(--line); background:var(--card2); padding:0 12px; font-size:12.5px; display:block;}
+.f-ta{width:100%; min-height:76px; border-radius:11px; border:1px solid var(--line); background:var(--card2); padding:10px 12px; font-size:12.5px; line-height:1.5; resize:none; display:block;}
+.sh-note{font-size:10px; color:var(--faint); margin-top:9px; line-height:1.45; display:flex; align-items:center; justify-content:center; gap:4px;}
+.sh-note .ico{width:11px; height:11px;}
+.er-total{display:flex; flex-direction:column; gap:2px; padding:13px 14px; border:1px solid var(--em-line); border-radius:15px; background:linear-gradient(135deg, rgba(16,185,129,.14), rgba(13,13,16,.9) 70%);}
+.er-total span{font-size:10.5px; color:#6EE7B7; font-weight:700;}
+.er-total b{font-size:24px; font-weight:800; letter-spacing:-0.03em; line-height:1.2;}
+.er-total em{font-style:normal; font-size:9.5px; color:var(--muted);}
+.er-list{margin-top:10px; border:1px solid var(--line); border-radius:15px; overflow:hidden;}
+.er-item{display:flex; align-items:center; gap:10px; padding:11px 12px; border-bottom:1px solid #19191D;}
+.er-item:last-child{border-bottom:0;}
+.er-ico{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--card2); border:1px solid var(--line); color:var(--muted); flex:0 0 auto;}
+.er-ico .ico{width:15px; height:15px;}
+.er-body{min-width:0; flex:1 1 auto; display:flex; flex-direction:column;}
+.er-body b{font-size:12px; font-weight:700; letter-spacing:-0.015em; overflow-wrap:anywhere; line-height:1.35;}
+.er-body span{font-size:10px; color:var(--muted); margin-top:1px;}
+.er-amt{flex:0 0 auto; font-size:12.5px; font-weight:800; color:#6EE7B7; letter-spacing:-0.01em;}
+.er-note{display:flex; align-items:center; justify-content:center; gap:4px; padding:12px 0 2px; font-size:9.5px; color:var(--faint);}
+.er-note .ico{width:11px; height:11px;}
+.hl-hero{position:relative; height:150px; border-radius:16px; overflow:hidden; border:1px solid var(--line); display:flex; align-items:flex-end; padding:14px;}
+.hl-hero .cv{position:absolute; inset:0; width:100%; height:100%;}
+.hl-hero-txt{position:relative; z-index:1;}
+.hl-hero-txt b{display:block; font-size:19px; font-weight:900; letter-spacing:.02em;}
+.hl-hero-txt span{display:block; font-size:11px; color:rgba(250,250,250,.8); margin-top:2px;}
+.hl-desc{font-size:12px; color:var(--ink2); line-height:1.55; margin-top:11px;}
+.hl-list{margin-top:10px; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+.hl-li{width:100%; display:flex; align-items:center; gap:9px; padding:10px 12px; border-bottom:1px solid #19191D; font-size:11.5px; color:var(--ink2);}
+.hl-li:last-child{border-bottom:0;}
+.hl-li .ico{width:13px; height:13px; color:var(--muted);}
+.hl-li .num{margin-left:auto; font-size:10px; color:var(--faint); flex:0 0 auto;}
+.story-swatches .sw{width:42px; height:42px;}
+.story-prev{position:relative; height:150px; border-radius:15px; overflow:hidden; display:grid; place-items:center; padding:16px; text-align:center; border:1px solid var(--line); margin-top:2px;}
+.story-prev span{font-size:16px; font-weight:800; letter-spacing:-0.02em; line-height:1.35; white-space:pre-line; overflow-wrap:anywhere; text-shadow:0 2px 18px rgba(0,0,0,.4);}
+.story-prev .ph{opacity:.45; font-weight:600;}
+
+/* ---------- settlement banner ---------- */
+.sban{position:absolute; left:10px; right:10px; top:calc(8px + env(safe-area-inset-top)); z-index:75; border-radius:17px; border:1px solid var(--em-line); background:linear-gradient(135deg, #0E1B16 0%, #0B1210 55%, #0D0D10 100%); box-shadow:0 18px 46px rgba(0,0,0,.62); transform:translateY(-170%); transition:transform .36s cubic-bezier(.22,1,.36,1); will-change:transform; touch-action:none; user-select:none; -webkit-user-select:none; overflow:hidden;}
+.sban.show{transform:translateY(0);}
+.sban.out{transform:translateY(-170%); transition:transform .27s cubic-bezier(.5,0,.9,.4);}
+.sban.dragging{transition:none;}
+.sban-row{display:flex; align-items:flex-start; gap:10px; padding:12px 10px 10px 12px;}
+.sban-ico{width:36px; height:36px; border-radius:11px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; display:grid; place-items:center; flex:0 0 auto;}
+.sban-ico .ico{width:19px; height:19px;}
+.sban-txt{min-width:0; flex:1 1 auto;}
+.sban-l1{display:flex; align-items:center; gap:7px;}
+.sban-tag{font-size:10px; font-weight:800; color:#6EE7B7; letter-spacing:.03em;}
+.sban-won{font-size:14.5px; font-weight:800; color:var(--em); letter-spacing:-0.01em;}
+.sban-main{font-size:11.5px; font-weight:600; color:var(--ink); margin-top:2px; line-height:1.4; overflow-wrap:anywhere;}
+.sban-sub{font-size:10.5px; color:var(--muted); margin-top:1px;}
+.sban-x{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:var(--muted); background:rgba(255,255,255,.05); flex:0 0 auto;}
+.sban-x .ico{width:13px; height:13px;}
+.sban-prog{height:3px; background:rgba(255,255,255,.06);}
+.sban-prog i{display:block; height:100%; width:100%; background:linear-gradient(90deg, #10B981, #34D399); border-radius:99px;}
+.sban-prog i.run{animation:sbProg 10s linear forwards;}
+
+/* ---------- story viewer ---------- */
+.sv{position:absolute; inset:0; z-index:86; background:#050506; display:flex; flex-direction:column; animation:svIn .24s ease-out;}
+.sv-top{flex:0 0 auto; padding:10px 10px 0;}
+.sv-bars{display:flex; gap:4px; margin-bottom:10px;}
+.sv-bars i{flex:1 1 0; height:2.5px; border-radius:99px; background:rgba(255,255,255,.22); overflow:hidden; position:relative;}
+.sv-bars i.done{background:#FAFAFA;}
+.sv-bars i.now::after{content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:#FAFAFA; animation:svBar 6s linear forwards;}
+.sv-head{display:flex; align-items:center; gap:8px; padding:0 2px;}
+.sv-who{min-width:0; flex:1 1 auto;}
+.sv-name{display:flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800;}
+.sv-name .vbadge{width:12px; height:12px;}
+.sv-time{font-size:10px; color:rgba(250,250,250,.62);}
+.sv-body{position:relative; flex:1 1 auto; min-height:0; margin:10px 10px 0; border-radius:20px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:28px 22px; text-align:center;}
+.sv-text{font-size:22px; font-weight:900; letter-spacing:-0.035em; line-height:1.35; color:#fff; text-shadow:0 3px 24px rgba(0,0,0,.45); white-space:pre-line; overflow-wrap:anywhere; position:relative; z-index:2;}
+.sv-tint{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.04) 35%, rgba(0,0,0,.5));}
+.sv-nav{position:absolute; top:0; bottom:0; width:32%; z-index:3;}
+.sv-nav.prev{left:0;}
+.sv-nav.next{right:0;}
+.sv-foot{flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:10px 12px calc(12px + env(safe-area-inset-bottom));}
+.sv-foot input{flex:1 1 auto; min-width:0; height:42px; border-radius:99px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); padding:0 16px; font-size:12.5px; color:#fff;}
+.sv-foot input::placeholder{color:rgba(250,250,250,.5);}
+.sv-heart{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff; flex:0 0 auto;}
+.sv-heart .ico{width:20px; height:20px;}
+.sv-heart.on{color:var(--red); border-color:var(--red-line); background:var(--red-bg);}
+.sv-heart.on .ico{fill:var(--red); animation:pop .28s ease;}
+.sv-send{width:42px; height:42px; border-radius:50%; background:#FAFAFA; color:#09090B; display:grid; place-items:center; flex:0 0 auto;}
+.sv-send .ico{width:18px; height:18px; stroke-width:2.1;}
+.sv-viewers{flex:1 1 auto; font-size:11px; color:rgba(250,250,250,.72); display:flex; align-items:center; gap:5px;}
+.sv-viewers .ico{width:14px; height:14px;}
+.sv-owned{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff; flex:0 0 auto;}
+.sv-owned .ico{width:18px; height:18px;}
+
+/* ---------- live overlay ---------- */
+.live{position:absolute; inset:0; z-index:88; background:radial-gradient(120% 80% at 50% 10%, #1C1216 0%, #0A0A0C 52%, #050506 100%); display:flex; flex-direction:column; animation:svIn .26s ease-out; overflow:hidden;}
+.live-top{flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:12px 12px 0;}
+.live-badge{display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 8px; border-radius:7px; background:var(--red); color:#fff; font-size:10px; font-weight:900; letter-spacing:.06em; flex:0 0 auto;}
+.live-badge i{width:5px; height:5px; border-radius:50%; background:#fff; animation:pulse 1.1s infinite;}
+.live-viewers{display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 8px; border-radius:99px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:10.5px; color:#F4F4F5; white-space:nowrap; flex:0 0 auto;}
+.live-viewers .ico{width:12px; height:12px;}
+.live-viewers b{font-weight:800;}
+.live-gift-chip{display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 8px; border-radius:99px; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; font-size:10px; font-weight:700; white-space:nowrap; flex:0 0 auto;}
+.live-gift-chip .ico{width:12px; height:12px;}
+.live-end{height:30px; padding:0 11px; border-radius:99px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#F4F4F5; font-size:11px; font-weight:700; white-space:nowrap; flex:0 0 auto;}
+.live-stage{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; padding:18px 16px 4px;}
+.live-av{position:relative; width:104px; height:104px; display:grid; place-items:center;}
+.live-av .av{width:84px!important; height:84px!important; font-size:30px!important; z-index:2;}
+.live-av::before,.live-av::after{content:""; position:absolute; inset:0; border-radius:50%; border:1.5px solid rgba(244,63,94,.5); animation:ring 2.2s ease-out infinite;}
+.live-av::after{animation-delay:1.1s;}
+.live-name{display:flex; align-items:center; gap:4px; font-size:15px; font-weight:800; margin-top:6px;}
+.live-name .vbadge{width:14px; height:14px;}
+.live-handle{font-size:10.5px; color:var(--muted); margin-top:1px;}
+.live-status{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:5px 11px; border-radius:99px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); font-size:10.5px; color:#E4E4E7;}
+.eq-live{display:inline-flex; align-items:flex-end; gap:2px; height:11px;}
+.eq-live i{width:2.5px; background:var(--red); border-radius:1px; height:4px; animation:eq .8s ease-in-out infinite;}
+.eq-live i:nth-child(2){animation-delay:.12s;}
+.eq-live i:nth-child(3){animation-delay:.24s;}
+.eq-live i:nth-child(4){animation-delay:.36s;}
+.live-chat{flex:1 1 auto; min-height:0; overflow-y:auto; padding:8px 14px 4px; display:flex; flex-direction:column; gap:6px; scrollbar-width:none;}
+.live-chat::-webkit-scrollbar{display:none;}
+.lc{display:flex; align-items:flex-start; gap:7px; font-size:12px; line-height:1.45; animation:lcIn .26s ease-out; flex:0 0 auto;}
+.lc .av{width:22px!important; height:22px!important; font-size:8px!important;}
+.lc-t{min-width:0; background:rgba(255,255,255,.07); border-radius:12px; padding:5px 9px; overflow-wrap:anywhere;}
+.lc-t b{font-weight:700; color:#F4F4F5; margin-right:4px;}
+.lc-t span{color:#D4D4D8;}
+.lc.me{flex-direction:row-reverse;}
+.lc.me .lc-t{background:var(--ink); color:#09090B;}
+.lc.me .lc-t b{color:#09090B;}
+.lc.me .lc-t span{color:#09090B; font-weight:600;}
+.lc.gift{align-items:center; font-size:10.5px; color:#6EE7B7; padding-left:2px;}
+.lc-g{display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:99px; background:var(--em-bg); border:1px solid var(--em-line);}
+.lc.gift .ico{width:12px; height:12px;}
+.live-compose{flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:8px 12px calc(12px + env(safe-area-inset-bottom));}
+.live-compose input{flex:1 1 auto; min-width:0; height:44px; border-radius:99px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.09); padding:0 16px; font-size:13px; color:#fff;}
+.live-compose input::placeholder{color:rgba(250,250,250,.5);}
+.live-send{width:44px; height:44px; border-radius:50%; background:var(--ink); color:#09090B; display:grid; place-items:center; flex:0 0 auto;}
+.live-send:disabled{opacity:.3;}
+.live-send .ico{width:19px; height:19px; stroke-width:2.1;}
+.live-summary{position:absolute; inset:0; z-index:5; background:rgba(5,5,6,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); display:flex; flex-direction:column; justify-content:center; padding:24px 22px calc(24px + env(safe-area-inset-bottom)); animation:svIn .28s ease-out; overflow-y:auto;}
+.ls-ico{width:52px; height:52px; border-radius:50%; background:var(--em-bg); border:1px solid var(--em-line); color:#6EE7B7; display:grid; place-items:center; margin:0 auto; flex:0 0 auto;}
+.ls-ico .ico{width:26px; height:26px;}
+.ls-title{font-size:20px; font-weight:900; letter-spacing:-0.035em; text-align:center; margin-top:14px;}
+.ls-sub{font-size:11px; color:var(--muted); text-align:center; margin-top:3px;}
+.ls-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px;}
+.ls-cell{padding:12px 12px 11px; border:1px solid var(--line); border-radius:14px; background:rgba(17,17,20,.85);}
+.ls-cell span{display:block; font-size:10px; color:var(--muted);}
+.ls-cell b{display:block; font-size:17px; font-weight:800; letter-spacing:-0.03em; margin-top:2px;}
+.ls-cell b.em{color:var(--em);}
+.live-summary .btn-white.lg{margin-top:16px;}
+.ls-note{font-size:9.5px; color:var(--faint); text-align:center; margin-top:9px;}
+
+/* ---------- toast & keyframes ---------- */
+#toastRoot{position:absolute; left:0; right:0; bottom:calc(var(--nav-h) + 16px); z-index:95; display:flex; flex-direction:column; align-items:center; gap:7px; pointer-events:none; padding:0 16px;}
+.toast{max-width:100%; padding:9px 15px; border-radius:99px; background:#FAFAFA; color:#09090B; font-size:11.5px; font-weight:700; letter-spacing:-0.02em; box-shadow:0 10px 26px rgba(0,0,0,.45); opacity:0; transform:translateY(8px) scale(.97); transition:opacity .22s, transform .22s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.toast.on{opacity:1; transform:translateY(0) scale(1);}
+@keyframes sbProg{from{width:100%} to{width:0%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(1)} 45%{transform:scale(1.28)} 100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1} 50%{opacity:.35}}
+@keyframes flash{0%{background:rgba(59,130,246,.18)} 100%{background:transparent}}
+@keyframes slidein{from{transform:translateX(26px); opacity:.5} to{transform:none; opacity:1}}
+@keyframes svIn{from{opacity:0; transform:scale(1.015)} to{opacity:1; transform:none}}
+@keyframes svBar{from{width:0} to{width:100%}}
+@keyframes lcIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+@keyframes eq{0%,100%{height:3px} 50%{height:11px}}
+@keyframes ring{0%{transform:scale(.82); opacity:.75} 100%{transform:scale(1.22); opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important; transition-duration:.001s!important;}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar" class="top"></div>
+  <div id="scroll" class="scroll"></div>
+  <nav id="tabbar" class="tabbar" aria-label="하단 탭"></nav>
+
+  <div id="threadPanel" class="thread" hidden></div>
+  <div id="storyViewer" class="sv" hidden></div>
+  <div id="liveOverlay" class="live" hidden></div>
+
+  <div id="sheetWrap" class="sheet-wrap" hidden>
+    <div class="sheet-bd" data-action="close-sheet"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="settleBanner" class="sban" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sban-row">
+      <span class="sban-ico" id="sbIco"></span>
+      <div class="sban-txt">
+        <div class="sban-l1"><span class="sban-tag">가상 정산 알림</span><span class="sban-won num" id="sbWon">+₩0</span></div>
+        <div class="sban-main" id="sbMain"></div>
+        <div class="sban-sub num" id="sbSub"></div>
+      </div>
+      <button class="sban-x" data-action="banner-close" aria-label="정산 알림 닫기"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sban-prog"><i id="sbProgress"></i></div>
+  </div>
+
+  <div id="toastRoot"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   helpers
+   ========================================================= */
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function rich(html){ return String(html).replace(/(@[A-Za-z0-9._]+|#[가-힣A-Za-z0-9_]+)/g, '<span class="tag">$1</span>'); }
+function fmtWon(n){ return '₩' + Math.round(n).toLocaleString('en-US'); }
+function fmtNum(n){ return Math.round(n).toLocaleString('en-US'); }
+function randInt(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+var uidSeq = 0;
+function uid(p){ uidSeq++; return (p || 'x') + '-' + Date.now().toString(36) + '-' + uidSeq.toString(36); }
+function hashStr(s){ var h = 2166136261; s = String(s || 'x'); for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0); }
+function hashHue(s){ return hashStr(s) % 360; }
+var WD = ['일','월','화','수','목','금','토'];
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtDate(iso, withTime){
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso || '');
+  var s = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' (' + WD[d.getDay()] + ')';
+  if (withTime !== false) s += ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  return s;
+}
+function fmtYMD(ymd){
+  if (!ymd) return '';
+  var p = String(ymd).split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return p[0] + '.' + p[1] + '.' + p[2] + ' (' + WD[d.getDay()] + ')';
+}
+function ymdOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function fmtRel(ts){
+  var d = Date.now() - ts;
+  if (d < 60000) return '방금';
+  var mi = Math.floor(d / 60000);
+  if (mi < 60) return mi + '분';
+  var h = Math.floor(mi / 60);
+  if (h < 24) return h + '시간';
+  if (h < 48) return '어제';
+  var dd = Math.floor(h / 24);
+  if (dd < 7) return dd + '일';
+  var dt = new Date(ts);
+  return (dt.getMonth() + 1) + '.' + dt.getDate();
+}
+function fmtStamp(ts){ var d = new Date(ts); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function fmtClock(sec){ sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60); return m + ':' + pad2(sec % 60); }
+function durSec(str){ var p = String(str).split(':'); return (+p[0]) * 60 + (+p[1]); }
+function ensureAt(s){ s = String(s || '').trim(); if (!s) return ''; return s.charAt(0) === '@' ? s : '@' + s; }
+
+/* =========================================================
+   icons (inline SVG, 1.75 stroke)
+   ========================================================= */
+var IC = {
+  stage:'<path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9.5 21v-5.5h5V21"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  dm:'<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 21l1.9-5.4A8 8 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+  comment:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chevL:'<path d="M15 18l-6-6 6-6"/>',
+  chevR:'<path d="M9 18l6-6-6-6"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  mic:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4.5M8.5 21.5h7"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  video:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
+  wallet:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V8"/><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><circle cx="16.5" cy="13.7" r="1.1"/>',
+  send:'<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>',
+  shield:'<path d="M12 2.5 20 6v6c0 5-3.5 8.2-8 9.5-4.5-1.3-8-4.5-8-9.5V6z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.6"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>',
+  reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  dots:'<circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  verified:'<path fill="#3B82F6" stroke="none" d="M12 2.1l2.42 1.95 3.09-.16 1.03 2.92 2.66 1.58-.93 2.96.93 2.96-2.66 1.58-1.03 2.92-3.09-.16L12 21.9l-2.42-1.95-3.09.16-1.03-2.92-2.66-1.58.93-2.96-.93-2.96 2.66-1.58 1.03-2.92 3.09.16z"/><path d="M8.2 12.2l2.6 2.6 5-5.3" stroke="#fff" stroke-width="2.1" fill="none"/>',
+  userplus:'<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  headphones:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
+  star:'<path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  radio:'<circle cx="12" cy="12" r="2.3"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'
+};
+function ic(name, size, cls){
+  size = size || 22;
+  var body = IC[name] || IC.dots;
+  return '<svg class="ico ' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+}
+
+/* =========================================================
+   people (all fictional) & static data
+   ========================================================= */
+var PERSONS = {
+  artist:   { name:'박건우', handle:'geonu.wav', short:'건우', hue:162, verified:true, artist:true },
+  yura:     { name:'유라', handle:'yura.soft', short:'유라', hue:330, verified:true },
+  seowoo:   { name:'서우', handle:'seowoo.prod', short:'서우', hue:140, verified:false },
+  draw:     { name:'D-RAW FESTIVAL', handle:'draw_festival', short:'DR', hue:15, verified:true },
+  hanrim:   { name:'한림', handle:'han_rim_0412', short:'한림', hue:22, verified:false },
+  jiho:     { name:'지호', handle:'jiho_0x', short:'지호', hue:205, verified:false },
+  hyun:     { name:'대전 현수', handle:'daejeon_hyun', short:'현수', hue:150, verified:false },
+  yeonwoo:  { name:'연우', handle:'yeonwoo_archive', short:'연우', hue:285, verified:false },
+  nocap:    { name:'노캡', handle:'nocap_fan', short:'노캡', hue:42, verified:false },
+  jiwoo:    { name:'지우', handle:'jiwoo.wav', short:'지우', hue:265, verified:false },
+  highnote: { name:'하이노트', handle:'highnote_7', short:'HN', hue:350, verified:false },
+  nightbus: { name:'야간버스', handle:'night_bus_11', short:'NB', hue:220, verified:false },
+  fanclip:  { name:'팬클립', handle:'fanclip_0412', short:'FC', hue:255, verified:false },
+  pixel:    { name:'픽셀건우', handle:'pixel_geonu', short:'PX', hue:190, verified:false },
+  seoulhh:  { name:'서울힙합데일리', handle:'seoul_hiphop_daily', short:'SD', hue:45, verified:true },
+  hype:     { name:'하입 아카이브', handle:'hype_archive', short:'HA', hue:310, verified:false },
+  minarchive:{ name:'민 아카이브', handle:'min_archive', short:'민', hue:110, verified:false },
+  studio:   { name:'테이프 브라더스', handle:'studio_tape_br', short:'TB', hue:230, verified:false },
+  jaehyun:  { name:'재현', handle:'jaehyun.wav', short:'재현', hue:175, verified:false },
+  sora:     { name:'소라', handle:'sora_archive', short:'소라', hue:335, verified:false },
+  dohyun:   { name:'도현', handle:'dohyun_7', short:'도현', hue:215, verified:false },
+  yerin:    { name:'예린', handle:'yerin_tape', short:'예린', hue:265, verified:false },
+  seungmin: { name:'승민', handle:'seungmin_04', short:'승민', hue:100, verified:false },
+  minji:    { name:'민지', handle:'minji_0x', short:'민지', hue:300, verified:false },
+  blueline: { name:'블루라인 라이브홀', handle:'blueline_live', short:'BL', hue:228, verified:true }
+};
+
+var THEMES = {
+  ember:   { a:'#1B0B07', b:'#7C2D12', c:'#FB923C', d:'#FDE68A' },
+  violet:  { a:'#120A24', b:'#4C1D95', c:'#A78BFA', d:'#EDE9FE' },
+  steel:   { a:'#0A1117', b:'#334155', c:'#94A3B8', d:'#E2E8F0' },
+  sand:    { a:'#161109', b:'#57401E', c:'#D6B370', d:'#F7EBD0' },
+  cobalt:  { a:'#071225', b:'#1E40AF', c:'#60A5FA', d:'#DBEAFE' },
+  rose:    { a:'#1F0A15', b:'#9D174D', c:'#FDA4AF', d:'#FFE4E6' },
+  graphite:{ a:'#0C0C0F', b:'#3F3F46', c:'#A1A1AA', d:'#F4F4F5' },
+  gold:    { a:'#161004', b:'#78350F', c:'#FBBF24', d:'#FEF3C7' },
+  mint:    { a:'#04140F', b:'#065F46', c:'#34D399', d:'#D1FAE5' }
+};
+var THEME_KEYS = ['ember','violet','cobalt','rose','gold','mint','steel','graphite'];
+
+var POST_TYPES = ['무대 사진','작업실','신곡 티저','일상'];
+var TYPE_THEME = { '무대 사진':'ember', '작업실':'steel', '신곡 티저':'violet', '일상':'sand' };
+var TYPE_ICON = { '무대 사진':'mic', '작업실':'headphones', '신곡 티저':'music', '일상':'sun' };
+function typeIcon(t){ return TYPE_ICON[t] || 'image'; }
+var KIND_ICON = { '콘서트':'mic', '페스티벌 무대':'star', '광고 촬영':'video', '피처링 녹음':'music', '라이브 방송':'radio' };
+function kindIcon(k){ return KIND_ICON[k] || 'mic'; }
+function feeLabel(tier){ return tier === 'ad' ? '광고비' : tier === 'feat' ? '수수료' : tier === 'live' ? '후원' : '개런티'; }
+
+var CAT_ICON = { tag:'tag', comment:'comment', like:'heart', follow:'userplus', offer:'mega', money:'wallet' };
+var QUICK_REPLIES = ['감사합니다! 기대해 주세요', '조건 괜찮네요. 일정 잡겠습니다', '스케줄 확인 후 회신드릴게요'];
+
+var TRACKS = [
+  { title:'MIDNIGHT RUN', sub:'EP 《OBSIDIAN》 · 2026', dur:'2:48', bpm:84, swing:0.12,
+    chords:[[50,57,60,64],[46,53,57,62],[43,50,53,58],[45,52,55,61]] },
+  { title:'야간비행 (feat. 박건우)', sub:'유라 EP 《야간비행》 · 2027', dur:'3:12', bpm:76, swing:0.16,
+    chords:[[48,55,58,63],[44,51,55,60],[41,48,51,56],[43,50,53,58]] },
+  { title:'회로 (Circuit) (feat. 박건우)', sub:'NOIR WAVE · 2026', dur:'2:56', bpm:90, swing:0.08,
+    chords:[[46,53,56,60],[42,49,53,58],[39,46,49,54],[41,48,51,56]] }
+];
+
+var HIGHLIGHTS = [
+  { id:'concert', label:'CONCERT', sub:'라이브 무대 기록', theme:'ember', type:'무대 사진',
+    desc:'2026년 가장 뜨거웠던 무대들. 앵콜부터 직캠까지 한곳에 모았습니다.',
+    items:[ { t:'윈터 사운드 페스티벌 2026', meta:'2026.12.13', type:'무대 사진' }, { t:'D-RAW 페스티벌 2차 라인업', meta:'2026.12.26', type:'무대 사진' }, { t:'단독 쇼케이스 〈OBSIDIAN〉', meta:'2027.01.10', type:'무대 사진' } ] },
+  { id:'studio', label:'STUDIO', sub:'작업실 비하인드', theme:'steel', type:'작업실',
+    desc:'새벽 4시의 보컬 녹음, 믹싱 세션, 그리고 식은 커피 세 잔.',
+    items:[ { t:'새벽 4시 12분 · 보컬 3트랙', meta:'12.24', type:'작업실' }, { t:'〈MIDNIGHT RUN〉 보컬 디렉팅', meta:'12.19', type:'작업실' }, { t:'《OBSIDIAN》 믹싱 · 마스터링', meta:'12.11', type:'작업실' } ] },
+  { id:'backstage', label:'BACKSTAGE', sub:'무대 뒤 5분', theme:'violet', type:'신곡 티저',
+    desc:'무대에 오르기 전, 조명이 꺼지기 직전의 공기.',
+    items:[ { t:'D-RAW 리허설 · 사운드체크', meta:'12.26', type:'신곡 티저' }, { t:'대전 스테이지 9 백스테이지', meta:'12.25', type:'신곡 티저' }, { t:'윈터 사운드 페스티벌 앵콜 직전', meta:'12.13', type:'신곡 티저' } ] },
+  { id:'press', label:'PRESS', sub:'인터뷰 & 기사', theme:'cobalt', type:'일상',
+    desc:'2026년, 매체가 주목한 신인 래퍼 박건우의 말들.',
+    items:[ { t:'서울힙합데일리 — 2026 가장 눈에 띈 신인', meta:'12.14', type:'일상' }, { t:'STAGE 매거진 인터뷰 · 커버 스토리', meta:'11.30', type:'일상' }, { t:'대전 충청뮤직 위클리', meta:'11.08', type:'일상' } ] }
+];
+
+/* fan pools */
+var FAN_KEYS = ['hanrim','jiho','hyun','yeonwoo','nocap','jiwoo','highnote','nightbus','jaehyun','sora','dohyun','yerin','seungmin','minji','fanclip','pixel'];
+var LIVE_CHAT_POOL = [
+  ['hanrim', '형 신곡 스포 해주세요'],
+  ['jiho', '어제 무대 레전드'],
+  ['hyun', '대전 또 와요'],
+  ['yeonwoo', '목소리 미쳤다'],
+  ['nocap', 'MIDNIGHT RUN 언제 풀려요?'],
+  ['jiwoo', '라이브로 듣는 거 미쳤다…'],
+  ['highnote', '앵콜! 앵콜!'],
+  ['nightbus', '콘서트 가고 싶어요 ㅠㅠ'],
+  ['sora', '오늘 작업실에서 켠 거예요?'],
+  ['dohyun', '형 라이브 처음인데 바로 팬 됨'],
+  ['yerin', '목소리만으로 화면 꽉 차네'],
+  ['seungmin', '신곡 분위기 궁금하다'],
+  ['minji', '지금 몇 시에 자요?'],
+  ['fanclip', '방금 온 사람인데 분위기 미쳤다']
+];
+var LIVE_GIFTS = [
+  ['fanclip', '별빛 100개', 10000],
+  ['hanrim', '하트 50개', 5000],
+  ['jiwoo', '응원봉 10개', 3000],
+  ['sora', '슈퍼챗', 20000],
+  ['yeonwoo', '하트 20개', 2000],
+  ['dohyun', '별빛 50개', 5000],
+  ['minji', '응원봉 30개', 9000]
+];
+var STAGE_COMMENTS = ['이번 무대 레전드였다', '라이브 미쳤다 진짜 소름', '현장 분위기 찢었다 다음 콘서트 언제예요?', '목소리 안 흔들리고 오히려 더 올라가던데', '오늘 무대 직캠 다시 보러 옴. 레전드 인정', '마지막 곡에서 등 터졌다… 앵콜 안 한 게 아쉽다', '박건우 무대는 봐야 한다는 말 실감함', '이 무대는 기록으로 남아야 한다'];
+var AD_COMMENTS = ['광고 찢었다 진짜', '이 브랜드 와 찰떡인데?', '화보 퀄리티 미쳤다', '보자마자 저장함', '이 캠페인 각 잡혔다'];
+var FEAT_COMMENTS = ['피처링 미쳤다 몇 번이고 듣는 중', '보컬 톤 미쳤다', '이 조합 또 해줘', '피처링 파트만 반복 재생 중'];
+var STAGE_DMS = ['방금 무대 보고 왔는데 진짜 레전드였어요!!', '오늘 무대 직캠 찍었는데 올려도 될까요? 미쳤어요', '콘서트 무대 보고 팬 됐습니다. 다음 공연 언제예요?', '현장에 있었는데 소름 돋았어요. 앵콜까지 레전드'];
+var AD_DMS = ['광고 화보 봤어요! 분위기 미쳤어요', '이 캠페인 보러 왔는데 너무 잘 어울려요', '방금 광고 보고 저장했어요'];
+var FEAT_DMS = ['방금 나온 피처링 곡 들었는데 미쳤어요', '피처링 파트만 반복 재생 중입니다', '이 곡 덕분에 아티스트 알게 됐어요'];
+var STAGE_TAGS = ['공연 직캠 사진에 회원님을 태그했습니다', '무대 직캠 영상에 회원님을 태그했습니다', '콘서트 현장 사진에 회원님을 태그했습니다', '릴스에서 회원님을 언급했습니다'];
+var AD_TAGS = ['광고 캠페인 사진에 회원님을 태그했습니다', '브랜드 게시물에서 회원님을 언급했습니다'];
+var FEAT_TAGS = ['신곡 피처링 크레딧에서 회원님을 언급했습니다', '신곡 리액션 영상에 회원님을 태그했습니다'];
+var STORM_TEXTS = [
+  '헉 본인 등판 실화냐',
+  '성지순례 왔습니다',
+  '박건우가 직접 댓글 달았어 미쳤다',
+  '작성자님 오늘 잠 못 주무시겠다',
+  '형 내 디엠도 한 번만 봐줘요',
+  '이 게시물 바로 떡상하겠네',
+  '알림 뜨자마자 달려옴',
+  '역시 팬서비스 최고',
+  '미친 거 보러 왔다… 저장 완료',
+  '여기 성지로 지정합니다',
+  '박건우 팬 됐습니다… 아니 원래 팬이었는데 더 팬 됨'
+];
+var STORM_OP_TEXT = '와 진짜 박건우님이 댓글 다셨어요... 손 떨린다';
+var STORM_TIMES = [800, 1400, 2200, 3000, 4000, 5200, 6400, 7600, 8800, 10000, 11200];
+var STORM_LIKES = [300, 900, 1800, 2600, 3400, 4200, 4800, 5100, 5300, 5450, 5600];
+var STORM_POSTLIKES = [120, 260, 420, 610, 820, 1060, 1320, 1580, 1810, 2010, 2200];
+
+/* =========================================================
+   cover art (inline SVG, deterministic per post)
+   ========================================================= */
+var covUid = 0;
+function coverSVG(post){
+  var t = THEMES[post.theme] || THEMES.graphite;
+  covUid++;
+  var u = 'c' + covUid;
+  var seed = hashStr(post.id || 'x');
+  function r(n){ return ((seed >>> ((n % 15) * 2)) & 255) / 255; }
+  var type = post.type || '무대 사진';
+  var inner = '';
+  var i, x, y, h, cx, cy;
+  if (type === '무대 사진'){
+    var b1 = 44 + Math.round(r(1) * 70);
+    var b2 = 292 - Math.round(r(2) * 70);
+    inner += '<polygon points="' + b1 + ',0 ' + (b1 + 64) + ',0 ' + (268 + Math.round(r(3) * 36)) + ',400 ' + (78 - Math.round(r(4) * 30)) + ',400" fill="url(#' + u + 'bm)" opacity=".82"/>';
+    inner += '<polygon points="' + b2 + ',0 ' + (b2 - 64) + ',0 ' + (152 + Math.round(r(5) * 36)) + ',400 ' + (336 - Math.round(r(6) * 30)) + ',400" fill="url(#' + u + 'bm)" opacity=".52"/>';
+    inner += '<circle cx="200" cy="128" r="46" fill="' + t.d + '" opacity=".9"/>';
+    inner += '<circle cx="200" cy="128" r="46" fill="none" stroke="' + t.a + '" stroke-opacity=".4" stroke-width="2"/>';
+    inner += '<ellipse cx="200" cy="312" rx="178" ry="58" fill="' + t.c + '" opacity=".32"/>';
+    inner += '<ellipse cx="200" cy="312" rx="98" ry="20" fill="' + t.d + '" opacity=".48"/>';
+    inner += '<line x1="0" y1="318" x2="400" y2="318" stroke="' + t.d + '" stroke-opacity=".5" stroke-width="1.5"/>';
+    for (i = 0; i < 15; i++){
+      cx = (i * 71 + 23 + (seed >>> 4) % 40) % 400;
+      cy = 40 + ((i * 53 + (seed >>> 6)) % 230);
+      inner += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (1 + (i % 3)) + '" fill="' + t.d + '" opacity=".26"/>';
+    }
+    inner += '<rect x="0" y="326" width="400" height="74" fill="#050507" opacity=".94"/>';
+    for (i = 0; i < 14; i++){
+      cx = 10 + i * 29 + (i % 2) * 6;
+      cy = 362 + (i % 4) * 9;
+      inner += '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="#040406"/>';
+      if (i % 3 === 0) inner += '<rect x="' + (cx - 3) + '" y="' + (cy - 48) + '" width="6" height="36" rx="3" fill="#040406"/>';
+    }
+  } else if (type === '작업실'){
+    for (i = 0; i < 10; i++) inner += '<line x1="' + (i * 40 + 20) + '" y1="0" x2="' + (i * 40 + 20) + '" y2="400" stroke="' + t.d + '" stroke-opacity=".06" stroke-width="1"/>';
+    inner += '<circle cx="318" cy="84" r="34" fill="none" stroke="' + t.d + '" stroke-opacity=".5" stroke-width="2"/>';
+    inner += '<circle cx="318" cy="84" r="7" fill="' + t.c + '"/>';
+    inner += '<path d="M44 62h54M44 78h34M44 94h44" stroke="' + t.d + '" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>';
+    inner += '<line x1="0" y1="292" x2="400" y2="292" stroke="' + t.d + '" stroke-opacity=".26" stroke-width="1.5"/>';
+    for (i = 0; i < 22; i++){
+      h = 18 + ((seed >>> (i % 12)) & 63) + (i % 3 === 0 ? 26 : 0);
+      x = 24 + i * 16;
+      y = 292 - h;
+      inner += '<rect x="' + x + '" y="' + y + '" width="9" height="' + h + '" rx="3.5" fill="' + (i % 2 === 0 ? t.c : t.d) + '" opacity="' + (i % 2 === 0 ? '.88' : '.42') + '"/>';
+    }
+    inner += '<rect x="24" y="312" width="352" height="2" fill="' + t.d + '" opacity=".22"/>';
+    inner += '<rect x="24" y="326" width="120" height="8" rx="4" fill="' + t.c + '" opacity=".6"/>';
+    inner += '<rect x="152" y="326" width="46" height="8" rx="4" fill="' + t.d + '" opacity=".25"/>';
+  } else if (type === '신곡 티저'){
+    inner += '<circle cx="312" cy="98" r="70" fill="none" stroke="' + t.d + '" stroke-opacity=".16" stroke-width="1.5"/>';
+    inner += '<circle cx="312" cy="98" r="112" fill="none" stroke="' + t.d + '" stroke-opacity=".11" stroke-width="1.5"/>';
+    inner += '<circle cx="312" cy="98" r="152" fill="none" stroke="' + t.d + '" stroke-opacity=".07" stroke-width="1.5"/>';
+    inner += '<polygon points="262,0 400,0 400,170" fill="' + t.c + '" opacity=".2"/>';
+    var no = '0' + (1 + (hashStr(post.id || 'x') % 9));
+    inner += '<text x="30" y="286" font-size="188" font-weight="900" font-family="system-ui,-apple-system,sans-serif" letter-spacing="-10" fill="' + t.d + '" opacity=".93">' + no + '</text>';
+    inner += '<rect x="40" y="316" width="118" height="7" rx="3.5" fill="' + t.c + '"/>';
+    inner += '<circle cx="176" cy="319.5" r="4" fill="' + t.d + '" opacity=".5"/>';
+    inner += '<circle cx="194" cy="319.5" r="4" fill="' + t.d + '" opacity=".3"/>';
+    inner += '<circle cx="212" cy="319.5" r="4" fill="' + t.d + '" opacity=".18"/>';
+    inner += '<path d="M330 344h34M330 356h20" stroke="' + t.d + '" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>';
+  } else {
+    inner += '<circle cx="' + (118 + Math.round(r(1) * 120)) + '" cy="' + (150 + Math.round(r(2) * 28)) + '" r="92" fill="' + t.c + '" opacity=".86"/>';
+    inner += '<circle cx="322" cy="82" r="26" fill="none" stroke="' + t.d + '" stroke-opacity=".55" stroke-width="2"/>';
+    inner += '<path d="M52 96h64M52 112h38" stroke="' + t.d + '" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>';
+    inner += '<rect x="0" y="252" width="400" height="24" fill="' + t.d + '" opacity=".2"/>';
+    inner += '<rect x="0" y="284" width="400" height="28" fill="' + t.d + '" opacity=".38"/>';
+    inner += '<rect x="0" y="320" width="400" height="80" fill="' + t.d + '" opacity=".92"/>';
+  }
+  return '<svg class="cv" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<defs>'
+    + '<linearGradient id="' + u + 'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.a + '"/><stop offset=".62" stop-color="' + t.b + '"/><stop offset="1" stop-color="' + t.b + '" stop-opacity=".72"/></linearGradient>'
+    + '<linearGradient id="' + u + 'bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.c + '" stop-opacity=".62"/><stop offset="1" stop-color="' + t.c + '" stop-opacity="0"/></linearGradient>'
+    + '<pattern id="' + u + 'dt" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff"/></pattern>'
+    + '</defs>'
+    + '<rect width="400" height="400" fill="url(#' + u + 'bg)"/>'
+    + inner
+    + '<rect width="400" height="400" fill="url(#' + u + 'dt)" opacity=".05"/>'
+    + '<rect x=".5" y=".5" width="399" height="399" fill="none" stroke="#ffffff" stroke-opacity=".08"/>'
+    + '</svg>';
+}
+
+/* =========================================================
+   avatars & people helpers
+   ========================================================= */
+function initialsOf(p){
+  if (p.short) return p.short;
+  var n = String(p.name || '?').trim();
+  if (/^[가-힣]/.test(n)) return n.slice(0, 2);
+  var w = n.split(' ')[0].replace(/[^A-Za-z0-9]/g, '');
+  return (w || n).slice(0, 2).toUpperCase();
+}
+function avatarHTML(p, size){
+  size = size || 40;
+  if (typeof p === 'string'){
+    var key = p;
+    p = PERSONS[key] || { name: key, handle: key, short: String(key).slice(0, 2), hue: hashHue(key) };
+  }
+  var s = initialsOf(p);
+  var hue = (p.hue == null) ? hashHue(p.handle || p.name) : p.hue;
+  var fs = Math.round(size * (s.length > 2 ? 0.3 : 0.36));
+  return '<span class="av ' + (p.artist ? 'artist' : '') + '" style="--h:' + hue + ';width:' + size + 'px;height:' + size + 'px;font-size:' + fs + 'px">' + esc(s) + '</span>';
+}
+function personOfWho(key){
+  if (PERSONS[key]) return PERSONS[key];
+  return { name: key || '팬', handle: key || 'fan', short: String(key || '팬').slice(0, 2), hue: hashHue(key || 'fan') };
+}
+function authorOf(post){ return PERSONS[post.who] || PERSONS.artist; }
+
+/* =========================================================
+   seed data
+   ========================================================= */
+function mkComment(who, text, ts, likes, replies){
+  var c = { id: uid('c'), who: who, text: text, ts: ts, likes: likes || 0, liked: false, replies: [] };
+  (replies || []).forEach(function(r){
+    c.replies.push({ id: uid('r'), who: r[0], text: r[1], ts: r[2], likes: r[3] || 0, op: !!r[4] });
+  });
+  return c;
+}
+function notif(id, cat, title, sub, ts, read, target){
+  return { id: id, cat: cat, title: title, sub: sub, ts: ts, read: read, target: target || null };
+}
+
+function seedState(){
+  var now = Date.now();
+  function m(k){ return now - k * 60000; }
+
+  var posts = [
+    { id:'p-t1', who:'fanclip', type:'무대 사진', theme:'cobalt', caption:'어제 이벤트 무대 직캠. 이번 무대 레전드였다 #박건우 #힙합', tag:'', taggedMe:true, loc:'대전 · 스테이지 9', ts:m(28), likes:3420, liked:false, saved:false,
+      comments:[
+        mkComment('hanrim', '와 직캠 화질 미쳤다', m(24), 182),
+        mkComment('jiho', '이 무대 다시 봐도 소름', m(20), 96, [['yeonwoo', '인정 나도 세 번 봤다', m(16), 12]]),
+        mkComment('nocap', '레전드 맞다… 저장 완료', m(12), 54)
+      ] },
+    { id:'p-a1', who:'artist', type:'무대 사진', theme:'ember', caption:'어제 무대는 목소리 끝까지 안 내려갔다. 다음은 더 크게.', loc:'대전 · 스테이지 9', tag:'@draw_festival', ts:m(64), likes:18420, liked:false,
+      comments:[
+        mkComment('hanrim', '현장에서 봤는데 진짜 레전드였어요', m(58), 421, [['artist', '와줘서 고맙다. 다음 무대도 더 크게 하자', m(54), 188]]),
+        mkComment('jiho', '마지막 곡 앵콜 미쳤다', m(52), 204),
+        mkComment('yeonwoo', '직캠 계속 돌려보는 중', m(47), 76)
+      ] },
+    { id:'p-p1', who:'yura', type:'신곡 티저', theme:'rose', caption:'새 EP 《야간비행》 트랙리스트 공개. 3번 트랙 피처링은', tag:'@geonu.wav', ts:m(112), likes:4120, liked:true,
+      comments:[ mkComment('hanrim', '이 조합 미쳤다…', m(96), 88) ] },
+    { id:'p-t2', who:'pixel', type:'신곡 티저', theme:'violet', caption:'MIDNIGHT RUN 팬아트 완성. 색감 미쳤다 #박건우 #MIDNIGHTRUN', tag:'', taggedMe:true, ts:m(141), likes:2180, liked:false,
+      comments:[ mkComment('jiwoo', '팬아트 퀄리티 뭐야…', m(130), 210), mkComment('sora', '이거 포스터로 써도 되겠다', m(118), 88) ] },
+    { id:'p-a2', who:'artist', type:'신곡 티저', theme:'violet', caption:'《OBSIDIAN》 01. MIDNIGHT RUN — 12.30 00:00 선공개', tag:'@stage.music', ts:m(1470), likes:12760, liked:false,
+      comments:[ mkComment('jiho', '티저만 들어도 벌써 중독', m(1400), 312), mkComment('nocap', '본편 언제 나와요 ㅠㅠ', m(1320), 145) ] },
+    { id:'p-p3', who:'draw', type:'무대 사진', theme:'gold', caption:'D-RAW 2027 2차 라인업 공개. 대전 엑스포 광장, 2월 7일.', loc:'대전 엑스포 광장', tag:'', ts:m(1800), likes:5230, liked:false,
+      comments:[ mkComment('hyun', '와 이 라인업은 무조건 간다', m(1700), 64) ] },
+    { id:'p-p2', who:'seowoo', type:'작업실', theme:'graphite', caption:'믹싱 세션 6시간째. 모니터 볼륨을 계속 낮추는 중.', tag:'', ts:m(2200), likes:1820, liked:false, comments:[] },
+    { id:'p-t4', who:'hyun', type:'일상', theme:'mint', caption:'대전 무대 현장에서 찍은 사진. 태그합니다 @geonu.wav #대전공연', tag:'', taggedMe:true, loc:'대전 · 스테이지 9', ts:m(2100), likes:840, liked:false,
+      comments:[ mkComment('hanrim', '현장 감성 좋다', m(2050), 31) ] },
+    { id:'p-a3', who:'artist', type:'작업실', theme:'steel', caption:'새벽 4시 12분. 보컬 3트랙 남았는데 귀가 먼저 잠들었다.', loc:'작업실 A · 서울', tag:'', ts:m(3400), likes:8940, liked:false,
+      comments:[ mkComment('hanrim', '새벽 4시 12분 문장 좋다…', m(3300), 118), mkComment('studio', '보컬 기대할게요 형', m(3200), 42) ] },
+    { id:'p-t3', who:'seoulhh', type:'무대 사진', theme:'gold', caption:'2026년 가장 눈에 띈 신인 래퍼. 인터뷰 영상에서 @geonu.wav 언급 #힙합 #신인래퍼', tag:'', taggedMe:true, ts:m(600), likes:1890, liked:false,
+      comments:[ mkComment('dohyun', '기사 각 잡혔다', m(580), 42) ] },
+    { id:'p-a4', who:'artist', type:'무대 사진', theme:'cobalt', caption:'D-RAW 페스티벌 2차 라인업에 이름 올렸다. 무대 위에서 보자.', loc:'대전 엑스포 광장', tag:'@draw_festival', ts:m(4200), likes:15230, liked:false,
+      comments:[ mkComment('hyun', '대전에서 본다!!', m(4100), 96), mkComment('nocap', '2월 7일 달력에 표시 완료', m(4000), 51) ] },
+    { id:'p-p4', who:'hanrim', type:'일상', theme:'mint', caption:'콘서트 티켓 잡았다. 1열이다. 1열.', tag:'', ts:m(5200), likes:640, liked:false, comments:[] },
+    { id:'p-a5', who:'artist', type:'일상', theme:'sand', caption:'라면에 계란은 두 개. 이게 내 프로듀싱 철학이다.', tag:'', ts:m(6300), likes:6410, liked:false,
+      comments:[ mkComment('jiwoo', '철학이 맛있어 보인다', m(6100), 77) ] }
+  ];
+
+  var threads = [
+    { id:'t-hanrim', name:'한림', handle:'han_rim_0412', hue:22, verified:false, cat:'fan', label:'팬', unread:2,
+      messages:[ { from:'them', text:'건우 님! 어제 대전 무대 직캠으로 처음 봤는데 바로 팬 됐어요', ts:m(36) }, { from:'them', text:'혹시 다음 콘서트 언제 하는지 알 수 있을까요? 티켓 알림 맞춰두려고요', ts:m(35) } ] },
+    { id:'t-jiho', name:'지호', handle:'jiho_0x', hue:205, verified:false, cat:'fan', label:'팬', unread:0,
+      messages:[ { from:'them', text:'MIDNIGHT RUN 티저 들었는데 진짜 미쳤어요', ts:m(124) }, { from:'me', text:'고맙다. 12.30에 본편 나온다.', ts:m(112) }, { from:'them', text:'와 답장 감사합니다!! 본편 나오면 바로 들을게요', ts:m(110) } ] },
+    { id:'t-hyun', name:'대전 현수', handle:'daejeon_hyun', hue:150, verified:false, cat:'fan', label:'팬', unread:1,
+      messages:[ { from:'them', text:'저 대전 사는데요, 대전에서도 공연 하시나요? 꼭 가고 싶어요', ts:m(190) } ] },
+    { id:'t-yeonwoo', name:'연우', handle:'yeonwoo_archive', hue:285, verified:false, cat:'fan', label:'팬', unread:1,
+      messages:[ { from:'them', text:'앨범 사인 받을 수 있는 방법이 있을까요? 생일 선물로 주고 싶어서요', ts:m(320) } ] },
+    { id:'t-nocap', name:'노캡', handle:'nocap_fan', hue:42, verified:false, cat:'fan', label:'팬', unread:0,
+      messages:[ { from:'them', text:'가사 "새벽은 내 편이 아니었다" 부분에서 울었어요', ts:m(500) }, { from:'me', text:'그 문장은 진짜 쓴 나도 울컥했다. 들어줘서 고맙다.', ts:m(440) }, { from:'them', text:'헐 ㅠㅠ 답장 감사합니다', ts:m(438) } ] },
+    { id:'t-hanso', name:'한서대학교 축제운영위원회', handle:'hanso_fest', hue:215, verified:true, cat:'offer', label:'콘서트 섭외', unread:1,
+      messages:[ { from:'them', text:'안녕하세요, 한서대학교 축제운영위원회입니다. 2027년 봄 축제 무대에 박건우 님을 모시고 싶어 연락드렸습니다.', ts:m(64) }, { from:'them', text:'아래 제안 조건 확인 부탁드립니다.', ts:m(63) } ],
+      offer:{ kind:'콘서트', title:'한서대학교 봄 축제 메인 무대', party:'한서대학교 축제운영위원회', date:'2027-05-21T19:00', place:'한서대학교 대운동장 특설무대 · 충남', fee:7500000, terms:'60분 무대 · 자작곡 4곡 이상 · 리허설 1회(당일 16:00)', status:'pending', tier:'stage', after:1 } },
+    { id:'t-blueline', name:'블루라인 라이브홀', handle:'blueline_live', hue:228, verified:true, cat:'offer', label:'콘서트 섭외', unread:0,
+      messages:[ { from:'them', text:'블루라인 라이브홀입니다. 1월 클럽 쇼케이스 헤드라이너로 모시고 싶습니다.', ts:m(1500) }, { from:'them', text:'45분 무대 기준으로 제안드립니다. 아래 카드 확인 부탁드려요.', ts:m(1498) } ],
+      offer:{ kind:'콘서트', title:'블루라인 라이브홀 단독 쇼케이스', party:'블루라인 라이브홀 · 홍대', date:'2027-01-16T20:00', place:'블루라인 라이브홀 · 서울 마포구', fee:3200000, terms:'45분 무대 · 신곡 2곡 포함 · 사운드체크 18:30', status:'pending', tier:'stage', after:1 } },
+    { id:'t-draw', name:'D-RAW 힙합 페스티벌', handle:'draw_festival', hue:15, verified:true, cat:'offer', label:'페스티벌 섭외', unread:0,
+      messages:[ { from:'them', text:'D-RAW 2027 조직위원회입니다. 2월 7일 대전 엑스포 광장 야외무대 라인업으로 제안드립니다.', ts:m(2900) } ],
+      offer:{ kind:'페스티벌 무대', title:'D-RAW 2027 힙합 페스티벌', party:'D-RAW 조직위원회 · 대전', date:'2027-02-07T18:00', place:'대전 엑스포 광장 야외무대', fee:12000000, terms:'50분 무대 · 헤드라이너 직전 슬롯 · 사운드체크 15:30', status:'pending', tier:'stage', after:0 } },
+    { id:'t-busan', name:'사운드웨이브 부산', handle:'soundwave_bs', hue:185, verified:false, cat:'offer', label:'페스티벌 섭외', unread:0,
+      messages:[ { from:'them', text:'사운드웨이브 부산입니다. 해운대 특설무대 3월 라인업에 박건우 님을 제안드립니다.', ts:m(4300) } ],
+      offer:{ kind:'페스티벌 무대', title:'사운드웨이브 부산 2027', party:'사운드웨이브 부산', date:'2027-03-14T17:00', place:'해운대 해변 특설무대 · 부산', fee:8500000, terms:'40분 무대 · 2일차 오후 슬롯 · 숙박 1박 제공', status:'pending', tier:'stage', after:0 } },
+    { id:'t-voidmark', name:'VOIDMARK', handle:'voidmark.kr', hue:4, verified:true, cat:'offer', label:'광고 협찬', unread:0,
+      messages:[ { from:'them', text:'VOIDMARK 브랜드 마케팅팀입니다. 2027 SS 〈NIGHT SHIFT〉 캠페인 뮤즈로 제안드립니다.', ts:m(1300) } ],
+      offer:{ kind:'광고 촬영', title:'VOIDMARK 27SS 〈NIGHT SHIFT〉 캠페인', party:'VOIDMARK · 스트릿웨어', date:'2027-01-08T10:00', place:'성수 스튜디오 B · 서울', fee:5000000, terms:'화보 촬영 1일 · 릴스 1편 · 피드 게시물 1건', status:'pending', tier:'ad', after:0 } },
+    { id:'t-pulse', name:'PULSE ZERO', handle:'pulsezero.energy', hue:52, verified:true, cat:'offer', label:'광고 협찬', unread:1,
+      messages:[ { from:'them', text:'PULSE ZERO 에너지 드링크 런칭팀입니다. 신제품 캠페인에 박건우 님을 모시고 싶습니다.', ts:m(42) } ],
+      offer:{ kind:'광고 촬영', title:'PULSE ZERO 신제품 런칭 캠페인', party:'PULSE ZERO · 에너지 드링크', date:'2027-01-22T14:00', place:'파주 스튜디오 9 · 경기', fee:6500000, terms:'무대 영상 30초 · 피드 게시물 1건 · 제품 노출 2회', status:'pending', tier:'ad', after:0 } },
+    { id:'t-sonar', name:'SONAR AUDIO', handle:'sonar.audio', hue:262, verified:false, cat:'offer', label:'광고 협찬', unread:0,
+      messages:[ { from:'them', text:'SONAR AUDIO입니다. 신제품 모니터 이어폰 런칭 콘텐츠 협업을 제안드립니다.', ts:m(2600) } ],
+      offer:{ kind:'광고 촬영', title:'SONAR AUDIO 모니터 이어폰 런칭 콘텐츠', party:'SONAR AUDIO · 오디오 기어', date:'2027-01-12T13:00', place:'작업실 A · 서울', fee:4200000, terms:'작업실 콘텐츠 1편 · 언박싱 + 세션 영상 · 피드 게시물 1건', status:'pending', tier:'ad', after:0 } },
+    { id:'t-yura', name:'유라', handle:'yura.soft', hue:330, verified:true, cat:'feat', label:'피처링 문의', unread:0,
+      messages:[ { from:'them', text:'건우야, 유라야. 새 EP 〈야간비행〉 3번 트랙에 피처링 부탁하고 싶어.', ts:m(175) } ],
+      offer:{ kind:'피처링 녹음', title:'유라 EP 〈야간비행〉 03. 야간비행', party:'유라 · @yura.soft', date:'2027-01-05T15:00', place:'스튜디오 문라이트 · 서울', fee:2500000, terms:'보컬 피처링 · 16마디 + 후렴 · 가이드 트랙 제공', status:'pending', tier:'feat', after:0 } },
+    { id:'t-seowoo', name:'서우', handle:'seowoo.prod', hue:140, verified:false, cat:'feat', label:'피처링 문의', unread:1,
+      messages:[ { from:'them', text:'건우 형, 서우입니다. 프로듀싱 중인 곡 〈공허(Hollow)〉에 피처링 한 벌 부탁드려도 될까요?', ts:m(58) } ],
+      offer:{ kind:'피처링 녹음', title:'서우 프로듀싱 — 〈공허(Hollow)〉', party:'서우 · @seowoo.prod', date:'2027-01-19T16:00', place:'스튜디오 그레이박스 · 서울', fee:1800000, terms:'보컬 피처링 · 12마디 · 믹싱 2회 수정 포함', status:'pending', tier:'feat', after:0 } },
+    { id:'t-haru', name:'하루', handle:'haru.tape', hue:95, verified:false, cat:'feat', label:'피처링 문의', unread:0,
+      messages:[ { from:'them', text:'하루입니다. 싱글 〈새벽 2시〉 피처링 함께하고 싶습니다.', ts:m(7100) } ],
+      offer:{ kind:'피처링 녹음', title:'하루 싱글 — 〈새벽 2시〉', party:'하루 · @haru.tape', date:'2027-01-28T19:00', place:'테이프 스튜디오 · 서울', fee:2000000, terms:'보컬 피처링 · 8마디 · 원테이크 선호', status:'pending', tier:'feat', after:0 } }
+  ];
+
+  var schedules = [
+    { id:'s-seed-1', kind:'콘서트', title:'단독 쇼케이스 〈OBSIDIAN〉', party:'그랜드 스테이지 홀 · 서울', date:'2027-01-10T19:00', fee:4000000, status:'예정', tier:'stage', from:'direct' },
+    { id:'s-seed-2', kind:'페스티벌 무대', title:'윈터 사운드 페스티벌 2026', party:'일산 킨텍스 야외무대', date:'2026-12-13T18:30', fee:3600000, status:'완료', tier:'stage', completedAt:'2026-12-13', from:'direct' },
+    { id:'s-seed-3', kind:'피처링 녹음', title:'NOIR WAVE — 〈회로(Circuit)〉', party:'NOIR WAVE · @noirwave.crew', date:'2026-12-05T14:00', fee:2800000, status:'완료', tier:'feat', completedAt:'2026-12-05', from:'direct' },
+    { id:'s-seed-4', kind:'광고 촬영', title:'VOIDMARK 시즌 룩북 캠페인', party:'VOIDMARK · @voidmark.kr', date:'2026-11-28T10:00', fee:3000000, status:'완료', tier:'ad', completedAt:'2026-11-28', from:'direct' }
+  ];
+
+  var earnings = [
+    { id:'e-seed-1', label:'윈터 사운드 페스티벌 2026 — 무대 개런티', kind:'페스티벌 무대', amount:3600000, date:'2026-12-13' },
+    { id:'e-seed-2', label:'NOIR WAVE 〈회로(Circuit)〉 피처링', kind:'피처링 녹음', amount:2800000, date:'2026-12-05' },
+    { id:'e-seed-3', label:'VOIDMARK 시즌 룩북 캠페인', kind:'광고 촬영', amount:3000000, date:'2026-11-28' }
+  ];
+
+  var notifs = [
+    notif('n-1', 'tag', '<b>@fanclip_0412</b> 님이 회원님을 사진에 태그했습니다', "'이벤트 무대 직캠 · 이번 무대 레전드였다 #박건우'", m(2), false, { tab:'feed', post:'p-t1', comments:true }),
+    notif('n-2', 'comment', '<b>@han_rim_0412</b> 님이 댓글을 남겼습니다', '와 직캠 화질 미쳤다', m(6), false, { tab:'feed', post:'p-t1', comments:true }),
+    notif('n-3', 'offer', '새 콘서트 섭외 — <b>한서대학교 축제운영위원회</b>', '2027.05.21 (금) 19:00 · 개런티 ₩7,500,000', m(11), false, { tab:'dm', thread:'t-hanso' }),
+    notif('n-4', 'like', '<b>@jiho_0x</b> 님이 회원님의 게시물을 좋아합니다', '《OBSIDIAN》 01. MIDNIGHT RUN — 12.30 00:00', m(18), false, { tab:'feed', post:'p-a2' }),
+    notif('n-5', 'tag', '<b>@pixel_geonu</b> 님이 팬아트에 회원님을 태그했습니다', "'MIDNIGHT RUN' 팬아트 — 색감 미쳤다", m(25), false, { tab:'feed', post:'p-t2', comments:true }),
+    notif('n-6', 'offer', '광고 협찬 문의 — <b>PULSE ZERO</b>', '에너지 드링크 런칭 캠페인 · 광고비 ₩6,500,000', m(34), false, { tab:'dm', thread:'t-pulse' }),
+    notif('n-7', 'comment', '<b>@jiho_0x</b> 님이 댓글을 남겼습니다', '마지막 곡 앵콜 미쳤다', m(41), false, { tab:'feed', post:'p-a1', comments:true }),
+    notif('n-8', 'follow', '<b>@daejeon_hyun</b> 님이 회원님을 팔로우하기 시작했습니다', '이번 주 신규 팔로워 +1,240명', m(52), false, { tab:'profile' }),
+    notif('n-9', 'tag', '<b>@seoul_hiphop_daily</b> 님이 게시물에서 회원님을 태그했습니다', "'2026년 가장 눈에 띈 신인 래퍼' 인터뷰 #힙합", m(65), true, { tab:'feed', post:'p-t3', comments:true }),
+    notif('n-10', 'offer', '피처링 문의 — <b>유라 (@yura.soft)</b>', '〈야간비행〉 03 · 수수료 ₩2,500,000', m(78), true, { tab:'dm', thread:'t-yura' }),
+    notif('n-11', 'like', '<b>@hype_archive</b> 님이 회원님의 게시물을 리포스트했습니다', 'D-RAW 페스티벌 2차 라인업 공지', m(95), true, { tab:'feed', post:'p-a4' }),
+    notif('n-12', 'comment', '<b>@yeonwoo_archive</b> 님이 댓글을 남겼습니다', '직캠 계속 돌려보는 중', m(130), true, { tab:'feed', post:'p-a1', comments:true }),
+    notif('n-13', 'tag', '<b>@daejeon_hyun</b> 님이 사진에 회원님을 태그했습니다', "'대전 무대 현장 · #대전공연'", m(180), true, { tab:'feed', post:'p-t4', comments:true }),
+    notif('n-14', 'follow', '<b>@min_archive</b> 님이 회원님을 팔로우하기 시작했습니다', '주간 팔로워 성장 +2.4%', m(260), true, { tab:'profile' }),
+    notif('n-15', 'comment', '<b>@han_rim_0412</b> 님이 댓글을 남겼습니다', '새벽 4시 12분 문장 좋다…', m(320), true, { tab:'feed', post:'p-a3', comments:true }),
+    notif('n-16', 'offer', '무대 섭외 — <b>블루라인 라이브홀</b>', '클럽 쇼케이스 · 개런티 ₩3,200,000', m(400), true, { tab:'dm', thread:'t-blueline' }),
+    notif('n-17', 'like', '<b>@yura.soft</b> 님이 회원님의 게시물을 좋아합니다', 'MIDNIGHT RUN 티저', m(520), true, { tab:'feed', post:'p-a2' }),
+    notif('n-18', 'tag', '<b>@fanclip_0412</b> 님이 콘서트 직캠에 회원님을 태그했습니다', "'윈터 사운드 페스티벌 · 앵콜 무대'", m(2200), true, { tab:'feed', post:'p-t1', comments:true }),
+    notif('n-19', 'offer', '광고 협찬 문의 — <b>SONAR AUDIO</b>', '모니터 이어폰 런칭 콘텐츠 · 광고비 ₩4,200,000', m(2600), true, { tab:'dm', thread:'t-sonar' }),
+    notif('n-20', 'money', '수익 정산 완료 — <b>VOIDMARK 시즌 룩북 캠페인</b>', '광고 촬영 · ₩3,000,000 가상 입금', m(2900), true, { tab:'profile', earnings:true }),
+    notif('n-21', 'money', '수익 정산 완료 — <b>윈터 사운드 페스티벌 2026</b>', '페스티벌 무대 · ₩3,600,000 가상 입금', m(4100), true, { tab:'profile', earnings:true }),
+    notif('n-22', 'money', '수익 정산 완료 — <b>NOIR WAVE 〈회로(Circuit)〉</b>', '피처링 녹음 · ₩2,800,000 가상 입금', m(5600), true, { tab:'profile', earnings:true })
+  ];
+
+  var stories = [
+    { id:'st-mine', mine:true, who:'artist', seen:true, viewers:312, items:[ { text:'《OBSIDIAN》 D-3\n12.30 00:00', theme:'violet', ts:m(95) } ] },
+    { id:'st-yura', who:'yura', seen:false, viewers:1840, items:[ { text:'EP 《야간비행》 트랙리스트 공개\n3번 트랙 피처링 @geonu.wav', theme:'rose', ts:m(50) }, { text:'D-9\n녹음실에서 만나요', theme:'violet', ts:m(48) } ] },
+    { id:'st-draw', who:'draw', seen:false, viewers:4210, items:[ { text:'D-RAW 2027\n2차 라인업 공개\n대전 엑스포 광장 · 2.7', theme:'gold', ts:m(300) } ] },
+    { id:'st-hanrim', who:'hanrim', seen:false, viewers:96, items:[ { text:'콘서트 1열 티켓 인증\n드디어 내일이다 #박건우', theme:'ember', ts:m(420) } ] },
+    { id:'st-seowoo', who:'seowoo', seen:false, viewers:310, items:[ { text:'믹싱 세션 6시간째\n〈공허(Hollow)〉 거의 다 됐다', theme:'steel', ts:m(700) } ] },
+    { id:'st-blueline', who:'blueline', seen:true, viewers:520, items:[ { text:'1월 16일\n블루라인 라이브홀\n단독 쇼케이스', theme:'cobalt', ts:m(1500) } ] }
+  ];
+
+  return {
+    v: 1,
+    followers: 128400,
+    following: 142,
+    listeners: 184200,
+    wallet: 9400000,
+    profile: { area:'SEOUL / DAEJEON', bio:'Independent Rapper & Producer', status:'새 앨범 《OBSIDIAN》 믹싱 마무리 중' },
+    settings: { autoFanDm: true },
+    posts: posts,
+    threads: threads,
+    schedules: schedules,
+    earnings: earnings,
+    notifs: notifs,
+    stories: stories,
+    liveCount: 0
+  };
+}
+
+/* =========================================================
+   state & runtime
+   ========================================================= */
+var LS_KEY = 'stage_rapper_geonu_v1';
+var state = null;
+function defaultUI(){
+  return { tab:'feed', notifFilter:'all', dmFilter:'all', openThread:null, sheet:null, sheetArg:null, commentPost:null, replyTarget:null, storyView:null, liveSummary:null };
+}
+var S = defaultUI();
+var timers = [];
+var bannerTimer = null, bannerResetTimer = null;
+var autoDmTimer = null;
+var busySid = null, busyPhase = 0;
+var resetArmed = false, resetArmTimer = null;
+var draft = null, editDraft = null, storyDraft = null;
+var dmDraftText = '', commentDraft = '';
+var player = { idx:-1, playing:false, elapsed:0 };
+var playerTick = null;
+var live = null;
+var stormRunners = {};
+
+function save(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw){
+      var s = JSON.parse(raw);
+      if (s && s.v === 1 && Array.isArray(s.posts) && Array.isArray(s.threads) && Array.isArray(s.schedules) && Array.isArray(s.notifs) && Array.isArray(s.stories) && s.profile) return s;
+    }
+  } catch (e) {}
+  return seedState();
+}
+function later(ms, fn){
+  var t = setTimeout(function(){
+    timers = timers.filter(function(x){ return x !== t; });
+    try { fn(); } catch (e) {}
+  }, ms);
+  timers.push(t);
+  return t;
+}
+function clearTimers(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+  Object.keys(stormRunners).forEach(function(k){ stormRunners[k] = null; });
+  stormRunners = {};
+}
+
+function findPost(id){ for (var i = 0; i < state.posts.length; i++) if (state.posts[i].id === id) return state.posts[i]; return null; }
+function findThread(id){ for (var i = 0; i < state.threads.length; i++) if (state.threads[i].id === id) return state.threads[i]; return null; }
+function findSched(id){ for (var i = 0; i < state.schedules.length; i++) if (state.schedules[i].id === id) return state.schedules[i]; return null; }
+function latestArtistPost(){
+  var mine = state.posts.filter(function(p){ return p.who === 'artist'; }).sort(function(a,b){ return b.ts - a.ts; });
+  return mine[0] || state.posts[0] || null;
+}
+function threadLastTs(t){ return t.messages.length ? t.messages[t.messages.length - 1].ts : 0; }
+function unreadNotifs(){ return state.notifs.filter(function(n){ return !n.read; }).length; }
+function unreadDms(){ return state.threads.reduce(function(n, t){ return n + (t.unread || 0); }, 0); }
+
+/* =========================================================
+   render — topbar / tabbar / tab switch
+   ========================================================= */
+var TABS = [['feed','피드','home'],['alerts','알림','bell'],['schedule','일정','calendar'],['dm','DM','dm'],['profile','프로필','user']];
+
+function renderTopbar(){
+  var tb = $('#topbar');
+  var html = '';
+  if (S.tab === 'feed'){
+    html = '<div class="brand"><span class="bmark">' + ic('stage', 16) + '</span><span class="bname">STAGE</span><span class="bdot"></span></div>'
+      + '<span class="sp"></span>'
+      + '<button class="live-pill" data-action="live-start" aria-label="라이브 방송 시작"><i></i>LIVE</button>'
+      + '<button class="btn-white" data-action="open-composer">' + ic('plus', 15) + '게시물</button>';
+  } else if (S.tab === 'alerts'){
+    html = '<div class="tb-title">알림</div><span class="chip-count">안 읽음 <b class="num" style="color:var(--ink);margin-left:3px">' + unreadNotifs() + '</b></span><span class="sp"></span><button class="tb-link" data-action="all-read">모두 읽음</button>';
+  } else if (S.tab === 'schedule'){
+    html = '<div class="tb-title">이번 일정</div><span class="sp"></span><span class="wallet-mini">' + ic('wallet', 13) + '<b class="num">' + fmtWon(state.wallet) + '</b></span>';
+  } else if (S.tab === 'dm'){
+    html = '<div class="tb-title">DM</div><span class="chip-count">' + state.threads.length + '개 대화</span><span class="sp"></span>';
+  } else {
+    html = '<div class="tb-title">@geonu.wav</div>' + ic('verified', 15, 'vbadge') + '<span class="sp"></span>'
+      + '<button class="tb-link" data-action="open-edit">' + ic('edit', 13) + '프로필 편집</button>'
+      + '<button class="tb-link" data-action="open-earnings">' + ic('wallet', 13) + '수익 내역</button>';
+  }
+  tb.innerHTML = html;
+}
+
+function renderTabbar(){
+  var un = unreadNotifs(), ud = unreadDms();
+  $('#tabbar').innerHTML = TABS.map(function(t){
+    var on = S.tab === t[0];
+    var badge = '';
+    if (t[0] === 'alerts' && un > 0) badge = '<span class="tbadge num" id="badgeAlerts">' + (un > 99 ? '99+' : un) + '</span>';
+    if (t[0] === 'dm' && ud > 0) badge = '<span class="tbadge num" id="badgeDm">' + (ud > 99 ? '99+' : ud) + '</span>';
+    return '<button class="tab ' + (on ? 'on' : '') + '" data-action="tab" data-tab="' + t[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="tw">' + ic(t[2], 23) + badge + '</span><span class="tl">' + t[1] + '</span></button>';
+  }).join('');
+}
+
+function renderTab(opts){
+  var sc = $('#scroll');
+  var keep = (opts && opts.keep) ? sc.scrollTop : 0;
+  var html = '';
+  if (S.tab === 'feed') html = feedHTML();
+  else if (S.tab === 'alerts') html = alertsHTML();
+  else if (S.tab === 'schedule') html = scheduleHTML();
+  else if (S.tab === 'dm') html = dmListHTML();
+  else html = profileHTML();
+  sc.innerHTML = html;
+  sc.scrollTop = keep;
+}
+
+function switchTab(tab){
+  if (S.tab === tab){
+    var sc = $('#scroll'); sc.scrollTop = 0;
+    return;
+  }
+  S.tab = tab;
+  renderTopbar();
+  renderTab();
+  $('#scroll').scrollTop = 0;
+  renderTabbar();
+}
+
+function refreshUI(){
+  renderTopbar();
+  renderTab({ keep: true });
+  renderTabbar();
+  if (S.sheet === 'comments') refreshCommentsOnly();
+  if (S.sheet === 'earnings') renderSheet();
+}
+
+/* =========================================================
+   feed
+   ========================================================= */
+function storyBarHTML(){
+  var html = '<div class="stories" id="storyBar">';
+  state.stories.forEach(function(st){
+    if (st.mine){
+      html += '<div class="story mine">'
+        + '<button class="s-ring ' + (st.seen ? 'seen' : '') + '" data-action="story-open" data-sid="' + st.id + '" aria-label="내 스토리 보기">' + avatarHTML(PERSONS.artist, 62) + '</button>'
+        + '<button class="s-add" data-action="story-add" aria-label="스토리 추가">' + ic('plus', 11) + '</button>'
+        + '<span class="s-name">내 스토리</span></div>';
+    } else {
+      var p = personOfWho(st.who);
+      html += '<button class="story" data-action="story-open" data-sid="' + st.id + '" aria-label="' + esc(p.name) + ' 스토리 보기">'
+        + '<span class="s-ring ' + (st.seen ? 'seen' : '') + '">' + avatarHTML(p, 62) + '</span>'
+        + '<span class="s-name">' + esc(p.name) + '</span></button>';
+    }
+  });
+  return html + '</div>';
+}
+
+function latestCommentOf(p){
+  var best = null;
+  p.comments.forEach(function(c){
+    if (!best || c.ts > best.ts) best = { who:c.who, text:c.text, ts:c.ts };
+    (c.replies || []).forEach(function(r){
+      if (!best || r.ts > best.ts) best = { who:r.who, text:r.text, ts:r.ts };
+    });
+  });
+  return best;
+}
+
+function postHTML(p){
+  var a = authorOf(p);
+  var latest = latestCommentOf(p);
+  var lw = latest ? personOfWho(latest.who) : null;
+  var artistC = null;
+  if (p.taggedMe){
+    for (var i = 0; i < p.comments.length; i++) if (p.comments[i].who === 'artist') { artistC = p.comments[i]; break; }
+  }
+  var replyTotal = p.comments.reduce(function(n, c){ return n + ((c.replies && c.replies.length) || 0); }, 0);
+  var showStormRow = p.taggedMe && (p.stormActive || artistC);
+
+  return '<article class="post" id="post-' + p.id + '" data-post="' + p.id + '">'
+    + '<div class="p-head">' + avatarHTML(a, 38)
+    + '<div class="p-who"><div class="p-name">' + esc(a.name) + (a.verified ? ic('verified', 13, 'vbadge') : '') + '</div>'
+    + '<div class="p-sub"><span class="mono">@' + esc(a.handle) + '</span><span>·</span><span>' + fmtRel(p.ts) + '</span>'
+    + (p.taggedMe ? '<span class="p-tagme">' + ic('tag', 10) + '회원님을 태그함</span>' : '') + '</div></div>'
+    + '<button class="icon-btn sm" data-action="more" aria-label="더 보기">' + ic('dots', 20) + '</button></div>'
+    + '<div class="p-cover">' + coverSVG(p) + '<span class="p-type">' + ic(typeIcon(p.type), 12) + esc(p.type) + '</span></div>'
+    + '<div class="p-actions">'
+    + '<button class="act ' + (p.liked ? 'liked' : '') + '" data-action="like" data-id="' + p.id + '" aria-label="좋아요" aria-pressed="' + (p.liked ? 'true' : 'false') + '">' + ic('heart', 22) + '</button>'
+    + '<span class="cnt num" id="lc-' + p.id + '">' + fmtNum(p.likes) + '</span>'
+    + '<button class="act" data-action="comments" data-id="' + p.id + '" aria-label="댓글">' + ic('comment', 22) + '</button>'
+    + '<span class="cnt num">' + p.comments.length + '</span>'
+    + '<button class="act" data-action="repost" data-id="' + p.id + '" aria-label="리포스트">' + ic('repeat', 22) + '</button>'
+    + '<span class="sp"></span>'
+    + '<button class="act ' + (p.saved ? 'saved' : '') + '" data-action="bookmark" data-id="' + p.id + '" aria-label="저장" aria-pressed="' + (p.saved ? 'true' : 'false') + '">' + ic('bookmark', 22) + '</button>'
+    + '<button class="act" data-action="share" data-id="' + p.id + '" aria-label="링크 공유">' + ic('share', 22) + '</button>'
+    + '</div>'
+    + '<div class="p-cap"><b>' + esc(a.name) + '</b>' + rich(esc(p.caption)) + (p.tag ? ' <span class="tag">' + esc(p.tag) + '</span>' : '') + '</div>'
+    + (p.loc ? '<div class="p-loc">' + ic('pin', 12) + esc(p.loc) + '</div>' : '')
+    + (latest ? '<div class="p-last"><b>@' + esc(lw.handle) + '</b> ' + esc(latest.text) + '</div>' : '')
+    + (showStormRow ? '<div class="p-stormrow">'
+      + (p.stormActive ? '<span class="storm-pill"><i></i>실시간 답글 폭주 중</span>' : '')
+      + (artistC && !p.stormActive ? '<span class="pin-mini">' + ic('verified', 10) + '@geonu.wav 본인 등판 · 답글 ' + ((artistC.replies && artistC.replies.length) || 0) + '개</span>' : '')
+      + '</div>' : '')
+    + '<button class="p-more" data-action="comments" data-id="' + p.id + '">' + ic('comment', 12) + '댓글 ' + p.comments.length + '개 모두 보기' + (replyTotal ? ' · 답글 ' + replyTotal + '개' : '') + '</button>'
+    + '</article>';
+}
+
+function feedHTML(){
+  var posts = state.posts.slice().sort(function(a, b){ return b.ts - a.ts; });
+  return '<div class="disclaim">' + ic('shield', 12) + 'Virtual Demo · 가상 래퍼 SNS 체험 (실제 팔로워·DM·입금 아님)</div>'
+    + storyBarHTML()
+    + '<div class="feed">' + posts.map(postHTML).join('') + '</div>'
+    + '<div class="feed-end">' + ic('check', 12) + '모든 게시물을 확인했습니다</div>';
+}
+
+/* =========================================================
+   alerts
+   ========================================================= */
+function notifHTML(n){
+  return '<button class="nt ' + (n.read ? '' : 'unread') + '" data-action="notif" data-id="' + n.id + '">'
+    + '<span class="nt-ico ' + n.cat + '">' + ic(CAT_ICON[n.cat] || 'bell', 18) + '</span>'
+    + '<span class="nt-body"><span class="nt-title">' + n.title + '</span>'
+    + '<span class="nt-sub">' + n.sub + '</span>'
+    + '<span class="nt-time num">' + fmtRel(n.ts) + '</span></span>'
+    + (n.read ? '' : '<span class="nt-dot"></span>')
+    + '</button>';
+}
+
+function alertsHTML(){
+  var f = S.notifFilter;
+  var all = state.notifs.slice().sort(function(a, b){ return b.ts - a.ts; });
+  function inF(n){
+    if (f === 'all') return true;
+    if (f === 'tag') return n.cat === 'tag';
+    if (f === 'comment') return n.cat === 'comment';
+    return n.cat === 'money' || n.cat === 'offer';
+  }
+  var list = all.filter(inF);
+  var chips = [
+    { k:'all', l:'전체', n: all.length },
+    { k:'tag', l:'태그', n: all.filter(function(n){ return n.cat === 'tag'; }).length },
+    { k:'comment', l:'댓글', n: all.filter(function(n){ return n.cat === 'comment'; }).length },
+    { k:'moneyoffer', l:'수익·섭외', n: all.filter(function(n){ return n.cat === 'money' || n.cat === 'offer'; }).length }
+  ];
+  var html = '<div class="fchips">' + chips.map(function(c){
+    return '<button class="chip ' + (f === c.k ? 'active' : '') + '" data-action="notif-filter" data-v="' + c.k + '">' + c.l + '<span class="num chip-n">' + c.n + '</span></button>';
+  }).join('') + '</div>';
+  if (!list.length){
+    return html + '<div class="empty">' + ic('bell', 26) + '<div>알림이 없습니다</div></div>';
+  }
+  var un = list.filter(function(n){ return !n.read; });
+  var rd = list.filter(function(n){ return n.read; });
+  if (un.length) html += '<div class="nt-sec">새 알림 <span class="num">' + un.length + '</span></div>' + un.map(notifHTML).join('');
+  if (rd.length) html += '<div class="nt-sec">지난 알림</div>' + rd.map(notifHTML).join('');
+  return html + '<div style="height:16px"></div>';
+}
+
+/* =========================================================
+   schedule
+   ========================================================= */
+function schedHTML(s){
+  var done = s.status === '완료';
+  var busy = busySid === s.id;
+  var btn = '';
+  if (!done){
+    if (busy && busyPhase === 1) btn = '<button class="btn-done working" disabled><span class="spin"></span>진행 중..</button>';
+    else if (busy && busyPhase === 2) btn = '<button class="btn-done doneflash" disabled>' + ic('check', 15) + '완료!</button>';
+    else btn = '<button class="btn-done" data-action="complete" data-id="' + s.id + '">' + ic('check', 15) + '완료 처리</button>';
+  }
+  return '<div class="scard ' + (done ? 'done' : '') + '" id="sched-' + s.id + '">'
+    + '<div class="s-top"><span class="kind">' + ic(kindIcon(s.kind), 12) + esc(s.kind) + '</span><span class="badge ' + (done ? 'em' : 'am') + '">' + (done ? '완료' : '예정') + '</span></div>'
+    + '<div class="s-title">' + esc(s.title) + '</div>'
+    + '<div class="s-party">' + esc(s.party) + '</div>'
+    + '<div class="s-rows">'
+    + '<div class="s-row">' + ic('calendar', 13) + '<span class="num">' + fmtDate(s.date) + '</span></div>'
+    + '<div class="s-row">' + ic(done ? 'check' : 'wallet', 13) + '<span>' + (done ? '정산 완료' : '예상 ' + feeLabel(s.tier)) + '</span><b class="num ' + (done ? 'em' : '') + '">' + fmtWon(s.fee) + '</b></div>'
+    + '</div>'
+    + (done ? '<div class="s-done">' + ic('shield', 12) + '가상 정산 완료 · ' + fmtYMD(s.completedAt) + '</div>' : btn)
+    + '</div>';
+}
+
+function scheduleHTML(){
+  var pend = state.schedules.filter(function(s){ return s.status === '예정'; }).sort(function(a, b){ return new Date(a.date) - new Date(b.date); });
+  var done = state.schedules.filter(function(s){ return s.status === '완료'; }).sort(function(a, b){ return String(b.completedAt || '').localeCompare(String(a.completedAt || '')); });
+  var pendFee = pend.reduce(function(n, s){ return n + s.fee; }, 0);
+  return '<div class="stat-strip">'
+    + '<div class="ss"><b class="num">' + pend.length + '</b><span>예정 일정</span></div>'
+    + '<div class="ss"><b class="num">' + done.length + '</b><span>완료</span></div>'
+    + '<div class="ss"><b class="num em">' + fmtWon(pendFee) + '</b><span>예정 개런티 합계</span></div>'
+    + '</div>'
+    + '<div class="s-hint">' + ic('mega', 12) + 'DM에서 섭외를 수락하면 이 일정에 자동으로 추가됩니다.</div>'
+    + '<div class="s-sec">예정 <span class="num">' + pend.length + '</span></div>'
+    + (pend.length ? pend.map(schedHTML).join('') : '<div class="empty sm">예정된 일정이 없습니다</div>')
+    + '<div class="s-sec">완료 <span class="num">' + done.length + '</span></div>'
+    + (done.length ? done.map(schedHTML).join('') : '<div class="empty sm">완료한 일정이 아직 없습니다</div>')
+    + '<div style="height:10px"></div>';
+}
+
+/* =========================================================
+   DM list
+   ========================================================= */
+function threadShort(t){
+  if (t.short) return t.short;
+  var n = t.name;
+  if (/^[가-힣]/.test(n)) return n.slice(0, 2);
+  var w = n.split(' ')[0].replace(/[^A-Za-z0-9]/g, '');
+  return (w || n).slice(0, 2).toUpperCase();
+}
+
+function dmItemHTML(t){
+  var last = t.messages.length ? t.messages[t.messages.length - 1] : { text:'', from:'them', ts:0 };
+  var statusTag = '';
+  if (t.offer){
+    if (t.offer.status === 'pending') statusTag = '<span class="ttag am">제안 대기</span>';
+    else if (t.offer.status === 'accepted') statusTag = '<span class="ttag em">수락됨</span>';
+    else statusTag = '<span class="ttag">거절됨</span>';
+  }
+  return '<button class="dmi ' + (t.unread ? 'unread' : '') + '" data-action="dm-open" data-id="' + t.id + '">'
+    + avatarHTML({ name:t.name, handle:t.handle, hue:t.hue, verified:t.verified, short:threadShort(t) }, 46)
+    + '<span class="dmi-body">'
+    + '<span class="dmi-top"><b class="dmi-name">' + esc(t.name) + (t.verified ? ic('verified', 12, 'vbadge') : '') + '</b><span class="dmi-time num">' + fmtRel(threadLastTs(t)) + '</span></span>'
+    + '<span class="dmi-mid"><span class="ttag subtle">' + esc(t.label) + '</span>' + statusTag + '</span>'
+    + '<span class="dmi-prev">' + (last.from === 'me' ? '나: ' : '') + esc(last.text) + '</span>'
+    + '</span>'
+    + (t.unread ? '<span class="ubadge num">' + t.unread + '</span>' : '')
+    + '</button>';
+}
+
+function dmListHTML(){
+  var f = S.dmFilter;
+  var all = state.threads.slice().sort(function(a, b){ return threadLastTs(b) - threadLastTs(a); });
+  var list = all.filter(function(t){
+    if (f === 'all') return true;
+    if (f === 'fan') return t.cat === 'fan';
+    if (f === 'offer') return t.cat === 'offer';
+    return t.cat === 'feat';
+  });
+  var chips = [
+    { k:'all', l:'전체', n: all.length },
+    { k:'fan', l:'팬', n: all.filter(function(t){ return t.cat === 'fan'; }).length },
+    { k:'offer', l:'섭외·광고', n: all.filter(function(t){ return t.cat === 'offer'; }).length },
+    { k:'feat', l:'피처링', n: all.filter(function(t){ return t.cat === 'feat'; }).length }
+  ];
+  return '<div class="auto-row"><div><div class="auto-t">자동 팬 DM 수신</div><div class="auto-s">' + (state.settings.autoFanDm ? '켜짐 · 새 팬의 DM이 자동으로 도착합니다' : '꺼짐 · 새 팬 DM이 일시 정지되었습니다') + '</div></div>'
+    + '<button class="switch ' + (state.settings.autoFanDm ? 'on' : '') + '" data-action="toggle-auto" role="switch" aria-checked="' + (state.settings.autoFanDm ? 'true' : 'false') + '" aria-label="자동 팬 DM 수신"><i></i></button></div>'
+    + '<div class="fchips">' + chips.map(function(c){
+      return '<button class="chip ' + (f === c.k ? 'active' : '') + '" data-action="dm-filter" data-v="' + c.k + '">' + c.l + '<span class="num chip-n">' + c.n + '</span></button>';
+    }).join('') + '</div>'
+    + list.map(dmItemHTML).join('')
+    + '<div style="height:16px"></div>';
+}
+
+/* =========================================================
+   DM thread panel
+   ========================================================= */
+function offerCardHTML(o, t){
+  var statusBadge, foot = '';
+  if (o.status === 'pending'){
+    statusBadge = '<span class="badge am">답장 대기</span>';
+    foot = '<div class="oc-actions">'
+      + '<button class="btn-accept" data-action="offer-accept" data-tid="' + t.id + '">' + ic('check', 15) + '수락하고 일정 추가</button>'
+      + '<button class="btn-decline" data-action="offer-decline" data-tid="' + t.id + '">거절</button></div>';
+  } else if (o.status === 'accepted'){
+    statusBadge = '<span class="badge em">수락됨 · 일정 추가됨</span>';
+    foot = '<button class="oc-link" data-action="go-schedule" data-sid="' + (o.scheduleId || '') + '">' + ic('calendar', 13) + '일정에서 보기' + ic('chevR', 13) + '</button>';
+  } else {
+    statusBadge = '<span class="badge">거절됨</span>';
+  }
+  return '<div class="ocard ' + o.status + '" id="offer-' + t.id + '">'
+    + '<div class="oc-top"><span class="kind">' + ic(kindIcon(o.kind), 12) + esc(o.kind) + '</span>' + statusBadge + '</div>'
+    + '<div class="oc-title">' + esc(o.title) + '</div>'
+    + '<div class="oc-grid">'
+    + '<div class="oc-k">일정</div><div class="oc-v num">' + fmtDate(o.date) + '</div>'
+    + '<div class="oc-k">장소</div><div class="oc-v">' + esc(o.place) + '</div>'
+    + '<div class="oc-k">' + feeLabel(o.tier) + '</div><div class="oc-v fee num">' + fmtWon(o.fee) + '</div>'
+    + '<div class="oc-k">조건</div><div class="oc-v">' + esc(o.terms) + '</div>'
+    + '</div>' + foot + '</div>';
+}
+
+function threadMsgsHTML(t){
+  var html = '<div class="t-day">오늘</div>';
+  var cardAfter = (t.offer && typeof t.offer.after === 'number') ? t.offer.after : (t.messages.length - 1);
+  t.messages.forEach(function(m, i){
+    var prev = t.messages[i - 1];
+    if (!prev || (m.ts - prev.ts) > 6 * 60000) html += '<div class="t-stamp num">' + fmtStamp(m.ts) + '</div>';
+    if (m.sys) html += '<div class="bubble sys">' + esc(m.text) + '</div>';
+    else html += '<div class="bubble ' + (m.from === 'me' ? 'me' : 'them') + '">' + rich(esc(m.text)) + '</div>';
+    if (t.offer && i === cardAfter) html += offerCardHTML(t.offer, t);
+  });
+  if (t.offer && t.messages.length === 0) html += offerCardHTML(t.offer, t);
+  return html;
+}
+
+function renderThreadPanel(){
+  var t = findThread(S.openThread);
+  var panel = $('#threadPanel');
+  if (!t){ panel.hidden = true; panel.innerHTML = ''; return; }
+  panel.hidden = false;
+  panel.innerHTML = '<header class="t-head">'
+    + '<button class="icon-btn" data-action="dm-back" aria-label="뒤로">' + ic('chevL', 22) + '</button>'
+    + avatarHTML({ name:t.name, handle:t.handle, hue:t.hue, verified:t.verified, short:threadShort(t) }, 34)
+    + '<div class="t-who"><div class="t-name">' + esc(t.name) + (t.verified ? ic('verified', 12, 'vbadge') : '') + '</div><div class="t-handle mono">@' + esc(t.handle) + '</div></div>'
+    + '<span class="ttag subtle">' + esc(t.label) + '</span></header>'
+    + '<div class="t-msgs" id="tMsgs">' + threadMsgsHTML(t) + '</div>'
+    + '<div class="t-quick">' + QUICK_REPLIES.map(function(q){
+      return '<button class="qchip" data-action="quick" data-text="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('') + '</div>'
+    + '<form class="t-compose" id="composeForm" autocomplete="off">'
+    + '<input id="dmInput" type="text" placeholder="메시지를 입력하세요" maxlength="200" value="' + esc(dmDraftText) + '" aria-label="메시지 입력">'
+    + '<button type="submit" class="send" id="dmSend" ' + (dmDraftText.trim() ? '' : 'disabled') + ' aria-label="보내기">' + ic('send', 19) + '</button>'
+    + '</form>';
+  var ms = $('#tMsgs');
+  if (ms) ms.scrollTop = ms.scrollHeight;
+}
+
+function refreshThreadMsgs(t, scroll){
+  if (!t || S.openThread !== t.id) return;
+  var ms = $('#tMsgs');
+  if (!ms) return;
+  ms.innerHTML = threadMsgsHTML(t);
+  ms.scrollTop = ms.scrollHeight;
+}
+
+/* =========================================================
+   profile
+   ========================================================= */
+function profileHTML(){
+  var a = PERSONS.artist;
+  var mine = state.posts.filter(function(p){ return p.who === 'artist'; }).sort(function(x, y){ return y.ts - x.ts; });
+  var doneStages = state.schedules.filter(function(s){ return s.status === '완료' && s.tier === 'stage'; }).length;
+  var activeDeals = state.schedules.filter(function(s){ return s.status === '예정' && (s.tier === 'ad' || s.tier === 'feat'); }).length;
+  var upcoming = state.schedules.filter(function(s){ return s.status === '예정'; }).length;
+  var pf = state.profile || { area:'SEOUL / DAEJEON', bio:'Independent Rapper & Producer', status:'' };
+  var playing = player.playing && player.idx >= 0;
+
+  return '<div class="pf-hero">' + avatarHTML(a, 84)
+    + '<div class="pf-stats">'
+    + '<div><b class="num" id="pfPosts">' + fmtNum(mine.length) + '</b><span>게시물</span></div>'
+    + '<div><b class="num" id="pfFollowers">' + fmtNum(state.followers) + '</b><span>팔로워</span></div>'
+    + '<div><b class="num">' + fmtNum(state.following) + '</b><span>팔로잉</span></div>'
+    + '</div></div>'
+    + '<div class="pf-id">'
+    + '<div class="pf-name">박건우' + ic('verified', 17, 'vbadge') + '</div>'
+    + '<div class="pf-handle mono">@geonu.wav</div>'
+    + '<div class="pf-cat"><b>' + esc(pf.area) + '</b> · ' + esc(pf.bio) + '</div>'
+    + (pf.status ? '<div class="pf-status"><i></i><span>' + esc(pf.status) + '</span></div>' : '')
+    + '<button class="pf-edit" data-action="open-edit">' + ic('edit', 12) + '프로필 편집</button>'
+    + '</div>'
+    + '<div class="wallet-card">'
+    + '<div class="wc-top"><span class="wc-lab">' + ic('shield', 12) + '누적 수익</span><span class="wc-chip">가상 정산</span></div>'
+    + '<div class="wc-val num" id="pfWallet">' + fmtWon(state.wallet) + '</div>'
+    + '<div class="wc-bot"><span>보유 수익 · 실제 입금이 아닌 체험용 금액</span><button class="wc-btn" data-action="open-earnings">수익 내역' + ic('chevR', 12) + '</button></div>'
+    + '</div>'
+    + '<div class="listen-strip">' + ic('headphones', 15) + '<span class="ll">월간 리스너</span><b class="num" id="pfListeners">' + fmtNum(state.listeners) + '명</b>'
+    + '<span class="lg">' + ic('trend', 11) + '최근 30일</span></div>'
+    + '<div class="player" id="playerCard">'
+    + '<div class="pl-head">' + ic('music', 14) + '<span>대표곡</span><span class="sp"></span><span class="pl-eq ' + (playing ? 'on' : '') + '"><i></i><i></i><i></i><i></i></span></div>'
+    + TRACKS.map(function(tr, i){
+      var cur = player.idx === i;
+      return '<button class="trk ' + (cur ? 'cur' : '') + '" data-action="play-track" data-i="' + i + '" aria-label="' + esc(tr.title) + ' 재생">'
+        + '<span class="trk-btn">' + (cur && playing ? ic('pause', 13) : ic('play', 13)) + '</span>'
+        + '<span class="trk-t"><b>' + esc(tr.title) + '</b><span>' + esc(tr.sub) + '</span></span>'
+        + '<span class="trk-d num">' + tr.dur + '</span></button>';
+    }).join('')
+    + '<div class="pl-prog"><div class="pl-bar"><i id="trackProg"></i></div><span class="pl-time num" id="trkTime">0:00 / ' + (player.idx >= 0 ? TRACKS[player.idx].dur : '0:00') + '</span></div>'
+    + '</div>'
+    + '<div class="pf-kpis">'
+    + '<div class="kpi"><b class="num">' + doneStages + '</b><span>완료한 무대</span></div>'
+    + '<div class="kpi"><b class="num">' + activeDeals + '</b><span>진행 광고/피처링</span></div>'
+    + '<div class="kpi"><b class="num">' + upcoming + '</b><span>예정 일정</span></div>'
+    + '</div>'
+    + '<div class="pf-cta">'
+    + '<button class="btn-white lg" data-action="open-composer">' + ic('plus', 16) + '게시물 올리기</button>'
+    + '<button class="btn-live" data-action="live-start"><i></i>LIVE 시작</button>'
+    + '</div>'
+    + '<div class="pf-hl-title">프로필 하이라이트</div>'
+    + '<div class="hl-row">' + HIGHLIGHTS.map(function(h){
+      var t = THEMES[h.theme] || THEMES.graphite;
+      return '<button class="hl" data-action="open-highlight" data-id="' + h.id + '"><span class="hl-ring"><span style="background:linear-gradient(150deg,' + t.b + ',' + t.a + ' 78%)">' + esc(h.label) + '</span></span><span class="hl-n">' + esc(h.label) + '</span></button>';
+    }).join('') + '</div>'
+    + '<div class="pf-sec"><span>게시물</span><span class="num">' + mine.length + '</span></div>'
+    + '<div class="grid3">' + mine.map(function(p){
+      return '<button class="grid-it" data-action="comments" data-id="' + p.id + '" aria-label="' + esc(p.type) + ' 게시물">' + coverSVG(p) + '<span class="grid-ty">' + ic(typeIcon(p.type), 11) + '</span></button>';
+    }).join('') + '</div>'
+    + '<div class="pf-foot">'
+    + '<div class="disclaim">' + ic('shield', 12) + 'Virtual Demo · 가상 래퍼 SNS 체험 (실제 팔로워·DM·입금 아님)</div>'
+    + '<button class="reset-btn ' + (resetArmed ? 'armed' : '') + '" data-action="reset">' + (resetArmed ? '한 번 더 누르면 전체 초기화됩니다' : '체험 데이터 초기화') + '</button>'
+    + '</div>';
+}
+
+/* =========================================================
+   sheets (bottom)
+   ========================================================= */
+function defaultDraft(){
+  return { type:'무대 사진', theme:'ember', caption:'', loc:'', tag:'', locOn:false, tagOn:false };
+}
+function draftPreviewPost(){
+  return { id:'draft-preview', who:'artist', type:draft.type, theme:draft.theme };
+}
+function composerSheetHTML(){
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">새 게시물</div><button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="comp-preview" id="compPreview">' + coverSVG(draftPreviewPost()) + '<span class="p-type">' + ic(typeIcon(draft.type), 12) + esc(draft.type) + '</span></div>'
+    + '<div class="f-lab">캡션</div>'
+    + '<div class="ta-wrap"><textarea id="postCaption" maxlength="180" rows="3" placeholder="오늘의 무대, 작업실, 신곡을 한 줄로 남기세요">' + esc(draft.caption) + '</textarea><span class="ta-count num" id="capCount">' + draft.caption.length + '/180</span></div>'
+    + '<div class="f-lab">유형</div>'
+    + '<div class="chips wrap" id="typeChips">' + POST_TYPES.map(function(t){
+      return '<button class="chip ' + (draft.type === t ? 'active' : '') + '" data-action="pick-type" data-v="' + esc(t) + '">' + ic(typeIcon(t), 12) + esc(t) + '</button>';
+    }).join('') + '</div>'
+    + '<div class="f-lab">커버 무드</div>'
+    + '<div class="swatches" id="themeSw">' + THEME_KEYS.map(function(k){
+      return '<button class="sw ' + (draft.theme === k ? 'active' : '') + '" data-action="pick-theme" data-v="' + k + '" style="background:linear-gradient(135deg,' + THEMES[k].b + ',' + THEMES[k].c + ')" aria-label="무드 ' + k + '"></button>';
+    }).join('') + '</div>'
+    + '<div class="tg-row"><div><div class="tg-t">위치 표시</div><div class="tg-s">피드에 위치를 함께 표시합니다</div></div>'
+    + '<button class="switch ' + (draft.locOn ? 'on' : '') + '" data-action="tg-loc" role="switch" aria-checked="' + (draft.locOn ? 'true' : 'false') + '" aria-label="위치 표시"><i></i></button></div>'
+    + '<div class="tg-sub" id="locWrap" ' + (draft.locOn ? '' : 'hidden') + '><input id="locInput" type="text" maxlength="40" placeholder="예: 대전 · 스테이지 9" value="' + esc(draft.loc) + '"></div>'
+    + '<div class="tg-row"><div><div class="tg-t">태그 추가</div><div class="tg-s">게시물에 계정을 태그합니다</div></div>'
+    + '<button class="switch ' + (draft.tagOn ? 'on' : '') + '" data-action="tg-tag" role="switch" aria-checked="' + (draft.tagOn ? 'true' : 'false') + '" aria-label="태그 추가"><i></i></button></div>'
+    + '<div class="tg-sub" id="tagWrap" ' + (draft.tagOn ? '' : 'hidden') + '><input id="tagInput" type="text" maxlength="30" placeholder="@태그할 계정" value="' + esc(draft.tag) + '"></div>'
+    + '<button class="btn-upload" data-action="upload-post" id="btnUpload">' + ic('send', 16) + '업로드</button>'
+    + '<div class="sh-note">' + ic('shield', 12) + '가상 체험 · 실제 SNS에 게시되지 않습니다</div>';
+}
+
+function commentHTML(p, c){
+  var who = personOfWho(c.who);
+  var replies = c.replies || [];
+  var repHtml = replies.map(function(r){
+    var rw = personOfWho(r.who);
+    return '<div class="c-reply ' + (r.who === 'artist' ? 'artist' : '') + '">' + avatarHTML(rw, 22)
+      + '<div class="c-body"><div class="c-txt"><b>@' + esc(rw.handle) + '</b>' + (rw.verified ? ic('verified', 11, 'vbadge') : '') + (r.op ? ' <span class="c-own">원작자</span>' : '') + ' ' + rich(esc(r.text)) + '</div>'
+      + '<div class="c-time num">' + fmtRel(r.ts) + '</div></div></div>';
+  }).join('');
+  if (c.stormActive) repHtml += '<div class="c-storm"><i></i>실시간 답글 폭주 중…</div>';
+  var badges = '';
+  if (c.pinned) badges += '<span class="pin-tag">' + ic('pin', 10) + '고정</span>';
+  if (c.who === 'artist') badges += '<span class="badge-artist">' + ic('verified', 10) + '본인 인증 · @geonu.wav</span>';
+  return '<div class="c-item ' + (c.pinned ? 'pinned' : '') + ' ' + (c.who === 'artist' ? 'by-artist' : '') + '" data-cid="' + c.id + '">'
+    + avatarHTML(who, c.pinned ? 34 : 30)
+    + '<div class="c-body">'
+    + '<div class="c-top"><b>@' + esc(who.handle) + '</b>' + (who.verified ? ic('verified', 12, 'vbadge') : '') + badges + '</div>'
+    + '<div class="c-txt">' + rich(esc(c.text)) + '</div>'
+    + '<div class="c-meta"><span class="c-time num">' + fmtRel(c.ts) + '</span>'
+    + '<button class="c-like ' + (c.liked ? 'on' : '') + '" data-action="clike" data-cid="' + c.id + '">' + ic('heart', 13) + '<span class="num">' + fmtNum(c.likes || 0) + '</span></button>'
+    + '<button class="c-reply-btn" data-action="reply-to" data-cid="' + c.id + '">답글</button></div>'
+    + (repHtml ? '<div class="c-replies">' + repHtml + '</div>' : '')
+    + '</div></div>';
+}
+
+function commentsListHTML(p){
+  var list = p.comments.slice().sort(function(a, b){
+    var pa = a.pinned ? 0 : 1, pb = b.pinned ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return a.ts - b.ts;
+  });
+  if (!list.length) return '<div class="c-empty">아직 댓글이 없습니다. 첫 댓글을 남겨보세요.</div>';
+  return list.map(function(c){ return commentHTML(p, c); }).join('');
+}
+
+function commentsSheetHTML(){
+  var p = findPost(S.commentPost);
+  if (!p) return '';
+  var a = authorOf(p);
+  var rt = S.replyTarget && S.replyTarget.postId === p.id ? S.replyTarget : null;
+  var rtComment = rt ? p.comments.filter(function(c){ return c.id === rt.cid; })[0] : null;
+  var rtWho = rtComment ? personOfWho(rtComment.who) : null;
+  var ph = rtWho ? ('@' + rtWho.handle + ' 님에게 답글…') : (p.taggedMe ? '회원님을 태그한 게시물에 댓글을 남겨보세요' : '댓글을 남겨보세요 (@geonu.wav)');
+  var chip = rtWho
+    ? '<div class="reply-chip">' + ic('comment', 12) + '<span>@' + esc(rtWho.handle) + ' 님에게 답글 남기는 중</span><button data-action="cancel-reply" aria-label="답글 취소">' + ic('x', 12) + '</button></div>'
+    : '';
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">댓글 <span class="muted num" id="cCount">' + p.comments.length + '</span>'
+    + '<span class="storm-pill" id="stormPill" ' + (p.stormActive ? '' : 'hidden') + '><i></i>실시간 답글 폭주 중</span></div>'
+    + '<button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="c-mini"><div class="c-mini-cover">' + coverSVG(p) + '</div>'
+    + '<div class="c-mini-txt"><b>' + esc(a.name) + (a.verified ? ic('verified', 11, 'vbadge') : '') + '</b><span>' + esc(p.caption) + '</span></div>'
+    + (p.taggedMe ? '<span class="c-mini-chip">' + ic('tag', 11) + '회원님 태그됨</span>' : '')
+    + '</div>'
+    + '<div class="c-list" id="cList">' + commentsListHTML(p) + '</div>'
+    + chip
+    + '<form class="c-form" id="commentForm" autocomplete="off">' + avatarHTML(PERSONS.artist, 30)
+    + '<input id="commentInput" type="text" maxlength="140" placeholder="' + esc(ph) + '" value="' + esc(commentDraft) + '" aria-label="댓글 입력">'
+    + '<button type="submit" class="c-send" id="commentSend" ' + (commentDraft.trim() ? '' : 'disabled') + '>게시</button></form>';
+}
+
+function earningsSheetHTML(){
+  var list = state.earnings.slice().sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">수익 내역</div><button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="er-total"><span>누적 수익</span><b class="num">' + fmtWon(state.wallet) + '</b><em>보유 수익 · 가상 정산 (실제 입금 아님)</em></div>'
+    + '<div class="er-list">' + list.map(function(e){
+      return '<div class="er-item"><span class="er-ico">' + ic(kindIcon(e.kind), 15) + '</span>'
+        + '<div class="er-body"><b>' + esc(e.label) + '</b><span>' + esc(e.kind) + ' · <span class="num">' + fmtYMD(e.date) + '</span></span></div>'
+        + '<span class="er-amt num">+' + fmtWon(e.amount) + '</span></div>';
+    }).join('') + '</div>'
+    + '<div class="er-note">' + ic('shield', 11) + '모든 금액은 체험용 가상 정산입니다.</div>';
+}
+
+function editProfileSheetHTML(){
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">프로필 편집</div><button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="f-lab">소개글</div>'
+    + '<textarea id="editBio" class="f-ta" maxlength="90" placeholder="소개글">' + esc(editDraft.bio) + '</textarea>'
+    + '<div class="f-lab">활동 지역</div>'
+    + '<input id="editArea" class="f-in" type="text" maxlength="30" placeholder="예: SEOUL / DAEJEON" value="' + esc(editDraft.area) + '">'
+    + '<div class="f-lab">상태 메시지</div>'
+    + '<input id="editStatus" class="f-in" type="text" maxlength="50" placeholder="지금 하는 일을 한 줄로" value="' + esc(editDraft.status) + '">'
+    + '<button class="btn-upload" data-action="profile-save">' + ic('check', 16) + '저장</button>'
+    + '<div class="sh-note">' + ic('shield', 12) + '변경 내용은 이 브라우저에만 저장됩니다</div>';
+}
+
+function addStorySheetHTML(){
+  var t = THEMES[storyDraft.theme] || THEMES.violet;
+  var prev = storyDraft.text.trim() ? rich(esc(storyDraft.text)) : '<span class="ph">스토리에 남길 한 줄을 적어보세요</span>';
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">스토리 추가 <span class="muted">24시간 후 사라짐</span></div><button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="story-prev" id="storyPrev" style="background:linear-gradient(150deg,' + t.b + ',' + t.a + ' 72%)"><span>' + prev + '</span></div>'
+    + '<div class="f-lab">문구</div>'
+    + '<textarea id="storyText" class="f-ta" maxlength="90" placeholder="예: 《OBSIDIAN》 D-3 — 12.30 00:00">' + esc(storyDraft.text) + '</textarea>'
+    + '<div class="f-lab">분위기 배경</div>'
+    + '<div class="swatches story-swatches">' + THEME_KEYS.map(function(k){
+      return '<button class="sw ' + (storyDraft.theme === k ? 'active' : '') + '" data-action="story-theme" data-v="' + k + '" style="background:linear-gradient(135deg,' + THEMES[k].b + ',' + THEMES[k].c + ')" aria-label="배경 ' + k + '"></button>';
+    }).join('') + '</div>'
+    + '<button class="btn-upload" data-action="story-publish">' + ic('plus', 16) + '스토리에 올리기</button>'
+    + '<div class="sh-note">' + ic('shield', 12) + '가상 체험 · 실제로 게시되지 않습니다</div>';
+}
+
+function highlightSheetHTML(h){
+  return '<div class="sh-grab"></div>'
+    + '<div class="sh-head"><div class="sh-title">하이라이트</div><button class="icon-btn" data-action="close-sheet" aria-label="닫기">' + ic('x', 22) + '</button></div>'
+    + '<div class="hl-hero">' + coverSVG({ id:'hl-' + h.id, type:h.type, theme:h.theme }) + '<div class="hl-hero-txt"><b>' + esc(h.label) + '</b><span>' + esc(h.sub) + '</span></div></div>'
+    + '<div class="hl-desc">' + esc(h.desc) + '</div>'
+    + '<div class="hl-list">' + h.items.map(function(it){
+      return '<div class="hl-li">' + ic(typeIcon(it.type), 13) + '<span>' + esc(it.t) + '</span><span class="num">' + esc(it.meta) + '</span></div>';
+    }).join('') + '</div>'
+    + '<div class="sh-note">' + ic('shield', 12) + '가상 체험 하이라이트입니다</div>';
+}
+
+function renderSheet(){
+  var sh = $('#sheet');
+  sh.className = 'sheet ' + (S.sheet || '');
+  if (S.sheet === 'composer') sh.innerHTML = composerSheetHTML();
+  else if (S.sheet === 'comments') sh.innerHTML = commentsSheetHTML();
+  else if (S.sheet === 'earnings') sh.innerHTML = earningsSheetHTML();
+  else if (S.sheet === 'editprofile') sh.innerHTML = editProfileSheetHTML();
+  else if (S.sheet === 'addstory') sh.innerHTML = addStorySheetHTML();
+  else if (S.sheet === 'highlight'){
+    var h = HIGHLIGHTS.filter(function(x){ return x.id === S.sheetArg; })[0];
+    sh.innerHTML = h ? highlightSheetHTML(h) : '';
+  }
+}
+
+function openSheet(kind, arg){
+  S.sheet = kind; S.sheetArg = arg || null;
+  if (kind === 'composer') draft = defaultDraft();
+  if (kind === 'comments'){ S.commentPost = arg; commentDraft = ''; S.replyTarget = null; }
+  if (kind === 'editprofile') editDraft = { bio: state.profile.bio || '', area: state.profile.area || '', status: state.profile.status || '' };
+  if (kind === 'addstory') storyDraft = { text:'', theme:'violet' };
+  var wrap = $('#sheetWrap');
+  wrap.hidden = false;
+  renderSheet();
+  var sh = $('#sheet'); if (sh) sh.scrollTop = 0;
+  requestAnimationFrame(function(){ wrap.classList.add('open'); });
+}
+
+function closeSheet(){
+  if (!S.sheet) return;
+  var wrap = $('#sheetWrap');
+  wrap.classList.remove('open');
+  S.sheet = null; S.sheetArg = null; S.commentPost = null; S.replyTarget = null;
+  setTimeout(function(){
+    if (!S.sheet){ wrap.hidden = true; $('#sheet').innerHTML = ''; }
+  }, 260);
+}
+
+function refreshCommentsOnly(){
+  var p = findPost(S.commentPost);
+  if (!p || S.sheet !== 'comments') return;
+  var listEl = $('#cList');
+  if (!listEl) return;
+  var st = listEl.scrollTop;
+  listEl.innerHTML = commentsListHTML(p);
+  listEl.scrollTop = st;
+  var cnt = $('#cCount'); if (cnt) cnt.textContent = p.comments.length;
+  var pill = $('#stormPill'); if (pill) pill.hidden = !p.stormActive;
+}
+
+/* =========================================================
+   story viewer
+   ========================================================= */
+var svTimer = null, storyReplyText = '', liveChatDraft = '';
+function storyById(id){ for (var i = 0; i < state.stories.length; i++) if (state.stories[i].id === id) return state.stories[i]; return null; }
+
+function openStoryView(sid, idx){
+  var st = storyById(sid); if (!st || !st.items.length) return;
+  S.storyView = { sid: sid, idx: idx || 0 };
+  if (!st.mine) st.seen = true;
+  storyReplyText = '';
+  save();
+  renderStoryViewer();
+  refreshUI();
+}
+
+function renderStoryViewer(){
+  var sv = $('#storyViewer');
+  if (svTimer){ clearTimeout(svTimer); svTimer = null; }
+  if (!S.storyView){ sv.hidden = true; sv.innerHTML = ''; return; }
+  var st = storyById(S.storyView.sid);
+  if (!st || !st.items.length){ closeStoryViewer(); return; }
+  if (S.storyView.idx < 0) S.storyView.idx = 0;
+  if (S.storyView.idx >= st.items.length){
+    var order = state.stories;
+    var i = order.indexOf(st);
+    var next = order[i + 1];
+    if (next && next.items.length && !next.mine){
+      S.storyView = { sid: next.id, idx: 0 };
+      next.seen = true; storyReplyText = '';
+      save();
+      return renderStoryViewer();
+    }
+    closeStoryViewer();
+    return;
+  }
+  var idx = S.storyView.idx;
+  var item = st.items[idx];
+  var p = personOfWho(st.who);
+  var t = THEMES[item.theme] || THEMES.violet;
+  sv.hidden = false;
+  sv.innerHTML = '<div class="sv-top">'
+    + '<div class="sv-bars">' + st.items.map(function(_, k){ return '<i class="' + (k < idx ? 'done' : k === idx ? 'now' : '') + '"></i>'; }).join('') + '</div>'
+    + '<div class="sv-head">' + avatarHTML({ name:p.name, handle:p.handle, hue:p.hue, verified:p.verified, short:p.short }, 34)
+    + '<div class="sv-who"><div class="sv-name">' + esc(st.mine ? '박건우' : p.name) + (p.verified ? ic('verified', 12, 'vbadge') : '') + '</div>'
+    + '<div class="sv-time num">' + fmtRel(item.ts) + ' · ' + (st.mine ? '조회 ' + fmtNum(st.viewers || 0) + '명 · 24시간 후 사라짐' : '24시간 후 사라짐') + '</div></div>'
+    + '<button class="icon-btn" data-action="story-close" aria-label="스토리 닫기">' + ic('x', 22) + '</button></div></div>'
+    + '<div class="sv-body" style="background:linear-gradient(160deg,' + t.b + ',' + t.a + ' 74%)"><span class="sv-tint"></span>'
+    + '<div class="sv-text">' + rich(esc(item.text)) + '</div>'
+    + '<button class="sv-nav prev" data-action="story-prev" aria-label="이전 스토리"></button>'
+    + '<button class="sv-nav next" data-action="story-next" aria-label="다음 스토리"></button></div>'
+    + (st.mine
+      ? '<div class="sv-foot"><div class="sv-viewers">' + ic('eye', 14) + '조회 ' + fmtNum(st.viewers || 0) + '명</div><button class="sv-owned" data-action="story-add" aria-label="스토리 추가">' + ic('plus', 18) + '</button></div>'
+      : '<form class="sv-foot" id="storyReplyForm" autocomplete="off">'
+        + '<input id="storyReplyInput" type="text" maxlength="140" placeholder="' + esc(p.name) + '에게 스토리 답장…" value="' + esc(storyReplyText) + '" aria-label="스토리 답장">'
+        + '<button type="button" class="sv-heart ' + (item.liked ? 'on' : '') + '" data-action="story-like" aria-label="스토리 좋아요">' + ic('heart', 20) + '</button>'
+        + '<button type="submit" class="sv-send" id="storySendBtn" ' + (storyReplyText.trim() ? '' : 'disabled') + ' aria-label="답장 보내기">' + ic('send', 18) + '</button></form>');
+  svTimer = setTimeout(function(){ storyNext(); }, 6000);
+}
+
+function storyNext(){ if (!S.storyView) return; S.storyView.idx++; renderStoryViewer(); }
+function storyPrev(){ if (!S.storyView) return; if (S.storyView.idx <= 0){ S.storyView.idx = 0; return renderStoryViewer(); } S.storyView.idx--; renderStoryViewer(); }
+
+function toggleStoryLike(){
+  if (!S.storyView) return;
+  var st = storyById(S.storyView.sid); if (!st) return;
+  var item = st.items[S.storyView.idx]; if (!item) return;
+  item.liked = !item.liked;
+  var btn = $('.sv-heart'); if (btn) btn.classList.toggle('on', item.liked);
+  save();
+  toast(item.liked ? '스토리에 좋아요를 보냈습니다' : '좋아요를 취소했습니다');
+}
+
+function closeStoryViewer(){
+  S.storyView = null;
+  if (svTimer){ clearTimeout(svTimer); svTimer = null; }
+  var sv = $('#storyViewer'); sv.hidden = true; sv.innerHTML = '';
+  refreshUI();
+}
+
+function sendStoryReplyFromInput(){
+  if (!S.storyView) return;
+  var st = storyById(S.storyView.sid); if (!st) return;
+  sendStoryReply(st, storyReplyText);
+}
+
+function sendStoryReply(st, text){
+  text = String(text || '').trim(); if (!text) return;
+  var p = personOfWho(st.who);
+  var t = null;
+  for (var i = 0; i < state.threads.length; i++) if (state.threads[i].handle === p.handle){ t = state.threads[i]; break; }
+  if (!t){
+    t = { id: uid('t'), name: p.name, handle: p.handle, hue: p.hue, verified: !!p.verified, cat: 'fan', label: '스토리 답장', unread: 0, messages: [] };
+    state.threads.unshift(t);
+  }
+  t.messages.push({ from:'me', text: text, ts: Date.now() });
+  storyReplyText = '';
+  var inp = $('#storyReplyInput'); if (inp) inp.value = '';
+  var sb = $('#storySendBtn'); if (sb) sb.disabled = true;
+  save();
+  toast(p.name + ' 님에게 스토리 답장을 보냈습니다 · DM 전송');
+  later(1300, function(){
+    var tt = findThread(t.id); if (!tt) return;
+    var reply = tt.cat === 'offer' ? '스토리 답장 감사합니다. 메일로 자세한 내용 보내드릴게요.'
+      : pick(['스토리 답장 감사합니다!!', '와 답장 달아주시다니… 스토리 저장했어요', '헐 진짜 답장이다 ㅠㅠ', '고마워요! 다음 스토리도 기대해 주세요']);
+    tt.messages.push({ from:'them', text: reply, ts: Date.now() });
+    if (!(S.tab === 'dm' && S.openThread === tt.id)) tt.unread = (tt.unread || 0) + 1;
+    save();
+    if (S.openThread === tt.id) refreshThreadMsgs(tt);
+    if (S.tab === 'dm' && !S.openThread) renderTab({ keep: true });
+    renderTabbar();
+  });
+}
+
+function updateStoryDraftUI(){
+  if (!storyDraft) return;
+  var t = THEMES[storyDraft.theme] || THEMES.violet;
+  var pv = $('#storyPrev');
+  if (pv){
+    pv.style.background = 'linear-gradient(150deg,' + t.b + ',' + t.a + ' 72%)';
+    pv.innerHTML = '<span>' + (storyDraft.text.trim() ? rich(esc(storyDraft.text)) : '<span class="ph">스토리에 남길 한 줄을 적어보세요</span>') + '</span>';
+  }
+  $$('.story-swatches .sw').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-v') === storyDraft.theme); });
+}
+
+function publishStory(){
+  if (!storyDraft) return;
+  var text = (storyDraft.text || '').trim();
+  if (!text){ toast('스토리에 남길 문구를 입력해 주세요'); return; }
+  var mine = null;
+  for (var i = 0; i < state.stories.length; i++) if (state.stories[i].mine){ mine = state.stories[i]; break; }
+  if (!mine){ mine = { id:'st-mine', mine:true, who:'artist', seen:true, viewers: 0, items: [] }; state.stories.unshift(mine); }
+  mine.items.unshift({ text: text, theme: storyDraft.theme, ts: Date.now() });
+  mine.seen = true;
+  save();
+  closeSheet();
+  refreshUI();
+  toast('스토리를 올렸습니다 · 24시간 후 사라짐');
+  later(320, function(){ if (!S.storyView) openStoryView('st-mine', 0); });
+}
+
+/* =========================================================
+   live broadcast simulator
+   ========================================================= */
+var liveChatIdx = 0, liveAutoIdx = 0;
+
+function liveLater(ms, fn){
+  if (!live) return;
+  var t = setTimeout(function(){
+    if (!live || live.ended) return;
+    try { fn(); } catch (e) {}
+  }, ms);
+  live.reactTimers.push(t);
+}
+
+function startLive(){
+  if (live) return;
+  if (S.storyView) closeStoryViewer();
+  if (S.sheet) closeSheet();
+  live = { viewers: 1240, peak: 1240, chats: [], giftTotal: 0, sent: 0, startTs: Date.now(), ended: false, summary: null, reactTimers: [], viewTimer: null, chatTimer: null, giftTimer: null };
+  liveChatDraft = '';
+  var ov = $('#liveOverlay');
+  ov.hidden = false;
+  ov.innerHTML = '<div class="live-top">'
+    + '<span class="live-badge"><i></i>LIVE</span>'
+    + '<span class="live-viewers">' + ic('eye', 12) + '<b class="num" id="liveViewers">1,240</b>명</span>'
+    + '<span class="live-gift-chip">' + ic('gift', 12) + '<b class="num" id="liveGift">₩0</b></span>'
+    + '<span class="sp"></span>'
+    + '<button class="live-end" data-action="live-end">방송 종료</button></div>'
+    + '<div class="live-stage"><div class="live-av">' + avatarHTML(PERSONS.artist, 84) + '</div>'
+    + '<div class="live-name">박건우' + ic('verified', 14, 'vbadge') + '</div>'
+    + '<div class="live-handle mono">@geonu.wav</div>'
+    + '<div class="live-status"><span class="eq-live"><i></i><i></i><i></i><i></i></span>무대 뒤에서 잠깐 켜봤다 · 라이브</div></div>'
+    + '<div class="live-chat" id="liveChat"></div>'
+    + '<form class="live-compose" id="liveForm" autocomplete="off">'
+    + '<input id="liveInput" type="text" maxlength="120" placeholder="직접 말하기 (채팅)" aria-label="라이브 채팅 입력">'
+    + '<button type="submit" class="live-send" id="liveSend" disabled aria-label="보내기">' + ic('send', 19) + '</button></form>';
+  if (liveChatIdx === 0) live.chats.push({ sys: true, text: '라이브 방송이 시작되었습니다' });
+  renderLiveChat();
+
+  live.viewTimer = setInterval(liveTick, 800);
+  function chatLoop(){
+    if (!live || live.ended) return;
+    liveFanChat();
+    if (live) live.chatTimer = setTimeout(chatLoop, randInt(850, 1450));
+  }
+  live.chatTimer = setTimeout(chatLoop, 600);
+  function giftLoop(){
+    if (!live || live.ended) return;
+    liveGift();
+    if (live) live.giftTimer = setTimeout(giftLoop, randInt(3000, 4200));
+  }
+  live.giftTimer = setTimeout(giftLoop, 1800);
+}
+
+function liveTick(){
+  if (!live || live.ended) return;
+  var elapsed = Date.now() - live.startTs;
+  live.viewers += randInt(18, 62) + Math.floor(elapsed / 15000) * 5;
+  if (live.viewers > live.peak) live.peak = live.viewers;
+  var el = $('#liveViewers'); if (el) el.textContent = fmtNum(live.viewers);
+}
+
+function renderLiveChat(){
+  var box = $('#liveChat'); if (!box || !live) return;
+  box.innerHTML = live.chats.map(function(c){
+    if (c.gift) return '<div class="lc gift"><span class="lc-g">' + ic('gift', 12) + '<span>' + esc(c.text) + '</span></span></div>';
+    if (c.sys) return '<div class="lc gift"><span class="lc-g">' + ic('radio', 12) + '<span>' + esc(c.text) + '</span></span></div>';
+    if (c.me) return '<div class="lc me">' + avatarHTML(PERSONS.artist, 22) + '<div class="lc-t"><b>박건우</b><span>' + rich(esc(c.text)) + '</span></div></div>';
+    var p = personOfWho(c.who);
+    return '<div class="lc">' + avatarHTML(p, 22) + '<div class="lc-t"><b>@' + esc(p.handle) + '</b><span>' + rich(esc(c.text)) + '</span></div></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function liveFanChat(){
+  if (!live || live.ended) return;
+  var row = LIVE_CHAT_POOL[liveChatIdx % LIVE_CHAT_POOL.length]; liveChatIdx++;
+  live.chats.push({ who: row[0], text: row[1] });
+  if (live.chats.length > 40) live.chats.shift();
+  renderLiveChat();
+}
+
+function liveGift(){
+  if (!live || live.ended) return;
+  var g = pick(LIVE_GIFTS);
+  live.giftTotal += g[2];
+  var p = personOfWho(g[0]);
+  live.chats.push({ gift:true, text: '@' + p.handle + ' 님이 ' + g[1] + ' 선물 · +' + fmtWon(g[2]) });
+  if (live.chats.length > 40) live.chats.shift();
+  renderLiveChat();
+  var ge = $('#liveGift'); if (ge) ge.textContent = fmtWon(live.giftTotal);
+}
+
+function sendLiveChat(){
+  if (!live || live.ended) return;
+  var text = liveChatDraft.trim(); if (!text) return;
+  live.sent++;
+  live.chats.push({ me:true, text: text });
+  liveChatDraft = '';
+  var inp = $('#liveInput'); if (inp) inp.value = '';
+  var sb = $('#liveSend'); if (sb) sb.disabled = true;
+  renderLiveChat();
+  live.viewers += randInt(160, 420);
+  if (live.viewers > live.peak) live.peak = live.viewers;
+  var ve = $('#liveViewers'); if (ve) ve.textContent = fmtNum(live.viewers);
+  var reacts = ['미쳤다 방금 말했어', 'ㅋㅋㅋㅋㅋ 직접 말하니까 좋다', '형 목소리 라이브로 들린다', '캡처 완료… 소장한다', '와 팬서비스 미쳤다', '방금 멘트 다시 듣고 싶다'];
+  var keys = ['hanrim','jiho','hyun','yeonwoo','nocap','jiwoo','highnote','nightbus','sora','minji','dohyun'];
+  var n = randInt(3, 5);
+  for (var i = 0; i < n; i++){
+    (function(i){
+      liveLater(350 + i * 300, function(){
+        live.chats.push({ who: keys[(live.sent * 3 + i) % keys.length], text: reacts[(live.sent + i) % reacts.length] });
+        if (live.chats.length > 40) live.chats.shift();
+        renderLiveChat();
+      });
+    })(i);
+  }
+  if (Math.random() < 0.65) liveLater(900, liveGift);
+}
+
+function clearLiveTimers(){
+  if (!live) return;
+  if (live.viewTimer) clearInterval(live.viewTimer);
+  if (live.chatTimer) clearTimeout(live.chatTimer);
+  if (live.giftTimer) clearTimeout(live.giftTimer);
+  (live.reactTimers || []).forEach(function(t){ clearTimeout(t); });
+  live.viewTimer = live.chatTimer = live.giftTimer = null;
+  live.reactTimers = [];
+}
+
+function endLive(){
+  if (!live || live.ended) return;
+  live.ended = true;
+  clearLiveTimers();
+  if (live.giftTotal === 0) live.giftTotal = randInt(3, 6) * 1000;
+  var durSec = Math.max(1, Math.round((Date.now() - live.startTs) / 1000));
+  var grow = Math.floor((live.peak - 1000) * 0.34) + randInt(90, 220);
+  if (grow < 120) grow = randInt(120, 260);
+  var lgrow = randInt(800, 2400);
+  live.summary = { peak: live.peak, viewers: live.viewers, followers: grow, gift: live.giftTotal, listeners: lgrow, dur: durSec, startedAt: live.startTs };
+  var ov = $('#liveOverlay');
+  ov.insertAdjacentHTML('beforeend', '<div class="live-summary" id="liveSummary">'
+    + '<div class="ls-ico">' + ic('check', 26) + '</div>'
+    + '<div class="ls-title">라이브 방송 종료</div>'
+    + '<div class="ls-sub num">' + fmtClock(durSec) + ' 방송 · ' + fmtStamp(live.startTs) + '</div>'
+    + '<div class="ls-grid">'
+    + '<div class="ls-cell"><span>최고 시청자</span><b class="num">' + fmtNum(live.peak) + '명</b></div>'
+    + '<div class="ls-cell"><span>새 팔로워</span><b class="num em">+' + fmtNum(grow) + '명</b></div>'
+    + '<div class="ls-cell"><span>가상 후원·선물</span><b class="num em">' + fmtWon(live.giftTotal) + '</b></div>'
+    + '<div class="ls-cell"><span>월간 리스너</span><b class="num">+' + fmtNum(lgrow) + '명</b></div>'
+    + '</div>'
+    + '<button class="btn-white lg" data-action="live-settle">정산 받고 닫기</button>'
+    + '<div class="ls-note">가상 체험 · 실제 방송·후원·입금이 아닙니다</div></div>');
+  var sm = $('#liveSummary'); if (sm) sm.scrollTop = 0;
+}
+
+function settleLive(){
+  if (!live || !live.summary) return;
+  var sm = live.summary;
+  state.wallet += sm.gift;
+  state.followers += sm.followers;
+  state.listeners += sm.listeners;
+  state.liveCount = (state.liveCount || 0) + 1;
+  state.earnings.unshift({ id: uid('e'), label: '라이브 방송 가상 후원', kind: '라이브 방송', amount: sm.gift, date: ymdOf(new Date()) });
+  state.notifs.unshift(notif(uid('n'), 'money', '라이브 방송 정산 — <b>가상 후원</b>', '최고 시청자 ' + fmtNum(sm.peak) + '명 · 후원 ' + fmtWon(sm.gift) + ' 가상 입금', Date.now(), false, { tab:'profile', earnings:true }));
+  state.notifs.unshift(notif(uid('n'), 'follow', '<b>라이브 방송</b>에서 새 팔로워가 늘었습니다', '+' + fmtNum(sm.followers) + '명 · 최고 시청자 ' + fmtNum(sm.peak) + '명', Date.now(), false, { tab:'profile' }));
+  save();
+  closeLiveOverlay();
+  live = null;
+  showBanner({ amount: sm.gift, title: '라이브 방송 가상 후원', kind: '라이브 방송', wallet: state.wallet, grow: sm.followers });
+  toast('라이브 정산 완료 · 팔로워 +' + fmtNum(sm.followers) + ' · 리스너 +' + fmtNum(sm.listeners));
+  refreshUI();
+}
+
+function closeLiveOverlay(){
+  clearLiveTimers();
+  var ov = $('#liveOverlay');
+  ov.hidden = true; ov.innerHTML = '';
+}
+
+/* =========================================================
+   settlement banner
+   ========================================================= */
+function showBanner(d){
+  var el = $('#settleBanner');
+  if (!el) return;
+  if (bannerTimer) clearTimeout(bannerTimer);
+  if (bannerResetTimer) clearTimeout(bannerResetTimer);
+  $('#sbWon').textContent = '+' + fmtWon(d.amount);
+  $('#sbMain').textContent = d.title + ' · ' + d.kind + ' 정산 완료';
+  $('#sbSub').textContent = '보유 수익 ' + fmtWon(d.wallet) + ' · 팔로워 +' + fmtNum(d.grow);
+  el.classList.remove('out', 'dragging', 'show');
+  el.style.transform = '';
+  el.setAttribute('aria-hidden', 'false');
+  void el.offsetWidth;
+  el.classList.add('show');
+  var pr = $('#sbProgress');
+  if (pr){ pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); }
+  bannerTimer = setTimeout(function(){ hideBanner('auto'); }, 10000);
+}
+
+function hideBanner(source){
+  var el = $('#settleBanner');
+  if (!el) return;
+  if (bannerTimer){ clearTimeout(bannerTimer); bannerTimer = null; }
+  el.classList.remove('show', 'dragging');
+  el.classList.add('out');
+  el.style.transform = '';
+  el.setAttribute('aria-hidden', 'true');
+  var pr = $('#sbProgress'); if (pr) pr.classList.remove('run');
+  if (bannerResetTimer) clearTimeout(bannerResetTimer);
+  bannerResetTimer = setTimeout(function(){ el.classList.remove('out'); }, 340);
+}
+
+function initBannerDrag(){
+  var el = $('#settleBanner');
+  var dragging = false, startY = 0, dy = 0, pid = null;
+  el.addEventListener('pointerdown', function(e){
+    if (e.target && e.target.closest && e.target.closest('.sban-x')) return;
+    if (el.getAttribute('aria-hidden') === 'true' || !el.classList.contains('show')) return;
+    dragging = true; startY = e.clientY; dy = 0; pid = e.pointerId;
+    el.classList.add('dragging');
+    try { if (el.setPointerCapture && pid != null) el.setPointerCapture(pid); } catch (_) {}
+  });
+  el.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    dy = Math.min(0, e.clientY - startY);
+    el.style.transform = 'translateY(' + dy + 'px)';
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    el.classList.remove('dragging');
+    el.style.transform = '';
+    if (dy < -40){ hideBanner('swipe'); }
+  }
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+}
+
+var toastTimerSeq = 0;
+function toast(text){
+  var root = $('#toastRoot');
+  if (!root) return;
+  var el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = text;
+  root.appendChild(el);
+  while (root.children.length > 3) root.removeChild(root.firstChild);
+  requestAnimationFrame(function(){ el.classList.add('on'); });
+  setTimeout(function(){ el.classList.remove('on'); setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 280); }, 2300);
+}
+
+/* =========================================================
+   audio — lo-fi hip hop loop via WebAudio (no external files)
+   ========================================================= */
+var actx = null, noiseBuf = null, audioBus = null, audioTimer = null, audioNext = 0, audioStep = 0, audioTrack = -1;
+
+function ensureAudio(){
+  if (actx) return true;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    actx = new AC();
+    var len = Math.floor(actx.sampleRate * 0.4);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    return true;
+  } catch (e){ actx = null; return false; }
+}
+function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+function stopAudioBus(){
+  if (audioTimer){ clearInterval(audioTimer); audioTimer = null; }
+  if (audioBus && actx){
+    var b = audioBus; audioBus = null;
+    try {
+      b.gain.setTargetAtTime(0, actx.currentTime, 0.05);
+      setTimeout(function(){ try { b.disconnect(); } catch (_) {} }, 420);
+    } catch (_) { try { b.disconnect(); } catch (__) {} }
+  } else audioBus = null;
+}
+
+function startAudioLoop(i){
+  if (!ensureAudio()) return false;
+  try { if (actx.state === 'suspended' && actx.resume) actx.resume().catch(function(){}); } catch (_) {}
+  stopAudioBus();
+  try {
+    audioBus = actx.createGain();
+    audioBus.gain.value = 0.0;
+    audioBus.connect(actx.destination);
+    try { audioBus.gain.setTargetAtTime(0.34, actx.currentTime, 0.08); } catch (_) { audioBus.gain.value = 0.34; }
+    audioTrack = i; audioStep = 0; audioNext = actx.currentTime + 0.06;
+    audioTimer = setInterval(audioSchedule, 40);
+    audioSchedule();
+    return true;
+  } catch (e){ return false; }
+}
+
+function audioSchedule(){
+  if (!actx || !audioBus || audioTrack < 0) return;
+  try {
+    var tr = TRACKS[audioTrack];
+    var stepDur = 60 / tr.bpm / 4;
+    var guard = 0;
+    while (audioNext < actx.currentTime + 0.12 && guard < 8){
+      var g = audioStep;
+      var bar = Math.floor(g / 16), s = g % 16;
+      var t = audioNext + (s % 2 === 1 ? (tr.swing || 0) : 0) * stepDur;
+      schedStep(tr, bar, s, t, stepDur);
+      audioStep++; audioNext += stepDur; guard++;
+    }
+  } catch (e){}
+}
+
+function schedStep(tr, bar, s, t, sd){
+  var ch = tr.chords[bar % tr.chords.length];
+  var root = ch[0] - 12;
+  if (s === 0) playPad(ch, t, sd * 16);
+  if (s === 0 || s === 3 || s === 7 || s === 10 || s === 13) playKick(t, 0.9);
+  if (s === 4 || s === 12) playSnare(t, 0.5);
+  if (s % 2 === 0) playHat(t, s % 4 === 2 ? 0.15 : 0.09);
+  if (s === 0) playBass(root, t, sd * 5);
+  if (s === 6) playBass(root + 12, t, sd * 2.4);
+  if (s === 10) playBass(root, t, sd * 3);
+  if (s === 14) playBass(root + 7, t, sd * 2);
+  if (s === 8) playChordStab(ch, t, sd * 2.5);
+}
+
+function playKick(t, amt){
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(46, t + 0.13);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(amt, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+  o.connect(g); g.connect(audioBus);
+  o.start(t); o.stop(t + 0.28);
+}
+function playSnare(t, amt){
+  if (noiseBuf){
+    var n = actx.createBufferSource(); n.buffer = noiseBuf;
+    var f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.8;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(amt * 0.55, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    n.connect(f); f.connect(g); g.connect(audioBus);
+    n.start(t); n.stop(t + 0.16);
+  }
+  var o = actx.createOscillator(), g2 = actx.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(185, t);
+  g2.gain.setValueAtTime(amt * 0.5, t);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  o.connect(g2); g2.connect(audioBus);
+  o.start(t); o.stop(t + 0.12);
+}
+function playHat(t, amt){
+  if (!noiseBuf) return;
+  var n = actx.createBufferSource(); n.buffer = noiseBuf;
+  var f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7200;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(amt, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  n.connect(f); f.connect(g); g.connect(audioBus);
+  n.start(t); n.stop(t + 0.06);
+}
+function playBass(midi, t, dur){
+  var o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+  o.type = 'triangle'; o.frequency.value = mtof(midi);
+  f.type = 'lowpass'; f.frequency.value = 420;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.28, t + 0.015);
+  g.gain.setValueAtTime(0.28, t + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(f); f.connect(g); g.connect(audioBus);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function playPad(notes, t, dur){
+  var f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 0.4;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.085, t + 0.25);
+  g.gain.setValueAtTime(0.085, t + dur * 0.7);
+  g.gain.linearRampToValueAtTime(0.0001, t + dur);
+  f.connect(g); g.connect(audioBus);
+  notes.forEach(function(m, i){
+    var o = actx.createOscillator();
+    o.type = i % 2 ? 'sine' : 'triangle';
+    o.frequency.value = mtof(m); o.detune.value = (i - 1) * 4;
+    o.connect(f); o.start(t); o.stop(t + dur + 0.05);
+  });
+}
+function playChordStab(notes, t, dur){
+  var f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1200;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  f.connect(g); g.connect(audioBus);
+  notes.forEach(function(m){
+    var o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = mtof(m + 12);
+    o.connect(f); o.start(t); o.stop(t + dur + 0.03);
+  });
+}
+
+/* =========================================================
+   player controls
+   ========================================================= */
+function updatePlayerProgressDOM(){
+  var bar = $('#trackProg'), tm = $('#trkTime');
+  if (player.idx < 0){ if (bar) bar.style.width = '0%'; if (tm) tm.textContent = '0:00 / 0:00'; return; }
+  var d = durSec(TRACKS[player.idx].dur);
+  var pct = Math.min(100, (player.elapsed / d) * 100);
+  if (bar) bar.style.width = pct.toFixed(2) + '%';
+  if (tm) tm.textContent = fmtClock(player.elapsed) + ' / ' + TRACKS[player.idx].dur;
+}
+function stopPlayerTick(){ if (playerTick){ clearInterval(playerTick); playerTick = null; } }
+function startPlayerTick(){
+  stopPlayerTick();
+  playerTick = setInterval(function(){
+    if (!player.playing || player.idx < 0) return;
+    player.elapsed += 0.25;
+    var d = durSec(TRACKS[player.idx].dur);
+    if (player.elapsed >= d){ playTrack((player.idx + 1) % TRACKS.length); return; }
+    updatePlayerProgressDOM();
+  }, 250);
+}
+function toggleTrack(i){
+  if (player.idx === i && player.playing){ pausePlayer(); return; }
+  playTrack(i);
+}
+function playTrack(i){
+  if (i < 0 || i >= TRACKS.length) i = 0;
+  player.idx = i; player.playing = true; player.elapsed = 0;
+  startAudioLoop(i);
+  startPlayerTick();
+  refreshUI();
+  updatePlayerProgressDOM();
+}
+function pausePlayer(){
+  player.playing = false;
+  stopAudioBus();
+  stopPlayerTick();
+  refreshUI();
+  updatePlayerProgressDOM();
+}
+function stopPlayer(){
+  player.playing = false; player.idx = -1; player.elapsed = 0;
+  stopAudioBus(); stopPlayerTick();
+}
+
+/* =========================================================
+   actions
+   ========================================================= */
+function toggleLike(id){
+  var p = findPost(id); if (!p) return;
+  p.liked = !p.liked; p.likes = Math.max(0, p.likes + (p.liked ? 1 : -1));
+  save();
+  if (S.tab === 'feed') renderTab({ keep: true });
+}
+function toggleBookmark(id){
+  var p = findPost(id); if (!p) return;
+  p.saved = !p.saved;
+  save();
+  toast(p.saved ? '게시물을 저장했습니다' : '저장을 취소했습니다');
+  if (S.tab === 'feed') renderTab({ keep: true });
+}
+function sharePost(id){
+  var url = 'https://okhi4532-rgb.github.io/archive99/rapper-sns/#post-' + id;
+  try { if (navigator.clipboard && navigator.clipboard.writeText){ var pr = navigator.clipboard.writeText(url); if (pr && pr.catch) pr.catch(function(){}); } } catch (e) {}
+  toast('링크를 복사했습니다');
+}
+function toggleCommentLike(cid){
+  var p = findPost(S.commentPost); if (!p) return;
+  var c = p.comments.filter(function(x){ return x.id === cid; })[0]; if (!c) return;
+  c.liked = !c.liked;
+  c.likes = Math.max(0, (c.likes || 0) + (c.liked ? 1 : -1));
+  save();
+  refreshCommentsOnly();
+  if (S.tab === 'feed') renderTab({ keep: true });
+}
+function setReplyTarget(cid){
+  var p = findPost(S.commentPost); if (!p) return;
+  S.replyTarget = { postId: p.id, cid: cid };
+  renderSheet();
+  var inp = $('#commentInput'); if (inp) try { inp.focus(); } catch (_) {}
+}
+
+function onNotif(id){
+  var n = null;
+  for (var i = 0; i < state.notifs.length; i++) if (state.notifs[i].id === id){ n = state.notifs[i]; break; }
+  if (!n) return;
+  n.read = true; save();
+  var t = n.target || {};
+  if (t.tab === 'dm' && t.thread){
+    S.tab = 'dm';
+    renderTopbar(); renderTab(); $('#scroll').scrollTop = 0; renderTabbar();
+    openThread(t.thread);
+  } else if (t.tab === 'feed'){
+    S.tab = 'feed';
+    renderTopbar(); renderTabbar();
+    var p = t.post ? findPost(t.post) : null;
+    renderTab();
+    if (p){
+      var el = document.getElementById('post-' + p.id);
+      if (el){
+        el.scrollIntoView({ block: 'start' });
+        el.classList.add('flash');
+        setTimeout(function(){ if (el) el.classList.remove('flash'); }, 1700);
+      }
+      if (t.comments) openSheet('comments', p.id);
+    } else {
+      $('#scroll').scrollTop = 0;
+    }
+  } else if (t.tab === 'schedule'){
+    S.tab = 'schedule'; renderTopbar(); renderTab(); $('#scroll').scrollTop = 0; renderTabbar();
+    if (t.sched){
+      var se = document.getElementById('sched-' + t.sched);
+      if (se){ se.scrollIntoView({ block: 'center' }); se.classList.add('flash'); setTimeout(function(){ if (se) se.classList.remove('flash'); }, 1700); }
+    }
+  } else if (t.tab === 'profile'){
+    S.tab = 'profile'; renderTopbar(); renderTab(); $('#scroll').scrollTop = 0; renderTabbar();
+    if (t.earnings) openSheet('earnings');
+  } else {
+    renderTopbar(); renderTab({ keep: true }); renderTabbar();
+  }
+}
+
+function markAllRead(){
+  state.notifs.forEach(function(n){ n.read = true; });
+  save(); refreshUI();
+  toast('모든 알림을 읽음 처리했습니다');
+}
+
+function completeSchedule(id){
+  var s = findSched(id); if (!s || s.status !== '예정' || busySid) return;
+  busySid = id; busyPhase = 1;
+  renderTab({ keep: true });
+  later(650, function(){
+    if (busySid !== id) return;
+    busyPhase = 2; renderTab({ keep: true });
+  });
+  later(1100, function(){ settleSchedule(id); });
+}
+
+function settleSchedule(id){
+  var s = findSched(id);
+  busySid = null; busyPhase = 0;
+  if (!s || s.status === '완료'){ renderTab({ keep: true }); return; }
+  var d = new Date();
+  s.status = '완료';
+  s.completedAt = ymdOf(d);
+  state.wallet += s.fee;
+  state.earnings.unshift({ id: uid('e'), label: s.title + ' — ' + s.kind + ' 개런티', kind: s.kind, amount: s.fee, date: s.completedAt });
+  var grow = s.tier === 'stage' ? randInt(2400, 4500) : s.tier === 'ad' ? randInt(1200, 2000) : randInt(1400, 2600);
+  state.followers += grow;
+  state.listeners += s.tier === 'stage' ? randInt(2000, 4500) : s.tier === 'ad' ? randInt(600, 1200) : randInt(900, 1600);
+  state.notifs.unshift(notif(uid('n'), 'money', '수익 정산 완료 — <b>' + esc(s.title) + '</b>', s.kind + ' · ' + fmtWon(s.fee) + ' 가상 입금', Date.now(), false, { tab:'profile', earnings:true }));
+  save();
+  refreshUI();
+  showBanner({ amount: s.fee, title: s.title, kind: s.kind, wallet: state.wallet, grow: grow });
+  toast('팔로워 +' + fmtNum(grow) + ' · 보유 수익 ' + fmtWon(state.wallet));
+  hypeAfterComplete(s);
+}
+
+function hypeAfterComplete(s){
+  var tier = s.tier;
+  var poolC = tier === 'stage' ? STAGE_COMMENTS : tier === 'ad' ? AD_COMMENTS : FEAT_COMMENTS;
+  var poolD = tier === 'stage' ? STAGE_DMS : tier === 'ad' ? AD_DMS : FEAT_DMS;
+  var poolT = tier === 'stage' ? STAGE_TAGS : tier === 'ad' ? AD_TAGS : FEAT_TAGS;
+  var nC = tier === 'stage' ? randInt(3, 5) : randInt(2, 4);
+  var nD = tier === 'stage' ? randInt(2, 3) : randInt(1, 2);
+  var nT = tier === 'stage' ? randInt(2, 3) : randInt(1, 2);
+  var post = latestArtistPost();
+  var baseC = randInt(0, poolC.length - 1), baseD = randInt(0, poolD.length - 1), baseT = randInt(0, poolT.length - 1);
+
+  for (var i = 0; i < nC; i++){
+    (function(i){
+      later(420 + i * 360, function(){
+        var p = post ? findPost(post.id) : null; if (!p) return;
+        var fk = NEW_FAN_KEYS[(baseC + i * 3) % NEW_FAN_KEYS.length];
+        var f = PERSONS[fk];
+        var text = poolC[(baseC + i) % poolC.length];
+        p.comments.push({ id: uid('c'), who: fk, text: text, ts: Date.now(), likes: randInt(8, 96), liked:false, replies: [] });
+        state.notifs.unshift(notif(uid('n'), 'comment', '<b>@' + f.handle + '</b> 님이 댓글을 남겼습니다', text, Date.now(), false, { tab:'feed', post:p.id, comments:true }));
+        save();
+        if (S.sheet === 'comments' && S.commentPost === p.id) refreshCommentsOnly();
+        refreshUI();
+      });
+    })(i);
+  }
+  for (var j = 0; j < nD; j++){
+    (function(j){
+      later(700 + j * 420, function(){
+        var fk = NEW_FAN_KEYS[(baseD + 5 + j * 4) % NEW_FAN_KEYS.length];
+        var text = poolD[(baseD + j) % poolD.length];
+        pushFanDm(fk, text);
+      });
+    })(j);
+  }
+  for (var k = 0; k < nT; k++){
+    (function(k){
+      later(560 + k * 460, function(){
+        var p = post ? findPost(post.id) : null; if (!p) return;
+        var fk = NEW_FAN_KEYS[(baseT + 2 + k * 5) % NEW_FAN_KEYS.length];
+        var f = PERSONS[fk];
+        var sub;
+        if (tier === 'stage') sub = "'" + ['이번 무대 레전드였다', '라이브 미쳤다 진짜 소름', '현장 분위기 찢었다', '직캠 태그했습니다'][k % 4] + "'";
+        else sub = "'" + s.title + "'";
+        state.notifs.unshift(notif(uid('n'), 'tag', '<b>@' + f.handle + '</b> 님이 ' + poolT[(baseT + k) % poolT.length], sub, Date.now(), false, { tab:'feed', post:p.id, comments:true }));
+        save(); refreshUI();
+      });
+    })(k);
+  }
+}
+
+var NEW_FAN_KEYS = ['jiwoo','highnote','nightbus','jaehyun','sora','dohyun','yerin','seungmin','minji','fanclip','pixel'];
+
+function pushFanDm(fk, text){
+  var f = PERSONS[fk]; if (!f) return;
+  var t = null;
+  for (var i = 0; i < state.threads.length; i++) if (state.threads[i].handle === f.handle && state.threads[i].cat === 'fan'){ t = state.threads[i]; break; }
+  var now = Date.now();
+  if (t){
+    t.messages.push({ from:'them', text: text, ts: now });
+    if (!(S.tab === 'dm' && S.openThread === t.id)) t.unread = (t.unread || 0) + 1;
+  } else {
+    t = { id: uid('t'), name: f.name, handle: f.handle, hue: f.hue, verified: false, cat:'fan', label:'팬', unread: 1, messages: [{ from:'them', text: text, ts: now }] };
+    state.threads.unshift(t);
+  }
+  save();
+  if (S.openThread === t.id) refreshThreadMsgs(t);
+  refreshUI();
+}
+
+/* ---------- DM ---------- */
+function openThread(id){
+  var t = findThread(id); if (!t) return;
+  if (S.sheet) closeSheet();
+  S.openThread = id; t.unread = 0; dmDraftText = '';
+  save();
+  renderThreadPanel();
+  renderTab({ keep: true });
+  renderTabbar();
+}
+function closeThread(){
+  S.openThread = null; dmDraftText = '';
+  var panel = $('#threadPanel'); panel.hidden = true; panel.innerHTML = '';
+  refreshUI();
+}
+function closeThreadSilently(){
+  S.openThread = null; dmDraftText = '';
+  var panel = $('#threadPanel'); panel.hidden = true; panel.innerHTML = '';
+}
+
+function autoReplyFor(t, text){
+  var s = String(text || '').replace(/\s+/g, '');
+  function has(){
+    for (var i = 0; i < arguments.length; i++) if (s.indexOf(arguments[i]) !== -1) return true;
+    return false;
+  }
+  if (t.cat === 'fan'){
+    if (has('감사', '고마', '고맙')) return pick(['헐 진짜 답장 오다니… 더 열심히 응원할게요!!', '와 감사합니다 ㅠㅠ 오늘 하루 다 보상받은 기분이에요']);
+    if (has('콘서트', '공연', '무대')) return pick(['다음 콘서트 꼭 갈게요! 티켓 알림 켜뒀어요', '무대 직캠 올리시면 제일 먼저 볼게요!']);
+    if (has('티켓', '예매')) return '일정 나오면 바로 예매할게요! 알려주셔서 감사해요';
+    if (has('사인', '앨범')) return '그럼요! 생일 선물용으로 꼭 받고 싶어요';
+    if (has('기대')) return '저도 너무 기대돼요!! 본편 나오면 바로 들을게요';
+    return pick(['와 답장 감사합니다!! 영상 몇 번이고 돌려볼게요', '헐 직접 답장이라니… 오늘 잠 못 자겠어요 ㅠㅠ', '알려주셔서 감사해요! 계속 응원할게요']);
+  }
+  if (t.cat === 'offer'){
+    if (has('감사', '확인', '검토')) return '빠른 회신 감사합니다! 세부 사항은 메일로 정리해 보내드리겠습니다.';
+    if (has('조건', '괜찮', '좋', '가능', '수락')) return '좋습니다! 계약서 초안과 타임테이블 오늘 중으로 보내드리겠습니다.';
+    if (has('일정', '스케줄', '확인')) return '네, 일정 조율해서 빠르게 회신드리겠습니다. 감사합니다!';
+    if (has('거절', '어렵', '안 ')) return '아쉽네요. 다음 기회에 꼭 다시 제안드리겠습니다.';
+    return '확인했습니다. 담당자와 논의 후 정리해서 회신드리겠습니다.';
+  }
+  if (has('감사', '좋', '괜찮', '가능', '수락')) return '좋아! 가이드 트랙 다시 보내줄게. 톤 진짜 기대된다.';
+  if (has('일정', '스케줄', '녹음')) return '그 날짜로 스튜디오 잡아둘게. 녹음 전에 데모 한 번 더 들려줘.';
+  if (has('거절', '어렵')) return '아쉽다… 다음 곡에서 꼭 같이 하자.';
+  return '응, 확인했어. 디테일 정리해서 다시 연락할게!';
+}
+
+function sendDm(text){
+  var t = findThread(S.openThread); if (!t) return;
+  text = String(text || '').trim(); if (!text) return;
+  t.messages.push({ from:'me', text: text, ts: Date.now() });
+  dmDraftText = '';
+  var inp = $('#dmInput'); if (inp) inp.value = '';
+  var b = $('#dmSend'); if (b) b.disabled = true;
+  save();
+  refreshThreadMsgs(t);
+  later(1200, function(){
+    var tt = findThread(t.id); if (!tt) return;
+    var reply = autoReplyFor(tt, text);
+    tt.messages.push({ from:'them', text: reply, ts: Date.now() });
+    if (!(S.tab === 'dm' && S.openThread === tt.id)) tt.unread = (tt.unread || 0) + 1;
+    save();
+    if (S.openThread === tt.id) refreshThreadMsgs(tt);
+    renderTabbar();
+    if (S.tab === 'dm' && !S.openThread) renderTab({ keep: true });
+  });
+}
+
+function acceptOffer(tid){
+  var t = findThread(tid); if (!t || !t.offer || t.offer.status !== 'pending') return;
+  var o = t.offer;
+  var sid = 's-' + Date.now().toString(36) + '-' + randInt(10, 99);
+  var s = { id: sid, kind: o.kind, title: o.title, party: o.party, date: o.date, fee: o.fee, status: '예정', tier: o.tier, from: 'dm', threadId: t.id };
+  state.schedules.push(s);
+  o.status = 'accepted'; o.scheduleId = sid;
+  t.messages.push({ from:'sys', text: '제안을 수락했습니다. 일정에 추가되었습니다.', ts: Date.now(), sys: true });
+  state.notifs.unshift(notif(uid('n'), 'offer', '섭외 확정 — <b>' + esc(t.name) + '</b>', o.kind + ' · ' + fmtDate(o.date) + ' · ' + fmtWon(o.fee), Date.now(), false, { tab:'schedule', sched: sid }));
+  save();
+  refreshThreadMsgs(t);
+  renderTabbar();
+  toast('일정에 추가됨 · ' + o.kind + ' ' + fmtDate(o.date, false));
+  later(1200, function(){
+    var tt = findThread(tid); if (!tt || !tt.offer || tt.offer.status !== 'accepted') return;
+    var reply = tt.offer.tier === 'feat' ? '좋아! 그 날짜로 스튜디오 잡아둘게. 가이드 트랙 다시 보내줄게.'
+      : '감사합니다! 계약서 초안과 촬영 타임테이블 오늘 중으로 보내드리겠습니다.';
+    tt.messages.push({ from:'them', text: reply, ts: Date.now() });
+    if (!(S.tab === 'dm' && S.openThread === tt.id)) tt.unread = (tt.unread || 0) + 1;
+    save();
+    if (S.openThread === tt.id) refreshThreadMsgs(tt);
+    renderTabbar();
+    if (S.tab === 'schedule') renderTab({ keep: true });
+    if (S.tab === 'dm' && !S.openThread) renderTab({ keep: true });
+  });
+}
+
+function declineOffer(tid){
+  var t = findThread(tid); if (!t || !t.offer || t.offer.status !== 'pending') return;
+  t.offer.status = 'declined';
+  t.messages.push({ from:'sys', text: '제안을 정중히 거절했습니다.', ts: Date.now(), sys: true });
+  save(); refreshThreadMsgs(t); renderTabbar();
+  toast('제안을 거절했습니다');
+  later(1200, function(){
+    var tt = findThread(tid); if (!tt || !tt.offer || tt.offer.status !== 'declined') return;
+    tt.messages.push({ from:'them', text: '아쉽네요. 다음 기회에 꼭 다시 제안드리겠습니다.', ts: Date.now() });
+    if (!(S.tab === 'dm' && S.openThread === tt.id)) tt.unread = (tt.unread || 0) + 1;
+    save();
+    if (S.openThread === tt.id) refreshThreadMsgs(tt);
+    renderTabbar();
+    if (S.tab === 'dm' && !S.openThread) renderTab({ keep: true });
+  });
+}
+
+function goSchedule(sid){
+  closeThreadSilently();
+  S.tab = 'schedule';
+  renderTopbar(); renderTab(); $('#scroll').scrollTop = 0; renderTabbar();
+  if (sid){
+    var el = document.getElementById('sched-' + sid);
+    if (el){ el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(function(){ if (el) el.classList.remove('flash'); }, 1700); }
+  }
+}
+
+/* ---------- auto fan DM ---------- */
+var AUTO_DM_POOL = [
+  ['jiwoo', '방금 MIDNIGHT RUN 티저 또 들었어요… 12.30 기다리는 중'],
+  ['highnote', '건우 님 새벽 작업실 사진 보고 팬 됐습니다'],
+  ['nightbus', '다음 공연은 서울인가요? 대전도 와주세요!'],
+  ['jaehyun', '오늘 무대 직캠 제가 찍은 거 올려도 돼요?'],
+  ['sora', '앨범 언박싱 영상 올렸어요! 꼭 봐주세요'],
+  ['dohyun', 'MIDNIGHT RUN 1절만 먼저 들려주세요 ㅠㅠ'],
+  ['yerin', '사인회 한 번만 열어주세요…']
+];
+var autoDmIdx = 0;
+function startAutoDm(){
+  stopAutoDm();
+  if (!state.settings.autoFanDm) return;
+  autoDmTimer = setInterval(function(){
+    if (!state.settings.autoFanDm) return;
+    var row = AUTO_DM_POOL[autoDmIdx % AUTO_DM_POOL.length]; autoDmIdx++;
+    pushFanDm(row[0], row[1]);
+    toast('새 팬 DM이 도착했습니다');
+  }, 26000);
+}
+function stopAutoDm(){ if (autoDmTimer){ clearInterval(autoDmTimer); autoDmTimer = null; } }
+function toggleAutoDm(){
+  state.settings.autoFanDm = !state.settings.autoFanDm;
+  save();
+  if (state.settings.autoFanDm){ startAutoDm(); toast('자동 팬 DM 수신을 켰습니다'); }
+  else { stopAutoDm(); toast('자동 팬 DM 수신을 껐습니다'); }
+  refreshUI();
+}
+
+/* ---------- composer ---------- */
+function defaultLocFor(type){
+  return type === '무대 사진' ? '서울 · 스테이지 9' : type === '작업실' ? '작업실 A · 서울' : type === '신곡 티저' ? '스튜디오 · 서울' : '대전';
+}
+function defaultCaptionFor(type){
+  return type === '무대 사진' ? '오늘 무대, 숨 끝까지 다 써봤다.'
+    : type === '작업실' ? '새벽 작업실. 오늘도 반복 재생.'
+    : type === '신곡 티저' ? '새 트랙 준비 중. 곧 들려준다.'
+    : '별거 아닌 하루도 기록해 둔다.';
+}
+function updateComposerUI(){
+  if (!draft) return;
+  var pv = $('#compPreview');
+  if (pv) pv.innerHTML = coverSVG(draftPreviewPost()) + '<span class="p-type">' + ic(typeIcon(draft.type), 12) + esc(draft.type) + '</span>';
+  $$('#typeChips .chip').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-v') === draft.type); });
+  $$('#themeSw .sw').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-v') === draft.theme); });
+  var lw = $('#locWrap'); if (lw) lw.hidden = !draft.locOn;
+  var tw = $('#tagWrap'); if (tw) tw.hidden = !draft.tagOn;
+  $$('[data-action="tg-loc"]').forEach(function(b){ b.classList.toggle('on', draft.locOn); b.setAttribute('aria-checked', draft.locOn ? 'true' : 'false'); });
+  $$('[data-action="tg-tag"]').forEach(function(b){ b.classList.toggle('on', draft.tagOn); b.setAttribute('aria-checked', draft.tagOn ? 'true' : 'false'); });
+}
+
+function uploadPost(){
+  if (!draft) return;
+  var caption = (draft.caption || '').trim() || defaultCaptionFor(draft.type);
+  var now = Date.now();
+  var id = 'p-' + now.toString(36) + randInt(10, 99);
+  var post = {
+    id: id, who:'artist', type: draft.type, theme: draft.theme, caption: caption,
+    loc: draft.locOn ? (draft.loc.trim() || defaultLocFor(draft.type)) : '',
+    tag: draft.tagOn ? (ensureAt(draft.tag) || '@stage.music') : '',
+    ts: now, likes: randInt(40, 160), liked: false, saved: false, comments: []
+  };
+  state.posts.unshift(post);
+  state.listeners += randInt(400, 1200);
+  closeSheet();
+  S.tab = 'feed';
+  renderTopbar(); renderTab(); $('#scroll').scrollTop = 0; renderTabbar();
+  save();
+  toast('게시물이 업로드되었습니다');
+  schedulePostReactions(post.id);
+}
+
+function schedulePostReactions(postId){
+  var texts = ['와 이 조합 진짜 좋다', '이거 저장해두고 계속 봐야지', '오늘도 분위기 미쳤다…', '이건 무조건 터진다', '현장에서 보면 더 좋겠다', '커버 무드 진짜 취향이다'];
+  var base = randInt(0, texts.length - 1);
+  var followerSteps = [randInt(60, 140), randInt(50, 120), randInt(40, 110)];
+
+  [700, 1500, 2400, 3200].forEach(function(ms){
+    later(ms, function(){
+      var p = findPost(postId); if (!p) return;
+      p.likes += randInt(60, 180);
+      save(); refreshUI();
+    });
+  });
+  [900, 2100, 3400].forEach(function(ms, i){
+    later(ms, function(){
+      if (!findPost(postId)) return;
+      state.followers += followerSteps[i];
+      save(); refreshUI();
+    });
+  });
+  [1200, 2000, 2800, 3600].forEach(function(ms, i){
+    later(ms, function(){
+      var p = findPost(postId); if (!p) return;
+      var fk = NEW_FAN_KEYS[(base + i * 2) % NEW_FAN_KEYS.length];
+      var f = PERSONS[fk];
+      var text = texts[(base + i) % texts.length];
+      p.comments.push({ id: uid('c'), who: fk, text: text, ts: Date.now(), likes: randInt(4, 42), liked:false, replies: [] });
+      state.notifs.unshift(notif(uid('n'), 'comment', '<b>@' + f.handle + '</b> 님이 댓글을 남겼습니다', text, Date.now(), false, { tab:'feed', post:p.id, comments:true }));
+      save();
+      if (S.sheet === 'comments' && S.commentPost === p.id) refreshCommentsOnly();
+      refreshUI();
+    });
+  });
+  later(2600, function(){
+    var p = findPost(postId); if (!p) return;
+    var f = PERSONS[NEW_FAN_KEYS[(base + 3) % NEW_FAN_KEYS.length]];
+    state.notifs.unshift(notif(uid('n'), 'tag', '<b>@' + f.handle + '</b> 님이 회원님의 새 게시물을 태그했습니다', "'새 게시물 — @geonu.wav'", Date.now(), false, { tab:'feed', post:p.id, comments:true }));
+    save(); refreshUI();
+  });
+}
+
+/* ---------- comments ---------- */
+function submitComment(){
+  var p = findPost(S.commentPost); if (!p) return;
+  var text = (commentDraft || '').trim(); if (!text) return;
+
+  if (S.replyTarget && S.replyTarget.postId === p.id){
+    var c = null;
+    for (var i = 0; i < p.comments.length; i++) if (p.comments[i].id === S.replyTarget.cid){ c = p.comments[i]; break; }
+    if (c){
+      c.replies = c.replies || [];
+      c.replies.push({ id: uid('r'), who:'artist', text: text, ts: Date.now() });
+      S.replyTarget = null;
+      commentDraft = '';
+      renderSheet();
+      save();
+      refreshCommentsOnly();
+      if (S.tab === 'feed') renderTab({ keep: true });
+      toast('답글을 남겼습니다');
+      if (c.who !== 'artist'){
+        var cid = c.id, pid = p.id;
+        later(1400, function(){
+          var pp = findPost(pid); if (!pp) return;
+          var cc = null;
+          for (var j = 0; j < pp.comments.length; j++) if (pp.comments[j].id === cid){ cc = pp.comments[j]; break; }
+          if (!cc) return;
+          var fw = personOfWho(cc.who);
+          var rt = pick(['헐 건우 님이 답글을… 오늘 잠 못 자겠다', '와 대댓글까지 달아주시다니 ㅠㅠ 최고', '답글 받았어요!! 이 댓글 평생 보관합니다', '건우 님 답글 떠서 알림 왔어요 감사합니다!!']);
+          cc.replies.push({ id: uid('r'), who: cc.who, text: rt, ts: Date.now() });
+          state.notifs.unshift(notif(uid('n'), 'comment', '<b>@' + fw.handle + '</b> 님이 회원님의 답글에 답장했습니다', rt, Date.now(), false, { tab:'feed', post:pp.id, comments:true }));
+          save();
+          if (S.sheet === 'comments' && S.commentPost === pp.id) refreshCommentsOnly();
+          refreshUI();
+          toast('팬이 답장했습니다');
+        });
+      }
+      return;
+    }
+  }
+
+  var now = Date.now();
+  var isStorm = !!p.taggedMe && !p.stormDone;
+  var c2 = { id: uid('c'), who:'artist', text: text, ts: now, likes: 0, liked: false, replies: [], pinned: isStorm, stormActive: isStorm };
+  p.comments.push(c2);
+  if (isStorm){ p.stormDone = true; p.stormActive = true; }
+  commentDraft = '';
+  renderSheet();
+  save();
+  refreshCommentsOnly();
+  var listEl = $('#cList'); if (listEl) listEl.scrollTop = 0;
+  if (S.tab === 'feed') renderTab({ keep: true });
+  toast(isStorm ? '댓글을 남겼습니다 · 답글 폭주 시작' : '댓글을 남겼습니다');
+  if (isStorm){
+    startStorm(p, c2);
+  } else {
+    var pid2 = p.id, cid2 = c2.id;
+    later(1500, function(){
+      var pp = findPost(pid2); if (!pp) return;
+      var cc = null;
+      for (var j = 0; j < pp.comments.length; j++) if (pp.comments[j].id === cid2){ cc = pp.comments[j]; break; }
+      if (!cc) return;
+      var fk = pick(NEW_FAN_KEYS);
+      var f = PERSONS[fk];
+      var rt = pick(['와 건우 님이 직접 댓글을…', '헐 답글 감사합니다 ㅠㅠ', '이거 보고 잠 못 자겠다', '작성자님 댓글 저장해뒀어요']);
+      cc.replies.push({ id: uid('r'), who: fk, text: rt, ts: Date.now() });
+      state.notifs.unshift(notif(uid('n'), 'comment', '<b>@' + f.handle + '</b> 님이 회원님의 댓글에 답글을 남겼습니다', rt, Date.now(), false, { tab:'feed', post:pp.id, comments:true }));
+      save();
+      if (S.sheet === 'comments' && S.commentPost === pp.id) refreshCommentsOnly();
+      refreshUI();
+    });
+  }
+}
+
+function startStorm(p, c){
+  var token = c.id;
+  if (stormRunners[token]) return;
+  stormRunners[token] = true;
+  var opWho = p.who;
+  var opHandle = (PERSONS[opWho] && PERSONS[opWho].handle) || opWho;
+  var stormNotifId = 'n-storm-' + token;
+  var fanKeys = FAN_KEYS.filter(function(k){ return k !== opWho; });
+  var postAtStart = p.likes;
+  var replyCount = 0;
+  var fanIdx = 0;
+
+  function ensureStormNotif(){
+    var n = null;
+    for (var i = 0; i < state.notifs.length; i++) if (state.notifs[i].id === stormNotifId){ n = state.notifs[i]; break; }
+    if (!n){
+      n = notif(stormNotifId, 'comment', '', '', Date.now(), false, { tab:'feed', post:p.id, comments:true });
+    }
+    n.ts = Date.now(); n.read = false;
+    n.title = '내 댓글에 ' + replyCount + '개의 답글이 달렸습니다';
+    n.sub = '@' + opHandle + '의 게시물 · 실시간 답글 폭주 중';
+    state.notifs = [n].concat(state.notifs.filter(function(x){ return x.id !== stormNotifId; }));
+  }
+
+  STORM_TIMES.forEach(function(t, i){
+    later(t, function(){
+      if (!stormRunners[token]) return;
+      var pp = findPost(p.id); if (!pp) return;
+      var cc = null;
+      for (var j = 0; j < pp.comments.length; j++) if (pp.comments[j].id === c.id){ cc = pp.comments[j]; break; }
+      if (!cc) return;
+      var fk = fanKeys[fanIdx % fanKeys.length]; fanIdx++;
+      var f = PERSONS[fk];
+      cc.replies.push({ id: uid('r'), who: fk, text: STORM_TEXTS[i], ts: Date.now() });
+      cc.likes = STORM_LIKES[i];
+      pp.likes = postAtStart + STORM_POSTLIKES[i];
+      replyCount++;
+      ensureStormNotif();
+      if (i === 1 || i === 4){
+        state.notifs.unshift(notif(uid('n'), 'comment', '<b>@' + f.handle + '</b> 님이 회원님의 댓글에 답글을 남겼습니다', STORM_TEXTS[i], Date.now(), false, { tab:'feed', post:pp.id, comments:true }));
+      }
+      if (i === STORM_TIMES.length - 1){
+        cc.stormActive = false;
+        pp.stormActive = false;
+        delete stormRunners[token];
+        toast('답글 폭주 · 총 ' + (replyCount + 1) + '개의 답글이 달렸습니다');
+      }
+      save();
+      if (S.sheet === 'comments' && S.commentPost === pp.id) refreshCommentsOnly();
+      refreshUI();
+    });
+  });
+
+  later(3400, function(){
+    if (!stormRunners[token]) return;
+    var pp = findPost(p.id); if (!pp) return;
+    var cc = null;
+    for (var j = 0; j < pp.comments.length; j++) if (pp.comments[j].id === c.id){ cc = pp.comments[j]; break; }
+    if (!cc) return;
+    cc.replies.push({ id: uid('r'), who: opWho, text: STORM_OP_TEXT, ts: Date.now(), op: true, likes: randInt(60, 180) });
+    replyCount++;
+    ensureStormNotif();
+    save();
+    if (S.sheet === 'comments' && S.commentPost === pp.id) refreshCommentsOnly();
+    refreshUI();
+  });
+}
+
+/* ---------- profile edit ---------- */
+function saveProfileEdit(){
+  if (!editDraft) return;
+  state.profile.area = (editDraft.area || '').trim() || 'SEOUL / DAEJEON';
+  state.profile.bio = (editDraft.bio || '').trim() || 'Independent Rapper & Producer';
+  state.profile.status = (editDraft.status || '').trim();
+  save();
+  closeSheet();
+  refreshUI();
+  toast('프로필을 업데이트했습니다');
+}
+
+/* ---------- reset ---------- */
+function handleReset(){
+  if (!resetArmed){
+    resetArmed = true;
+    if (resetArmTimer) clearTimeout(resetArmTimer);
+    resetArmTimer = setTimeout(function(){ resetArmed = false; if (S.tab === 'profile') renderTab({ keep: true }); }, 3200);
+    if (S.tab === 'profile') renderTab({ keep: true });
+    toast('한 번 더 누르면 전체 초기화됩니다');
+    return;
+  }
+  resetArmed = false;
+  resetAll();
+}
+
+function resetAll(){
+  clearTimers();
+  stopAutoDm();
+  hideBanner('reset');
+  stopPlayer();
+  closeLiveSilently();
+  closeStorySilently();
+  closeThreadSilently();
+  closeSheetSilently();
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  state = seedState();
+  S = defaultUI();
+  busySid = null; busyPhase = 0;
+  dmDraftText = ''; commentDraft = ''; draft = null; editDraft = null; storyDraft = null; storyReplyText = ''; liveChatDraft = '';
+  save();
+  startAutoDm();
+  renderAll();
+  toast('체험 데이터를 초기화했습니다');
+}
+function closeSheetSilently(){
+  S.sheet = null; S.sheetArg = null; S.commentPost = null; S.replyTarget = null;
+  var w = $('#sheetWrap'); if (w){ w.classList.remove('open'); w.hidden = true; }
+  var sh = $('#sheet'); if (sh) sh.innerHTML = '';
+}
+function closeStorySilently(){
+  S.storyView = null;
+  if (svTimer){ clearTimeout(svTimer); svTimer = null; }
+  var sv = $('#storyViewer'); if (sv){ sv.hidden = true; sv.innerHTML = ''; }
+}
+function closeLiveSilently(){
+  if (live){ clearLiveTimers(); live = null; }
+  var ov = $('#liveOverlay'); if (ov){ ov.hidden = true; ov.innerHTML = ''; }
+}
+
+/* =========================================================
+   events
+   ========================================================= */
+function bindEvents(){
+  var app = $('#app');
+
+  app.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.getAttribute('data-action');
+    var id = el.getAttribute('data-id');
+    var v = el.getAttribute('data-v');
+    switch (act){
+      case 'tab': switchTab(el.getAttribute('data-tab')); break;
+      case 'open-composer': openSheet('composer'); break;
+      case 'close-sheet': closeSheet(); break;
+      case 'pick-type': if (draft){ draft.type = v; draft.theme = TYPE_THEME[v] || draft.theme; updateComposerUI(); } break;
+      case 'pick-theme': if (draft){ draft.theme = v; updateComposerUI(); } break;
+      case 'tg-loc': if (draft){ draft.locOn = !draft.locOn; updateComposerUI(); } break;
+      case 'tg-tag': if (draft){ draft.tagOn = !draft.tagOn; updateComposerUI(); } break;
+      case 'upload-post': uploadPost(); break;
+      case 'like': toggleLike(id); break;
+      case 'comments': openSheet('comments', id); break;
+      case 'clike': toggleCommentLike(id); break;
+      case 'reply-to': setReplyTarget(id); break;
+      case 'cancel-reply': S.replyTarget = null; renderSheet(); break;
+      case 'bookmark': toggleBookmark(id); break;
+      case 'share': sharePost(id); break;
+      case 'repost': toast('리포스트했습니다'); break;
+      case 'more': toast('가상 체험 게시물입니다'); break;
+      case 'notif': onNotif(id); break;
+      case 'notif-filter': S.notifFilter = v; renderTab(); $('#scroll').scrollTop = 0; break;
+      case 'all-read': markAllRead(); break;
+      case 'complete': completeSchedule(id); break;
+      case 'dm-open': openThread(id); break;
+      case 'dm-back': closeThread(); break;
+      case 'offer-accept': acceptOffer(el.getAttribute('data-tid')); break;
+      case 'offer-decline': declineOffer(el.getAttribute('data-tid')); break;
+      case 'quick': sendDm(el.getAttribute('data-text')); break;
+      case 'toggle-auto': toggleAutoDm(); break;
+      case 'dm-filter': S.dmFilter = v; renderTab(); $('#scroll').scrollTop = 0; break;
+      case 'open-earnings': openSheet('earnings'); break;
+      case 'go-schedule': goSchedule(el.getAttribute('data-sid')); break;
+      case 'open-edit': openSheet('editprofile'); break;
+      case 'profile-save': saveProfileEdit(); break;
+      case 'open-highlight': openSheet('highlight', id); break;
+      case 'play-track': toggleTrack(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'reset': handleReset(); break;
+      case 'banner-close': hideBanner('x'); break;
+      case 'story-open': openStoryView(id); break;
+      case 'story-add': if (S.storyView) closeStoryViewer(); openSheet('addstory'); break;
+      case 'story-close': closeStoryViewer(); break;
+      case 'story-next': storyNext(); break;
+      case 'story-prev': storyPrev(); break;
+      case 'story-like': toggleStoryLike(); break;
+      case 'story-theme': if (storyDraft){ storyDraft.theme = v; updateStoryDraftUI(); } break;
+      case 'story-publish': publishStory(); break;
+      case 'live-start': startLive(); break;
+      case 'live-end': endLive(); break;
+      case 'live-settle': settleLive(); break;
+    }
+  });
+
+  app.addEventListener('input', function(e){
+    var el = e.target;
+    if (!el || !el.id) return;
+    if (el.id === 'dmInput'){ dmDraftText = el.value; var b = $('#dmSend'); if (b) b.disabled = !el.value.trim(); }
+    else if (el.id === 'postCaption'){ if (draft) draft.caption = el.value; var c = $('#capCount'); if (c) c.textContent = el.value.length + '/180'; }
+    else if (el.id === 'locInput'){ if (draft) draft.loc = el.value; }
+    else if (el.id === 'tagInput'){ if (draft) draft.tag = el.value; }
+    else if (el.id === 'commentInput'){ commentDraft = el.value; var cb = $('#commentSend'); if (cb) cb.disabled = !el.value.trim(); }
+    else if (el.id === 'editBio'){ if (editDraft) editDraft.bio = el.value; }
+    else if (el.id === 'editArea'){ if (editDraft) editDraft.area = el.value; }
+    else if (el.id === 'editStatus'){ if (editDraft) editDraft.status = el.value; }
+    else if (el.id === 'storyText'){ if (storyDraft) storyDraft.text = el.value; updateStoryDraftUI(); }
+    else if (el.id === 'storyReplyInput'){ storyReplyText = el.value; var sb = $('#storySendBtn'); if (sb) sb.disabled = !el.value.trim(); }
+    else if (el.id === 'liveInput'){ liveChatDraft = el.value; var lb = $('#liveSend'); if (lb) lb.disabled = !el.value.trim(); }
+  });
+
+  app.addEventListener('submit', function(e){
+    var f = e.target;
+    if (!f || !f.id) return;
+    if (f.id === 'composeForm'){ e.preventDefault(); sendDm($('#dmInput') ? $('#dmInput').value : ''); }
+    else if (f.id === 'commentForm'){ e.preventDefault(); submitComment(); }
+    else if (f.id === 'liveForm'){ e.preventDefault(); sendLiveChat(); }
+    else if (f.id === 'storyReplyForm'){ e.preventDefault(); sendStoryReplyFromInput(); }
+  });
+
+  $('#settleBanner').addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.sban-x')){ e.stopPropagation(); hideBanner('x'); }
+  }, true);
+}
+
+/* =========================================================
+   init
+   ========================================================= */
+function renderAll(){
+  renderTopbar();
+  renderTab();
+  renderTabbar();
+}
+
+state = load();
+if (!state.settings) state.settings = { autoFanDm: true };
+if (typeof state.listeners !== 'number') state.listeners = 184200;
+if (!state.profile) state.profile = { area:'SEOUL / DAEJEON', bio:'Independent Rapper & Producer', status:'' };
+state.posts.forEach(function(p){ if (p.saved === undefined) p.saved = false; });
+var sbIco = document.getElementById('sbIco');
+if (sbIco) sbIco.innerHTML = ic('shield', 19);
+initBannerDrag();
+bindEvents();
+startAutoDm();
+renderAll();
+
+window.__stage = {
+  get state(){ return state; },
+  get ui(){ return S; },
+  get live(){ return live; },
+  get player(){ return player; },
+  get busy(){ return { sid: busySid, phase: busyPhase }; },
+  audio: function(){ return { ctxState: actx ? actx.state : null, playing: player.playing, idx: player.idx, elapsed: player.elapsed, bus: !!audioBus }; },
+  seed: function(){ resetAll(); }
+};
+})();
+</script>
+</body>
+</html>
