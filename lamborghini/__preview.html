@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>preview 390x844 (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #070709; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="lamborghini 390x844 preview"></iframe>
+<script>
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__netCalls = [];
+  window.__ready = false;
+
+  var frame = document.getElementById('vp');
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '(function(){try{var of=window.fetch;window.fetch=function(u){try{parent.__netCalls.push("fetch "+String(u));}catch(_){}return of.apply(this,arguments);};}catch(_){}' +
+    'var ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{parent.__netCalls.push("xhr "+String(u));}catch(_){}return ox.apply(this,arguments);};})();' +
+    '<' + '/script>';
+
+  window.__r = function () {
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      var t = function (sel) { var el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; };
+      return {
+        ready: window.__ready,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        netCalls: window.__netCalls.slice(),
+        iw: w.innerWidth, ih: w.innerHeight,
+        sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth,
+        gate: {
+          hidden: d.getElementById('gate').hidden,
+          leaving: d.getElementById('gate').classList.contains('leaving'),
+          loginError: t('#loginError'),
+          loginErrorShown: d.getElementById('loginError').classList.contains('show'),
+          idVal: d.getElementById('loginId').value,
+          pwVal: d.getElementById('loginPw').value
+        },
+        app: {
+          hidden: d.getElementById('app').hidden,
+          ariaHidden: d.getElementById('app').getAttribute('aria-hidden'),
+          revealed: d.getElementById('app').classList.contains('revealed'),
+          cards: d.querySelectorAll('.model-card').length
+        },
+        locked: d.documentElement.classList.contains('locked'),
+        disclaimer: t('.gate-foot'),
+        stored: { ls: (function () { try { return Object.keys(w.localStorage); } catch (e) { return ['err:' + e]; } })(), ss: (function () { try { return Object.keys(w.sessionStorage); } catch (e) { return ['err:' + e]; } })() }
+      };
+    } catch (e) { return { error: String(e) }; }
+  };
+
+  fetch('index.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+    html = html.replace('<head>', '<head>' + prelude);
+    frame.addEventListener('load', function () { window.__ready = true; });
+    frame.srcdoc = html;
+  }).catch(function (e) { window.__pageErrors.push('harness fetch: ' + e); });
+</script>
+</body>
+</html>
