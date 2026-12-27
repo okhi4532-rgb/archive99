@@ -53,10 +53,10 @@ svg{flex-shrink:0;display:block}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ============ demo strip / topbar ============ */
-.demo-strip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px;padding:5px 12px;background:var(--card);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:500;text-align:center;line-height:1.35}
+.demo-strip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:26px;padding:4px 12px;background:var(--card);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:500;text-align:center;line-height:1.35}
 .demo-strip svg{width:13px;height:13px}
 .demo-strip b{color:var(--text-2);font-weight:700}
-.topbar{position:relative;z-index:60;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar{position:relative;z-index:60;display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:-.03em;flex-shrink:0}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
@@ -75,7 +75,7 @@ svg{flex-shrink:0;display:block}
 .profile-chip .chip-name{font-size:12px;font-weight:700;padding-right:8px;display:none}
 
 /* ============ control strip ============ */
-.control-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 12px 0}
+.control-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 8px;margin:8px 12px 0}
 .status-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:8px;background:var(--green-soft);color:var(--green-ink);font-size:12px;font-weight:700;white-space:nowrap}
 .status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0}
 .status-pill .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--green);opacity:0;animation:pulse 1.8s ease-out infinite}
@@ -115,8 +115,8 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============ layout ============ */
-.layout{max-width:1320px;margin:0 auto;padding:10px 12px 92px;display:flex;flex-direction:column;gap:10px}
-.panel{display:none;flex-direction:column;gap:10px;min-width:0}
+.layout{max-width:1320px;margin:0 auto;padding:8px 12px 92px;display:flex;flex-direction:column;gap:8px}
+.panel{display:none;flex-direction:column;gap:8px;min-width:0}
 .panel.active{display:flex}
 .panel-row{display:contents}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;box-shadow:var(--shadow)}
@@ -130,7 +130,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
 .tier-dot{display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0}
 
 /* ============ profile card ============ */
-.profile-card{display:flex;flex-direction:column;gap:10px;padding:12px}
+.profile-card{display:flex;flex-direction:column;gap:8px;padding:11px 12px}
 .pf-head{display:flex;align-items:center;gap:10px;min-width:0}
 .pf-av{display:block;flex-shrink:0}
 .pf-av svg{display:block}
@@ -138,6 +138,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
 .pf-name-row{display:flex;align-items:center;gap:6px;min-width:0}
 .pf-name{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .pf-role{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-role b{color:var(--text-2);font-weight:600}
 .pf-meta{font-size:10.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tier-badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:5px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--text-2);white-space:nowrap}
 .pf-chev{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--muted);flex-shrink:0}
@@ -146,25 +147,24 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
 .pf-stat{min-width:0}
 .pf-label{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:2px;white-space:nowrap}
 .pf-stat b{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
-.pf-tier{grid-column:1 / -1;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px;display:flex;flex-direction:column;gap:5px}
-.pf-tier-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pf-tier-top .pf-label{margin:0}
-.pf-tier-top b{font-size:12px;display:inline}
-.pf-tier .tier-bar{width:100%}
-.pf-tier-next{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tier{grid-column:1 / -1;border-top:1px dashed var(--line);padding-top:7px;margin-top:1px;display:flex;flex-direction:row;align-items:center;gap:7px;min-width:0}
+.pf-tier .pf-label{margin:0;flex-shrink:0}
+.pf-tier .tier-badge{height:18px;padding:0 6px;flex-shrink:0}
+.pf-tier .tier-bar{flex:1;min-width:28px}
+.pf-tier-next{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;max-width:56%}
 .tier-bar{flex:1;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;min-width:40px}
 .tier-bar i{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .5s ease;width:0}
 
 /* ============ KPI ============ */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px 10px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
-.kpi-top{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;font-weight:600;margin-bottom:6px;white-space:nowrap}
+.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px 9px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.kpi-top{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;font-weight:600;margin-bottom:4px;white-space:nowrap}
 .kpi-top svg{width:14px;height:14px;color:var(--muted)}
 .kpi.tone-blue .kpi-top svg{color:var(--accent)}
 .kpi.tone-green .kpi-top svg{color:var(--green)}
 .kpi.tone-amber .kpi-top svg{color:var(--amber)}
-.kpi-val{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
-.kpi-sub{margin-top:4px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-val{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.kpi-sub{margin-top:3px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-delta{display:none;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--green-soft);color:var(--green-ink);margin-right:5px}
 .kpi-delta.show{display:inline-block}
 .kpi-delta.neg{background:var(--red-soft);color:var(--red-ink)}
@@ -176,11 +176,12 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
 .chart-card{min-width:0}
 .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .chart-title-wrap{min-width:0;max-width:100%}
-.ticker{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:2px;gap:2px;width:100%;margin-top:8px}
+.chart-title-wrap .eyebrow{display:none}
+.ticker{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:2px;gap:2px;width:100%;margin-top:6px}
 .seg button{flex:1;border:0;background:transparent;height:28px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .seg button.on{background:var(--seg-on);color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(17,24,39,.08)}
-.chart-wrap{position:relative;height:200px;margin-top:10px}
+.chart-wrap{position:relative;height:190px;margin-top:8px}
 .chart-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chart-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on-ink);border-radius:7px;padding:6px 8px;font-size:11px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%);z-index:5;box-shadow:0 4px 12px rgba(17,24,39,.18)}
 .chart-tip b{font-weight:700}
@@ -456,7 +457,9 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
   .profile-card{flex-direction:row;align-items:center;gap:22px;padding:14px 16px}
   .pf-head{flex:0 0 auto;min-width:260px;flex:1 1 260px}
   .pf-stats{flex:2 1 0;grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;padding-top:0;gap:14px}
-  .pf-tier{grid-column:auto;border-top:0;padding-top:0;margin-top:0;border-left:1px dashed var(--line);padding-left:14px}
+  .pf-tier{grid-column:auto;border-top:0;padding-top:0;margin-top:0;border-left:1px dashed var(--line);padding-left:14px;flex-direction:column;align-items:stretch;gap:5px}
+  .pf-tier .tier-bar{width:100%;flex:0 0 auto}
+  .pf-tier-next{max-width:100%}
   .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .kpi{padding:14px 16px}
   .kpi-val{font-size:24px}
@@ -465,6 +468,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
   .dash-main{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:14px;align-items:start}
   .dash-side{gap:14px}
   .chart-card{padding:16px}
+  .chart-title-wrap .eyebrow{display:block}
   .chart-head{flex-wrap:nowrap;align-items:center}
   .seg{width:auto;margin-top:0}
   .seg button{flex:0 0 auto;padding:0 12px;height:30px;font-size:12px}
@@ -548,8 +552,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
         <span class="pf-av" data-avatar="44"></span>
         <div class="pf-idtext">
           <div class="pf-name-row"><h2 class="pf-name">박건우</h2><span class="tier-badge" id="pfTierBadge">루키</span></div>
-          <div class="pf-role">대표 (CEO) · STUDIO 99</div>
-          <div class="pf-meta">14세 · 남자 · Virtual Demo 프로필</div>
+          <div class="pf-role"><b>대표 (CEO)</b> · STUDIO 99 · 14세 · 남자</div>
         </div>
         <button type="button" class="pf-chev" data-action="openProfile" aria-label="프로필 상세 보기" title="프로필 상세 보기">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -560,7 +563,8 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
         <div class="pf-stat"><span class="pf-label">주문 처리</span><b id="pfOrders">0건</b></div>
         <div class="pf-stat"><span class="pf-label">누적 정산</span><b id="pfSettled">₩0</b></div>
         <div class="pf-stat pf-tier">
-          <div class="pf-tier-top"><span class="pf-label">판매자 등급</span><span class="tier-badge" id="pfTierName">루키</span></div>
+          <span class="pf-label">판매자 등급</span>
+          <span class="tier-badge" id="pfTierName">루키</span>
           <div class="tier-bar"><i id="pfTierFill"></i></div>
           <span class="pf-tier-next" id="pfTierNext"></span>
         </div>
@@ -636,7 +640,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
             <div><span>실수령 예정</span><b id="netEst">₩0</b></div>
             <div><span>누적 정산 완료</span><b class="green" id="settledTotal">₩0</b></div>
           </div>
-          <button type="button" class="btn btn-primary btn-lg btn-block" id="settleBtn" data-action="openSettle">정산하기</button>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="settleBtn" data-action="openSettle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span id="settleBtnLabel">정산하기</span><span class="btn-amt" id="settleBtnAmt">₩0</span></button>
           <div class="settle-history">
             <div class="mini-title"><span>정산 내역</span><span id="settleCount"></span></div>
             <ul class="settle-list" id="settleList"></ul>
@@ -1641,6 +1645,39 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
       }).join('') + '</div>' +
       '</div>';
   }
+  function reconcile(container, list, keyFn, htmlFn, sigFn, emptyHtml) {
+    if (!list.length) {
+      if (container._ek !== emptyHtml) { container.innerHTML = emptyHtml; container._ek = emptyHtml; }
+      return;
+    }
+    container._ek = null;
+    var map = {};
+    var kids = container.children;
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i].dataset ? kids[i].dataset.id : null;
+      if (k) map[k] = kids[i];
+    }
+    var desired = [];
+    for (var j = 0; j < list.length; j++) {
+      var it = list[j], key = keyFn(it), sig = sigFn(it);
+      var ex = map[key];
+      if (ex && ex.dataset.sig === sig) { delete map[key]; desired.push(ex); continue; }
+      if (ex) { delete map[key]; ex.remove(); }
+      var t = document.createElement('template');
+      t.innerHTML = htmlFn(it).trim();
+      var el = t.content.firstElementChild;
+      el.dataset.id = key; el.dataset.sig = sig;
+      desired.push(el);
+    }
+    Object.keys(map).forEach(function (k2) { map[k2].remove(); });
+    while (container.firstElementChild && !(container.firstElementChild.dataset && container.firstElementChild.dataset.id)) container.removeChild(container.firstElementChild);
+    for (var m = 0; m < desired.length; m++) {
+      var at = container.children[m];
+      if (at !== desired[m]) container.insertBefore(desired[m], at || null);
+    }
+    while (container.children.length > desired.length) container.removeChild(container.lastElementChild);
+  }
+
   function renderCS() {
     var open = state.cs.filter(function (c) { return !c.resolved; });
     var done = state.cs.filter(function (c) { return c.resolved; });
@@ -1648,20 +1685,16 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     var chip = $('#csChip');
     chip.textContent = open.length ? '답변 대기 ' + open.length : '모두 답변 완료';
     chip.className = 'chip ' + (open.length ? 'chip-amber' : 'chip-green');
-    var el = $('#csList');
-    if (!open.length) {
-      el.innerHTML = '<div class="empty">' + svg('inbox', 20) + '<span>대기 중인 문의가 없습니다</span><small>새 문의가 들어오면 여기에 표시됩니다</small></div>';
-    } else {
-      el.innerHTML = open.map(csCard).join('');
-    }
+    var empty = '<div class="empty">' + svg('inbox', 20) + '<span>대기 중인 문의가 없습니다</span><small>새 문의가 들어오면 여기에 표시됩니다</small></div>';
+    reconcile($('#csList'), open, function (c) { return c.id; }, csCard, function () { return 'open'; }, empty);
     var res = $('#csResolved');
-    if (done.length) {
-      res.hidden = false;
-      res.innerHTML = done.slice(0, 3).map(function (c) {
-        return '<div>' + svg('checkCircle', 12) + '<span>' + esc(c.buyer) + ' · ' + esc(c.type) + ' — ' + esc(c.reply || '') + '</span></div>';
-      }).join('');
-    } else {
-      res.hidden = true;
+    var resHtml = done.length ? done.slice(0, 3).map(function (c) {
+      return '<div>' + svg('checkCircle', 12) + '<span>' + esc(c.buyer) + ' · ' + esc(c.type) + ' — ' + esc(c.reply || '') + '</span></div>';
+    }).join('') : '';
+    if (res._html !== resHtml) {
+      res._html = resHtml;
+      res.hidden = !resHtml;
+      res.innerHTML = resHtml;
     }
   }
 
@@ -1681,24 +1714,25 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     toast('전체 상품에 재고 50개씩 추가했습니다.', 'success');
     renderStock(); renderFeed(); scheduleSave();
   }
+  function stockRowHtml(it) {
+    var s = state.stock[it.id] || 0;
+    var pct = Math.min(100, s / 60 * 100);
+    var cls = s <= 0 ? 'out' : (s <= 5 ? 'low' : '');
+    var badge = s <= 0 ? '<span class="st-badge out">품절</span>' : (s <= 5 ? '<span class="st-badge low">품절 임박</span>' : '');
+    var tint = 'color-mix(in srgb, ' + CAT_COLOR[it.cat] + ' 12%, transparent)';
+    return '<div class="stock-row ' + cls + '">' +
+      '<div class="st-thumb" style="background:' + tint + ';color:' + CAT_COLOR[it.cat] + '">' + catIcon(it.cat, 16) + '</div>' +
+      '<div class="st-info"><div class="st-name">' + esc(it.name) + '</div><div class="st-meta">' + it.cat + ' · ' + won(it.price) + '</div><div class="st-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div></div>' +
+      '<div class="st-qty">' + badge + '<b>' + s + '</b><small>개</small></div>' +
+      '<button type="button" class="btn btn-ghost btn-xs" data-restock="' + it.id + '" aria-label="' + esc(it.name) + ' 재고 50개 추가">+50</button>' +
+      '</div>';
+  }
   function renderStock() {
     var low = 0, out = 0;
     ITEMS.forEach(function (it) { var s = state.stock[it.id] || 0; if (s <= 0) out++; else if (s <= 5) low++; });
     $('#stockSummary').textContent = '품절 임박 ' + low + '개 · 품절 ' + out + '개 · 전체 ' + ITEMS.length + '개 상품';
     $('#stockCount').textContent = ITEMS.length;
-    $('#stockList').innerHTML = ITEMS.map(function (it) {
-      var s = state.stock[it.id] || 0;
-      var pct = Math.min(100, s / 60 * 100);
-      var cls = s <= 0 ? 'out' : (s <= 5 ? 'low' : '');
-      var badge = s <= 0 ? '<span class="st-badge out">품절</span>' : (s <= 5 ? '<span class="st-badge low">품절 임박</span>' : '');
-      var tint = 'color-mix(in srgb, ' + CAT_COLOR[it.cat] + ' 12%, transparent)';
-      return '<div class="stock-row ' + cls + '">' +
-        '<div class="st-thumb" style="background:' + tint + ';color:' + CAT_COLOR[it.cat] + '">' + catIcon(it.cat, 16) + '</div>' +
-        '<div class="st-info"><div class="st-name">' + esc(it.name) + '</div><div class="st-meta">' + it.cat + ' · ' + won(it.price) + '</div><div class="st-bar"><i style="width:' + pct.toFixed(0) + '%"></i></div></div>' +
-        '<div class="st-qty">' + badge + '<b>' + s + '</b><small>개</small></div>' +
-        '<button type="button" class="btn btn-ghost btn-xs" data-restock="' + it.id + '" aria-label="' + esc(it.name) + ' 재고 50개 추가">+50</button>' +
-        '</div>';
-    }).join('');
+    reconcile($('#stockList'), ITEMS, function (it) { return it.id; }, stockRowHtml, function (it) { return String(state.stock[it.id] || 0); }, '');
   }
 
   /* ============================================================
@@ -1789,19 +1823,22 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     $('#settledTotal').textContent = fmtWon(state.settledTotal);
     var btn = $('#settleBtn');
     btn.disabled = gross <= 0;
-    btn.innerHTML = svg('wallet', 16) + '<span>정산하기</span><span class="btn-amt">' + fmtWon(gross) + '</span>';
+    $('#settleBtnLabel').textContent = gross > 0 ? '정산하기' : '정산할 금액 없음';
+    $('#settleBtnAmt').textContent = gross > 0 ? fmtWon(gross) : '';
     var chip = $('#settleChip');
     chip.textContent = gross > 0 ? '미정산' : '정산 완료';
     chip.className = 'chip ' + (gross > 0 ? 'chip-amber' : 'chip-green');
     $('#settleCount').textContent = state.settlements.length ? state.settlements.length + '건' : '';
     var list = $('#settleList');
+    var listHtml;
     if (!state.settlements.length) {
-      list.innerHTML = '<li><span class="sl-l">정산 내역이 없습니다</span></li>';
+      listHtml = '<li><span class="sl-l">정산 내역이 없습니다</span></li>';
     } else {
-      list.innerHTML = state.settlements.slice(0, 4).map(function (s) {
+      listHtml = state.settlements.slice(0, 4).map(function (s) {
         return '<li><span class="sl-l">' + fmtMD(s.ts) + ' · ' + s.count + '건 · 총 ' + won(s.gross) + '</span><span class="sl-r">+' + won(s.net) + '</span></li>';
       }).join('');
     }
+    if (list._html !== listHtml) { list._html = listHtml; list.innerHTML = listHtml; }
   }
 
   /* ============================================================
@@ -1883,6 +1920,9 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     return '<div class="empty">' + svg('truck', 20) + '<span>발송 완료된 주문이 없습니다</span><small>포장된 택배를 발송 처리하면 이곳에 표시됩니다</small></div>';
   }
 
+  function orderSig(o) {
+    return [o.stage, packPhase[o.id] || '', (o.delivStep == null ? '-' : o.delivStep), o.tracking || ''].join('|');
+  }
   function renderOrders() {
     var q = query.trim();
     var cols = { 'new': [], 'packed': [], 'shipped': [] };
@@ -1897,9 +1937,9 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     $('#stNewCnt').textContent = cols['new'].length;
     $('#stPackedCnt').textContent = cols['packed'].length;
     $('#stShippedCnt').textContent = cols['shipped'].length;
-    $('#listNew').innerHTML = cols['new'].length ? cols['new'].map(orderCard).join('') : emptyHtml('new', q);
-    $('#listPacked').innerHTML = cols['packed'].length ? cols['packed'].map(orderCard).join('') : emptyHtml('packed', q);
-    $('#listShipped').innerHTML = cols['shipped'].length ? cols['shipped'].map(orderCard).join('') : emptyHtml('shipped', q);
+    reconcile($('#listNew'), cols['new'], function (o) { return o.id; }, orderCard, orderSig, emptyHtml('new', q));
+    reconcile($('#listPacked'), cols['packed'], function (o) { return o.id; }, orderCard, orderSig, emptyHtml('packed', q));
+    reconcile($('#listShipped'), cols['shipped'], function (o) { return o.id; }, orderCard, orderSig, emptyHtml('shipped', q));
     $('#packAllBtn').disabled = allNew === 0;
     $('#shipAllBtn').disabled = allPacked === 0;
     $$('#stageTabs button').forEach(function (b) {
@@ -1937,14 +1977,18 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     cb.hidden = open === 0; cb.textContent = open;
   }
 
+  var lastPauseUI = null;
   function renderControl() {
     var strip = $('#controlStrip');
     strip.classList.toggle('paused', state.paused);
     $('#statusText').textContent = state.paused ? '주문 일시정지됨' : '실시간 주문 수신 중 (' + SPEED_KO[state.speed] + ')';
-    $$('[data-pause-btn]').forEach(function (b) {
-      b.innerHTML = svg(state.paused ? 'play' : 'pause', 15) + '<span>' + (state.paused ? '주문 재개' : '주문 일시정지') + '</span>';
-      b.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
-    });
+    if (lastPauseUI !== state.paused) {
+      lastPauseUI = state.paused;
+      $$('[data-pause-btn]').forEach(function (b) {
+        b.innerHTML = svg(state.paused ? 'play' : 'pause', 15) + '<span>' + (state.paused ? '주문 재개' : '주문 일시정지') + '</span>';
+        b.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
+      });
+    }
     var sel = $('#speedSel');
     if (sel && String(state.speed) !== sel.value) sel.value = String(state.speed);
   }
@@ -2262,7 +2306,8 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
     var total = 0, max = 1;
     data.forEach(function (d) { total += d.value; if (d.value > max) max = d.value; });
     if (!total) total = 1;
-    $('#catLegend').innerHTML = data.map(function (d) {
+    var legend = $('#catLegend');
+    var html = data.map(function (d) {
       var pct = d.value / total * 100;
       return '<div class="cat-row">' +
         '<span class="cat-name"><i class="cat-dot" style="background:' + d.color + '"></i>' + d.cat + '</span>' +
@@ -2270,6 +2315,7 @@ select.ctl{height:34px;padding:0 26px 0 10px;border:1px solid var(--line);border
         '<span class="cat-val">' + d.value.toLocaleString('ko-KR') + '<small class="cat-pct">' + pct.toFixed(1) + '%</small></span>' +
         '</div>';
     }).join('');
+    if (legend._html !== html) { legend._html = html; legend.innerHTML = html; }
   }
   function renderChart() {
     if (chartTab === 'live') drawLiveChart();
