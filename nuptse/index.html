@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F7F5">
+<title>NUPTSE 1996 — Color Archive · Virtual Demo · No Real Contract or Payment</title>
+<meta name="description" content="NUPTSE 1996 retro puffer jacket — all 18 colorways, unified 15,000원. Virtual Demo · No Real Contract or Payment">
+<style>
+  :root{
+    --bg:#F7F7F5;
+    --paper:#FFFFFF;
+    --ink:#111827;
+    --ink-2:#374151;
+    --muted:#6B7280;
+    --faint:#9CA3AF;
+    --line:rgba(17,24,39,.10);
+    --line-2:rgba(17,24,39,.17);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html.locked,html.locked body{overflow:hidden}
+  [hidden]{display:none!important}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  ::selection{background:rgba(17,24,39,.9);color:#fff}
+
+  /* ===== top notice strip ===== */
+  .notice{background:var(--ink);color:#F3F4F6;font-size:10.5px;letter-spacing:.14em;text-align:center;padding:8px 12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ===== header ===== */
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  .brand-mark{width:30px;height:30px;flex:none;color:var(--ink);display:block}
+  .brand-txt strong{display:block;font-size:17px;letter-spacing:.24em;font-weight:800;line-height:1}
+  .brand-txt small{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin-top:5px}
+  .hdr-count{font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--muted);border:1px solid var(--line-2);padding:6px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+  /* ===== hero ===== */
+  .hero{padding:14px 16px 16px;max-width:1180px;margin:0 auto}
+  .eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:700;margin:0 0 10px}
+  .hero h1{margin:0;font-size:34px;line-height:1.12;letter-spacing:-.035em;font-weight:800}
+  .hero-sub{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);font-weight:500}
+  .hero-sub b{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink)}
+  .swatches{display:flex;gap:5px;margin-top:15px}
+  .swatches i{flex:1;height:5px;border-radius:99px;display:block;border:1px solid rgba(17,24,39,.12)}
+
+  /* ===== sticky toolbar ===== */
+  .toolbar{position:sticky;top:0;z-index:30;background:rgba(247,247,245,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .toolbar-in{max-width:1180px;margin:0 auto;padding:10px 16px 0}
+  .search{position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+  .search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;padding:0 14px 0 38px;font:inherit;font-size:14px;color:var(--ink);appearance:none;-webkit-appearance:none;margin:0}
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.7);white-space:nowrap;transition:background .18s,color .18s,border-color .18s;letter-spacing:-.01em}
+  .tab em{font-style:normal;font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--faint);font-weight:700}
+  .tab.on{background:var(--ink);color:#F7F7F5;border-color:var(--ink)}
+  .tab.on em{color:rgba(247,247,245,.62)}
+
+  /* ===== grid ===== */
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 16px 44px}
+  .result{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .result b{color:var(--ink)}
+  .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid>li{display:flex;min-width:0}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(min-width:1180px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+  .card{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(17,24,39,.03);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(17,24,39,.24);box-shadow:0 16px 30px -18px rgba(17,24,39,.32)}
+  .card:active{transform:translateY(-1px) scale(.995)}
+  .card-art{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.04;background:radial-gradient(120% 95% at 50% 34%,#FFFFFF 0%,#F3F1EC 55%,#EAE6DF 100%);overflow:hidden}
+  .card-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+  .card-art .jk{width:84%;height:auto;display:block}
+  .card-body{display:flex;flex-direction:column;padding:11px 13px 13px;min-width:0}
+  .card-meta{display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sw{width:9px;height:9px;border-radius:50%;border:1px solid rgba(17,24,39,.24);flex:none;display:inline-block}
+  .card-ko{margin:6px 0 0;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-en{margin:2px 0 0;font-size:9.5px;letter-spacing:.13em;color:var(--muted);font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .price{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .card-go{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+  .card-go svg{width:12px;height:12px;display:block}
+
+  .empty{text-align:center;padding:56px 16px;color:var(--muted);font-size:13px}
+  .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;font-weight:800}
+
+  /* ===== footer ===== */
+  .foot{border-top:1px solid var(--line);padding:26px 16px 36px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.06em}
+  .foot-mark{font-weight:800;letter-spacing:.26em;color:var(--ink);font-size:12px}
+  .foot p{margin:6px 0 0}
+  .foot-note{margin-top:14px!important;color:var(--ink-2);font-weight:700;letter-spacing:.1em}
+
+  /* ===== scrim + sheet ===== */
+  .scrim{position:fixed;inset:0;z-index:60;background:rgba(17,24,39,.44);opacity:0;transition:opacity .3s ease}
+  .scrim.open{opacity:1}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;height:min(90vh,700px);height:min(90dvh,700px);background:#FCFCFA;border-radius:26px 26px 0 0;box-shadow:0 -18px 50px rgba(17,24,39,.24);transform:translateY(105%);transition:transform .46s cubic-bezier(.2,.85,.25,1),height .5s cubic-bezier(.2,.85,.25,1),border-radius .5s;display:flex;flex-direction:column;overflow:hidden;will-change:transform}
+  .sheet.open{transform:translateY(0)}
+  .sheet.full{height:100vh;height:100dvh;border-radius:0}
+  @media(min-width:760px){
+    .sheet{left:50%;right:auto;width:470px;transform:translate(-50%,105%)}
+    .sheet.open{transform:translate(-50%,0)}
+    .sheet.full{height:min(780px,94vh);height:min(780px,94dvh);border-radius:26px;bottom:3vh;bottom:3dvh}
+  }
+  .grip{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(17,24,39,.18);z-index:3}
+  .sheet.full .grip{display:none}
+  .view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;animation:viewIn .34s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .sh-close{position:absolute;top:14px;right:14px;z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(17,24,39,.06);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .18s}
+  .sh-close:hover{background:rgba(17,24,39,.12)}
+  .sh-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 18px calc(18px + env(safe-area-inset-bottom))}
+
+  .sh-stage{height:238px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 95% at 50% 34%,#FFFFFF 0%,#F3F1EC 55%,#E9E5DD 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .sh-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .sh-art .jk{height:94%;width:auto;max-width:88%;display:block}
+
+  .sh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}
+  .sh-cat{display:flex;align-items:center;gap:6px;margin:0;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .sh-title{margin:6px 0 0;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .sh-en{margin:3px 0 0;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .sh-price{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;padding-bottom:2px}
+
+  .opt{margin-top:16px}
+  .opt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .opt-lbl{font-size:12px;font-weight:800;letter-spacing:.01em}
+  .opt-val{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .size{height:42px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--ink-2);transition:background .16s,color .16s,border-color .16s}
+  .size.on{background:var(--ink);color:#F7F7F5;border-color:var(--ink)}
+  .size:active{transform:scale(.97)}
+
+  .opt-qty{display:flex;align-items:flex-end;justify-content:space-between}
+  .opt-qty .opt-head{margin-bottom:0;flex:1;justify-content:flex-start}
+  .stepper{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:12px;background:#fff;overflow:hidden}
+  .stepper button{width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper button:active:not(:disabled){background:rgba(17,24,39,.06)}
+  .stepper output{width:36px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stepper svg{width:14px;height:14px;display:block}
+
+  .total{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:13px 14px;border-radius:14px;background:#F1F0EC;border:1px solid var(--line)}
+  .total-l{display:flex;flex-direction:column;gap:1px}
+  .total-lbl{font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--muted)}
+  .total-calc{font-size:12px;color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+  .total-amt{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+  .pay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;margin-top:14px;border-radius:14px;background:var(--ink);color:#F7F7F5;font-size:16px;font-weight:800;letter-spacing:.02em;transition:filter .2s,transform .12s,opacity .2s}
+  .pay:hover{filter:brightness(1.18)}
+  .pay:active{transform:scale(.988)}
+  .pay:disabled{opacity:.55;cursor:default}
+  .pay svg{display:block}
+  .demo-note{margin:12px 0 0;text-align:center;font-size:10.5px;letter-spacing:.13em;font-weight:700;color:var(--muted)}
+
+  .view-center{align-items:center;justify-content:center;padding:24px;text-align:center}
+  .spinner{width:42px;height:42px;border-radius:50%;border:3px solid rgba(17,24,39,.12);border-top-color:var(--ink);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .paying-text{margin:20px 0 0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .view-center .demo-note{margin-top:10px}
+
+  .done-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:52px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+  .check{width:84px;height:84px;flex:none}
+  .check svg{width:100%;height:100%;display:block;overflow:visible}
+  .ck-c{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:220;stroke-dashoffset:220;animation:ckDraw .7s cubic-bezier(.3,.7,.3,1) .05s forwards}
+  .ck-p{fill:none;stroke:var(--ink);stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46;animation:ckDraw .45s cubic-bezier(.3,.7,.3,1) .55s forwards}
+  @keyframes ckDraw{to{stroke-dashoffset:0}}
+  .done-eyebrow{margin:22px 0 0;font-size:10.5px;letter-spacing:.2em;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .done-title{margin:10px 0 0;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+  .recap{width:100%;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 16px;text-align:left}
+  .recap-top{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .recap-sw{width:20px;height:20px;border-radius:50%;border:1px solid rgba(17,24,39,.22);flex:none}
+  .recap-top b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .recap-top small{display:block;font-size:10px;letter-spacing:.13em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:2px}
+  .recap dl{margin:0}
+  .recap dl>div{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .recap dl>div:last-child{border-bottom:0;padding:13px 0 15px}
+  .recap dt{color:var(--muted);font-weight:600}
+  .recap dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+  .recap-total dd{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .recap-calc{font-size:11px;color:var(--muted);font-weight:600}
+  .recap-total strong{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .ghost{width:100%;max-width:340px;height:52px;margin-top:18px;border-radius:14px;border:1.2px solid var(--ink);background:transparent;font-size:15px;font-weight:800;color:var(--ink);transition:background .2s,color .2s,transform .12s}
+  .ghost:hover{background:var(--ink);color:#F7F7F5}
+  .ghost:active{transform:scale(.985)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+    .spinner{animation:spin 1s linear infinite!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">Virtual Demo · No Real Contract or Payment</div>
+
+<header class="hdr" id="top">
+  <a class="brand" href="#top" aria-label="NUPTSE 1996 Color Archive">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6.4 23.2 L12.9 12.2 L16.3 18.2 L19.5 10.6 L25.6 23.2 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M12.9 12.2 L14.9 15.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-txt"><strong>NUPTSE</strong><small>1996 · RETRO PUFFER</small></span>
+  </a>
+  <span class="hdr-count">18 COLORWAYS</span>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">COLOR ARCHIVE — EVERY SHADE</p>
+  <h1>눕시, 모든 색.</h1>
+  <p class="hero-sub">18가지 컬러웨이 · 전 색상 <b>15,000원</b></p>
+  <div class="swatches" id="swatches" aria-hidden="true"></div>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <div class="toolbar-in">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" name="color-search" placeholder="색상 이름 검색 — 예: 블랙, 네이비" aria-label="색상 이름 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="색상 계열 필터"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="result"><span><b id="count">18</b> COLORWAYS</span><span>ALL <b>15,000원</b></span></div>
+  <ul class="grid" id="grid" aria-label="눕시 컬러웨이"></ul>
+  <div class="empty" id="empty" hidden><b>검색 결과가 없습니다.</b>다른 색상 이름이나 계열로 찾아보세요.</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">NUPTSE — 1996 RETRO PUFFER</div>
+  <p>18 Colorways · Unified Price 15,000원</p>
+  <p class="foot-note">Virtual Demo · No Real Contract or Payment</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <span class="grip" aria-hidden="true"></span>
+
+  <div class="view" id="viewDetail">
+    <button type="button" class="sh-close" id="shClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sh-scroll" id="shScroll">
+      <div class="sh-stage"><div class="sh-art" id="shArt"></div></div>
+      <div class="sh-head">
+        <div class="sh-info">
+          <p class="sh-cat"><i class="sw" id="shSw"></i><span id="shCat">무채색·기본</span></p>
+          <h2 class="sh-title" id="shTitle">블랙</h2>
+          <p class="sh-en" id="shEn">TNF Black</p>
+        </div>
+        <div class="sh-price" id="shPrice">15,000원</div>
+      </div>
+
+      <div class="opt">
+        <div class="opt-head"><span class="opt-lbl">사이즈</span><span class="opt-val" id="sizeEcho">M</span></div>
+        <div class="sizes" id="sizes" role="group" aria-label="사이즈 선택">
+          <button type="button" class="size" data-size="XS" aria-pressed="false">XS</button>
+          <button type="button" class="size" data-size="S" aria-pressed="false">S</button>
+          <button type="button" class="size on" data-size="M" aria-pressed="true">M</button>
+          <button type="button" class="size" data-size="L" aria-pressed="false">L</button>
+          <button type="button" class="size" data-size="XL" aria-pressed="false">XL</button>
+          <button type="button" class="size" data-size="XXL" aria-pressed="false">XXL</button>
+        </div>
+      </div>
+
+      <div class="opt opt-qty">
+        <div class="opt-head"><span class="opt-lbl">수량</span><span class="opt-val">최대 5개</span></div>
+        <div class="stepper">
+          <button type="button" id="qMinus" aria-label="수량 줄이기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output id="qty" aria-live="polite">1</output>
+          <button type="button" id="qPlus" aria-label="수량 늘리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+
+      <div class="total">
+        <div class="total-l">
+          <span class="total-lbl">합계</span>
+          <span class="total-calc" id="calc">15,000원 × 1</span>
+        </div>
+        <strong class="total-amt" id="total">15,000원</strong>
+      </div>
+
+      <button type="button" class="pay" id="payBtn">
+        <span>결제하기</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="demo-note">Virtual Demo · No Real Contract or Payment</p>
+    </div>
+  </div>
+
+  <div class="view view-center" id="viewPaying" hidden>
+    <div class="spinner" role="status" aria-label="processing"></div>
+    <p class="paying-text" id="payingText">결제정보 확인 중...</p>
+    <p class="demo-note">Virtual Demo · No Real Contract or Payment</p>
+  </div>
+
+  <div class="view" id="viewDone" hidden>
+    <div class="done-scroll">
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle class="ck-c" cx="40" cy="40" r="35"/><path class="ck-p" d="M25 41.5l10.5 10L56 29.5"/></svg>
+      </div>
+      <p class="done-eyebrow">ORDER <span id="rIdTop">NPT-000000-0000</span></p>
+      <h2 class="done-title" id="doneTitle" tabindex="-1">고객님의 상품이 배송중입니다.</h2>
+      <div class="recap">
+        <div class="recap-top">
+          <i class="recap-sw" id="rSw"></i>
+          <div><b id="rKo"></b><small id="rEn"></small></div>
+        </div>
+        <dl>
+          <div><dt>사이즈</dt><dd id="rSize"></dd></div>
+          <div><dt>수량</dt><dd id="rQty"></dd></div>
+          <div><dt>주문번호</dt><dd id="rId"></dd></div>
+          <div class="recap-total"><dt>총 금액</dt><dd><span class="recap-calc" id="rCalc"></span><strong id="rTotal"></strong></dd></div>
+        </dl>
+      </div>
+      <p class="demo-note">Virtual Demo · No Real Contract or Payment</p>
+      <button type="button" class="ghost" id="againBtn">다른 색상 보러가기</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     Color helpers
+  ============================================================ */
+  function hexToRgb(h){
+    h = h.replace('#','');
+    if(h.length === 3) h = h.split('').map(function(x){ return x + x; }).join('');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function rgbToHex(r,g,b){
+    return '#' + [r,g,b].map(function(v){
+      v = Math.max(0, Math.min(255, Math.round(v)));
+      return v.toString(16).padStart(2,'0');
+    }).join('');
+  }
+  function mix(a,b,t){
+    var A = hexToRgb(a), B = hexToRgb(b);
+    return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t);
+  }
+  function lum(h){
+    var c = hexToRgb(h);
+    var f = function(v){ v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+    return 0.2126*f(c[0]) + 0.7152*f(c[1]) + 0.0722*f(c[2]);
+  }
+
+  /* ============================================================
+     Catalog — 18 colorways, unified price
+  ============================================================ */
+  var PRICE = 15000;
+  var COLORS = [
+    {id:'black',    ko:'블랙',         en:'TNF Black',          tone:'무채색·기본', base:'#17191E', yoke:'#0A0B0E', trim:'#0A0B0E', accent:'#F2F1ED'},
+    {id:'white',    ko:'크림/화이트',  en:'Gardenia White',     tone:'무채색·기본', base:'#F1EDE2', yoke:'#17181C', trim:'#17181C', accent:'#1B1D21'},
+    {id:'charcoal', ko:'차콜/그레이',  en:'Asphalt Grey',       tone:'무채색·기본', base:'#585C63', yoke:'#2A2D32', trim:'#2A2D32', accent:'#ECECE9'},
+    {id:'brown',    ko:'브라운',       en:'Timber Tan',         tone:'어스·뉴트럴', base:'#8A5A36', yoke:'#17181B', trim:'#17181B', accent:'#F0E9DE'},
+    {id:'olive',    ko:'카키/올리브',  en:'Burnt Olive Green',  tone:'어스·뉴트럴', base:'#5F5D37', yoke:'#15171A', trim:'#15171A', accent:'#ECE9D8'},
+    {id:'navy',     ko:'네이비',       en:'Summit Navy',        tone:'무채색·기본', base:'#1E2B4A', yoke:'#0D1425', trim:'#0D1425', accent:'#E6EAF0'},
+    {id:'red',      ko:'레드',         en:'TNF Red',            tone:'비비드·포인트', base:'#C3132C', yoke:'#15161A', trim:'#15161A', accent:'#F3EEE8'},
+    {id:'blue',     ko:'블루/로얄',    en:'Hero Blue',          tone:'비비드·포인트', base:'#1E4FC2', yoke:'#0F1932', trim:'#0F1932', accent:'#EAF0F8'},
+    {id:'yellow',   ko:'옐로우',       en:'Summit Gold',        tone:'비비드·포인트', base:'#E3A71C', yoke:'#16171A', trim:'#16171A', accent:'#1A1A1A'},
+    {id:'orange',   ko:'오렌지',       en:'Flame Orange',       tone:'비비드·포인트', base:'#E4531D', yoke:'#15161A', trim:'#15161A', accent:'#FAF1E8'},
+    {id:'pink',     ko:'핑크',         en:'Bridal Rose',        tone:'파스텔·시즌', base:'#E7A6B4', yoke:'#17181C', trim:'#17181C', accent:'#1B1D21'},
+    {id:'purple',   ko:'퍼플',         en:'Peak Purple',        tone:'비비드·포인트', base:'#5A3A90', yoke:'#15121E', trim:'#15121E', accent:'#EEEAF6'},
+    {id:'moss',     ko:'민트/세이지',  en:'Slate Moss',         tone:'파스텔·시즌', base:'#94A890', yoke:'#191E1A', trim:'#191E1A', accent:'#172019'},
+    {id:'bordeaux', ko:'버건디',       en:'Bordeaux',           tone:'어스·뉴트럴', base:'#5D1B29', yoke:'#160F12', trim:'#160F12', accent:'#F1E8E8'},
+    {id:'ice',      ko:'아이스 블루',  en:'Recycled Ice Blue',  tone:'파스텔·시즌', base:'#BFD9E8', yoke:'#15191F', trim:'#15191F', accent:'#161A20'},
+    {id:'beige',    ko:'베이지/샌드',  en:'Khaki Stone',        tone:'어스·뉴트럴', base:'#CEBFA2', yoke:'#17181B', trim:'#17181B', accent:'#1A1A1A'},
+    {id:'pine',     ko:'포레스트 그린',en:'Pine Needle',        tone:'어스·뉴트럴', base:'#25412F', yoke:'#111912', trim:'#111912', accent:'#E6ECE6'},
+    {id:'silver',   ko:'실버/메탈릭',  en:'Metallic Silver',    tone:'무채색·기본', base:'#B8BDC3', yoke:'#2A2D32', trim:'#2A2D32', accent:'#1B1D21'}
+  ];
+  var TONES = ['전체','무채색·기본','어스·뉴트럴','비비드·포인트','파스텔·시즌'];
+
+  /* ============================================================
+     Jacket illustration (original inline SVG, per colorway)
+  ============================================================ */
+  var TORSO  = "M132,74C118,76 102,82 90,94C85,101 85,112 88,124L90,318Q90,326 98,326L222,326Q230,326 230,318L232,124C235,112 235,101 230,94C218,82 202,76 188,74Z";
+  var SLEEVE = "M96,92C78,96 64,108 57,128L37,260Q34,272 44,277L70,285Q80,287 82,277L100,150Z";
+  var COLLAR = "M131,78L131,50Q131,37 146,37L174,37Q189,37 189,50L189,78Z";
+  var T_SEAMS = [124,152,181,210,239,268,297];
+  var S_SEAMS = [132,160,188,216,244];
+
+  function jacketSVG(c, u){
+    var light = lum(c.base) > 0.5;
+    var sK = light ? 0.62 : 1;
+    var dk = function(t){ return mix(c.base, '#000000', t * sK); };
+    var lt = function(t){ return mix(c.base, '#ffffff', t); };
+    var sheen = light ? 0.22 : 0.16;
+    var seam   = light ? 'rgba(17,24,39,.30)' : 'rgba(0,0,0,.46)';
+    var seamHi = light ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.17)';
+    var teeth  = light ? 'rgba(17,24,39,.42)' : 'rgba(255,255,255,.5)';
+    var flap   = mix(c.base, '#000000', light ? 0.05 : 0.10);
+
+    var tBands = T_SEAMS.concat([326]).map(function(y,i,a){
+      return i ? '<rect x="70" y="' + a[i-1] + '" width="180" height="' + (y - a[i-1]) + '" fill="url(#b-' + u + ')"/>' : '';
+    }).join('');
+    var tLines = T_SEAMS.map(function(y){
+      return '<line x1="80" y1="' + y + '" x2="240" y2="' + y + '" stroke="' + seam + '" stroke-width="1.2"/>' +
+             '<line x1="80" y1="' + (y+1.4) + '" x2="240" y2="' + (y+1.4) + '" stroke="' + seamHi + '" stroke-width=".9"/>';
+    }).join('');
+
+    var sBands = S_SEAMS.concat([292]).map(function(y,i,a){
+      return i ? '<rect x="20" y="' + a[i-1] + '" width="110" height="' + (y - a[i-1]) + '" fill="url(#b-' + u + ')"/>' : '';
+    }).join('');
+    var sLines = S_SEAMS.map(function(y){
+      return '<line x1="20" y1="' + y + '" x2="124" y2="' + y + '" stroke="' + seam + '" stroke-width="1.2"/>' +
+             '<line x1="20" y1="' + (y+1.4) + '" x2="124" y2="' + (y+1.4) + '" stroke="' + seamHi + '" stroke-width=".9"/>';
+    }).join('');
+
+    function sleeve(tr){
+      return '<g' + (tr ? ' transform="' + tr + '"' : '') + '><g clip-path="url(#cs-' + u + ')">' +
+        sBands +
+        '<rect x="20" y="60" width="110" height="72" fill="url(#y-' + u + ')"/>' +
+        sLines +
+        '<rect x="20" y="60" width="110" height="240" fill="url(#r-' + u + ')"/>' +
+        '<rect x="20" y="60" width="110" height="240" fill="url(#s-' + u + ')"/>' +
+        '<path d="M20,253 L104,272 L104,300 L20,300 Z" fill="url(#t-' + u + ')"/>' +
+        '<line x1="20" y1="253" x2="104" y2="272" stroke="' + seam + '" stroke-width="1.2"/>' +
+        '<line x1="20" y1="254.3" x2="104" y2="273.3" stroke="' + seamHi + '" stroke-width=".8"/>' +
+      '</g></g>';
+    }
+
+    var torso = '<g clip-path="url(#ct-' + u + ')">' +
+      tBands +
+      '<rect x="70" y="60" width="180" height="64" fill="url(#y-' + u + ')"/>' +
+      tLines +
+      '<rect x="70" y="60" width="180" height="280" fill="url(#r-' + u + ')"/>' +
+      '<rect x="70" y="60" width="180" height="280" fill="url(#s-' + u + ')"/>' +
+      '<rect x="70" y="318" width="180" height="10" fill="url(#t-' + u + ')"/>' +
+      '<line x1="70" y1="318" x2="250" y2="318" stroke="' + seam + '" stroke-width="1.2"/>' +
+      '<line x1="70" y1="319.4" x2="250" y2="319.4" stroke="' + seamHi + '" stroke-width=".8"/>' +
+      /* storm flap + zipper */
+      '<rect x="153" y="124" width="14" height="194" fill="' + flap + '"/>' +
+      '<line x1="153" y1="124" x2="153" y2="318" stroke="' + seam + '" stroke-width=".9"/>' +
+      '<line x1="167" y1="124" x2="167" y2="318" stroke="' + seam + '" stroke-width=".9"/>' +
+      '<line x1="160" y1="124" x2="160" y2="318" stroke="rgba(0,0,0,.45)" stroke-width="1.4"/>' +
+      '<line x1="160" y1="124" x2="160" y2="318" stroke="' + teeth + '" stroke-width="1" stroke-dasharray="1.4 2.2"/>' +
+      '<rect x="156.4" y="121" width="7.2" height="17" rx="2.2" fill="#DDE0E4" stroke="rgba(0,0,0,.42)" stroke-width=".7"/>' +
+      '<rect x="158.9" y="125.5" width="2.2" height="5.4" rx="1.1" fill="rgba(0,0,0,.45)"/>' +
+      /* zip pockets */
+      '<line x1="100" y1="236" x2="110" y2="292" stroke="' + seam + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<line x1="101.6" y1="236" x2="111.6" y2="292" stroke="' + seamHi + '" stroke-width=".9" stroke-linecap="round"/>' +
+      '<line x1="220" y1="236" x2="210" y2="292" stroke="' + seam + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<line x1="218.4" y1="236" x2="208.4" y2="292" stroke="' + seamHi + '" stroke-width=".9" stroke-linecap="round"/>' +
+      '<rect x="97.4" y="232.5" width="5.6" height="11" rx="1.6" fill="#DDE0E4" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>' +
+      '<rect x="217" y="232.5" width="5.6" height="11" rx="1.6" fill="#DDE0E4" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>' +
+      /* original geometric peak badge */
+      '<path d="M191,157 L197.4,146 L200.8,151.8 L204.8,143.6 L211,157 Z" fill="' + c.accent + '" opacity=".9"/>' +
+    '</g>';
+
+    var collar = '<g>' +
+      '<path d="' + COLLAR + '" fill="url(#y-' + u + ')"/>' +
+      '<path d="M138,45 Q160,60 182,45 Q160,52.5 138,45 Z" fill="#0b0d10" opacity=".55"/>' +
+      '<line x1="131" y1="61" x2="189" y2="61" stroke="rgba(0,0,0,.42)" stroke-width="1.1"/>' +
+      '<line x1="131" y1="62.3" x2="189" y2="62.3" stroke="rgba(255,255,255,.16)" stroke-width=".8"/>' +
+      '<line x1="160" y1="38" x2="160" y2="78" stroke="rgba(0,0,0,.5)" stroke-width="1.3"/>' +
+      '<line x1="160" y1="38" x2="160" y2="78" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-dasharray="1.4 2.2"/>' +
+      '<path d="M132.2,48 Q132.2,38.6 146,38.6 L174,38.6 Q187.8,38.6 187.8,48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>' +
+    '</g>';
+
+    return '<svg class="jk" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + c.ko + ' 눕시 패딩 일러스트">' +
+      '<defs>' +
+        '<linearGradient id="b-' + u + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + dk(.24) + '"/><stop offset=".12" stop-color="' + dk(.10) + '"/>' +
+          '<stop offset=".36" stop-color="' + lt(.05) + '"/><stop offset=".55" stop-color="' + lt(sheen) + '"/>' +
+          '<stop offset=".8" stop-color="' + dk(.05) + '"/><stop offset="1" stop-color="' + dk(.26) + '"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="y-' + u + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + mix(c.yoke,'#ffffff',.14) + '"/><stop offset=".5" stop-color="' + c.yoke + '"/><stop offset="1" stop-color="' + mix(c.yoke,'#000000',.28) + '"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="s-' + u + '" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".1" stop-color="#000" stop-opacity="0"/>' +
+          '<stop offset=".42" stop-color="#fff" stop-opacity=".1"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/>' +
+          '<stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="t-' + u + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + mix(c.trim,'#ffffff',.16) + '"/><stop offset=".45" stop-color="' + c.trim + '"/><stop offset="1" stop-color="' + mix(c.trim,'#000000',.25) + '"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="g-' + u + '" cx=".5" cy=".5" r=".5">' +
+          '<stop offset="0" stop-color="#0f172a" stop-opacity=".30"/><stop offset=".55" stop-color="#0f172a" stop-opacity=".12"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<pattern id="r-' + u + '" width="4.5" height="4.5" patternUnits="userSpaceOnUse">' +
+          '<path d="M4.5 0H0V4.5" fill="none" stroke="#000" stroke-opacity=".055" stroke-width=".45"/>' +
+        '</pattern>' +
+        '<clipPath id="ct-' + u + '"><path d="' + TORSO + '"/></clipPath>' +
+        '<clipPath id="cs-' + u + '"><path d="' + SLEEVE + '"/></clipPath>' +
+      '</defs>' +
+      '<ellipse cx="160" cy="344" rx="118" ry="15" fill="url(#g-' + u + ')"/>' +
+      sleeve('') +
+      sleeve('translate(320 0) scale(-1 1)') +
+      torso +
+      collar +
+    '</svg>';
+  }
+
+  /* ============================================================
+     DOM helpers
+  ============================================================ */
+  var $ = function(s){ return document.querySelector(s); };
+  function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  var grid = $('#grid'), emptyEl = $('#empty'), countEl = $('#count');
+  var tabsEl = $('#tabs'), qEl = $('#q'), swatchesEl = $('#swatches');
+  var sheet = $('#sheet'), scrim = $('#scrim');
+  var viewDetail = $('#viewDetail'), viewPaying = $('#viewPaying'), viewDone = $('#viewDone');
+  var shArt = $('#shArt'), shCat = $('#shCat'), shTitle = $('#shTitle'), shEn = $('#shEn'), shSw = $('#shSw'), shPrice = $('#shPrice');
+  var sizesEl = $('#sizes'), sizeEcho = $('#sizeEcho'), qtyEl = $('#qty'), qMinus = $('#qMinus'), qPlus = $('#qPlus');
+  var calcEl = $('#calc'), totalEl = $('#total');
+  var payBtn = $('#payBtn'), shClose = $('#shClose'), payingText = $('#payingText'), againBtn = $('#againBtn'), shScroll = $('#shScroll');
+  var rIdTop = $('#rIdTop'), rId = $('#rId'), rSw = $('#rSw'), rKo = $('#rKo'), rEn = $('#rEn'), rSize = $('#rSize'), rQty = $('#rQty'), rCalc = $('#rCalc'), rTotal = $('#rTotal');
+  var doneTitle = $('#doneTitle');
+
+  /* ============================================================
+     State
+  ============================================================ */
+  var state = { cat:'전체', q:'', size:'M', qty:1, phase:'closed' };
+  var active = null, closeTimer = null, payTimer = null;
+
+  /* ---- swatch ribbon ---- */
+  swatchesEl.innerHTML = COLORS.map(function(c){
+    return '<i style="background:' + c.base + '"></i>';
+  }).join('');
+
+  /* ---- tabs ---- */
+  function countFor(cat){
+    return cat === '전체' ? COLORS.length : COLORS.filter(function(c){ return c.tone === cat; }).length;
+  }
+  tabsEl.innerHTML = TONES.map(function(t, i){
+    return '<button type="button" class="tab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-cat="' + t + '">' + t + '<em>' + countFor(t) + '</em></button>';
+  }).join('');
+
+  /* ============================================================
+     Grid render
+  ============================================================ */
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return COLORS.filter(function(c){
+      if(state.cat !== '전체' && c.tone !== state.cat) return false;
+      if(!q) return true;
+      return (c.ko + ' ' + c.en + ' ' + c.id + ' ' + c.tone).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function render(){
+    var list = filtered();
+    grid.innerHTML = list.map(function(c){
+      return '<li><button type="button" class="card" data-id="' + c.id + '" aria-label="' + c.ko + ' ' + c.en + ', ' + won(PRICE) + ' — 옵션 보기">' +
+        '<span class="card-art">' + jacketSVG(c, 'g' + c.id) + '</span>' +
+        '<span class="card-body">' +
+          '<span class="card-meta"><i class="sw" style="background:' + c.base + '"></i>' + c.tone + '</span>' +
+          '<span class="card-ko">' + c.ko + '</span>' +
+          '<span class="card-en">' + c.en + '</span>' +
+          '<span class="card-foot"><span class="price">' + won(PRICE) + '</span><span class="card-go">' + ICON_ARROW + '</span></span>' +
+        '</span>' +
+      '</button></li>';
+    }).join('');
+    countEl.textContent = String(list.length).padStart(2, '0');
+    emptyEl.hidden = list.length > 0;
+    grid.hidden = list.length === 0;
+  }
+
+  tabsEl.addEventListener('click', function(e){
+    var t = e.target.closest('.tab');
+    if(!t) return;
+    state.cat = t.dataset.cat;
+    Array.prototype.forEach.call(tabsEl.children, function(b){
+      var on = b === t;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  qEl.addEventListener('input', function(){
+    state.q = qEl.value;
+    render();
+  });
+
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.card');
+    if(b) openSheet(b.dataset.id);
+  });
+
+  /* ============================================================
+     Sheet — detail / paying / done
+  ============================================================ */
+  function updateSummary(){
+    qtyEl.textContent = state.qty;
+    calcEl.textContent = won(PRICE) + ' × ' + state.qty;
+    totalEl.textContent = won(PRICE * state.qty);
+    sizeEcho.textContent = state.size;
+    qMinus.disabled = state.qty <= 1;
+    qPlus.disabled = state.qty >= 5;
+  }
+
+  function openSheet(id){
+    var c = COLORS.filter(function(x){ return x.id === id; })[0];
+    if(!c) return;
+    clearTimeout(closeTimer);
+    clearTimeout(payTimer);
+    active = c;
+    state.size = 'M';
+    state.qty = 1;
+    state.phase = 'detail';
+
+    shArt.innerHTML = jacketSVG(c, 'dt');
+    shCat.textContent = c.tone;
+    shTitle.textContent = c.ko;
+    shEn.textContent = c.en;
+    shPrice.textContent = won(PRICE);
+    shSw.style.background = c.base;
+    Array.prototype.forEach.call(sizesEl.children, function(b){
+      var on = b.dataset.size === state.size;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    viewDetail.hidden = false;
+    viewPaying.hidden = true;
+    viewDone.hidden = true;
+    payBtn.disabled = false;
+    sheet.setAttribute('aria-labelledby', 'shTitle');
+    sheet.classList.remove('full');
+    updateSummary();
+    shScroll.scrollTop = 0;
+
+    scrim.hidden = false;
+    sheet.hidden = false;
+    void sheet.offsetHeight;
+    document.documentElement.classList.add('locked');
+    requestAnimationFrame(function(){
+      sheet.classList.add('open');
+      scrim.classList.add('open');
+    });
+    setTimeout(function(){ shClose.focus({preventScroll:true}); }, 420);
+  }
+
+  function closeSheet(){
+    if(state.phase === 'paying') return;
+    state.phase = 'closed';
+    clearTimeout(payTimer);
+    sheet.classList.remove('open');
+    sheet.classList.remove('full');
+    scrim.classList.remove('open');
+    document.documentElement.classList.remove('locked');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function(){
+      sheet.hidden = true;
+      scrim.hidden = true;
+    }, 500);
+  }
+
+  function makeOrderId(){
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for(var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return 'NPT-' + ymd + '-' + s;
+  }
+
+  function startPay(){
+    if(state.phase !== 'detail' || !active) return;
+    state.phase = 'paying';
+    payBtn.disabled = true;
+    viewDetail.hidden = true;
+    viewDone.hidden = true;
+    viewPaying.hidden = false;
+    payingText.textContent = '결제정보 확인 중...';
+    sheet.classList.add('full');
+    clearTimeout(payTimer);
+    payTimer = setTimeout(showDone, 1600);
+  }
+
+  function showDone(){
+    if(state.phase !== 'paying' || !active) return;
+    state.phase = 'done';
+    var id = makeOrderId();
+    rId.textContent = id;
+    rIdTop.textContent = id;
+    rSw.style.background = active.base;
+    rKo.textContent = active.ko;
+    rEn.textContent = active.en;
+    rSize.textContent = state.size;
+    rQty.textContent = state.qty + '개';
+    rCalc.textContent = won(PRICE) + ' × ' + state.qty;
+    rTotal.textContent = won(PRICE * state.qty);
+    viewPaying.hidden = true;
+    viewDone.hidden = false;
+    sheet.setAttribute('aria-labelledby', 'doneTitle');
+    setTimeout(function(){ againBtn.focus({preventScroll:true}); }, 350);
+  }
+
+  sizesEl.addEventListener('click', function(e){
+    var b = e.target.closest('.size');
+    if(!b) return;
+    state.size = b.dataset.size;
+    Array.prototype.forEach.call(sizesEl.children, function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateSummary();
+  });
+  qMinus.addEventListener('click', function(){
+    if(state.qty > 1){ state.qty--; updateSummary(); }
+  });
+  qPlus.addEventListener('click', function(){
+    if(state.qty < 5){ state.qty++; updateSummary(); }
+  });
+  payBtn.addEventListener('click', startPay);
+  shClose.addEventListener('click', closeSheet);
+  againBtn.addEventListener('click', closeSheet);
+  scrim.addEventListener('click', function(){
+    if(state.phase === 'detail') closeSheet();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !sheet.hidden && state.phase === 'detail') closeSheet();
+  });
+
+  /* ---- init ---- */
+  render();
+})();
+</script>
+</body>
+</html>
