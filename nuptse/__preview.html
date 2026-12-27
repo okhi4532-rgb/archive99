@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>nuptse preview 390x844 (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #F7F7F5; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="nuptse 390x844 preview"></iframe>
+<script>
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__ready = false;
+
+  var frame = document.getElementById('vp');
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '<' + '/script>';
+
+  function vis(d, sel){
+    var el = d.querySelector(sel);
+    if (!el) return false;
+    if (el.hidden) return false;
+    var cs = frame.contentWindow.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function tx(d, sel){
+    var el = d.querySelector(sel);
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
+  }
+
+  window.__r = function(){
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      var cards = Array.prototype.map.call(d.querySelectorAll('.card'), function(c){
+        return {
+          id: c.dataset.id,
+          ko: tx(c, '.card-ko'),
+          en: tx(c, '.card-en'),
+          price: tx(c, '.price'),
+          cat: tx(c, '.card-meta'),
+          svg: !!c.querySelector('svg.jk'),
+          rect: (function(){ var r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })()
+        };
+      });
+      var tabs = Array.prototype.map.call(d.querySelectorAll('.tab'), function(t){
+        return { cat: t.dataset.cat, on: t.classList.contains('on'), label: t.textContent.replace(/\s+/g, ' ').trim() };
+      });
+      var inputs = Array.prototype.map.call(d.querySelectorAll('input,textarea,select'), function(el){
+        return {
+          tag: el.tagName.toLowerCase(), id: el.id, type: el.getAttribute('type'), name: el.getAttribute('name'),
+          placeholder: el.getAttribute('placeholder'), autocomplete: el.getAttribute('autocomplete'),
+          inSheet: !!el.closest('#sheet'), inToolbar: !!el.closest('#toolbar')
+        };
+      });
+      var offenders = [];
+      try {
+        Array.prototype.forEach.call(d.querySelectorAll('body *'), function(el){
+          var r = el.getBoundingClientRect();
+          if (r.width > 0 && (r.right > d.documentElement.clientWidth + 0.5 || r.left < -0.5)) {
+            var cs = w.getComputedStyle(el);
+            if (cs.position !== 'fixed' && !el.closest('.tabs')) offenders.push((el.id || el.className || el.tagName) + ':' + Math.round(r.left) + '/' + Math.round(r.width));
+          }
+        });
+      } catch(_){}
+      var bodyText = d.body.innerText || '';
+      return {
+        ready: window.__ready,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        iw: w.innerWidth, ih: w.innerHeight,
+        dpr: w.devicePixelRatio,
+        sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth,
+        bodySw: d.body.scrollWidth, sh: d.documentElement.scrollHeight, scrollY: Math.round(w.scrollY),
+        offenders: offenders.slice(0, 8),
+        inputCount: inputs.length,
+        inputs: inputs,
+        cardsCount: cards.length,
+        cards: cards,
+        countLabel: tx(d, '#count'),
+        resultLine: tx(d, '.result'),
+        tabs: tabs,
+        emptyShown: vis(d, '#empty'),
+        sheetOpen: vis(d, '#sheet') && d.querySelector('#sheet').classList.contains('open'),
+        sheetFull: d.querySelector('#sheet').classList.contains('full'),
+        sheetRect: (function(){ var r = d.querySelector('#sheet').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; })(),
+        scrimOpen: vis(d, '#scrim') && d.querySelector('#scrim').classList.contains('open'),
+        viewDetail: vis(d, '#viewDetail'),
+        viewPaying: vis(d, '#viewPaying'),
+        viewDone: vis(d, '#viewDone'),
+        detail: {
+          cat: tx(d, '#shCat'), title: tx(d, '#shTitle'), en: tx(d, '#shEn'), price: tx(d, '#shPrice'),
+          sizeEcho: tx(d, '#sizeEcho'), qty: tx(d, '#qty'), calc: tx(d, '#calc'), total: tx(d, '#total'),
+          payBtn: tx(d, '#payBtn'), demoNote: tx(d, '#viewDetail .demo-note'),
+          sizes: Array.prototype.map.call(d.querySelectorAll('#sizes .size'), function(b){ return { s: b.dataset.size, on: b.classList.contains('on'), pressed: b.getAttribute('aria-pressed') }; }),
+          selectedSize: (d.querySelector('#sizes .size.on') || {}).dataset ? d.querySelector('#sizes .size.on').dataset.size : null,
+          svgInSheet: !!d.querySelector('#shArt svg.jk'),
+          scrollH: (function(){ var el = d.getElementById('shScroll'); return el ? [el.scrollHeight, el.clientHeight] : null; })()
+        },
+        payingText: tx(d, '#payingText'),
+        payingNote: tx(d, '#viewPaying .demo-note'),
+        done: {
+          title: tx(d, '#doneTitle'), id: tx(d, '#rId'), idTop: tx(d, '#rIdTop'),
+          ko: tx(d, '#rKo'), en: tx(d, '#rEn'), size: tx(d, '#rSize'), qty: tx(d, '#rQty'),
+          calc: tx(d, '#rCalc'), total: tx(d, '#rTotal'),
+          note: tx(d, '#viewDone .demo-note'), again: tx(d, '#againBtn'),
+          swBg: (d.querySelector('#rSw') || {}).style ? d.querySelector('#rSw').style.background : null
+        },
+        noticeBar: tx(d, '.notice'),
+        footNote: tx(d, '.foot-note'),
+        demoNoteTotal: (bodyText.match(/Virtual Demo · No Real Contract or Payment/g) || []).length,
+        bannedWords: ['가상', '체험', '데모', '실제'].filter(function(x){ return bodyText.indexOf(x) >= 0; }),
+        activeEl: d.activeElement ? (d.activeElement.id || d.activeElement.className || d.activeElement.tagName) : null
+      };
+    } catch (e) { return { error: String(e) }; }
+  };
+
+  window.__click = function (sel) {
+    var el = frame.contentDocument.querySelector(sel);
+    if (!el) return false;
+    el.click();
+    return true;
+  };
+  window.__type = function (sel, val) {
+    var el = frame.contentDocument.querySelector(sel);
+    if (!el) return false;
+    el.value = val;
+    el.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+    return true;
+  };
+
+  fetch('index.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+    html = html.replace('<head>', '<head>' + prelude);
+    frame.addEventListener('load', function () { window.__ready = true; });
+    frame.srcdoc = html;
+  }).catch(function (e) { window.__pageErrors.push('harness fetch: ' + e); });
+</script>
+</body>
+</html>
