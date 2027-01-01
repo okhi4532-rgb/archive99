@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>sales-log preview harness (temporary, removed after check)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b1b22; overflow: hidden; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #0B0E11; }
+  #tools { position: fixed; left: 410px; top: 8px; width: 460px; font: 12px/1.5 monospace; color: #ddd; background: #222; padding: 10px; border-radius: 8px; }
+  #tools button { margin: 2px; padding: 6px 10px; cursor: pointer; }
+  #toolState { white-space: pre-wrap; word-break: break-all; max-height: 760px; overflow: auto; }
+</style>
+</head>
+<body>
+<iframe id="vp" width="390" height="844" title="sales-log preview"></iframe>
+<div id="tools">
+  <div>harness controls (outside preview frame)</div>
+  <button type="button" id="btnFresh">clear localStorage + reload</button>
+  <button type="button" id="btnReload">reload preview</button>
+  <div id="toolState"></div>
+</div>
+<script>
+  var Q = new URLSearchParams(location.search);
+  var VW = parseInt(Q.get('w') || '390', 10);
+  var VH = parseInt(Q.get('h') || '844', 10);
+  window.__vw = VW; window.__vh = VH;
+  window.__pageErrors = [];
+  window.__consoleErrors = [];
+  window.__netCalls = [];
+  window.__ready = false;
+  window.__toastLog = [];
+
+  var frame = document.getElementById('vp');
+  frame.style.width = VW + 'px';
+  frame.style.height = VH + 'px';
+  frame.setAttribute('width', VW);
+  frame.setAttribute('height', VH);
+  var tools = document.getElementById('tools');
+  tools.style.left = (VW + 20) + 'px';
+
+  var prelude = '<style>::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html{scrollbar-width:none!important}</style>' +
+    '<script>' +
+    'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});' +
+    'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});' +
+    '(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();' +
+    '(function(){try{var of=window.fetch;window.fetch=function(u){try{parent.__netCalls.push("fetch "+String(u));}catch(_){}return of.apply(this,arguments);};}catch(_){}' +
+    'var ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{parent.__netCalls.push("xhr "+String(u));}catch(_){}return ox.apply(this,arguments);};' +
+    'try{var OW=window.WebSocket;window.WebSocket=function(u){try{parent.__netCalls.push("ws "+String(u));}catch(_){}return new OW(u);};}catch(_){}' +
+    'try{var OE=window.EventSource;window.EventSource=function(u){try{parent.__netCalls.push("sse "+String(u));}catch(_){}return new OE(u);};}catch(_){}' +
+    '})();' +
+    '<' + '/script>';
+
+  function tx(sel, d){ var el = d.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; }
+  function txAll(sel, d){ return Array.prototype.map.call(d.querySelectorAll(sel), function(el){ return el.textContent.replace(/\s+/g, ' ').trim(); }); }
+
+  window.__r = function(){
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      if (!d || !w) return { ready: false };
+      var app = w.__salesLog;
+      if (!app) return { ready: window.__ready, pageErrors: window.__pageErrors.slice(), consoleErrors: window.__consoleErrors.slice() };
+      var res = [];
+      try { w.performance.getEntriesByType('resource').forEach(function(r){ res.push(r.name); }); } catch(_){}
+      var st = app.getState();
+      var svg = d.getElementById('chart');
+      var tip = d.getElementById('tooltip');
+      var empty = d.getElementById('chartEmpty');
+      var modal = d.getElementById('modal');
+      var rows = d.querySelectorAll('#recBody tr.rec');
+      var first = rows[0];
+      return {
+        ready: true,
+        pageErrors: window.__pageErrors.slice(),
+        consoleErrors: window.__consoleErrors.slice(),
+        netCalls: window.__netCalls.slice(),
+        resources: res.slice(),
+        title: d.title,
+        meta: {
+          description: (d.querySelector('meta[name="description"]')||{}).content || '',
+          keywords: (d.querySelector('meta[name="keywords"]')||{}).content || '',
+          ogTitle: (d.querySelector('meta[property="og:title"]')||{}).content || '',
+          ogDesc: (d.querySelector('meta[property="og:description"]')||{}).content || '',
+          ogUrl: (d.querySelector('meta[property="og:url"]')||{}).content || ''
+        },
+        dims: {
+          iw: w.innerWidth, ih: w.innerHeight, dpr: w.devicePixelRatio,
+          docSw: d.documentElement.scrollWidth, docCw: d.documentElement.clientWidth,
+          bodySw: d.body.scrollWidth, appSw: d.getElementById('app').scrollWidth,
+          appCw: d.getElementById('app').clientWidth,
+          docSh: d.documentElement.scrollHeight,
+          scrollX: w.scrollX, scrollY: Math.round(w.scrollY)
+        },
+        theme: d.documentElement.getAttribute('data-theme'),
+        header: tx('.topbar', d),
+        hero: {
+          total: tx('#totalAmount', d), badge: tx('#changeBadge', d), badgeClass: d.getElementById('changeBadge').className,
+          sub: tx('#changeSub', d), latest: tx('#latestInfo', d)
+        },
+        stats: {
+          days: tx('#statDays', d), daysSub: tx('#statDaysSub', d), avg: tx('#statAvg', d), avgSub: tx('#statAvgSub', d),
+          best: tx('#statBest', d), bestSub: tx('#statBestSub', d), month: tx('#statMonth', d), monthSub: tx('#statMonthSub', d)
+        },
+        chart: {
+          display: svg.style.display, svgW: svg.getAttribute('width'), svgH: svg.getAttribute('height'),
+          gridLines: svg.querySelectorAll('line.grid-l').length,
+          yLabels: txAll('#chart text.ax', d).slice(0, 14),
+          areaPaths: svg.querySelectorAll('path[fill="url(#slArea)"]').length,
+          linePaths: svg.querySelectorAll('path.ln').length,
+          lineUp: svg.querySelectorAll('path.ln.up').length,
+          lineDown: svg.querySelectorAll('path.ln.down').length,
+          cumulativePath: svg.querySelectorAll('path.cl').length,
+          bars: svg.querySelectorAll('rect.bar').length,
+          barsUp: svg.querySelectorAll('rect.bar.up').length,
+          barsDown: svg.querySelectorAll('rect.bar.down').length,
+          dots: svg.querySelectorAll('circle.dot, circle.cdot').length,
+          cross: svg.querySelectorAll('line.cross').length,
+          actDot: svg.querySelectorAll('circle.actdot').length,
+          emptyDisplay: empty.style.display, emptyTitle: tx('.ce-title', d), emptyButtons: txAll('#chartEmpty button', d),
+          foot: tx('#chartFoot', d)
+        },
+        tooltip: { cls: tip.className, text: tip.textContent.replace(/\s+/g, ' ').trim(), left: tip.style.left, top: tip.style.top },
+        modeOn: tx('#modeSeg button.on', d),
+        rangeOn: tx('#rangeSeg button.on', d),
+        typeHidden: d.getElementById('typeBtn').hidden,
+        recCount: tx('#recCount', d),
+        monthOptions: txAll('#monthFilter option', d),
+        monthValue: d.getElementById('monthFilter').value,
+        rows: rows.length,
+        firstRow: first ? first.textContent.replace(/\s+/g, ' ').trim() : null,
+        rowDates: txAll('#recBody tr.rec .r-date', d).slice(0, 16),
+        rowAmounts: txAll('#recBody tr.rec .r-amt', d).slice(0, 16),
+        rowDeltas: txAll('#recBody tr.rec .r-delta', d).slice(0, 16),
+        rowCums: txAll('#recBody tr.rec td.c-cum', d).slice(0, 16),
+        rowMemos: txAll('#recBody tr.rec .c-memo', d).slice(0, 16),
+        confirmRow: d.querySelectorAll('#recBody tr.confirm-row').length,
+        confirmText: tx('tr.confirm-row', d),
+        emptyRow: tx('#recBody tr.rec-empty', d),
+        modal: {
+          hidden: modal.hidden, title: tx('#sheetTitle', d), date: d.getElementById('fDate').value,
+          amount: d.getElementById('fAmount').value, memo: d.getElementById('fMemo').value,
+          dupHidden: d.getElementById('dupNotice').hidden, dupText: tx('#dupNotice', d),
+          dupModeOn: tx('#dupSeg button.on', d), tagOn: tx('#tagRow .chip.on', d),
+          error: d.getElementById('formError').hidden ? '' : tx('#formError', d),
+          saveLabel: tx('#saveBtn', d)
+        },
+        dataButtons: txAll('.data-card .data-btn', d),
+        importBarHidden: d.getElementById('importBar').hidden,
+        importText: tx('#importText', d),
+        toast: tx('#toastRoot', d),
+        themeLabel: d.getElementById('themeBtn').getAttribute('aria-label'),
+        state: st,
+        entries: app.getEntries()
+      };
+    } catch (e) { return { error: String(e) + ' ' + (e && e.stack ? String(e.stack).slice(0, 300) : '') }; }
+  };
+
+  window.__doc = function(){ return frame.contentDocument; };
+  window.__win = function(){ return frame.contentWindow; };
+  window.__click = function(sel, idx){
+    var d = frame.contentDocument; var els = d.querySelectorAll(sel); var el = els[idx || 0];
+    if (!el) return 'noel:' + sel;
+    el.click(); return 'ok:' + sel + '[' + (idx || 0) + ']';
+  };
+  window.__clickText = function(sel, text, idx){
+    var d = frame.contentDocument; var els = Array.prototype.slice.call(d.querySelectorAll(sel));
+    var hits = els.filter(function(el){ return el.textContent.replace(/\s+/g, ' ').indexOf(text) !== -1; });
+    var el = hits[idx || 0]; if (!el) return 'noel:' + sel + ':' + text;
+    el.click(); return 'ok:' + sel + ':' + text;
+  };
+  window.__type = function(sel, value){
+    var d = frame.contentDocument, w = frame.contentWindow;
+    var el = d.querySelector(sel); if (!el) return 'noel:' + sel;
+    el.focus();
+    var proto = (el.tagName === 'TEXTAREA') ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+    var setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+    setter.call(el, value);
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    el.dispatchEvent(new w.Event('change', { bubbles: true }));
+    return 'typed:' + sel;
+  };
+  window.__submit = function(sel){
+    var d = frame.contentDocument, w = frame.contentWindow;
+    var f = d.querySelector(sel); if (!f) return 'noform:' + sel;
+    f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    return 'submitted:' + sel;
+  };
+  window.__scroll = function(y){
+    var w = frame.contentWindow; w.scrollTo(0, y); return 'scrolled:' + Math.round(w.scrollY);
+  };
+  window.__scrollToEl = function(sel){
+    var d = frame.contentDocument, w = frame.contentWindow; var el = d.querySelector(sel); if (!el) return 'noel:' + sel;
+    var y = el.getBoundingClientRect().top + w.scrollY - 70;
+    w.scrollTo(0, Math.max(0, y)); return 'scrolled:' + Math.round(w.scrollY);
+  };
+  window.__chartPointer = function(type, ratio){
+    try {
+      var d = frame.contentDocument, w = frame.contentWindow;
+      var ov = d.querySelector('#chart rect[pointer-events="all"]');
+      if (!ov) return 'no-overlay';
+      var r = ov.getBoundingClientRect();
+      var cx = r.left + r.width * ratio, cy = r.top + r.height * 0.5;
+      var PE = w.PointerEvent || w.MouseEvent;
+      ov.dispatchEvent(new PE(type, { bubbles: true, cancelable: true, clientX: cx, clientY: cy, pointerId: 11, pointerType: 'mouse', isPrimary: true, button: 0 }));
+      return 'fired:' + type + '@' + Math.round(r.left + r.width * ratio) + ',' + Math.round(cy) + ' rect=' + [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(',');
+    } catch (e) { window.__pageErrors.push('chartPointer: ' + e); return String(e); }
+  };
+  window.__clearLS = function(){
+    try { frame.contentWindow.localStorage.removeItem('saleslog.v1'); return 'cleared'; } catch (e) { return 'err:' + e; }
+  };
+  window.__stored = function(){
+    try { return frame.contentWindow.localStorage.getItem('saleslog.v1') || ''; } catch (e) { return 'err:' + e; }
+  };
+  window.__fresh = function(){ window.__clearLS(); loadFrame(); return 'fresh-loading'; };
+  window.__reload = function(){ loadFrame(); return 'reloading'; };
+
+  document.getElementById('btnFresh').addEventListener('click', function(){ window.__fresh(); });
+  document.getElementById('btnReload').addEventListener('click', function(){ window.__reload(); });
+
+  frame.addEventListener('load', function(){ window.__ready = true; });
+
+  function loadFrame(){
+    window.__ready = false;
+    fetch('index.html?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(html){
+      html = html.replace('</head>', prelude + '</head>');
+      frame.srcdoc = html;
+    }).catch(function(e){ window.__pageErrors.push('harness fetch: ' + e); });
+  }
+  loadFrame();
+</script>
+</body>
+</html>
