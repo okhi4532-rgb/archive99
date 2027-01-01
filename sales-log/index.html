@@ -1009,7 +1009,7 @@ function renderChart(all){
     else { lo=minV-span*0.18; hi=maxV+span*0.12; if(lo<0) lo=0; }
     scale=niceScale(lo, hi, 4);
   } else {
-    scale=niceScale(0, Math.max(1, maxV*1.14), 4);
+    scale=niceScale(0, Math.max(1, maxV*1.04), 4);
   }
   function yOf(v){ return m.t+(scale.max-v)/(scale.max-scale.min)*plotH; }
 
