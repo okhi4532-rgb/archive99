@@ -162,29 +162,6 @@ html[data-theme="light"] .ic-moon{display:none}
 @media(min-width:740px){
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-/* desktop dashboard: KPI row, full-width stock chart, records + data 2 columns */
-@media(min-width:1120px){
-  .app{max-width:1200px;padding:0 24px 64px}
-  .topbar{padding:14px 0 12px}
-  .brand h1{font-size:18px}
-  .logo{width:36px;height:36px}
-  main{
-    display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:16px;align-items:start;
-    grid-template-areas:"hero stats" "chart chart" "records data" "foot foot";
-  }
-  .hero{grid-area:hero;margin-top:4px;padding:19px 22px 15px}
-  .stats{grid-area:stats;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .stat{padding:9px 13px 8px}
-  .stat-val{font-size:17px}
-  .chart-card{grid-area:chart;margin-top:12px;padding:14px 18px 9px}
-  .chart-wrap{height:252px}
-  .chart-card .seg button{padding:0 16px}
-  .chart-card .chart-sub .seg button{padding:0 12px}
-  .sec{grid-area:records;margin-top:16px}
-  .data-card{grid-area:data;margin-top:16px}
-  .foot{grid-area:foot}
-}
-
 /* chart */
 .chart-card{
   margin-top:9px;background:var(--card);border:1px solid var(--border-soft);
@@ -463,6 +440,29 @@ html[data-theme="light"] .toast{background:#111827;color:#fff}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes toastIn{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+/* desktop dashboard: KPI row, full-width stock chart, records + data 2 columns */
+@media(min-width:1120px){
+  .app{max-width:1200px;padding:0 24px 64px}
+  .topbar{padding:14px 0 12px}
+  .brand h1{font-size:18px}
+  .logo{width:36px;height:36px}
+  main{
+    display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:16px;align-items:start;
+    grid-template-areas:"hero stats" "chart chart" "records data" "foot foot";
+  }
+  .hero{grid-area:hero;margin-top:4px;padding:19px 22px 15px}
+  .stats{grid-area:stats;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:9px 13px 8px}
+  .stat-val{font-size:17px}
+  .chart-card{grid-area:chart;margin-top:12px;padding:14px 18px 9px}
+  .chart-wrap{height:252px}
+  .chart-card .seg button{padding:0 16px}
+  .chart-card .chart-sub .seg button{padding:0 12px}
+  .sec{grid-area:records;margin-top:16px}
+  .data-card{grid-area:data;margin-top:16px}
+  .foot{grid-area:foot}
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
