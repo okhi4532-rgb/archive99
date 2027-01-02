@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>preview harness</title>
+<style>html,body{margin:0;padding:0;background:#1a1a1a;overflow:hidden}iframe{border:0;display:block;background:#fff}</style>
+</head><body>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w')||'1280',10), h = parseInt(p.get('h')||'800',10);
+  var q = p.get('q')||'';
+  var f = document.createElement('iframe');
+  f.width = w; f.height = h; f.style.width = w+'px'; f.style.height = h+'px';
+  f.src = './index.html' + (q ? ('?'+q) : '');
+  document.body.appendChild(f);
+})();
+</script>
+</body></html>
