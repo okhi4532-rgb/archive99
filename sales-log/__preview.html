@@ -221,6 +221,68 @@ window.__clearKeys=function(){
   }catch(e){ return 'err:'+e; }
 };
 window.__reload=function(){ loadFrame(); return 'reloading'; };
+window.__demo=function(){
+  return [
+    {id:'r01',date:'2026-12-05',amount:280000,memo:'후드 2건 판매'},
+    {id:'r02',date:'2026-12-07',amount:150000,memo:'캡 3건'},
+    {id:'r03',date:'2026-12-08',amount:340000,memo:'시계 1건 · 스트랩 2건'},
+    {id:'r04',date:'2026-12-11',amount:420000,memo:'겨울 니트 4건'},
+    {id:'r05',date:'2026-12-13',amount:210000,memo:'양말·캡 5건'},
+    {id:'r06',date:'2026-12-15',amount:390000,memo:'한정 시계 1건'},
+    {id:'r07',date:'2026-12-18',amount:520000,memo:'주말 드롭 8건'},
+    {id:'r08',date:'2026-12-20',amount:260000,memo:'스트랩 3건'},
+    {id:'r09',date:'2026-12-21',amount:185000,memo:'입문 시계 1건'},
+    {id:'r10',date:'2026-12-23',amount:385000,memo:'니트 3건'},
+    {id:'r11',date:'2026-12-24',amount:510000,memo:'한정 시계 2건'},
+    {id:'r12',date:'2026-12-25',amount:295000,memo:'후드 2건'},
+    {id:'r13',date:'2026-12-26',amount:640000,memo:'드롭 세일 9건'},
+    {id:'r14',date:'2026-12-27',amount:220000,memo:'포장·배송 대행'},
+    {id:'r15',date:'2026-12-28',amount:480000,memo:'후드 4건 · 캡 3건'},
+    {id:'r16',date:'2026-12-29',amount:355000,memo:'시계 2건'},
+    {id:'r17',date:'2026-12-30',amount:720000,memo:'주말 드롭 11건'},
+    {id:'r18',date:'2026-12-31',amount:190000,memo:'양말·캡 4건'},
+    {id:'r19',date:'2027-01-01',amount:430000,memo:'신년 시계 1건'},
+    {id:'r20',date:'2027-01-02',amount:375000,memo:'후드 2건 · 캡 2건'}
+  ];
+};
+window.__seedDemo=function(){ return window.__seedV2(window.__demo()); };
+window.__clearCalcHist=function(){ try{ frame.contentWindow.localStorage.removeItem('saleslog.calc.v1'); return 'calc-hist-cleared'; }catch(e){ return 'err:'+e; } };
+window.__rowFind=function(datePrefix){
+  var d=frame.contentDocument; var trs=d.querySelectorAll('#ledgerBody tr.rec');
+  for(var i=0;i<trs.length;i++){
+    var t=trs[i].querySelector('td.c-date');
+    if(t && t.textContent.replace(/\s+/g,'').indexOf(datePrefix)!==-1) return trs[i];
+  }
+  return null;
+};
+window.__rowClick=function(datePrefix, act){
+  var tr=window.__rowFind(datePrefix); if(!tr) return 'norow:'+datePrefix;
+  var b=tr.querySelector('button[data-act="'+act+'"]'); if(!b) return 'nobtn:'+act;
+  b.click(); return 'rowclick:'+datePrefix+':'+act;
+};
+window.__rowInfo=function(datePrefix){
+  var tr=window.__rowFind(datePrefix); if(!tr) return null;
+  return tr.textContent.replace(/\s+/g,' ').trim();
+};
+window.__setFile=function(jsonText){
+  try{
+    var d=frame.contentDocument, w=frame.contentWindow;
+    var input=d.getElementById('fileInput');
+    var file=new w.File([jsonText],'test-backup.json',{type:'application/json'});
+    var dt=new w.DataTransfer(); dt.items.add(file);
+    input.files=dt.files;
+    input.dispatchEvent(new w.Event('change',{bubbles:true}));
+    return 'file-set';
+  }catch(e){ return 'err:'+e; }
+};
+window.__storedSummary=function(){
+  try{
+    var w=frame.contentWindow;
+    var v2=JSON.parse(w.localStorage.getItem('saleslog.v2')||'null');
+    var v1=JSON.parse(w.localStorage.getItem('saleslog.v1')||'null');
+    return {v2Count:v2&&v2.entries?v2.entries.length:null, v1Count:v1&&v1.entries?v1.entries.length:null};
+  }catch(e){ return {err:String(e)}; }
+};
 
 frame.addEventListener('load', function(){ window.__ready=true; });
 

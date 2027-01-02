@@ -97,7 +97,7 @@ h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:now
 .chart-tip{position:absolute;z-index:5;left:0;top:0;display:none;pointer-events:none;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(16,24,40,.08);padding:7px 10px;transform:translate(-50%,-100%);white-space:nowrap}
 .tip-date{display:block;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
 .tip-val{display:block;font-size:13px;font-weight:600;line-height:1.45;color:var(--ink)}
-.chart-empty{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.chart-empty{height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
 .chart-empty span{font-size:13px;color:var(--ink-2)}
 .text-link{font-size:13px;font-weight:600;color:var(--accent);padding:2px 4px;border-radius:4px}
 .text-link:hover{text-decoration:underline;color:var(--accent-dark)}
@@ -614,7 +614,7 @@ function renderKpis(){
   });
   var avg=n ? Math.round(total/n) : 0;
   $('kTotal').innerHTML=fmtNum(total)+'<span class="kpi-unit">원</span>';
-  $('kTotalSub').textContent = n ? ('최근 기록 '+latest) : '기록 없음';
+  $('kTotalSub').textContent = n ? ('기록 '+n+'건') : '기록 없음';
   $('kMonth').innerHTML=fmtNum(month)+'<span class="kpi-unit">원</span>';
   $('kMonthSub').textContent=(now.getFullYear()+'년 '+(now.getMonth()+1)+'월')+' · '+monthCount+'건';
   $('kAvg').innerHTML=fmtNum(avg)+'<span class="kpi-unit">원</span>';
@@ -711,7 +711,7 @@ function renderChart(){
   hideTip();
   var W=Math.floor(wrap.clientWidth || 600);
   if(W<240) W=240;
-  var H=(window.innerWidth<720) ? 232 : 300;
+  var H=(window.innerWidth<720) ? 232 : 280;
   var padL=56, padR=16, padT=16, padB=28;
   var plotW=W-padL-padR, plotH=H-padT-padB, baseY=padT+plotH;
   var pts=data.pts, n=pts.length, key=data.valKey;
