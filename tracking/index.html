@@ -14,7 +14,8 @@
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.locked{overflow:hidden}
 button,input,select,textarea{font-family:inherit;color:inherit}
@@ -66,7 +67,8 @@ img{max-width:100%}
 
 /* ---------- RESULT ---------- */
 .result{width:100%;max-width:820px;padding:44px 0 64px}
-.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:26px;border-bottom:1px solid #111}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:26px;border-bottom:1px solid #111;min-width:0}
+.res-head>div{min-width:0}
 .res-eyebrow{font-size:9.5px;letter-spacing:.28em;color:#888;text-transform:uppercase}
 .res-code{margin-top:10px;font-size:clamp(24px,3.2vw,32px);font-weight:500;letter-spacing:.1em;line-height:1.1;font-variant-numeric:tabular-nums;word-break:break-all}
 .res-name{margin-top:10px;font-size:12.5px;color:#444;letter-spacing:.04em}
@@ -92,33 +94,33 @@ img{max-width:100%}
 .res-note + .res-note{margin-top:10px}
 .res-note.res-memo{background:#fff;border-color:#E5E5E5;border-left:2px solid #111}
 .res-note .k{font-size:9.5px;letter-spacing:.24em;color:#888;text-transform:uppercase}
-.res-note p{margin:8px 0 0;font-size:14px;line-height:1.7;color:#111;letter-spacing:.01em;white-space:pre-wrap;word-break:keep-all}
-.res-ship{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px;font-size:12px;color:#666}
+.res-note p{margin:8px 0 0;font-size:14px;line-height:1.7;color:#111;letter-spacing:.01em;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.res-ship{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px;font-size:12px;color:#666;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 .res-ship b{font-weight:600;color:#111;font-variant-numeric:tabular-nums;margin-left:7px;letter-spacing:.03em}
-.res-items{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #E5E5E5}
-.r-item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ECECEC;align-items:flex-start}
+.res-items{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #E5E5E5;max-width:100%}
+.r-item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #ECECEC;align-items:flex-start;min-width:0;max-width:100%}
 .r-item-img{width:86px;height:86px;flex:0 0 86px;background:#F6F6F6;overflow:hidden}
 .r-item-img img{width:100%;height:100%;object-fit:cover;display:block}
-.r-item-info{min-width:0}
-.r-item-brand{font-size:9.5px;letter-spacing:.18em;color:#888}
-.r-item-name{margin-top:6px;font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.45;color:#111}
-.r-item-meta{margin-top:9px;font-size:12px;color:#666}
+.r-item-info{flex:1 1 0;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+.r-item-brand{font-size:9.5px;letter-spacing:.18em;color:#888;overflow-wrap:anywhere;word-break:keep-all}
+.r-item-name{margin-top:6px;font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.45;color:#111;overflow-wrap:anywhere;word-break:keep-all}
+.r-item-meta{margin-top:9px;font-size:12px;color:#666;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 .r-item-meta b{font-weight:600;color:#111;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .r-item-meta .sep{margin:0 8px;color:#ccc}
-.r-item-status{margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
-.i-pill{display:inline-block;max-width:100%;border:1px solid #111;background:#fff;color:#111;font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 7px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
-.i-note{font-size:11.5px;color:#555;line-height:1.55;word-break:keep-all}
+.r-item-status{margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0;max-width:100%}
+.i-pill{display:inline-block;min-width:0;max-width:100%;border:1px solid #111;background:#fff;color:#111;font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 7px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.i-note{font-size:11.5px;color:#555;line-height:1.55;min-width:0;max-width:100%;flex:0 1 auto;overflow-wrap:anywhere;word-break:keep-all}
 .i-track{display:flex;gap:2px;margin-top:9px;width:min(260px,100%)}
 .i-seg{flex:1;height:2px;background:#E5E5E5}
 .i-seg.on{background:#111}
 .res-items-empty{padding:18px 0 4px;font-size:12px;color:#888}
 .res-history{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #E5E5E5}
 .res-history li{display:grid;grid-template-columns:140px minmax(100px,200px) 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EFEFEF;font-size:12px;align-items:baseline}
-.h-status{overflow-wrap:anywhere}
+.h-status{overflow-wrap:anywhere;word-break:keep-all;min-width:0}
 .res-history li.latest .h-status{font-weight:700}
 .h-time{color:#888;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .h-status{font-weight:600;color:#111;letter-spacing:.04em}
-.h-note{color:#555;line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.h-note{color:#555;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;min-width:0}
 .res-actions{margin-top:36px;text-align:center}
 .link-btn{background:none;border:none;border-bottom:1px solid #111;padding:0 0 4px;font-size:11.5px;letter-spacing:.16em;color:#111}
 .link-btn:hover{opacity:.6}
@@ -233,6 +235,11 @@ img{max-width:100%}
 .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fld-row.three{grid-template-columns:1fr 1fr 1fr}
 .ed-save-row{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sync-opt{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:#222;letter-spacing:.02em;cursor:pointer;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.sync-opt input{width:15px;height:15px;flex:0 0 15px;margin:0;accent-color:#111;cursor:pointer}
+.sync-opt.disabled{opacity:.45;cursor:default}
+.sync-opt.disabled input{cursor:default}
+.status-sync-hint{margin:8px 0 0;font-size:10.5px;color:#888;letter-spacing:.01em;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .ed-saved{font-size:10.5px;color:#888;font-variant-numeric:tabular-nums}
 .ed-history-empty{font-size:12px;color:#888;padding:8px 0}
 .status-fld{margin-top:0}
@@ -382,6 +389,25 @@ img{max-width:100%}
   .h-note{grid-column:1/-1;grid-row:2}
   .h-note:empty{display:none}
 }
+@media(max-width:640px){
+  /* iOS Safari auto-zooms any input under 16px on focus; keep mobile fields at 16px */
+  .lookup-form input{font-size:16px;letter-spacing:.08em}
+  .lp-search input{font-size:16px;height:40px}
+  .pk-search input{font-size:16px;height:38px}
+  .fld input,.fld select{font-size:16px;height:42px}
+  .fld textarea{font-size:16px}
+  .fld.status-fld input{height:46px}
+  .it-status,.it-note{font-size:16px;width:100%;flex:1 1 100%;min-width:0;height:38px}
+  .mini select{font-size:16px;height:36px}
+  .qty-sm{height:36px}
+  .adm-modal label > input,.adm-modal label > select{font-size:16px;height:42px}
+  .dlg input{font-size:18px}
+  .r-item{gap:12px}
+  .r-item-img{width:64px;height:64px;flex-basis:64px}
+  .r-item-img.typ-thumb{padding:3px}
+  .r-item-img.typ-thumb .tt-main{font-size:12px;letter-spacing:.06em}
+  .r-item-img.typ-thumb .tt-sub{font-size:7.5px;margin-top:3px}
+}
 </style>
 </head>
 <body>
@@ -507,8 +533,10 @@ img{max-width:100%}
             </div>
             <div class="ed-save-row">
               <button id="saveStatusBtn" class="adm-btn primary" type="button">상태 저장</button>
+              <label class="sync-opt" id="syncItemsLbl" for="syncItemsChk" title="주문의 모든 상품 상태를 함께 변경합니다"><input type="checkbox" id="syncItemsChk" checked><span>전체 상품에 적용</span></label>
               <span id="edSavedAt" class="ed-saved"></span>
             </div>
+            <p id="syncItemsHint" class="status-sync-hint">상태 저장 시 주문 상품의 배송 상태도 함께 바뀝니다. 상품별로 직접 바꾼 상태는 그대로 유지됩니다.</p>
           </section>
 
           <section class="ed-sec">
@@ -746,7 +774,7 @@ function normalizeRec(r, key){
     return {
       pid: String(x.pid || ''), brand: String(x.brand || ''), line: String(x.line || ''),
       name: String(x.name || ''), size: String(x.size || ''), qty: Math.max(1, parseInt(x.qty, 10) || 1),
-      status: ist, statusLabel: iLabel, note: String(x.note || '')
+      status: ist, statusLabel: iLabel, note: String(x.note || ''), statusManual: !!x.statusManual
     };
   }) : [];
   var history = Array.isArray(r.history) ? r.history.filter(function(h){ return h && typeof h === 'object'; }).map(function(h){
@@ -1088,8 +1116,19 @@ function selectRecord(key){
   $('edName').value = rec.name || '';
   $('edPhone').value = rec.phone || '';
   $('edMemo').value = rec.memo || '';
+  $('syncItemsChk').checked = true;
   $('edSavedAt').textContent = '최근 업데이트 ' + fmtDT(rec.updatedAt);
   renderItems(); renderHistory(); renderList();
+}
+function updateSyncHint(){
+  var rec = selectedKey ? records[selectedKey] : null;
+  var n = (rec && rec.items) ? rec.items.length : 0;
+  var chk = $('syncItemsChk'), lbl = $('syncItemsLbl'), hint = $('syncItemsHint');
+  if(chk) chk.disabled = !n;
+  if(lbl) lbl.classList.toggle('disabled', !n);
+  if(hint) hint.textContent = n
+    ? '체크하면 상태 저장 시 주문 상품 ' + n + '개에 함께 적용됩니다. 상품별로 직접 바꾼 상태는 그대로 유지됩니다.'
+    : '상품을 등록하면 상태 저장 시 상품 상태도 함께 바뀝니다.';
 }
 function updateEdSub(rec){
   var bits = [];
@@ -1107,6 +1146,7 @@ $('edBack').addEventListener('click', function(){
 
 function renderItems(){
   var rec = records[selectedKey]; if(!rec) return;
+  updateSyncHint();
   $('edItemCount').textContent = rec.items.length;
   var wrap = $('edItems'), empty = $('edItemsEmpty');
   if(!rec.items.length){ wrap.innerHTML = ''; empty.hidden = false; return; }
@@ -1158,6 +1198,7 @@ $('edItems').addEventListener('change', function(e){
     var nextIdx = STATUSES.indexOf(iv) >= 0 ? STATUSES.indexOf(iv) : inferStepIndex(iv, prevIdx);
     it.statusLabel = iv;
     it.status = STATUSES[nextIdx];
+    it.statusManual = !(it.status === rec.status && it.statusLabel === (rec.statusLabel || rec.status));
     persistCurrent().then(function(){ renderList(); toast('상품 배송 상태가 변경되었습니다'); });
   }else if(t.classList.contains('it-note')){
     rec.items[idx].note = t.value.trim();
@@ -1218,7 +1259,9 @@ $('saveStatusBtn').addEventListener('click', function(){
   var note = $('edNote').value.trim();
   var carrier = $('edCarrier').value;
   var trackingNo = $('edTracking').value.trim();
-  var prevLabel = rec.statusLabel || rec.status;
+  var oldStatus = rec.status;
+  var oldLabel = rec.statusLabel || rec.status;
+  var prevLabel = oldLabel;
   var text = String($('edStatusText').value || '').trim();
   if(!text) text = draftStatus || prevLabel || rec.status;
   var prevIdx = STATUSES.indexOf(rec.status); if(prevIdx < 0) prevIdx = 0;
@@ -1229,10 +1272,30 @@ $('saveStatusBtn').addEventListener('click', function(){
   var changed = (text !== prevLabel) || (ns !== rec.status) || (note !== (rec.statusNote || '')) || (carrier !== (rec.carrier || '')) || (trackingNo !== (rec.trackingNo || ''));
   rec.status = ns; rec.statusLabel = text; rec.statusNote = note; rec.carrier = carrier; rec.trackingNo = trackingNo;
   if(changed){ rec.history = rec.history || []; rec.history.push({status: text, note: note, at: nowIso()}); }
+  /* Sync attached item statuses to the overall order status.
+     Items that still carry the previous order status (or are still at 입금확인 while the order moved on)
+     follow the new status unless the admin explicitly set that item's own status. */
+  var syncOn = $('syncItemsChk') ? $('syncItemsChk').checked : true;
+  var syncedCount = 0;
+  if(syncOn && Array.isArray(rec.items)){
+    var newIdx = STATUSES.indexOf(ns); if(newIdx < 0) newIdx = 0;
+    rec.items.forEach(function(it){
+      if(it.statusManual) return;
+      var iLabel = it.statusLabel || it.status;
+      var matchesOld = (it.status === oldStatus) || (iLabel === oldLabel);
+      var stillAtDeposit = (it.status === '입금확인' && newIdx > 0);
+      if(!matchesOld && !stillAtDeposit) return;
+      if(it.status !== ns || it.statusLabel !== text) syncedCount++;
+      it.status = ns; it.statusLabel = text;
+    });
+  }
   draftStatus = ns; stepTouched = false;
   $('edStatusText').value = text;
   renderStatusBtns();
-  persistCurrent().then(function(){ renderHistory(); renderList(); toast('상태가 저장되었습니다'); });
+  persistCurrent().then(function(){
+    renderItems(); renderHistory(); renderList();
+    toast(syncedCount ? ('상태가 저장되었습니다 · 상품 ' + syncedCount + '개 상태도 함께 변경') : '상태가 저장되었습니다');
+  });
 });
 $('saveInfoBtn').addEventListener('click', function(){
   var rec = records[selectedKey]; if(!rec) return;
@@ -1414,7 +1477,7 @@ $('pkAttach').addEventListener('click', function(){
   if(!picker.selectedId || !picker.size) return;
   var rec = records[selectedKey]; if(!rec) return;
   var p = PMAP[picker.selectedId];
-  rec.items.push({pid: p.id, brand: p.brand, line: p.line, name: p.name, size: picker.size, qty: picker.qty, status: rec.status, statusLabel: rec.statusLabel || rec.status, note: ''});
+  rec.items.push({pid: p.id, brand: p.brand, line: p.line, name: p.name, size: picker.size, qty: picker.qty, status: rec.status, statusLabel: rec.statusLabel || rec.status, note: '', statusManual: false});
   persistCurrent().then(function(){ renderItems(); renderList(); });
   picker.selectedId = null; picker.size = null; picker.qty = 1;
   Array.prototype.forEach.call($('pkGrid').querySelectorAll('.pk-card.sel'), function(c){ c.classList.remove('sel'); });
