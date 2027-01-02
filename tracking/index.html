@@ -647,14 +647,15 @@ var CUSTOM_PRODUCT = {id:CUSTOM_PID, brand:'ARCHIVE 99', line:'CUSTOM', name:'�
 PMAP[CUSTOM_PID] = CUSTOM_PRODUCT;
 var PICKER_ITEMS = [CUSTOM_PRODUCT].concat(PRODUCTS);
 var BRANDS = ['ALL','BAPE','THOM BROWNE','CHROME HEARTS','DENIM TEARS'];
-var STATUSES = ['입금확인','상품준비중','해외출고','통관진행','국내배송중','배송완료'];
+var STATUSES = ['입금대기','입금확인','상품준비중','해외출고','통관진행','국내배송중','배송완료'];
 var STATUS_KEYWORDS = [
-  [5, ['배송완료','배송 완료','완료','수령']],
-  [4, ['국내','배송중','배송 중','배송출발','배송 출발','기사','터미널','허브','옥천','집하','도착 예정','도착예정','도착']],
-  [3, ['통관','세관']],
-  [2, ['해외출고','해외 출고','출고','해외','운송중','운송 중']],
-  [1, ['상품준비','상품 준비','준비','검수','포장']],
-  [0, ['입금']]
+  [6, ['배송완료','배송 완료','완료','수령']],
+  [5, ['국내','배송중','배송 중','배송출발','배송 출발','기사','터미널','허브','옥천','집하','도착 예정','도착예정','도착']],
+  [4, ['통관','세관']],
+  [3, ['해외출고','해외 출고','출고','해외','운송중','운송 중']],
+  [2, ['상품준비','상품 준비','준비','검수','포장']],
+  [0, ['입금대기','입금 대기','입금전','입금 전']],
+  [1, ['입금확인','입금 확인','입금']]
 ];
 function inferStepIndex(text, fallbackIdx){
   var fb = (typeof fallbackIdx === 'number' && fallbackIdx >= 0 && fallbackIdx < STATUSES.length) ? fallbackIdx : 0;
@@ -662,6 +663,7 @@ function inferStepIndex(text, fallbackIdx){
   if(!t) return fb;
   var ex = STATUSES.indexOf(t);
   if(ex >= 0) return ex;
+  if(t === '대기' || t === '대기중' || t === '입금대기중') return 0;
   for(var k = 0; k < STATUS_KEYWORDS.length; k++){
     var words = STATUS_KEYWORDS[k][1];
     for(var i = 0; i < words.length; i++){
@@ -1273,7 +1275,7 @@ $('saveStatusBtn').addEventListener('click', function(){
   rec.status = ns; rec.statusLabel = text; rec.statusNote = note; rec.carrier = carrier; rec.trackingNo = trackingNo;
   if(changed){ rec.history = rec.history || []; rec.history.push({status: text, note: note, at: nowIso()}); }
   /* Sync attached item statuses to the overall order status.
-     Items that still carry the previous order status (or are still at 입금확인 while the order moved on)
+     Items that still carry the previous order status (or are still at 입금대기/입금확인 while the order moved on)
      follow the new status unless the admin explicitly set that item's own status. */
   var syncOn = $('syncItemsChk') ? $('syncItemsChk').checked : true;
   var syncedCount = 0;
@@ -1283,7 +1285,7 @@ $('saveStatusBtn').addEventListener('click', function(){
       if(it.statusManual) return;
       var iLabel = it.statusLabel || it.status;
       var matchesOld = (it.status === oldStatus) || (iLabel === oldLabel);
-      var stillAtDeposit = (it.status === '입금확인' && newIdx > 0);
+      var stillAtDeposit = ((it.status === '입금대기' || it.status === '입금확인') && newIdx > 0);
       if(!matchesOld && !stillAtDeposit) return;
       if(it.status !== ns || it.statusLabel !== text) syncedCount++;
       it.status = ns; it.statusLabel = text;
@@ -1327,7 +1329,7 @@ $('delBtn').addEventListener('click', function(){
 function openCreate(){
   $('cCode').value = ''; $('cName').value = ''; $('cPhone').value = ''; $('cMemo').value = ''; $('cTracking').value = '';
   $('cErr').textContent = '';
-  fillStatusSelect($('cStatus'), '입금확인');
+  fillStatusSelect($('cStatus'), '입금대기');
   fillCarrierSelect($('cCarrier'), '');
   createBackdrop.classList.add('open');
   setTimeout(function(){ $('cCode').focus(); }, 60);
@@ -1349,7 +1351,7 @@ createForm.addEventListener('submit', function(e){
   if(!/^[A-Z0-9가-힣_-]{2,24}$/.test(code)){ $('cErr').textContent = '영문, 숫자, - _ 만 사용해 2~24자로 입력해 주세요.'; $('cCode').focus(); return; }
   if(records[code]){ $('cErr').textContent = '이미 사용 중인 고유번호입니다.'; $('cCode').focus(); return; }
   var now = nowIso();
-  var status = STATUSES.indexOf($('cStatus').value) >= 0 ? $('cStatus').value : '입금확인';
+  var status = STATUSES.indexOf($('cStatus').value) >= 0 ? $('cStatus').value : '입금대기';
   var rec = {
     code: code, name: $('cName').value.trim(), phone: $('cPhone').value.trim(), memo: $('cMemo').value.trim(),
     status: status, statusLabel: status, statusNote: '', carrier: $('cCarrier').value, trackingNo: $('cTracking').value.trim(),
