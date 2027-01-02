@@ -79,6 +79,7 @@ img{max-width:100%}
 .res-label{font-size:9.5px;letter-spacing:.24em;color:#888;text-transform:uppercase}
 .res-label .n{margin-left:6px;color:#999;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .status-badge{display:inline-block;max-width:100%;margin-top:14px;background:#111;color:#fff;font-size:14px;font-weight:600;letter-spacing:.16em;text-indent:.16em;padding:8px 16px 8px 19px;border-radius:0;font-variant-numeric:tabular-nums;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.status-badge.colored{background:#fff;border:1.5px solid currentColor;padding:6.5px 14.5px 6.5px 17.5px}
 .tracker{list-style:none;margin:36px 0 0;padding:0;display:flex}
 .tstep{flex:1;position:relative;min-width:0}
 .tstep::before{content:"";position:absolute;left:16px;right:-1px;top:4px;height:1px;background:#E0E0E0}
@@ -247,6 +248,27 @@ img{max-width:100%}
 .status-btns{margin-top:12px}
 .status-hint{margin:9px 0 0;font-size:10.5px;color:#888;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
 
+/* ---------- ADMIN COLOR SWATCHES (admin-only) ---------- */
+.fld-cell{min-width:0}
+.col-row{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap;min-width:0}
+.col-lbl{font-size:9.5px;letter-spacing:.16em;color:#888;white-space:nowrap;flex:0 0 auto}
+.sws{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sw{width:22px;height:22px;padding:0;border:1px solid #D6D6D6;background:#fff;border-radius:0;display:grid;place-items:center;flex:0 0 auto;line-height:0}
+.sw i{width:100%;height:100%;display:block}
+.sw:hover{border-color:#111}
+.sw.on{outline:1px solid #111;outline-offset:2px}
+.sw-color{width:22px;height:22px;padding:2px;border:1px solid #D6D6D6;background:#fff;border-radius:0;cursor:pointer;flex:0 0 auto}
+.sw-color::-webkit-color-swatch-wrapper{padding:0}
+.sw-color::-webkit-color-swatch{border:none;border-radius:0}
+.sw-color::-moz-color-swatch{border:none;border-radius:0}
+.sw-color:hover{border-color:#111}
+.sw-color.on{outline:1px solid #111;outline-offset:2px}
+.sw-reset{height:22px;padding:0 8px;border:1px solid #D6D6D6;background:#fff;color:#555;font-size:10px;letter-spacing:.06em;border-radius:0;line-height:1;flex:0 0 auto}
+.sw-reset:hover{border-color:#111;color:#111}
+.sw-reset.on{border-color:#111;color:#111;font-weight:600}
+.col-row-item{margin-top:8px}
+@media(max-width:640px){.sw,.sw-color{width:26px;height:26px}.sw-reset{height:26px;font-size:11px}}
+
 /* ---------- ADMIN MODALS ---------- */
 .adm-modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.32);display:none;align-items:center;justify-content:center;padding:20px}
 .adm-modal-backdrop.open{display:flex}
@@ -324,6 +346,77 @@ img{max-width:100%}
 /* ---------- TOAST ---------- */
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,8px);background:#111;color:#fff;font-size:11.5px;letter-spacing:.06em;padding:11px 20px;border-radius:0;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:130;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- CUSTOMER INQUIRY + REVIEW PROMPT ---------- */
+.res-review{margin-top:26px;border:1px solid #111;background:#fff;padding:20px 18px;text-align:center}
+.res-review p{margin:0;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:#111;line-height:1.6;word-break:keep-all}
+.res-inq-row{margin-top:22px}
+.inq-open-btn{height:38px;padding:0 18px;border:1px solid #111;background:#fff;color:#111;font-size:11.5px;letter-spacing:.14em;border-radius:0;transition:background .2s,color .2s}
+.inq-open-btn:hover{background:#111;color:#fff}
+.res-inqs{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #E5E5E5}
+.res-inq{padding:16px 0;border-bottom:1px solid #ECECEC}
+.res-inq-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.res-inq-time{font-size:10.5px;color:#888;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.inq-state{display:inline-block;font-size:9.5px;letter-spacing:.08em;font-weight:600;border:1px solid #111;padding:2px 7px;white-space:nowrap;color:#111;background:#fff}
+.inq-state.wait{border-color:#D6D6D6;color:#666;font-weight:500}
+.inq-state.done{background:#111;color:#fff}
+.res-inq-msg{margin:8px 0 0;font-size:13px;line-height:1.65;color:#111;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.res-inq-reply{margin-top:10px;background:#FAFAFA;border-left:2px solid #111;padding:10px 12px}
+.res-inq-reply .k{font-size:9px;letter-spacing:.2em;color:#888;text-transform:uppercase}
+.res-inq-reply p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:#111;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.inq-dlg{background:#fff;border:1px solid #111;width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:30px 28px 24px;color:#111;border-radius:0}
+.inq-dlg h3{margin:0 0 10px;font-family:var(--serif);font-size:13px;letter-spacing:.3em;font-weight:400;color:#111}
+.inq-who{margin:0 0 6px;font-size:11.5px;color:#555;letter-spacing:.03em;word-break:keep-all;overflow-wrap:anywhere}
+.inq-who b{font-weight:600;color:#111;font-variant-numeric:tabular-nums}
+.inq-fld{display:block;margin-top:14px}
+.inq-fld>span{display:block;font-size:9.5px;letter-spacing:.16em;color:#888;margin-bottom:7px}
+.inq-fld textarea,.inq-fld input{width:100%;border:1px solid #D6D6D6;background:#fff;color:#111;font-size:12.5px;padding:10px 11px;outline:none;border-radius:0;line-height:1.6;font-family:inherit}
+.inq-fld input{height:40px;padding:0 11px}
+.inq-fld textarea{resize:vertical;min-height:96px}
+.inq-fld textarea:focus,.inq-fld input:focus{border-color:#111}
+.inq-fld input::placeholder,.inq-fld textarea::placeholder{color:#aaa}
+.inq-dlg .err{color:#111;font-size:11.5px;min-height:17px;margin:10px 0 0;letter-spacing:.02em}
+.inq-dlg .dlg-actions{align-items:center}
+.inq-dlg .dlg-btn{flex:0 0 auto;padding:0 18px}
+.inq-dlg .dlg-btn.primary{flex:1 1 auto}
+.inq-dlg .dlg-btn:disabled{opacity:.45;cursor:default}
+
+/* ---------- ADMIN INQUIRY INBOX ---------- */
+.inbox-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#111;color:#fff;font-size:9px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.inbox-count[hidden]{display:none}
+.inbox-modal{width:min(620px,100%);max-height:88vh;background:#fff;border:1px solid #111;display:flex;flex-direction:column;border-radius:0}
+.inbox-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 16px;border-bottom:1px solid #E5E5E5}
+.inbox-head h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.08em}
+.inbox-sub{margin:5px 0 0;font-size:10.5px;color:#888;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.inbox-list{flex:1;overflow-y:auto;padding:6px 24px 22px;-webkit-overflow-scrolling:touch}
+.inbox-empty{padding:46px 24px 54px;text-align:center;font-size:12px;color:#888;letter-spacing:.04em}
+.iq-item{padding:18px 0;border-bottom:1px solid #EFEFEF;min-width:0}
+.iq-item:last-child{border-bottom:none}
+.iq-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.iq-code{font-size:12.5px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.iq-name{font-size:11.5px;color:#333;overflow-wrap:anywhere}
+.iq-time{font-size:10.5px;color:#888;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.iq-state{display:inline-block;font-size:9.5px;letter-spacing:.08em;font-weight:600;border:1px solid #111;padding:2px 6px;white-space:nowrap;color:#111;background:#fff}
+.iq-state.wait{border-color:#D6D6D6;color:#666;font-weight:500}
+.iq-state.done{background:#111;color:#fff}
+.iq-msg{margin:9px 0 0;font-size:13px;line-height:1.65;color:#111;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.iq-contact{margin:6px 0 0;font-size:11px;color:#666;overflow-wrap:anywhere;word-break:keep-all}
+.iq-reply{display:block;width:100%;margin-top:10px;border:1px solid #D6D6D6;background:#fff;color:#111;font-size:12.5px;padding:9px 10px;outline:none;border-radius:0;resize:vertical;min-height:56px;line-height:1.6;font-family:inherit}
+.iq-reply:focus{border-color:#111}
+.iq-reply::placeholder{color:#aaa}
+.iq-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.iq-acts .adm-btn{height:30px;padding:0 11px;font-size:10.5px}
+.iq-saved{font-size:10px;color:#888;font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  .inq-fld textarea,.inq-fld input{font-size:16px}
+  .inq-fld input{height:44px}
+  .inbox-list{padding:4px 18px 20px}
+  .inbox-head{padding:18px 18px 14px}
+  .iq-reply{font-size:16px}
+  .adm-title{display:none}
+  .adm-top-right{gap:8px}
+  .inbox-btn{padding:0 10px}
+}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
@@ -472,6 +565,7 @@ img{max-width:100%}
       <span class="adm-title">배송 관리</span>
     </div>
     <div class="adm-top-right">
+      <button id="inboxBtn" class="adm-btn inbox-btn" type="button">문의사항 <span id="inboxCount" class="inbox-count" hidden>0</span></button>
       <span id="syncState" class="sync idle"><i></i>서버 연결 대기</span>
       <button id="exitAdmin" class="adm-btn" type="button">고객 화면</button>
     </div>
@@ -517,12 +611,14 @@ img{max-width:100%}
             <label class="fld status-fld" for="edStatusText"><span>현재 배송 상태 (직접 입력)</span>
               <input id="edStatusText" type="text" list="statusPresets" placeholder="예: 세관 검수 대기 · 대전 터미널 이동 중 · 오늘 오후 도착 예정" maxlength="60" autocomplete="off">
             </label>
+            <div id="statusColorRow"></div>
             <datalist id="statusPresets"></datalist>
             <div id="statusBtns" class="status-btns" role="group" aria-label="배송 단계"></div>
             <p class="status-hint">단계 버튼을 누르면 입력칸에 채워지고 진행 단계가 바뀝니다. 문구는 자유롭게 직접 입력할 수 있습니다.</p>
             <label class="fld" for="edNote"><span>현재 상태 메모 · 상세 배송상황</span>
               <textarea id="edNote" rows="2" placeholder="예: 해외창고에서 발송되었습니다 · 1/10 도착 예정"></textarea>
             </label>
+            <div id="noteColorRow"></div>
             <div class="fld-row">
               <label class="fld" for="edCarrier"><span>택배사</span>
                 <select id="edCarrier"></select>
@@ -548,9 +644,12 @@ img{max-width:100%}
               <label class="fld" for="edPhone"><span>연락처</span>
                 <input id="edPhone" type="text" placeholder="선택" autocomplete="off">
               </label>
-              <label class="fld" for="edMemo"><span>관리자 메모</span>
-                <input id="edMemo" type="text" placeholder="선택" autocomplete="off">
-              </label>
+              <div class="fld-cell">
+                <label class="fld" for="edMemo"><span>관리자 메모</span>
+                  <input id="edMemo" type="text" placeholder="선택" autocomplete="off">
+                </label>
+                <div id="memoColorRow"></div>
+              </div>
             </div>
             <div class="ed-save-row">
               <button id="saveInfoBtn" class="adm-btn" type="button">정보 저장</button>
@@ -627,8 +726,41 @@ img{max-width:100%}
   </div>
 </div>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!-- CUSTOMER INQUIRY MODAL -->
+<div id="inqBackdrop" class="dlg-backdrop" role="dialog" aria-modal="true" aria-label="문의사항">
+  <form class="inq-dlg" id="inqForm" novalidate>
+    <h3>문의사항</h3>
+    <p class="inq-who" id="inqWho"></p>
+    <label class="inq-fld" for="inqMsg"><span>문의 내용</span>
+      <textarea id="inqMsg" rows="4" maxlength="800" placeholder="궁금한 점이나 요청사항을 적어주세요."></textarea>
+    </label>
+    <label class="inq-fld" for="inqContact"><span>답변 받을 연락처 (선택)</span>
+      <input id="inqContact" type="text" maxlength="60" placeholder="예: 010-0000-0000 · 이메일 · 카카오톡 ID" autocomplete="off">
+    </label>
+    <p id="inqErr" class="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="dlg-btn" id="inqCancel">취소</button>
+      <button type="submit" class="dlg-btn primary" id="inqSend">문의 보내기</button>
+    </div>
+  </form>
+</div>
 
+<!-- ADMIN INQUIRY INBOX -->
+<div id="inboxBackdrop" class="adm-modal-backdrop">
+  <div class="inbox-modal" role="dialog" aria-modal="true" aria-label="문의사항">
+    <div class="inbox-head">
+      <div>
+        <h3>문의사항</h3>
+        <p id="inboxSub" class="inbox-sub"></p>
+      </div>
+      <button type="button" id="inboxClose" class="pk-x" aria-label="닫기">×</button>
+    </div>
+    <div id="inboxList" class="inbox-list"></div>
+    <div id="inboxEmpty" class="inbox-empty" hidden>도착한 문의가 없습니다.</div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 'use strict';
@@ -648,6 +780,16 @@ PMAP[CUSTOM_PID] = CUSTOM_PRODUCT;
 var PICKER_ITEMS = [CUSTOM_PRODUCT].concat(PRODUCTS);
 var BRANDS = ['ALL','BAPE','THOM BROWNE','CHROME HEARTS','DENIM TEARS'];
 var STATUSES = ['입금대기','입금확인','상품준비중','해외출고','통관진행','국내배송중','배송완료'];
+/* Admin-only text colors. Presets match the monochrome ARCHIVE 99 look; optional hex fields live in Firebase. */
+var COLOR_PRESETS = [
+  {name:'검정', hex:'#111111'},
+  {name:'빨강', hex:'#DC2626'},
+  {name:'파랑', hex:'#2563EB'},
+  {name:'초록', hex:'#16A34A'},
+  {name:'주황', hex:'#EA580C'},
+  {name:'회색', hex:'#6B7280'}
+];
+function validHex(c){ return typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c); }
 var STATUS_KEYWORDS = [
   [6, ['배송완료','배송 완료','완료','수령']],
   [5, ['국내','배송중','배송 중','배송출발','배송 출발','기사','터미널','허브','옥천','집하','도착 예정','도착예정','도착']],
@@ -758,6 +900,23 @@ function readLocal(){
 function writeLocal(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify({v:1, updatedAt:nowIso(), records:records})); }catch(e){}
 }
+function normInquiries(raw){
+  var list = [];
+  if(Array.isArray(raw)) list = raw.slice();
+  else if(raw && typeof raw === 'object') list = Object.keys(raw).map(function(k){
+    var x = raw[k]; if(!x || typeof x !== 'object') return null;
+    if(!x.id) x = Object.assign({}, x, {id:k});
+    return x;
+  }).filter(Boolean);
+  return list.filter(function(x){ return x && typeof x === 'object' && String(x.message || '').trim(); }).map(function(x){
+    return {
+      id: String(x.id || ''), code: String(x.code || ''), name: String(x.name || ''),
+      message: String(x.message || ''), contact: String(x.contact || ''),
+      createdAt: String(x.createdAt || ''), read: !!x.read,
+      reply: String(x.reply || ''), repliedAt: String(x.repliedAt || '')
+    };
+  }).sort(function(a, b){ return String(a.createdAt).localeCompare(String(b.createdAt)); });
+}
 function normalizeRec(r, key){
   r = (r && typeof r === 'object') ? r : {};
   var code = normCode(r.code || key || '');
@@ -773,17 +932,21 @@ function normalizeRec(r, key){
     var ist = STATUSES.indexOf(rawIst) >= 0 ? rawIst : '';
     if(!iLabel) iLabel = rawIst || label;
     if(!ist) ist = STATUSES[inferStepIndex(iLabel, baseIdx)];
-    return {
+    var xit = {
       pid: String(x.pid || ''), brand: String(x.brand || ''), line: String(x.line || ''),
       name: String(x.name || ''), size: String(x.size || ''), qty: Math.max(1, parseInt(x.qty, 10) || 1),
       status: ist, statusLabel: iLabel, note: String(x.note || ''), statusManual: !!x.statusManual
     };
+    /* optional admin color: omitted entirely when absent so legacy records keep their exact shape */
+    if(validHex(x.statusColor)) xit.statusColor = x.statusColor;
+    return xit;
   }) : [];
   var history = Array.isArray(r.history) ? r.history.filter(function(h){ return h && typeof h === 'object'; }).map(function(h){
     return {status: String(h.status || ''), note: String(h.note || ''), at: String(h.at || '')};
   }) : [];
   if(!history.length && (r.createdAt || r.updatedAt)) history.push({status: label, note: '', at: String(r.createdAt || r.updatedAt)});
-  return {
+  var inquiries = normInquiries(r.inquiries);
+  var out = {
     code: code,
     name: String(r.name || ''), phone: String(r.phone || ''), memo: String(r.memo || ''),
     status: status, statusLabel: label, statusNote: String(r.statusNote || ''),
@@ -792,6 +955,11 @@ function normalizeRec(r, key){
     createdAt: String(r.createdAt || r.updatedAt || nowIso()),
     updatedAt: String(r.updatedAt || r.createdAt || nowIso())
   };
+  if(validHex(r.statusColor)) out.statusColor = r.statusColor;
+  if(validHex(r.noteColor)) out.noteColor = r.noteColor;
+  if(validHex(r.memoColor)) out.memoColor = r.memoColor;
+  if(inquiries.length) out.inquiries = inquiries;
+  return out;
 }
 
 /* ============================================================
@@ -879,6 +1047,7 @@ function doLookup(raw){
 }
 
 function showResult(rec){
+  currentResultRec = rec;
   lookupView.hidden = true;
   resultView.hidden = false;
   var statusLabel = rec.statusLabel || rec.status;
@@ -890,9 +1059,14 @@ function showResult(rec){
   var nameHtml = rec.name ? '<div class="res-name">' + esc(rec.name) + '</div>' : '';
   var noteText = String(rec.statusNote || '').trim();
   var memoText = String(rec.memo || '').trim();
+  /* Read-only display of admin-chosen text colors (valid 6-digit hex only). */
+  var statusColor = validHex(rec.statusColor) ? rec.statusColor : '';
+  var statusColored = !!statusColor && statusColor.toLowerCase() !== '#111111';
+  var noteColor = validHex(rec.noteColor) ? rec.noteColor : '';
+  var memoColor = validHex(rec.memoColor) ? rec.memoColor : '';
   var noteHtml = '';
-  if(noteText) noteHtml += '<div class="res-note" data-res-note="guide"><div class="k">안내</div><p>' + esc(noteText) + '</p></div>';
-  if(memoText && memoText !== noteText) noteHtml += '<div class="res-note res-memo" data-res-note="memo"><div class="k">메모</div><p>' + esc(memoText) + '</p></div>';
+  if(noteText) noteHtml += '<div class="res-note" data-res-note="guide"' + (noteColor ? ' style="border-left-color:' + esc(noteColor) + '"' : '') + '><div class="k">안내</div><p' + (noteColor ? ' style="color:' + esc(noteColor) + '"' : '') + '>' + esc(noteText) + '</p></div>';
+  if(memoText && memoText !== noteText) noteHtml += '<div class="res-note res-memo" data-res-note="memo"' + (memoColor ? ' style="border-left-color:' + esc(memoColor) + '"' : '') + '><div class="k">메모</div><p' + (memoColor ? ' style="color:' + esc(memoColor) + '"' : '') + '>' + esc(memoText) + '</p></div>';
   var shipBits = [];
   if(rec.carrier) shipBits.push('<span>택배사<b>' + esc(rec.carrier) + '</b></span>');
   if(rec.trackingNo) shipBits.push('<span>송장번호<b>' + esc(rec.trackingNo) + '</b></span>');
@@ -904,6 +1078,7 @@ function showResult(rec){
     var iIdx = STATUSES.indexOf(iStep); if(iIdx < 0) iIdx = 0;
     var segs = STATUSES.map(function(s, si){ return '<span class="i-seg' + (si <= iIdx ? ' on' : '') + '"></span>'; }).join('');
     var cust = isCustomItem(it);
+    var itemColor = validHex(it.statusColor) ? it.statusColor : '';
     var thumbHtml = cust ? customTile('r-item-img') : '<div class="r-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt="' + esc(it.name) + '"></div>';
     var brandHtml = cust
       ? '<div class="r-item-brand cust">' + esc(it.brand || CUSTOM_PRODUCT.brand) + ' · ' + esc(CUSTOM_SUB) + '</div>'
@@ -914,7 +1089,7 @@ function showResult(rec){
         brandHtml +
         '<div class="r-item-name">' + esc(cust ? (it.name || CUSTOM_PRODUCT.name) : it.name) + '</div>' +
         '<div class="r-item-meta">사이즈 <b>' + esc(sizeLabel(it.line, it.size)) + '</b><span class="sep">·</span>수량 <b>' + esc(String(it.qty)) + '</b></div>' +
-        '<div class="r-item-status"><span class="i-pill" data-item-status="' + esc(iLabel) + '">' + esc(iLabel) + '</span>' + (it.note ? '<span class="i-note">' + esc(it.note) + '</span>' : '') + '</div>' +
+        '<div class="r-item-status"><span class="i-pill" data-item-status="' + esc(iLabel) + '"' + (itemColor ? ' style="color:' + esc(itemColor) + ';border-color:' + esc(itemColor) + '"' : '') + '>' + esc(iLabel) + '</span>' + (it.note ? '<span class="i-note">' + esc(it.note) + '</span>' : '') + '</div>' +
         '<div class="i-track" aria-label="상품 배송 단계">' + segs + '</div>' +
       '</div>' +
     '</li>';
@@ -924,6 +1099,21 @@ function showResult(rec){
     var latest = i === hist.length - 1;
     return '<li' + (latest ? ' class="latest"' : '') + '><span class="h-time">' + esc(fmtDT(h.at)) + '</span><span class="h-status">' + esc(h.status) + '</span><span class="h-note">' + esc(h.note || '') + '</span></li>';
   }).join('') + '</ul>' : '';
+  /* 배송완료 review prompt — shown only when the order status is 배송완료 */
+  var reviewHtml = rec.status === '배송완료'
+    ? '<div class="res-review" data-review-prompt="1"><p>상품 잘 받으셨나요? 리뷰를 꼭 남겨주세요!</p></div>'
+    : '';
+  var inqList = rec.inquiries || [];
+  var inqsHtml = inqList.length ? '<section class="res-sec" data-inquiry-history="1"><div class="res-label">문의 내역 <span class="n">' + inqList.length + '</span></div>' +
+    '<ul class="res-inqs">' + inqList.map(function(q){
+      var stateTxt = q.reply ? '답변 완료' : (q.read ? '확인 완료' : '접수됨');
+      var stateCls = q.reply ? ' done' : (q.read ? '' : ' wait');
+      return '<li class="res-inq" data-inq-id="' + esc(q.id) + '">' +
+        '<div class="res-inq-top"><span class="res-inq-time">' + esc(fmtDT(q.createdAt)) + '</span><span class="inq-state' + stateCls + '">' + stateTxt + '</span></div>' +
+        '<p class="res-inq-msg">' + esc(q.message) + '</p>' +
+        (q.reply ? '<div class="res-inq-reply"><div class="k">답변</div><p>' + esc(q.reply) + '</p></div>' : '') +
+      '</li>';
+    }).join('') + '</ul></section>' : '';
 
   resultView.innerHTML =
     '<div class="res-head">' +
@@ -932,21 +1122,76 @@ function showResult(rec){
     '</div>' +
     '<section class="res-sec">' +
       '<div class="res-label">현재 배송 상태</div>' +
-      '<div><span class="status-badge" data-status="' + esc(statusLabel) + '">' + esc(statusLabel) + '</span></div>' +
+      '<div><span class="status-badge' + (statusColored ? ' colored' : '') + '"' + (statusColored ? ' style="color:' + esc(statusColor) + '"' : '') + ' data-status="' + esc(statusLabel) + '">' + esc(statusLabel) + '</span></div>' +
       '<ol class="tracker" aria-label="배송 진행 단계">' + tracker + '</ol>' +
-      noteHtml + shipHtml +
+      reviewHtml + noteHtml + shipHtml +
+      '<div class="res-inq-row"><button type="button" class="inq-open-btn" id="inqOpenBtn">문의사항</button></div>' +
     '</section>' +
     '<section class="res-sec">' +
       '<div class="res-label">주문 상품 <span class="n">' + items.length + '</span></div>' +
       itemsHtml +
     '</section>' +
+    inqsHtml +
     (histHtml ? '<section class="res-sec"><div class="res-label">진행 이력</div>' + histHtml + '</section>' : '') +
     '<div class="res-actions"><button type="button" class="link-btn" id="resBack">다른 번호 조회</button></div>';
 
   var back = $('resBack');
   if(back) back.addEventListener('click', function(){ showLookup(true); });
+  var inqBtn = $('inqOpenBtn');
+  if(inqBtn) inqBtn.addEventListener('click', function(){ openInquiryModal(rec); });
   window.scrollTo(0, 0);
 }
+
+/* ============================================================
+   CUSTOMER INQUIRY MODAL (writes only /<CODE>/inquiries/<id>)
+   ============================================================ */
+var currentResultRec = null;
+var inqRec = null, inqBusy = false;
+var inqBackdrop = $('inqBackdrop'), inqForm = $('inqForm'), inqMsg = $('inqMsg'), inqContact = $('inqContact'), inqErr = $('inqErr'), inqWho = $('inqWho'), inqSend = $('inqSend'), inqCancel = $('inqCancel');
+function openInquiryModal(rec){
+  if(!rec) return;
+  inqRec = rec;
+  inqErr.textContent = '';
+  inqMsg.value = '';
+  inqContact.value = rec.phone || '';
+  inqWho.innerHTML = '고유번호 <b>' + esc(rec.code) + '</b>' + (rec.name ? '  ·  ' + esc(rec.name) : '');
+  inqBackdrop.classList.add('open');
+  document.body.classList.add('locked');
+  setTimeout(function(){ try{ inqMsg.focus({preventScroll:true}); }catch(e){ inqMsg.focus(); } }, 60);
+}
+function closeInquiryModal(){
+  inqBackdrop.classList.remove('open');
+  if(!$('admin').classList.contains('open') && !pwBackdrop.classList.contains('open')) document.body.classList.remove('locked');
+}
+inqCancel.addEventListener('click', closeInquiryModal);
+inqBackdrop.addEventListener('click', function(e){ if(e.target === inqBackdrop) closeInquiryModal(); });
+inqMsg.addEventListener('input', function(){ inqErr.textContent = ''; });
+inqForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  if(inqBusy || !inqRec) return;
+  var message = String(inqMsg.value || '').trim();
+  if(!message){ inqErr.textContent = '문의 내용을 입력해 주세요.'; try{ inqMsg.focus(); }catch(err){} return; }
+  var rec = inqRec;
+  var id = 'inq_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  var entry = {
+    id: id, code: rec.code, name: String(rec.name || ''), message: message,
+    contact: String(inqContact.value || '').trim(), createdAt: nowIso(),
+    read: false, reply: '', repliedAt: ''
+  };
+  var url = FB + '/' + NODE + '/' + encodeURIComponent(rec.code) + '/inquiries/' + encodeURIComponent(id) + '.json';
+  inqBusy = true; inqSend.disabled = true; inqSend.textContent = '보내는 중';
+  fbReq(url, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(entry)}).then(function(){
+    inqBusy = false; inqSend.disabled = false; inqSend.textContent = '문의 보내기';
+    rec.inquiries = (rec.inquiries || []).concat([entry]);
+    if(records[rec.code]) records[rec.code].inquiries = (records[rec.code].inquiries || []).concat([entry]);
+    closeInquiryModal();
+    showResult(rec);
+    toast('문의가 접수되었습니다');
+  }, function(){
+    inqBusy = false; inqSend.disabled = false; inqSend.textContent = '문의 보내기';
+    inqErr.textContent = '문의 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+  });
+});
 
 /* ============================================================
    PASSWORD DIALOG
@@ -1019,7 +1264,7 @@ function openAdmin(){
 function exitAdmin(){
   admin.classList.remove('open'); admin.setAttribute('aria-hidden', 'true');
   if(!pwBackdrop.classList.contains('open')) document.body.classList.remove('locked');
-  closePicker(); closeCreate();
+  closePicker(); closeCreate(); closeInbox();
 }
 $('exitAdmin').addEventListener('click', exitAdmin);
 
@@ -1029,6 +1274,7 @@ function renderList(){
     return String(records[b].updatedAt || '').localeCompare(String(records[a].updatedAt || ''));
   });
   $('recCount').textContent = keys.length;
+  updateInboxBadge();
   var list = $('recList');
   var shown = keys.filter(function(k){
     if(!q) return true;
@@ -1118,6 +1364,10 @@ function selectRecord(key){
   $('edName').value = rec.name || '';
   $('edPhone').value = rec.phone || '';
   $('edMemo').value = rec.memo || '';
+  draftColors.status = validHex(rec.statusColor) ? rec.statusColor.toUpperCase() : '';
+  draftColors.note = validHex(rec.noteColor) ? rec.noteColor.toUpperCase() : '';
+  draftColors.memo = validHex(rec.memoColor) ? rec.memoColor.toUpperCase() : '';
+  updateColorUI('status'); updateColorUI('note'); updateColorUI('memo');
   $('syncItemsChk').checked = true;
   $('edSavedAt').textContent = '최근 업데이트 ' + fmtDT(rec.updatedAt);
   renderItems(); renderHistory(); renderList();
@@ -1161,6 +1411,7 @@ function renderItems(){
       return '<option value="' + esc(s) + '"' + (s === it.size ? ' selected' : '') + '>' + esc(sizeLabel(it.line, s)) + '</option>';
     }).join('');
     var cust = isCustomItem(it);
+    var itColor = validHex(it.statusColor) ? it.statusColor.toUpperCase() : '';
     var thumbHtml = cust ? customTile('ed-item-img') : '<div class="ed-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt=""></div>';
     var brandHtml = cust
       ? '<div class="ed-item-brand cust">' + esc(it.brand || CUSTOM_PRODUCT.brand) + ' · ' + esc(CUSTOM_SUB) + '</div>'
@@ -1173,9 +1424,10 @@ function renderItems(){
         '<div class="ed-item-ctrl">' +
           '<label class="mini"><span>사이즈</span><select class="it-size" aria-label="사이즈">' + opts + '</select></label>' +
           '<div class="qty-sm"><button type="button" class="it-minus" aria-label="수량 줄이기">−</button><span>' + it.qty + '</span><button type="button" class="it-plus" aria-label="수량 늘리기">+</button></div>' +
-          '<input class="it-status" type="text" list="statusPresets" placeholder="상품 배송 상태 직접 입력" aria-label="상품 배송 상태" value="' + esc(it.statusLabel || it.status) + '" maxlength="40" autocomplete="off">' +
+          '<input class="it-status" type="text" list="statusPresets" placeholder="상품 배송 상태 직접 입력" aria-label="상품 배송 상태"' + (itColor ? ' style="color:' + esc(itColor) + '"' : '') + ' value="' + esc(it.statusLabel || it.status) + '" maxlength="40" autocomplete="off">' +
           '<input class="it-note" type="text" placeholder="상품 상태 메모 (선택)" value="' + esc(it.note || '') + '" aria-label="상품 상태 메모" maxlength="80">' +
         '</div>' +
+        swatchRowHtml('item:' + i, itColor, 'col-row-item') +
       '</div>' +
       '<button type="button" class="it-del" aria-label="상품 삭제">×</button>' +
     '</div>';
@@ -1228,6 +1480,117 @@ $('edItems').addEventListener('click', function(e){
   }
 });
 
+/* ---------- ADMIN TEXT COLOR (admin-only; customer view is strictly read-only) ---------- */
+var draftColors = {status:'', note:'', memo:''};
+function swatchRowHtml(group, cur, extraCls){
+  cur = validHex(cur) ? cur.toUpperCase() : '';
+  var isPreset = COLOR_PRESETS.some(function(p){ return p.hex === cur; });
+  var sw = COLOR_PRESETS.map(function(p){
+    var on = cur === p.hex;
+    return '<button type="button" class="sw' + (on ? ' on' : '') + '" data-hex="' + p.hex + '" title="' + p.name + ' ' + p.hex + '" aria-label="' + p.name + ' 글자색" aria-pressed="' + (on ? 'true' : 'false') + '"><i style="background:' + p.hex + '"></i></button>';
+  }).join('');
+  return '<div class="col-row' + (extraCls ? ' ' + extraCls : '') + '" data-color-group="' + esc(group) + '">' +
+    '<span class="col-lbl">글자 색상</span>' +
+    '<div class="sws" role="group" aria-label="글자 색상">' + sw +
+      '<input type="color" class="sw-color' + (cur && !isPreset ? ' on' : '') + '" value="' + (cur || '#111111') + '" title="직접 선택" aria-label="직접 색상 선택">' +
+      '<button type="button" class="sw-reset' + (!cur ? ' on' : '') + '" data-color-reset="' + esc(group) + '" title="기본 색상으로 되돌리기">기본</button>' +
+    '</div>' +
+  '</div>';
+}
+function getGroupColor(group){
+  if(group.indexOf('item:') === 0){
+    var rec = records[selectedKey]; var idx = parseInt(group.slice(5), 10);
+    var it = rec && rec.items ? rec.items[idx] : null;
+    return it && validHex(it.statusColor) ? it.statusColor.toUpperCase() : '';
+  }
+  return draftColors[group] || '';
+}
+function colorTargetInput(group){
+  if(group === 'status') return $('edStatusText');
+  if(group === 'note') return $('edNote');
+  if(group === 'memo') return $('edMemo');
+  if(group.indexOf('item:') === 0){
+    var row = document.querySelector('.ed-item[data-idx="' + group.slice(5) + '"]');
+    return row ? row.querySelector('.it-status') : null;
+  }
+  return null;
+}
+function updateColorUI(group){
+  var hex = getGroupColor(group);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-color-group="' + group + '"]'), function(row){
+    Array.prototype.forEach.call(row.querySelectorAll('[data-hex]'), function(b){
+      var on = !!hex && b.getAttribute('data-hex').toUpperCase() === hex;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var pick = row.querySelector('.sw-color');
+    if(pick){
+      var preset = COLOR_PRESETS.some(function(p){ return p.hex === hex; });
+      pick.value = hex || '#111111';
+      pick.classList.toggle('on', !!hex && !preset);
+    }
+    var rst = row.querySelector('[data-color-reset]');
+    if(rst) rst.classList.toggle('on', !hex);
+  });
+  var inp = colorTargetInput(group);
+  if(inp) inp.style.color = hex || '';
+}
+function setColorField(obj, key, hex){
+  if(validHex(hex)) obj[key] = hex.toUpperCase();
+  else if(key in obj) delete obj[key];
+}
+function applyItemColor(group, hex, persist){
+  var rec = records[selectedKey]; if(!rec) return;
+  var idx = parseInt(group.slice(5), 10);
+  var it = rec.items ? rec.items[idx] : null; if(!it) return;
+  hex = validHex(hex) ? hex.toUpperCase() : '';
+  if(hex) it.statusColor = hex; else if('statusColor' in it) delete it.statusColor;
+  updateColorUI(group);
+  if(persist){
+    persistCurrent().then(function(){ toast(hex ? '상품 상태 글자 색상이 저장되었습니다' : '상품 상태 글자를 기본 색상으로 되돌렸습니다'); });
+  }
+}
+function setGroupColor(group, hex){
+  if(!group) return;
+  hex = validHex(hex) ? hex.toUpperCase() : '';
+  if(group.indexOf('item:') === 0){ applyItemColor(group, hex, true); return; }
+  if(!(group in draftColors)) return;
+  draftColors[group] = hex;
+  updateColorUI(group);
+}
+$('statusColorRow').innerHTML = swatchRowHtml('status', '');
+$('noteColorRow').innerHTML = swatchRowHtml('note', '');
+$('memoColorRow').innerHTML = swatchRowHtml('memo', '');
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var sw = t.closest('[data-hex]');
+  if(sw){
+    var row = sw.closest('[data-color-group]');
+    var g = row ? row.getAttribute('data-color-group') : '';
+    if(g && $('admin').classList.contains('open')) setGroupColor(g, sw.getAttribute('data-hex'));
+    return;
+  }
+  var rs = t.closest('[data-color-reset]');
+  if(rs && $('admin').classList.contains('open')) setGroupColor(rs.getAttribute('data-color-reset'), '');
+});
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.classList || !t.classList.contains('sw-color')) return;
+  var row = t.closest('[data-color-group]');
+  var g = row ? row.getAttribute('data-color-group') : '';
+  if(!g) return;
+  if(g.indexOf('item:') === 0) applyItemColor(g, t.value, false);
+  else if(g in draftColors){ draftColors[g] = validHex(t.value) ? t.value.toUpperCase() : ''; updateColorUI(g); }
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(!t || !t.classList || !t.classList.contains('sw-color')) return;
+  var row = t.closest('[data-color-group]');
+  var g = row ? row.getAttribute('data-color-group') : '';
+  if(g && g.indexOf('item:') === 0) applyItemColor(g, t.value, true);
+});
+
 function historyHtml(hist){
   if(!hist.length) return '';
   return '<ul class="res-history">' + hist.map(function(h, i){
@@ -1273,6 +1636,8 @@ $('saveStatusBtn').addEventListener('click', function(){
   else ns = STATUSES[inferStepIndex(text, prevIdx)];
   var changed = (text !== prevLabel) || (ns !== rec.status) || (note !== (rec.statusNote || '')) || (carrier !== (rec.carrier || '')) || (trackingNo !== (rec.trackingNo || ''));
   rec.status = ns; rec.statusLabel = text; rec.statusNote = note; rec.carrier = carrier; rec.trackingNo = trackingNo;
+  setColorField(rec, 'statusColor', draftColors.status);
+  setColorField(rec, 'noteColor', draftColors.note);
   if(changed){ rec.history = rec.history || []; rec.history.push({status: text, note: note, at: nowIso()}); }
   /* Sync attached item statuses to the overall order status.
      Items that still carry the previous order status (or are still at 입금대기/입금확인 while the order moved on)
@@ -1304,6 +1669,7 @@ $('saveInfoBtn').addEventListener('click', function(){
   rec.name = $('edName').value.trim();
   rec.phone = $('edPhone').value.trim();
   rec.memo = $('edMemo').value.trim();
+  setColorField(rec, 'memoColor', draftColors.memo);
   updateEdSub(rec);
   persistCurrent().then(function(){ renderList(); toast('정보가 저장되었습니다'); });
 });
@@ -1487,10 +1853,123 @@ $('pkAttach').addEventListener('click', function(){
   toast('상품이 등록되었습니다');
 });
 
+/* ---------- ADMIN INQUIRY INBOX ---------- */
+var inboxBackdrop = $('inboxBackdrop');
+function allInquiries(){
+  var list = [];
+  Object.keys(records).forEach(function(k){
+    var r = records[k];
+    (r.inquiries || []).forEach(function(q){ list.push({rec:r, q:q}); });
+  });
+  list.sort(function(a, b){ return String(b.q.createdAt).localeCompare(String(a.q.createdAt)); });
+  return list;
+}
+function updateInboxBadge(){
+  var unread = 0;
+  Object.keys(records).forEach(function(k){
+    (records[k].inquiries || []).forEach(function(q){ if(!q.read) unread++; });
+  });
+  var cnt = $('inboxCount');
+  if(cnt){ cnt.textContent = String(unread); cnt.hidden = unread === 0; }
+}
+function renderInbox(){
+  var list = allInquiries();
+  var unread = list.filter(function(x){ return !x.q.read; }).length;
+  $('inboxSub').textContent = '전체 ' + list.length + '  ·  새 문의 ' + unread;
+  var wrap = $('inboxList');
+  $('inboxEmpty').hidden = list.length > 0;
+  if(!list.length){ wrap.innerHTML = ''; return; }
+  wrap.innerHTML = list.map(function(x){
+    var r = x.rec, q = x.q;
+    var stateTxt = q.reply ? '답변 완료' : (q.read ? '확인 완료' : '새 문의');
+    var stateCls = q.reply ? 'iq-state done' : (q.read ? 'iq-state' : 'iq-state wait');
+    return '<div class="iq-item" data-code="' + esc(r.code) + '" data-inq="' + esc(q.id) + '">' +
+      '<div class="iq-top">' +
+        '<span class="iq-code">' + esc(r.code) + '</span>' +
+        ((q.name || r.name) ? '<span class="iq-name">' + esc(q.name || r.name) + '</span>' : '') +
+        '<span class="' + stateCls + '">' + stateTxt + '</span>' +
+        '<span class="iq-time">' + esc(fmtDT(q.createdAt)) + '</span>' +
+      '</div>' +
+      '<p class="iq-msg">' + esc(q.message) + '</p>' +
+      (q.contact ? '<div class="iq-contact">답변 연락처: ' + esc(q.contact) + '</div>' : '') +
+      '<textarea class="iq-reply" placeholder="고객에게 보낼 답변을 입력하세요 (선택)" maxlength="800" aria-label="답변">' + esc(q.reply || '') + '</textarea>' +
+      '<div class="iq-acts">' +
+        '<button type="button" class="adm-btn primary iq-save-reply">답변 저장</button>' +
+        '<button type="button" class="adm-btn iq-toggle-read">' + (q.read ? '확인 취소' : '확인 완료') + '</button>' +
+        (q.repliedAt ? '<span class="iq-saved">답변 ' + esc(fmtDT(q.repliedAt)) + '</span>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+function persistInquiries(rec){
+  if(!rec) return Promise.resolve(false);
+  writeLocal();
+  setSync('saving');
+  return fbReq(fbUrl(rec.code), {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({inquiries: rec.inquiries || []})}).then(function(){
+    setSync('ok'); return true;
+  }, function(){
+    setSync('error'); toast('서버 저장 실패 · 이 브라우저에만 저장되었습니다'); return false;
+  });
+}
+function openInbox(){
+  inboxBackdrop.classList.add('open');
+  renderInbox();
+  setSync('loading');
+  /* GET only: pull the latest inquiries without touching the record being edited */
+  fbGetAll().then(function(all){
+    if(all && typeof all === 'object'){
+      Object.keys(all).forEach(function(k){
+        if(k === '_healthcheck') return;
+        var r = all[k]; if(!r || typeof r !== 'object') return;
+        var fresh = normalizeRec(r, k); if(!fresh.code) return;
+        if(!records[fresh.code]) records[fresh.code] = fresh;
+        else records[fresh.code].inquiries = fresh.inquiries || [];
+      });
+      writeLocal(); renderList();
+    }
+    setSync('ok');
+    renderInbox(); updateInboxBadge();
+  }).catch(function(){
+    setSync('error'); renderInbox(); updateInboxBadge();
+  });
+}
+function closeInbox(){ inboxBackdrop.classList.remove('open'); }
+$('inboxBtn').addEventListener('click', openInbox);
+$('inboxClose').addEventListener('click', closeInbox);
+inboxBackdrop.addEventListener('click', function(e){ if(e.target === inboxBackdrop) closeInbox(); });
+$('inboxList').addEventListener('click', function(e){
+  var itemEl = e.target.closest ? e.target.closest('.iq-item') : null; if(!itemEl) return;
+  var code = itemEl.getAttribute('data-code');
+  var id = itemEl.getAttribute('data-inq');
+  var rec = records[code]; if(!rec) return;
+  var q = null;
+  (rec.inquiries || []).forEach(function(x){ if(x.id === id) q = x; });
+  if(!q) return;
+  if(e.target.closest('.iq-save-reply')){
+    var ta = itemEl.querySelector('.iq-reply');
+    var txt = String(ta ? ta.value : '').trim();
+    q.reply = txt;
+    q.repliedAt = txt ? nowIso() : '';
+    q.read = true;
+    persistInquiries(rec).then(function(){
+      renderInbox(); updateInboxBadge();
+      toast(txt ? '답변이 저장되었습니다' : '답변을 삭제했습니다');
+    });
+  }else if(e.target.closest('.iq-toggle-read')){
+    q.read = !q.read;
+    persistInquiries(rec).then(function(){
+      renderInbox(); updateInboxBadge();
+      toast(q.read ? '확인 완료로 표시했습니다' : '확인을 취소했습니다');
+    });
+  }
+});
+
 /* ---------- ESC ---------- */
 document.addEventListener('keydown', function(e){
   if(e.key !== 'Escape') return;
-  if(createBackdrop.classList.contains('open')) closeCreate();
+  if(inboxBackdrop.classList.contains('open')) closeInbox();
+  else if(inqBackdrop.classList.contains('open')) closeInquiryModal();
+  else if(createBackdrop.classList.contains('open')) closeCreate();
   else if(pickerBackdrop.classList.contains('open')) closePicker();
   else if(pwBackdrop.classList.contains('open')) closePw();
 });
