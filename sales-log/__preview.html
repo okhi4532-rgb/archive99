@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>sales-log preview harness (temporary, removed after check)</title>
+<style>
+  html,body{margin:0;padding:0;background:#e9ecf1;overflow:hidden}
+  #vp{display:block;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="vp" title="sales-log preview"></iframe>
+
+<script>
+(function(){
+'use strict';
+var Q=new URLSearchParams(location.search);
+var VW=parseInt(Q.get('w')||'390',10);
+var VH=parseInt(Q.get('h')||'844',10);
+var frame=document.getElementById('vp');
+frame.style.width=VW+'px'; frame.style.height=VH+'px';
+frame.setAttribute('width',VW); frame.setAttribute('height',VH);
+
+window.__pageErrors=[];
+window.__consoleErrors=[];
+window.__netCalls=[];
+window.__ready=false;
+window.__VW=VW; window.__VH=VH;
+
+var prelude='<style>::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html{scrollbar-width:none!important}</style>'+
+'<script>'+
+'window.addEventListener("error",function(e){try{parent.__pageErrors.push(String(e.message||e.error));}catch(_){}});'+
+'window.addEventListener("unhandledrejection",function(e){try{parent.__pageErrors.push("rejection: "+String(e.reason));}catch(_){}});'+
+'(function(){var oe=console.error;console.error=function(){try{parent.__consoleErrors.push(Array.prototype.map.call(arguments,String).join(" "));}catch(_){}return oe.apply(console,arguments);};})();'+
+'(function(){try{var of=window.fetch;window.fetch=function(u){try{parent.__netCalls.push("fetch "+String(u));}catch(_){}return of.apply(this,arguments);};}catch(_){}'+
+'var ox=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{parent.__netCalls.push("xhr "+String(u));}catch(_){}return ox.apply(this,arguments);};'+
+'try{var OW=window.WebSocket;window.WebSocket=function(u){try{parent.__netCalls.push("ws "+String(u));}catch(_){}return new OW(u);};}catch(_){}'+
+'try{var OE=window.EventSource;window.EventSource=function(u){try{parent.__netCalls.push("sse "+String(u));}catch(_){}return new OE(u);};}catch(_){}'+
+'})();'+
+'<'+'/script>';
+
+function tx(sel,d){var el=d.querySelector(sel);return el?el.textContent.replace(/\s+/g,' ').trim():null;}
+function txAll(sel,d){return Array.prototype.map.call(d.querySelectorAll(sel),function(el){return el.textContent.replace(/\s+/g,' ').trim();});}
+
+window.__r=function(){
+  try{
+    var d=frame.contentDocument, w=frame.contentWindow;
+    if(!d||!w) return {ready:false};
+    var res=[];
+    try{ w.performance.getEntriesByType('resource').forEach(function(r){res.push(r.name);}); }catch(_){}
+    var svg=d.getElementById('chartSvg');
+    var tip=d.getElementById('chartTip');
+    var empty=d.getElementById('chartEmpty');
+    var rows=d.querySelectorAll('#ledgerBody tr.rec');
+    var overflow=[];
+    try{
+      var all=d.querySelectorAll('body *');
+      for(var i=0;i<all.length;i++){
+        var el=all[i]; var cs=w.getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') continue;
+        var r=el.getBoundingClientRect();
+        if(r.width>0 && (r.right>w.innerWidth+0.5 || r.left<-0.5)){
+          overflow.push({tag:el.tagName,id:el.id||'',cls:(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className)||'',left:Math.round(r.left),right:Math.round(r.right)});
+        }
+      }
+    }catch(_){}
+    var stored2='', stored1='', storedCalc='';
+    try{ stored2=w.localStorage.getItem('saleslog.v2')||''; }catch(_){}
+    try{ stored1=w.localStorage.getItem('saleslog.v1')||''; }catch(_){}
+    try{ storedCalc=w.localStorage.getItem('saleslog.calc.v1')||''; }catch(_){}
+    return {
+      ready:true,
+      title:d.title,
+      h1:tx('h1',d),
+      meta:{
+        description:(d.querySelector('meta[name="description"]')||{}).content||'',
+        keywords:(d.querySelector('meta[name="keywords"]')||{}).content||'',
+        ogTitle:(d.querySelector('meta[property="og:title"]')||{}).content||''
+      },
+      pageErrors:window.__pageErrors.slice(),
+      consoleErrors:window.__consoleErrors.slice(),
+      netCalls:window.__netCalls.slice(),
+      resources:res,
+      dims:{iw:w.innerWidth,ih:w.innerHeight,docSw:d.documentElement.scrollWidth,docCw:d.documentElement.clientWidth,bodySw:d.body.scrollWidth,docSh:d.documentElement.scrollHeight,scrollY:Math.round(w.scrollY)},
+      overflow:overflow.slice(0,12),
+      kpi:{
+        total:tx('#kTotal',d), totalSub:tx('#kTotalSub',d),
+        month:tx('#kMonth',d), monthSub:tx('#kMonthSub',d),
+        avg:tx('#kAvg',d), avgSub:tx('#kAvgSub',d),
+        days:tx('#kDays',d), daysSub:tx('#kDaysSub',d)
+      },
+      chart:{
+        svgDisplay:svg.style.display, svgW:svg.getAttribute('width'), svgH:svg.getAttribute('height'),
+        grid:svg.querySelectorAll('line[stroke-dasharray]').length+svg.querySelectorAll('g.grid line').length,
+        yLabels:txAll('#chartSvg g.grid text',d),
+        xLabels:txAll('#chartSvg g.xlab text',d),
+        lines:svg.querySelectorAll('path.ln').length,
+        areas:svg.querySelectorAll('path[fill="rgba(15,23,42,0.045)"]').length,
+        dots:svg.querySelectorAll('circle.pt').length,
+        cross:d.getElementById('chartCross')?d.getElementById('chartCross').style.display:'none',
+        active:d.getElementById('chartActive')?d.getElementById('chartActive').style.display:'none',
+        emptyDisplay:empty.style.display, emptyText:tx('#emptyText',d), emptyAction:tx('#emptyAction',d),
+        tipDisplay:tip.style.display, tipDate:tx('#tipDate',d), tipVal:tx('#tipVal',d), tipLeft:tip.style.left, tipTop:tip.style.top,
+        modeOn:tx('[data-mode][aria-pressed="true"]',d), rangeOn:tx('[data-range][aria-pressed="true"]',d)
+      },
+      ledger:{
+        count:tx('#ledgerCount',d),
+        tableDisplay:d.getElementById('ledgerTableWrap').style.display,
+        emptyDisplay:d.getElementById('ledgerEmpty').style.display,
+        rows:rows.length,
+        rowDates:txAll('#ledgerBody td.c-date',d).slice(0,25),
+        rowAmounts:txAll('#ledgerBody td.c-amt',d).slice(0,25),
+        rowMemos:txAll('#ledgerBody td.c-memo',d).slice(0,25),
+        rowActs:txAll('#ledgerBody td.c-act',d).slice(0,3),
+        thDateSort:d.getElementById('thDate').getAttribute('aria-sort'),
+        thAmountSort:d.getElementById('thAmount').getAttribute('aria-sort'),
+        firstRow:rows[0]?rows[0].textContent.replace(/\s+/g,' ').trim():null
+      },
+      modal:{
+        open:d.getElementById('entryBackdrop').classList.contains('open'),
+        title:tx('#entryTitle',d),
+        date:d.getElementById('fDate').value,
+        amount:d.getElementById('fAmount').value,
+        memo:d.getElementById('fMemo').value,
+        dupHidden:d.getElementById('dupBox').hidden,
+        dupText:tx('#dupText',d),
+        dupAddChecked:d.getElementById('dupAdd').checked,
+        dupOverChecked:d.getElementById('dupOver').checked,
+        dupPreview:tx('#dupPreview',d),
+        error:d.getElementById('formError').hidden?'':tx('#formError',d)
+      },
+      confirm:{ open:d.getElementById('confirmBackdrop').classList.contains('open'), title:tx('#confirmTitle',d), msg:tx('#confirmMsg',d), ok:tx('#confirmOk',d), okCls:d.getElementById('confirmOk').className },
+      calc:{
+        open:d.getElementById('calcDrawer').classList.contains('open'),
+        expr:tx('#calcExpr',d), value:tx('#calcValue',d),
+        exprErr:d.getElementById('calcExpr').classList.contains('is-err'),
+        vatDisabled:d.getElementById('calcVat').disabled,
+        putDisabled:d.getElementById('calcPut').disabled,
+        hist:txAll('.hist-item',d),
+        histHidden:d.getElementById('calcHist').hidden,
+        drawerW:Math.round(d.getElementById('calcDrawer').getBoundingClientRect().width),
+        drawerTop:Math.round(d.getElementById('calcDrawer').getBoundingClientRect().top)
+      },
+      toast:tx('#toast',d),
+      toastShown:d.getElementById('toast').classList.contains('show'),
+      stored2Len:stored2.length, stored1Len:stored1.length, storedCalcLen:storedCalc.length,
+      stored2Entries:(function(){try{return JSON.parse(stored2).entries;}catch(e){return null;}})()
+    };
+  }catch(e){ return {error:String(e)+' '+(e&&e.stack?String(e.stack).slice(0,300):'')}; }
+};
+
+window.__doc=function(){return frame.contentDocument;};
+window.__win=function(){return frame.contentWindow;};
+window.__click=function(sel,idx){
+  var d=frame.contentDocument; var els=d.querySelectorAll(sel); var el=els[idx||0];
+  if(!el) return 'noel:'+sel;
+  el.click(); return 'ok:'+sel+'['+(idx||0)+']';
+};
+window.__clickText=function(sel,text,idx){
+  var d=frame.contentDocument; var els=Array.prototype.slice.call(d.querySelectorAll(sel));
+  var hits=els.filter(function(el){return el.textContent.replace(/\s+/g,' ').indexOf(text)!==-1;});
+  var el=hits[idx||0]; if(!el) return 'noel:'+sel+':'+text;
+  el.click(); return 'ok:'+sel+':'+text;
+};
+window.__type=function(sel,value){
+  var d=frame.contentDocument, w=frame.contentWindow;
+  var el=d.querySelector(sel); if(!el) return 'noel:'+sel;
+  el.focus();
+  var setter=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set;
+  setter.call(el,value);
+  el.dispatchEvent(new w.Event('input',{bubbles:true}));
+  el.dispatchEvent(new w.Event('change',{bubbles:true}));
+  return 'typed:'+sel;
+};
+window.__submit=function(sel){
+  var d=frame.contentDocument, w=frame.contentWindow;
+  var f=d.querySelector(sel); if(!f) return 'noform:'+sel;
+  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  return 'submitted:'+sel;
+};
+window.__key=function(k){
+  var d=frame.contentDocument, w=frame.contentWindow;
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+  return 'key:'+k;
+};
+window.__scrollToEl=function(sel){
+  var d=frame.contentDocument, w=frame.contentWindow; var el=d.querySelector(sel); if(!el) return 'noel:'+sel;
+  var y=el.getBoundingClientRect().top+w.scrollY-70;
+  w.scrollTo(0,Math.max(0,y)); return 'scrolled:'+Math.round(w.scrollY);
+};
+window.__scroll=function(y){ var w=frame.contentWindow; w.scrollTo(0,y); return 'scrolled:'+Math.round(w.scrollY); };
+window.__chartPointer=function(type,ratio){
+  try{
+    var d=frame.contentDocument, w=frame.contentWindow;
+    var svg=d.getElementById('chartSvg');
+    var r=svg.getBoundingClientRect();
+    var cx=r.left+r.width*ratio, cy=r.top+r.height*0.45;
+    var PE=w.PointerEvent||w.MouseEvent;
+    svg.dispatchEvent(new PE(type,{bubbles:true,cancelable:true,clientX:cx,clientY:cy,pointerId:11,pointerType:'mouse',isPrimary:true,button:0}));
+    return 'fired:'+type+'@'+Math.round(cx)+','+Math.round(cy)+' rect='+[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(',');
+  }catch(e){ window.__pageErrors.push('chartPointer: '+e); return String(e); }
+};
+window.__seedV2=function(entries){
+  try{
+    frame.contentWindow.localStorage.setItem('saleslog.v2', JSON.stringify({v:2,entries:entries}));
+    return 'seeded-v2:'+entries.length;
+  }catch(e){ return 'err:'+e; }
+};
+window.__seedV1=function(obj){
+  try{
+    frame.contentWindow.localStorage.setItem('saleslog.v1', JSON.stringify(obj));
+    frame.contentWindow.localStorage.removeItem('saleslog.v2');
+    return 'seeded-v1';
+  }catch(e){ return 'err:'+e; }
+};
+window.__clearKeys=function(){
+  try{
+    var ls=frame.contentWindow.localStorage;
+    ls.removeItem('saleslog.v2'); ls.removeItem('saleslog.v1'); ls.removeItem('saleslog.calc.v1');
+    return 'cleared';
+  }catch(e){ return 'err:'+e; }
+};
+window.__reload=function(){ loadFrame(); return 'reloading'; };
+
+frame.addEventListener('load', function(){ window.__ready=true; });
+
+var loadCount=0;
+function loadFrame(){
+  window.__ready=false;
+  loadCount++;
+  fetch('index.html?t='+Date.now()+'_'+loadCount).then(function(r){return r.text();}).then(function(html){
+    html=html.replace('</head>', prelude+'</head>');
+    frame.srcdoc=html;
+  }).catch(function(e){ window.__pageErrors.push('harness fetch: '+e); });
+}
+loadFrame();
+})();
+</script>
+</body>
+</html>
