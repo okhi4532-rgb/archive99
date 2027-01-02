@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--border)}
 .header-in{max-width:1180px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:-.01em;border:1px solid transparent;white-space:nowrap;transition:background-color .15s,border-color .15s}
 .btn svg{width:15px;height:15px;flex-shrink:0}
@@ -65,6 +65,28 @@ h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:now
 .btn-primary:hover{background:#1F2937;border-color:#1F2937}
 .btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
 .btn-danger:hover{background:var(--danger-dark);border-color:var(--danger-dark)}
+.btn-xs{height:30px;padding:0 10px;font-size:12px;border-radius:7px}
+
+/* ---------- sync tools ---------- */
+.sync-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--tint);font-size:11.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.sync-pill i{display:block;width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex-shrink:0}
+.sync-pill.ok i{background:var(--ink)}
+.sync-pill.syncing i{background:var(--ink-3)}
+.sync-pill.offline i{background:var(--danger)}
+
+/* ---------- lock screen ---------- */
+.lock-screen{position:fixed;inset:0;z-index:200;background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.lock-card{width:100%;max-width:320px;text-align:center}
+.lock-mark{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:18px;border-radius:11px;background:#111827;color:#fff}
+.lock-mark svg{width:24px;height:24px}
+.lock-title{margin:0;font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.lock-sub{margin:8px 0 26px;font-size:13px;color:var(--ink-2)}
+.lock-input{display:block;width:100%;height:52px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:16px;font-weight:600;letter-spacing:.3em;text-align:center;color:var(--ink);transition:border-color .12s,box-shadow .12s}
+.lock-input::placeholder{color:var(--ink-3);letter-spacing:.3em;font-weight:500}
+.lock-input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+.lock-error{margin:10px 0 0;font-size:12.5px;color:var(--danger);line-height:1.4}
+.lock-submit{width:100%;height:48px;margin-top:14px;border-radius:10px;font-size:14.5px}
 
 /* ---------- layout ---------- */
 .page{max-width:1180px;margin:0 auto;padding:24px 32px 64px}
@@ -213,9 +235,12 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
 
 /* ---------- responsive ---------- */
 @media (max-width:720px){
-  .header-in{height:56px;padding:0 16px;gap:10px}
-  h1{font-size:15.5px}
-  .header-actions{gap:6px}
+  .header-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "tools tools";height:auto;padding:10px 16px 8px;row-gap:8px;column-gap:10px}
+  .header-in h1{grid-area:title;font-size:15.5px}
+  .header-actions{grid-area:actions;gap:6px}
+  .sync-tools{grid-area:tools;gap:6px}
+  .sync-pill{height:28px;font-size:11px;padding:0 9px}
+  .btn-xs{height:28px;padding:0 9px;font-size:11.5px}
   .btn{height:36px;padding:0 11px;font-size:12.5px}
   .page{padding:16px 16px 48px}
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -270,9 +295,29 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
 </head>
 <body>
 
+<!-- 비밀번호 잠금 -->
+<div class="lock-screen" id="lockScreen">
+  <form class="lock-card" id="lockForm" novalidate autocomplete="off">
+    <span class="lock-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21.5l5.5-6.5 4.5 3.5 7-9"/></svg>
+    </span>
+    <p class="lock-title">박건우 사업 매출 기록표</p>
+    <p class="lock-sub">비밀번호를 입력해주세요</p>
+    <input class="lock-input num" id="lockInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" aria-label="비밀번호" aria-describedby="lockError">
+    <p class="lock-error" id="lockError" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+    <button type="submit" class="btn btn-primary lock-submit" id="lockSubmit">확인</button>
+  </form>
+</div>
+
+<div id="appRoot" hidden>
 <header class="site-header">
   <div class="header-in">
     <h1>박건우 사업 매출 기록표</h1>
+    <div class="sync-tools">
+      <span class="sync-pill syncing" id="syncPill" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="syncText">동기화 중...</span></span>
+      <button type="button" class="btn btn-ghost btn-xs" id="syncBtn" title="서버에서 최신 기록 불러오기">새로고침</button>
+      <button type="button" class="btn btn-ghost btn-xs" id="lockBtn">잠금</button>
+    </div>
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" id="calcBtn" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="11" height="15" rx="2"/><path d="M7.5 6.5h5M7.5 10h.2M10 10h.2M12.5 10h.2M7.5 13h.2M10 13h.2M12.5 13h.2"/></svg>
@@ -376,7 +421,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
       <div class="ledger-empty" id="ledgerEmpty" style="display:none">아직 기록된 매출이 없습니다.</div>
     </div>
     <div class="ledger-foot">
-      <span class="foot-note">기록은 이 브라우저에만 저장됩니다.</span>
+      <span class="foot-note">기록은 서버에 자동 저장되어 다른 기기에서도 그대로 보입니다.</span>
       <div class="foot-links">
         <button type="button" class="link-btn" id="csvBtn">CSV 내보내기</button>
         <button type="button" class="link-btn" id="backupBtn">백업 저장</button>
@@ -387,6 +432,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
     </div>
   </section>
 </main>
+</div>
 
 <!-- 매출 입력 / 수정 -->
 <div class="backdrop align-end" id="entryBackdrop" aria-hidden="true">
@@ -497,6 +543,11 @@ var LS_V2='saleslog.v2';
 var LS_V1='saleslog.v1';
 var LS_CALC='saleslog.calc.v1';
 var MAX_AMOUNT=9999999999;
+var SESSION_KEY='saleslog.unlocked';
+var PASS_CODE='0901';
+var FB_BASE='https://raidshop-store-default-rtdb.firebaseio.com';
+var FB_NODE='/drops/salesLog0901';
+var FB_TIMEOUT=14000;
 
 function $(id){ return document.getElementById(id); }
 
@@ -517,6 +568,7 @@ function esc(s){
   return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 function uid(){ return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function nowIso(){ return new Date().toISOString(); }
 function byDate(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; }
 function clampAmt(n){ return Math.min(MAX_AMOUNT, Math.max(0, Math.round(n))); }
 
@@ -526,6 +578,12 @@ var ARROW_BOTH='<svg viewBox="0 0 12 12" width="10" height="10" fill="currentCol
 
 /* ---------- state ---------- */
 var entries=[];
+var tombstones={};
+var clearedAt='';
+var dataRev=0;
+var syncUi={running:false, queued:false, locked:true};
+var pendingSync={announce:false, manual:false};
+var lastSyncAt=0;
 var ui={ mode:'cum', range:'all', sortKey:'date', sortDir:'desc', editId:null, dupMode:'add', armedDel:null, armedTimer:null, confirmCb:null, calcOpen:false };
 var toastTimer=null, chartGeom=null, tipTimer=null, resizeTimer=null;
 
@@ -544,25 +602,36 @@ function sanitize(list){
     amt=Math.min(MAX_AMOUNT, Math.round(amt));
     if(amt<=0) return;
     var memo=String(o.memo==null?'':o.memo).replace(/\s+/g,' ').trim().slice(0,60);
+    var upd=(typeof o.updatedAt==='string') ? o.updatedAt : '';
     if(map[date]){
       map[date].amount=Math.min(MAX_AMOUNT, map[date].amount+amt);
       if(!map[date].memo && memo) map[date].memo=memo;
+      if(upd>map[date].updatedAt) map[date].updatedAt=upd;
     } else {
-      map[date]={ id:(typeof o.id==='string' && o.id)?o.id:uid(), date:date, amount:amt, memo:memo };
+      map[date]={ id:(typeof o.id==='string' && o.id)?o.id:uid(), date:date, amount:amt, memo:memo, updatedAt:upd };
       order.push(date);
     }
   });
   return order.sort().map(function(k){ return map[k]; });
 }
+function normTomb(v){
+  var out={};
+  if(v && typeof v==='object' && !Array.isArray(v)){
+    Object.keys(v).forEach(function(k){ if(typeof v[k]==='string' && v[k]) out[k]=v[k]; });
+  }
+  return out;
+}
 function loadEntries(){
-  entries=[];
+  entries=[]; tombstones={}; clearedAt='';
   var raw2=null;
   try{ raw2=localStorage.getItem(LS_V2); }catch(e){}
   if(raw2!==null){
     try{
       var o2=JSON.parse(raw2);
       entries=sanitize(o2 && o2.entries);
-    }catch(e){ entries=[]; }
+      tombstones=normTomb(o2 && o2.deleted);
+      clearedAt=(o2 && typeof o2.clearedAt==='string') ? o2.clearedAt : '';
+    }catch(e){ entries=[]; tombstones={}; clearedAt=''; }
     return;
   }
   // migrate from v1 (single store-tag based records)
@@ -584,8 +653,15 @@ function loadEntries(){
   }catch(e){ entries=[]; }
 }
 function persist(){
-  try{ localStorage.setItem(LS_V2, JSON.stringify({ v:2, entries:entries })); }catch(e){}
+  dataRev++;
+  try{
+    var data={ v:2, entries:entries };
+    if(Object.keys(tombstones).length) data.deleted=tombstones;
+    if(clearedAt) data.clearedAt=clearedAt;
+    localStorage.setItem(LS_V2, JSON.stringify(data));
+  }catch(e){}
 }
+function tombstone(id){ if(id) tombstones[id]=nowIso(); }
 function findById(id){
   for(var i=0;i<entries.length;i++){ if(entries[i].id===id) return entries[i]; }
   return null;
@@ -601,6 +677,240 @@ function toast(msg){
   t.classList.add('show');
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ t.classList.remove('show'); toastTimer=null; }, 2200);
+}
+
+/* ---------- cloud sync ---------- */
+function deviceNote(){
+  var ua=(navigator && navigator.userAgent) || '';
+  var dev=/iPhone/.test(ua)?'iPhone':(/iPad/.test(ua)?'iPad':(/Android/.test(ua)?'Android':(/Macintosh/.test(ua)?'Mac':(/Windows/.test(ua)?'Windows':'기기'))));
+  var br=/Edg\//.test(ua)?'Edge':(/CriOS|Chrome\//.test(ua)?'Chrome':(/Firefox\//.test(ua)?'Firefox':(/Safari\//.test(ua)?'Safari':'브라우저')));
+  return dev+' · '+br;
+}
+function fbRequest(path, opts){
+  opts=opts||{};
+  opts.cache='no-store';
+  var ctrl=null, timer=null;
+  if(typeof AbortController!=='undefined'){
+    ctrl=new AbortController();
+    opts.signal=ctrl.signal;
+    timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, FB_TIMEOUT);
+  }
+  function clearTimer(){ if(timer){ clearTimeout(timer); timer=null; } }
+  return fetch(FB_BASE+FB_NODE+path, opts).then(function(r){
+    clearTimer();
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.text();
+  }).then(function(t){
+    if(!t) return null;
+    try{ return JSON.parse(t); }catch(e){ return null; }
+  }, function(err){ clearTimer(); throw err; });
+}
+function fbGetRecords(){ return fbRequest('/records.json?ts='+Date.now(), {method:'GET'}); }
+function fbGetMeta(){ return fbRequest('/meta.json?ts='+Date.now(), {method:'GET'}); }
+function fbPutRecords(list){
+  return fbRequest('/records.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list.length ? list : null)});
+}
+function fbPutMeta(meta){
+  return fbRequest('/meta.json', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(meta)});
+}
+function toArray(v){
+  if(Array.isArray(v)) return v;
+  if(v && typeof v==='object'){
+    return Object.keys(v).sort(function(a,b){ return Number(a)-Number(b); }).map(function(k){ return v[k]; });
+  }
+  return [];
+}
+function cleanEntry(e){
+  return { id:e.id, date:e.date, amount:e.amount, memo:e.memo||'', updatedAt:e.updatedAt||'' };
+}
+function listCanon(list){
+  return JSON.stringify(list.map(function(e){ return [e.id, e.date, e.amount, e.memo||'', e.updatedAt||'']; }));
+}
+function tombCanon(t){
+  return JSON.stringify(Object.keys(t).sort().map(function(k){ return [k, t[k]]; }));
+}
+function mergeTomb(a,b){
+  var out={}, k;
+  for(k in a){ if(Object.prototype.hasOwnProperty.call(a,k)) out[k]=a[k]; }
+  for(k in b){ if(Object.prototype.hasOwnProperty.call(b,k)) if(!out[k] || b[k]>out[k]) out[k]=b[k]; }
+  return out;
+}
+function mergeLists(localList, remoteList, tomb, cleared){
+  var byId={}, order=[];
+  function add(e, isLocal){
+    if(!e || !e.id || tomb[e.id]) return;
+    if(cleared && (e.updatedAt||'') <= cleared) return;
+    var prev=byId[e.id];
+    if(!prev){ byId[e.id]={ e:e, local:isLocal }; order.push(e.id); return; }
+    var pu=prev.e.updatedAt||'', cu=e.updatedAt||'';
+    if(cu>pu || (cu===pu && isLocal)) byId[e.id]={ e:e, local:isLocal };
+  }
+  remoteList.forEach(function(e){ add(e, false); });
+  localList.forEach(function(e){ add(e, true); });
+  var groups={}, dates=[];
+  order.forEach(function(id){
+    var e=byId[id].e;
+    if(!groups[e.date]){ groups[e.date]=[]; dates.push(e.date); }
+    groups[e.date].push(e);
+  });
+  dates.sort();
+  var out=[];
+  dates.forEach(function(date){
+    var list=groups[date];
+    if(list.length===1){ out.push(cleanEntry(list[0])); return; }
+    list.sort(function(a,b){ var x=a.updatedAt||'', y=b.updatedAt||''; return x<y?1:(x>y?-1:0); });
+    var base=list[0], total=0, memo='';
+    list.forEach(function(e){ total=Math.min(MAX_AMOUNT, total+e.amount); if(!memo && e.memo) memo=e.memo; });
+    out.push({ id:base.id, date:date, amount:total, memo:memo, updatedAt:base.updatedAt||'' });
+  });
+  return out;
+}
+function setSync(state){
+  var pill=$('syncPill'), txt=$('syncText');
+  if(!pill) return;
+  pill.className='sync-pill '+state;
+  txt.textContent = state==='ok' ? '서버 동기화됨'
+    : (state==='syncing' ? '동기화 중...'
+    : (state==='offline' ? '오프라인(로컬 저장)' : '서버 연결 대기'));
+}
+function announceSync(localCount, remoteCount, addedUp, pushed, ok, announce, manual){
+  if(!ok){
+    if(manual) toast('서버에 연결하지 못했습니다. 이 기기에 저장된 기록은 그대로 보입니다.');
+    return;
+  }
+  if(!announce && !manual) return;
+  if(remoteCount===0 && localCount>0 && pushed){
+    toast('기존 기록 '+localCount+'건을 서버에 자동으로 옮겼습니다.');
+  } else if(localCount===0 && remoteCount>0){
+    toast('서버에서 기록 '+remoteCount+'건을 불러왔습니다.');
+  } else if(addedUp>0){
+    toast('기록 '+addedUp+'건을 서버에 합쳤습니다.');
+  } else if(manual){
+    toast('최신 기록을 확인했습니다.');
+  }
+}
+function requestSync(opts){
+  opts=opts||{};
+  if(opts.announce) pendingSync.announce=true;
+  if(opts.manual) pendingSync.manual=true;
+  if(syncUi.running){ syncUi.queued=true; return; }
+  runSync();
+}
+function runSync(){
+  if(syncUi.locked) return;
+  if(syncUi.running){ syncUi.queued=true; return; }
+  syncUi.running=true;
+  var startRev=dataRev;
+  var announce=pendingSync.announce, manual=pendingSync.manual;
+  pendingSync.announce=false; pendingSync.manual=false;
+  setSync('syncing');
+  Promise.all([fbGetRecords(), fbGetMeta()]).then(function(res){
+    var remoteList=sanitize(toArray(res[0]));
+    var meta=(res[1] && typeof res[1]==='object' && !Array.isArray(res[1])) ? res[1] : {};
+    var remoteTomb=normTomb(meta.deleted);
+    var remoteCleared=(typeof meta.clearedAt==='string') ? meta.clearedAt : '';
+    var mergedCleared=(remoteCleared>clearedAt) ? remoteCleared : clearedAt;
+    var localList=entries;
+    var localCount=localList.length, remoteCount=remoteList.length;
+    var localById={}, remoteById={};
+    localList.forEach(function(e){ localById[e.id]=e; });
+    remoteList.forEach(function(e){ remoteById[e.id]=e; });
+
+    var mergedTomb=mergeTomb(remoteTomb, tombstones);
+    var merged=mergeLists(localList, remoteList, mergedTomb, mergedCleared);
+    var stamp=nowIso();
+    merged.forEach(function(e){ if(!e.updatedAt) e.updatedAt=stamp; });
+
+    var addedUp=0;
+    merged.forEach(function(e){
+      if(localById[e.id] && !remoteById[e.id]){ addedUp++; return; }
+      if(localById[e.id] && remoteById[e.id]){
+        var l=localById[e.id], r=remoteById[e.id];
+        if((l.updatedAt||'')>=(r.updatedAt||'') && (l.amount!==r.amount || l.memo!==r.memo || l.date!==r.date)) addedUp++;
+      }
+    });
+
+    var needRecords=listCanon(merged)!==listCanon(remoteList);
+    var needMeta=tombCanon(mergedTomb)!==tombCanon(remoteTomb) || mergedCleared!==remoteCleared || needRecords;
+
+    function finish(ok){
+      syncUi.running=false;
+      var stale=(dataRev!==startRev);
+      if(ok && (stale || syncUi.queued)){
+        if(announce) pendingSync.announce=true;
+        if(manual) pendingSync.manual=true;
+        syncUi.queued=false;
+        runSync();
+        return;
+      }
+      syncUi.queued=false;
+      if(!stale){
+        entries=merged;
+        tombstones=mergedTomb;
+        clearedAt=mergedCleared;
+        persist();
+        renderAll();
+      }
+      setSync(ok ? 'ok' : 'offline');
+      lastSyncAt=Date.now();
+      announceSync(localCount, remoteCount, addedUp, needRecords, ok, announce, manual);
+    }
+
+    if(!needRecords && !needMeta){ finish(true); return; }
+
+    var metaOut={ updatedAt:stamp, deviceNote:deviceNote() };
+    if(Object.keys(mergedTomb).length) metaOut.deleted=mergedTomb;
+    if(mergedCleared) metaOut.clearedAt=mergedCleared;
+    var chain=Promise.resolve();
+    if(needRecords) chain=chain.then(function(){ return fbPutRecords(merged.map(cleanEntry)); });
+    chain=chain.then(function(){ return fbPutMeta(metaOut); });
+    chain.then(function(){ finish(true); }, function(){ finish(false); });
+  }).catch(function(){
+    syncUi.running=false;
+    syncUi.queued=false;
+    lastSyncAt=Date.now();
+    setSync('offline');
+    announceSync(0, 0, 0, false, false, announce, manual);
+  });
+}
+
+/* ---------- lock screen ---------- */
+function isUnlocked(){
+  try{ return sessionStorage.getItem(SESSION_KEY)==='1'; }catch(e){ return false; }
+}
+function setLocked(locked){
+  syncUi.locked=locked;
+  $('lockScreen').hidden=!locked;
+  $('appRoot').hidden=locked;
+  if(locked) document.body.classList.remove('no-scroll');
+}
+function showLockError(show){ $('lockError').hidden=!show; }
+function lockNow(){
+  try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
+  if($('entryBackdrop').classList.contains('open')) closeEntry();
+  if($('confirmBackdrop').classList.contains('open')) closeConfirm();
+  if(ui.calcOpen) closeCalc();
+  ui.armedDel=null;
+  setLocked(true);
+  $('lockInput').value='';
+  showLockError(false);
+  setTimeout(function(){ try{ $('lockInput').focus(); }catch(e){} }, 60);
+}
+function tryUnlock(raw){
+  var v=String(raw==null?'':raw).replace(/\s+/g,'');
+  if(v!==PASS_CODE){
+    showLockError(true);
+    $('lockInput').value='';
+    try{ $('lockInput').focus(); }catch(e){}
+    return;
+  }
+  try{ sessionStorage.setItem(SESSION_KEY,'1'); }catch(e){}
+  showLockError(false);
+  $('lockInput').value='';
+  setLocked(false);
+  renderAll();
+  requestSync({ announce:true });
+  try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
 }
 
 /* ---------- KPI ---------- */
@@ -988,6 +1298,7 @@ function onEntrySubmit(ev){
   for(var i=0;i<entries.length;i++){
     if(entries[i].date===date && entries[i].id!==editId){ other=entries[i]; break; }
   }
+  var stamp=nowIso();
   if(other){
     if(ui.dupMode==='add'){
       other.amount=clampAmt(other.amount+amt);
@@ -996,17 +1307,19 @@ function onEntrySubmit(ev){
       other.amount=amt;
       other.memo=memo;
     }
-    if(editId) removeEntry(editId);
+    other.updatedAt=stamp;
+    if(editId){ removeEntry(editId); tombstone(editId); }
   } else if(editId){
     var cur=findById(editId);
-    if(cur){ cur.date=date; cur.amount=amt; cur.memo=memo; }
+    if(cur){ cur.date=date; cur.amount=amt; cur.memo=memo; cur.updatedAt=stamp; }
   } else {
-    entries.push({ id:uid(), date:date, amount:amt, memo:memo });
+    entries.push({ id:uid(), date:date, amount:amt, memo:memo, updatedAt:stamp });
   }
   persist();
   closeEntry();
   renderAll();
   toast(wasEdit ? '수정되었습니다.' : '저장되었습니다.');
+  requestSync();
 }
 
 /* ---------- confirm dialog ---------- */
@@ -1073,10 +1386,15 @@ function onFileChange(ev){
     if(!incoming.length){ toast('백업 파일에 불러올 기록이 없습니다.'); input.value=''; return; }
     input.value='';
     var apply=function(){
+      var stamp=nowIso();
+      var keep={};
+      incoming.forEach(function(e){ keep[e.id]=1; delete tombstones[e.id]; e.updatedAt=stamp; });
+      entries.forEach(function(e){ if(!keep[e.id]) tombstone(e.id); });
       entries=incoming.slice();
       persist();
       renderAll();
       toast(incoming.length+'건을 불러왔습니다.');
+      requestSync();
     };
     if(entries.length){
       openConfirm({
@@ -1101,10 +1419,13 @@ function askReset(){
     okLabel:'전체 삭제',
     danger:true,
     onOk:function(){
+      tombstones={};
+      clearedAt=nowIso();
       entries=[];
       persist();
       renderAll();
       toast('전체 기록을 삭제했습니다.');
+      requestSync();
     }
   });
 }
@@ -1444,6 +1765,21 @@ function renderAll(){
 
 /* ---------- events ---------- */
 function bindEvents(){
+  // lock & sync
+  $('lockForm').addEventListener('submit', function(ev){ ev.preventDefault(); tryUnlock($('lockInput').value); });
+  $('lockInput').addEventListener('input', function(){
+    var el=$('lockInput');
+    var v=el.value.replace(/\D/g,'');
+    if(v!==el.value) el.value=v;
+    showLockError(false);
+  });
+  $('lockBtn').addEventListener('click', lockNow);
+  $('syncBtn').addEventListener('click', function(){ if(!syncUi.locked) requestSync({ manual:true }); });
+  window.addEventListener('online', function(){ if(!syncUi.locked) requestSync(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible' && !syncUi.locked && (Date.now()-lastSyncAt>5000)) requestSync();
+  });
+
   $('addBtn').addEventListener('click', function(){ openEntry(null); });
   $('emptyAction').addEventListener('click', function(){
     if(!entries.length){ openEntry(null); }
@@ -1492,9 +1828,11 @@ function bindEvents(){
     else if(act==='del-ok'){
       ui.armedDel=null;
       removeEntry(id);
+      tombstone(id);
       persist();
       renderAll();
       toast('기록을 삭제했습니다.');
+      requestSync();
     }
   });
 
@@ -1554,6 +1892,7 @@ function bindEvents(){
 
   // keyboard
   document.addEventListener('keydown', function(ev){
+    if(syncUi.locked) return;
     if(ev.key==='Escape'){
       if($('entryBackdrop').classList.contains('open')){ closeEntry(); ev.preventDefault(); return; }
       if($('confirmBackdrop').classList.contains('open')){ closeConfirm(); ev.preventDefault(); return; }
@@ -1601,6 +1940,13 @@ function init(){
   renderAll();
   renderHistory();
   renderCalc();
+  if(isUnlocked()){
+    setLocked(false);
+    requestSync({ announce:true });
+  } else {
+    setLocked(true);
+    setTimeout(function(){ try{ $('lockInput').focus(); }catch(e){} }, 80);
+  }
 }
 init();
 
