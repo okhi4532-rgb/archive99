@@ -7,10 +7,21 @@
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w')||'1280',10), h = parseInt(p.get('h')||'800',10);
   var q = p.get('q')||'';
+  window.__errs = [];
   var f = document.createElement('iframe');
   f.width = w; f.height = h; f.style.width = w+'px'; f.style.height = h+'px';
+  f.addEventListener('load', function(){
+    try{
+      var win = f.contentWindow;
+      win.addEventListener('error', function(e){ window.__errs.push('error: '+(e.message||e.target&&e.target.src||'unknown')); });
+      win.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: '+(e.reason&&e.reason.message||e.reason)); });
+      var ce = win.console.error;
+      win.console.error = function(){ window.__errs.push('console.error: '+Array.prototype.join.call(arguments,' ')); ce.apply(win.console, arguments); };
+    }catch(e){ window.__errs.push('hook: '+e.message); }
+  });
   f.src = './index.html' + (q ? ('?'+q) : '');
   document.body.appendChild(f);
+  window.__frame = f;
 })();
 </script>
 </body></html>
