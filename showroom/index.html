@@ -65,6 +65,8 @@ img{max-width:100%}
 .hdr-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:16px}
 .hdr-link{background:none;border:none;padding:8px 0;cursor:pointer;font-size:11px;letter-spacing:.17em;color:#111;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hdr-link:hover{opacity:.6}
+.svc-hdr{display:inline-block}
+@media (max-width:1099px){.svc-hdr{display:none}}
 .key-btn{width:34px;height:34px;border:1px solid #e2e2e2;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;cursor:pointer;transition:border-color .2s,background .2s}
 .key-btn:hover{border-color:#111}
 .key-btn svg{width:15px;height:15px;display:block}
@@ -173,6 +175,52 @@ img{max-width:100%}
 .confirm-items{margin:26px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;line-height:1.9;color:#333;text-align:left}
 .confirm-total{margin:18px 0 0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 .confirm-note{margin:12px 0 0;font-size:11.5px;color:#9a9a9a;line-height:1.6}
+
+/* ---------- SERVICE BAR / REQUEST & INQUIRY ---------- */
+.svc-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:22px 20px 0}
+.svc-link{height:40px;padding:0 24px;border:1px solid #111;background:#fff;color:#111;font-size:11px;letter-spacing:.16em;cursor:pointer;transition:background .2s,color .2s,opacity .2s;white-space:nowrap}
+.svc-link:hover{background:#111;color:#fff}
+.svc-link.solid{background:#111;color:#fff}
+.svc-link.solid:hover{opacity:.86;background:#111;color:#fff}
+.foot-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.svc-backdrop{position:fixed;inset:0;z-index:88;background:rgba(8,8,8,.44);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .26s ease}
+.svc-backdrop.open{opacity:1;pointer-events:auto}
+.svc-modal{background:#fff;color:#111;width:min(520px,100%);max-height:92vh;overflow:auto;position:relative;padding:42px 38px 34px;transform:translateY(14px);transition:transform .32s cubic-bezier(.2,.7,.2,1);-webkit-overflow-scrolling:touch}
+.svc-backdrop.open .svc-modal{transform:none}
+.svc-close{position:absolute;top:10px;right:10px;width:36px;height:36px;background:#fff;border:none;cursor:pointer;font-size:18px;line-height:1;color:#111;z-index:2}
+.svc-kicker{margin:0;font-size:10px;letter-spacing:.24em;color:#8b8b8b}
+.svc-title{margin:10px 0 0;font-size:20px;font-weight:500;letter-spacing:.08em;color:#111}
+.svc-desc{margin:10px 0 24px;font-size:11.5px;letter-spacing:.02em;color:#8b8b8b;line-height:1.65}
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-field{margin-bottom:12px;min-width:0}
+.svc-field label{display:block;font-size:10px;letter-spacing:.16em;color:#8b8b8b;margin-bottom:7px}
+.svc-field input,.svc-field textarea{width:100%;border:1px solid #dedede;background:#fff;border-radius:0;padding:12px 12px;font-size:16px;line-height:1.45;outline:none;color:#111;letter-spacing:0;font-family:inherit;-webkit-appearance:none;appearance:none}
+.svc-field textarea{min-height:110px;resize:vertical;display:block}
+.svc-field input::placeholder,.svc-field textarea::placeholder{color:#a5a5a5;font-size:14px}
+.svc-field input:focus,.svc-field textarea:focus{border-color:#111}
+.svc-field input.err,.svc-field textarea.err{border-color:#c0392b;background:#fffafa}
+.svc-err{color:#c0392b;font-size:11.5px;letter-spacing:.01em;margin:2px 0 10px;min-height:16px;line-height:1.4}
+.svc-submit{width:100%;height:50px;border:1px solid #111;background:#111;color:#fff;font-size:12px;letter-spacing:.16em;cursor:pointer;transition:opacity .2s}
+.svc-submit:hover{opacity:.86}
+.svc-submit:disabled{opacity:.4;cursor:default}
+.svc-done{padding:26px 0 8px;text-align:center}
+.svc-done .confirm-mark{margin-bottom:20px}
+.svc-done h3{margin:0;font-size:15px;font-weight:500;letter-spacing:.04em;line-height:1.7;word-break:keep-all}
+.svc-done p{margin:10px 0 0;font-size:11px;letter-spacing:.12em;color:#8b8b8b;font-variant-numeric:tabular-nums}
+.svc-done .svc-submit{margin-top:28px}
+
+/* ---------- ADMIN INBOX COUNTS ---------- */
+.nav-count{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--lime);color:#0B0D0F;font-size:9.5px;font-weight:700;display:inline-grid;place-items:center;letter-spacing:0;font-variant-numeric:tabular-nums;line-height:1}
+.nav-count[hidden]{display:none}
+.adm-body.wide{grid-template-columns:minmax(0,1fr)}
+.adm-body.wide .adm-analytics{display:none}
+.mini-btn.ok{color:var(--lime);border-color:#2F4A1F}
+.mini-btn.ok:hover{background:#1B2A12;color:#9BEF63;border-color:#3E5A2A}
+.inbox-done{opacity:.58}
+.inbox-badge{margin-top:4px}
+.inbox-msg{max-width:300px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;color:#A9AFB7}
+.h2-ko{font-size:10px;letter-spacing:.14em;color:var(--adm-muted);font-weight:500;margin-left:8px}
+.prod-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,10px);background:#111;color:#fff;font-size:11.5px;letter-spacing:.06em;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
@@ -370,6 +418,14 @@ img{max-width:100%}
   .row-actions{justify-content:flex-end}
 }
 @media (max-width:767px){
+  .svc-bar{padding:16px 14px 0;gap:8px}
+  .svc-link{height:38px;padding:0 18px;font-size:10.5px;letter-spacing:.12em}
+  .foot-actions{margin-bottom:22px}
+  .svc-backdrop{padding:0;align-items:flex-end}
+  .svc-modal{width:100%;max-height:94vh;padding:30px 20px 24px;border-radius:14px 14px 0 0}
+  .svc-row{grid-template-columns:1fr;gap:0}
+  .svc-title{font-size:18px}
+  .inbox-msg{max-width:190px}
   .cat-head{padding:30px 16px 0}
   .cat-head h1{font-size:20px;letter-spacing:.18em}
   .cat-count{font-size:9.5px;margin-top:9px}
@@ -436,6 +492,8 @@ img{max-width:100%}
       <button class="wordmark" id="wordmarkBtn" type="button" aria-label="ARCHIVE 99">ARCHIVE 99</button>
       <nav class="tabs" id="brandTabs" aria-label="Brands"></nav>
       <div class="hdr-actions">
+        <button id="requestBtn" class="hdr-link svc-hdr" type="button" data-svc="request">REQUEST</button>
+        <button id="inquiryBtn" class="hdr-link svc-hdr" type="button" data-svc="inquiry">INQUIRY</button>
         <button id="bagBtn" class="hdr-link" type="button">BAG (<span id="bagCount">0</span>)</button>
         <button id="keyBtn" class="key-btn" type="button" aria-label="관리자 로그인" title="Admin">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6 20 3"/><path d="M16 7l3 3"/><path d="M13 10l2 2"/></svg>
@@ -447,7 +505,12 @@ img{max-width:100%}
   <main class="catalog">
     <div class="cat-head">
       <h1 id="catTitle">ALL COLLECTION</h1>
-      <p id="catCount" class="cat-count">131 ITEMS</p>
+      <p id="catCount" class="cat-count">137 ITEMS</p>
+    </div>
+
+    <div class="svc-bar" aria-label="상품 신청 및 문의">
+      <button type="button" class="svc-link solid" data-svc="request">상품 신청하기</button>
+      <button type="button" class="svc-link" data-svc="inquiry">문의하기</button>
     </div>
 
     <div class="filters">
@@ -504,6 +567,10 @@ img{max-width:100%}
 
     <footer class="foot">
       <div class="foot-inner">
+        <div class="foot-actions">
+          <button type="button" class="svc-link solid" data-svc="request">상품 신청하기</button>
+          <button type="button" class="svc-link" data-svc="inquiry">문의하기</button>
+        </div>
         <p class="foot-line"><span class="fl-a">원하시는 상품이 없다면</span> <span class="fl-b"><a class="tt-link" href="https://www.tiktok.com/@archive__87" target="_blank" rel="noopener noreferrer">@archive__87<span class="tt-tag">TikTok</span></a>로 문의주세요</span></p>
         <p class="foot-copy">© ARCHIVE 99 — ALL RIGHTS RESERVED</p>
       </div>
@@ -543,6 +610,11 @@ img{max-width:100%}
   </div>
 </aside>
 
+<!-- REQUEST / INQUIRY MODAL -->
+<div class="svc-backdrop" id="svcBackdrop" role="dialog" aria-modal="true" aria-label="상품 신청 및 문의">
+  <div class="svc-modal" id="svcModal"></div>
+</div>
+
 <!-- PASSWORD DIALOG -->
 <div class="dlg-backdrop" id="pwBackdrop" role="dialog" aria-modal="true" aria-label="관리자 로그인">
   <div class="dlg">
@@ -565,6 +637,8 @@ img{max-width:100%}
     <nav class="adm-nav" id="admNav">
       <button type="button" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button>
       <button type="button" data-nav="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>Orders</button>
+      <button type="button" data-nav="requests" title="상품 신청"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Requests<span class="nav-count" data-count="requests" hidden>0</span></button>
+      <button type="button" data-nav="inquiries" title="문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg>Inquiries<span class="nav-count" data-count="inquiries" hidden>0</span></button>
       <button type="button" data-nav="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Products</button>
       <button type="button" data-nav="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.4 3.4 0 010 6.6M17.5 14.4c2.1.9 3.5 3 3.5 5.6"/></svg>Customers</button>
     </nav>
@@ -611,7 +685,7 @@ const LS = {
   products: 'archive99_showroom_products_v1',
   cart: 'archive99_showroom_cart_v1'
 };
-const DEFAULT_PRODUCTS = [{"id":"bape-s-01","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 01","code":"BP-S01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-01.jpg?v=2","num":1},{"id":"bape-s-02","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 02","code":"BP-S02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-02.jpg?v=2","num":2},{"id":"bape-s-03","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 03","code":"BP-S03","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-03.jpg?v=2","num":3},{"id":"bape-s-04","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 04","code":"BP-S04","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-04.jpg?v=2","num":4},{"id":"bape-s-05","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 05","code":"BP-S05","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-05.jpg?v=2","num":5},{"id":"bape-s-06","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 06","code":"BP-S06","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-06.jpg?v=2","num":6},{"id":"bape-s-07","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 07","code":"BP-S07","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-07.jpg?v=2","num":7},{"id":"bape-s-08","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 08","code":"BP-S08","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-08.jpg?v=2","num":8},{"id":"bape-s-09","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 09","code":"BP-S09","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-09.jpg?v=2","num":9},{"id":"bape-s-10","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 10","code":"BP-S10","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-10.jpg?v=2","num":10},{"id":"bape-s-11","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 11","code":"BP-S11","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-11.jpg?v=2","num":11},{"id":"bape-s-12","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 12","code":"BP-S12","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-12.jpg?v=2","num":12},{"id":"bape-s-13","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 13","code":"BP-S13","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-13.jpg?v=2","num":13},{"id":"bape-s-14","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 14","code":"BP-S14","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-14.jpg?v=2","num":14},{"id":"bape-s-15","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 15","code":"BP-S15","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-15.jpg?v=2","num":15},{"id":"bape-s-16","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 16","code":"BP-S16","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-16.jpg?v=2","num":16},{"id":"bape-s-17","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 17","code":"BP-S17","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-17.jpg?v=2","num":17},{"id":"bape-s-18","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 18","code":"BP-S18","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-18.jpg?v=2","num":18},{"id":"bape-s-19","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 19","code":"BP-S19","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-19.jpg?v=2","num":19},{"id":"bape-s-20","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 20","code":"BP-S20","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-20.jpg?v=2","num":20},{"id":"bape-s-21","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 21","code":"BP-S21","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-21.jpg?v=2","num":21},{"id":"bape-s-22","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 22","code":"BP-S22","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-22.jpg?v=2","num":22},{"id":"bape-s-23","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 23","code":"BP-S23","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-23.jpg?v=2","num":23},{"id":"bape-s-24","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 24","code":"BP-S24","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-24.jpg?v=2","num":24},{"id":"bape-s-25","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 25","code":"BP-S25","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-25.jpg?v=2","num":25},{"id":"bape-s-26","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 26","code":"BP-S26","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-26.jpg?v=2","num":26},{"id":"bape-s-27","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 27","code":"BP-S27","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-27.jpg?v=2","num":27},{"id":"bape-s-28","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 28","code":"BP-S28","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-28.jpg?v=2","num":28},{"id":"bape-s-29","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 29","code":"BP-S29","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-29.jpg?v=2","num":29},{"id":"bape-s-30","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 30","code":"BP-S30","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-30.jpg?v=2","num":30},{"id":"bape-s-31","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 31","code":"BP-S31","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-31.jpg?v=2","num":31},{"id":"bape-s-32","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 32","code":"BP-S32","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-32.jpg?v=2","num":32},{"id":"bape-s-33","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 33","code":"BP-S33","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-33.jpg?v=2","num":33},{"id":"bape-s-34","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 34","code":"BP-S34","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-34.jpg?v=2","num":34},{"id":"bape-s-35","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 35","code":"BP-S35","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-35.jpg?v=2","num":35},{"id":"bape-d-01","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 01","code":"BP-D01","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-01.jpg?v=2","num":1},{"id":"bape-d-02","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 02","code":"BP-D02","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-02.jpg?v=2","num":2},{"id":"bape-d-03","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 03","code":"BP-D03","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-03.jpg?v=2","num":3},{"id":"bape-d-04","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 04","code":"BP-D04","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-04.jpg?v=2","num":4},{"id":"bape-d-05","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 05","code":"BP-D05","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-05.jpg?v=2","num":5},{"id":"bape-d-06","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 06","code":"BP-D06","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-06.jpg?v=2","num":6},{"id":"bape-d-07","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 07","code":"BP-D07","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-07.jpg?v=2","num":7},{"id":"bape-d-08","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 08","code":"BP-D08","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-08.jpg?v=2","num":8},{"id":"bape-d-09","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 09","code":"BP-D09","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-09.jpg?v=2","num":9},{"id":"bape-d-10","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 10","code":"BP-D10","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-10.jpg?v=2","num":10},{"id":"bape-d-11","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 11","code":"BP-D11","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-11.jpg?v=2","num":11},{"id":"bape-d-12","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 12","code":"BP-D12","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-12.jpg?v=2","num":12},{"id":"bape-d-13","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 13","code":"BP-D13","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-13.jpg?v=2","num":13},{"id":"bape-d-14","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 14","code":"BP-D14","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-14.jpg?v=2","num":14},{"id":"bape-d-15","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 15","code":"BP-D15","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-15.jpg?v=2","num":15},{"id":"bape-d-16","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 16","code":"BP-D16","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-16.jpg?v=2","num":16},{"id":"bape-d-17","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 17","code":"BP-D17","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-17.jpg?v=2","num":17},{"id":"bape-d-18","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 18","code":"BP-D18","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-18.jpg?v=2","num":18},{"id":"bape-d-19","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 19","code":"BP-D19","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-19.jpg?v=2","num":19},{"id":"bape-d-20","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 20","code":"BP-D20","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-20.jpg?v=2","num":20},{"id":"bape-d-21","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 21","code":"BP-D21","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-21.jpg?v=2","num":21},{"id":"bape-d-22","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 22","code":"BP-D22","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-22.jpg?v=2","num":22},{"id":"bape-d-23","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 23","code":"BP-D23","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-23.jpg?v=2","num":23},{"id":"bape-d-24","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 24","code":"BP-D24","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-24.jpg?v=2","num":24},{"id":"bape-d-25","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 25","code":"BP-D25","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-25.jpg?v=2","num":25},{"id":"bape-d-26","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 26","code":"BP-D26","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-26.jpg?v=2","num":26},{"id":"bape-d-27","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 27","code":"BP-D27","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-27.jpg?v=2","num":27},{"id":"bape-d-28","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 28","code":"BP-D28","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-28.jpg?v=2","num":28},{"id":"bape-d-29","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 29","code":"BP-D29","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-29.jpg?v=2","num":29},{"id":"thom-01","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 01","code":"TB-H01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-01.jpg?v=2","num":1},{"id":"thom-02","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 02","code":"TB-H02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-02.jpg?v=2","num":2},{"id":"thom-03","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 03","code":"TB-H03","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-03.jpg?v=2","num":3},{"id":"thom-04","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 04","code":"TB-H04","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-04.jpg?v=2","num":4},{"id":"thom-05","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 05","code":"TB-H05","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-05.jpg?v=2","num":5},{"id":"thom-06","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 06","code":"TB-H06","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-06.jpg?v=2","num":6},{"id":"ch-h-01","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS HOODIE 01","code":"CH-H01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-h-01.jpg?v=2","num":1},{"id":"ch-h-02","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS HOODIE 02","code":"CH-H02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-h-02.jpg?v=2","num":2},{"id":"ch-sky","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS SKY HOODIE","code":"CH-H03","price":59000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-sky.jpg?v=2","num":null},{"id":"ch-cap-01","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 01 BLACK","code":"CH-C01","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-01.jpg?v=2","num":1},{"id":"ch-cap-02","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 02 WHITE","code":"CH-C02","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-02.jpg?v=2","num":2},{"id":"ch-cap-03","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 03 CAMO","code":"CH-C03","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-03.jpg?v=2","num":3},{"id":"ch-r-01","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 01","code":"CH-R01","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-01.jpg?v=2","num":1},{"id":"ch-r-02","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 02","code":"CH-R02","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-02.jpg?v=2","num":2},{"id":"ch-r-03","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 03","code":"CH-R03","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-03.jpg?v=2","num":3},{"id":"ch-r-04","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 04","code":"CH-R04","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-04.jpg?v=2","num":4},{"id":"ch-r-05","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 05","code":"CH-R05","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-05.jpg?v=2","num":5},{"id":"ch-r-06","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 06","code":"CH-R06","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-06.jpg?v=2","num":6},{"id":"ch-r-07","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 07","code":"CH-R07","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-07.jpg?v=2","num":7},{"id":"ch-r-08","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 08","code":"CH-R08","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-08.jpg?v=2","num":8},{"id":"ch-r-09","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 09","code":"CH-R09","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-09.jpg?v=2","num":9},{"id":"ch-r-10","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 10","code":"CH-R10","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-10.jpg?v=2","num":10},{"id":"ch-r-11","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 11","code":"CH-R11","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-11.jpg?v=2","num":11},{"id":"ch-r-12","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 12","code":"CH-R12","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-12.jpg?v=2","num":12},{"id":"ch-r-13","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 13","code":"CH-R13","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-13.jpg?v=2","num":13},{"id":"ch-r-14","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 14","code":"CH-R14","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-14.jpg?v=2","num":14},{"id":"ch-r-15","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 15","code":"CH-R15","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-15.jpg?v=2","num":15},{"id":"ch-r-16","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 16","code":"CH-R16","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-16.jpg?v=2","num":16},{"id":"ch-r-17","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 17","code":"CH-R17","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-17.jpg?v=2","num":17},{"id":"ch-r-18","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 18","code":"CH-R18","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-18.jpg?v=2","num":18},{"id":"ch-r-19","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 19","code":"CH-R19","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-19.jpg?v=2","num":19},{"id":"ch-r-20","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 20","code":"CH-R20","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-20.jpg?v=2","num":20},{"id":"ch-r-21","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 21","code":"CH-R21","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-21.jpg?v=2","num":21},{"id":"ch-r-22","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 22","code":"CH-R22","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-22.jpg?v=2","num":22},{"id":"ch-r-23","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 23","code":"CH-R23","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-23.jpg?v=2","num":23},{"id":"ch-r-24","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 24","code":"CH-R24","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-24.jpg?v=2","num":24},{"id":"ch-r-25","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 25","code":"CH-R25","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-25.jpg?v=2","num":25},{"id":"ch-r-26","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 26","code":"CH-R26","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-26.jpg?v=2","num":26},{"id":"ch-r-27","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 27","code":"CH-R27","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-27.jpg?v=2","num":27},{"id":"ch-r-28","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 28","code":"CH-R28","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-28.jpg?v=2","num":28},{"id":"ch-r-29","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 29","code":"CH-R29","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-29.jpg?v=2","num":29},{"id":"ch-r-30","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 30","code":"CH-R30","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-30.jpg?v=2","num":30},{"id":"ch-r-31","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 31","code":"CH-R31","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-31.jpg?v=2","num":31},{"id":"ch-r-32","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 32","code":"CH-R32","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-32.jpg?v=2","num":32},{"id":"ch-r-33","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 33","code":"CH-R33","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-33.jpg?v=2","num":33},{"id":"ch-r-34","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 34","code":"CH-R34","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-34.jpg?v=2","num":34},{"id":"ch-r-35","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 35","code":"CH-R35","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-35.jpg?v=2","num":35},{"id":"ch-r-36","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 36","code":"CH-R36","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-36.jpg?v=2","num":36},{"id":"ch-r-37","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 37","code":"CH-R37","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-37.jpg?v=2","num":37},{"id":"ch-r-38","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 38","code":"CH-R38","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-38.jpg?v=2","num":38},{"id":"ch-r-39","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 39","code":"CH-R39","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-39.jpg?v=2","num":39},{"id":"denim-01","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 01","code":"DT-H01","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-01.jpg?v=2","num":1},{"id":"denim-02","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 02","code":"DT-H02","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-02.jpg?v=2","num":2},{"id":"denim-03","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 03","code":"DT-H03","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-03.jpg?v=2","num":3},{"id":"denim-04","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 04","code":"DT-H04","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-04.jpg?v=2","num":4},{"id":"denim-05","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 05","code":"DT-H05","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-05.jpg?v=2","num":5},{"id":"denim-06","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 06","code":"DT-H06","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-06.jpg?v=2","num":6},{"id":"denim-07","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 07","code":"DT-H07","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-07.jpg?v=2","num":7},{"id":"denim-08","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 08","code":"DT-H08","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-08.jpg?v=2","num":8},{"id":"denim-09","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 09","code":"DT-H09","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-09.jpg?v=2","num":9},{"id":"denim-10","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 10","code":"DT-H10","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-10.jpg?v=2","num":10},{"id":"denim-11","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 11","code":"DT-H11","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-11.jpg?v=2","num":11},{"id":"denim-12","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 12","code":"DT-H12","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-12.jpg?v=2","num":12},{"id":"denim-13","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 13","code":"DT-H13","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-13.jpg?v=2","num":13},{"id":"denim-14","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 14","code":"DT-H14","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-14.jpg?v=2","num":14},{"id":"denim-15","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 15","code":"DT-H15","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-15.jpg?v=2","num":15},{"id":"denim-16","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 16","code":"DT-H16","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-16.jpg?v=2","num":16}];
+const DEFAULT_PRODUCTS = [{"id":"bape-s-01","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 01","code":"BP-S01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-01.jpg?v=2","num":1},{"id":"bape-s-02","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 02","code":"BP-S02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-02.jpg?v=2","num":2},{"id":"bape-s-03","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 03","code":"BP-S03","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-03.jpg?v=2","num":3},{"id":"bape-s-04","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 04","code":"BP-S04","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-04.jpg?v=2","num":4},{"id":"bape-s-05","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 05","code":"BP-S05","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-05.jpg?v=2","num":5},{"id":"bape-s-06","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 06","code":"BP-S06","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-06.jpg?v=2","num":6},{"id":"bape-s-07","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 07","code":"BP-S07","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-07.jpg?v=2","num":7},{"id":"bape-s-08","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 08","code":"BP-S08","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-08.jpg?v=2","num":8},{"id":"bape-s-09","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 09","code":"BP-S09","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-09.jpg?v=2","num":9},{"id":"bape-s-10","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 10","code":"BP-S10","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-10.jpg?v=2","num":10},{"id":"bape-s-11","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 11","code":"BP-S11","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-11.jpg?v=2","num":11},{"id":"bape-s-12","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 12","code":"BP-S12","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-12.jpg?v=2","num":12},{"id":"bape-s-13","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 13","code":"BP-S13","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-13.jpg?v=2","num":13},{"id":"bape-s-14","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 14","code":"BP-S14","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-14.jpg?v=2","num":14},{"id":"bape-s-15","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 15","code":"BP-S15","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-15.jpg?v=2","num":15},{"id":"bape-s-16","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 16","code":"BP-S16","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-16.jpg?v=2","num":16},{"id":"bape-s-17","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 17","code":"BP-S17","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-17.jpg?v=2","num":17},{"id":"bape-s-18","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 18","code":"BP-S18","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-18.jpg?v=2","num":18},{"id":"bape-s-19","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 19","code":"BP-S19","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-19.jpg?v=2","num":19},{"id":"bape-s-20","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 20","code":"BP-S20","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-20.jpg?v=2","num":20},{"id":"bape-s-21","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 21","code":"BP-S21","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-21.jpg?v=2","num":21},{"id":"bape-s-22","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 22","code":"BP-S22","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-22.jpg?v=2","num":22},{"id":"bape-s-23","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 23","code":"BP-S23","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-23.jpg?v=2","num":23},{"id":"bape-s-24","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 24","code":"BP-S24","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-24.jpg?v=2","num":24},{"id":"bape-s-25","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 25","code":"BP-S25","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-25.jpg?v=2","num":25},{"id":"bape-s-26","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 26","code":"BP-S26","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-26.jpg?v=2","num":26},{"id":"bape-s-27","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 27","code":"BP-S27","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-27.jpg?v=2","num":27},{"id":"bape-s-28","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 28","code":"BP-S28","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-28.jpg?v=2","num":28},{"id":"bape-s-29","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 29","code":"BP-S29","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-29.jpg?v=2","num":29},{"id":"bape-s-30","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 30","code":"BP-S30","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-30.jpg?v=2","num":30},{"id":"bape-s-31","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 31","code":"BP-S31","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-31.jpg?v=2","num":31},{"id":"bape-s-32","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 32","code":"BP-S32","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-32.jpg?v=2","num":32},{"id":"bape-s-33","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 33","code":"BP-S33","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-33.jpg?v=2","num":33},{"id":"bape-s-34","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 34","code":"BP-S34","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-34.jpg?v=2","num":34},{"id":"bape-s-35","brand":"BAPE","line":"SINGLE HOODIE","name":"BAPE SHARK HOODIE 35","code":"BP-S35","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-s-35.jpg?v=2","num":35},{"id":"bape-d-01","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 01","code":"BP-D01","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-01.jpg?v=2","num":1},{"id":"bape-d-02","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 02","code":"BP-D02","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-02.jpg?v=2","num":2},{"id":"bape-d-03","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 03","code":"BP-D03","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-03.jpg?v=2","num":3},{"id":"bape-d-04","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 04","code":"BP-D04","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-04.jpg?v=2","num":4},{"id":"bape-d-05","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 05","code":"BP-D05","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-05.jpg?v=2","num":5},{"id":"bape-d-06","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 06","code":"BP-D06","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-06.jpg?v=2","num":6},{"id":"bape-d-07","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 07","code":"BP-D07","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-07.jpg?v=2","num":7},{"id":"bape-d-08","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 08","code":"BP-D08","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-08.jpg?v=2","num":8},{"id":"bape-d-09","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 09","code":"BP-D09","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-09.jpg?v=2","num":9},{"id":"bape-d-10","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 10","code":"BP-D10","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-10.jpg?v=2","num":10},{"id":"bape-d-11","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 11","code":"BP-D11","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-11.jpg?v=2","num":11},{"id":"bape-d-12","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 12","code":"BP-D12","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-12.jpg?v=2","num":12},{"id":"bape-d-13","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 13","code":"BP-D13","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-13.jpg?v=2","num":13},{"id":"bape-d-14","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 14","code":"BP-D14","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-14.jpg?v=2","num":14},{"id":"bape-d-15","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 15","code":"BP-D15","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-15.jpg?v=2","num":15},{"id":"bape-d-16","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 16","code":"BP-D16","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-16.jpg?v=2","num":16},{"id":"bape-d-17","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 17","code":"BP-D17","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-17.jpg?v=2","num":17},{"id":"bape-d-18","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 18","code":"BP-D18","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-18.jpg?v=2","num":18},{"id":"bape-d-19","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 19","code":"BP-D19","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-19.jpg?v=2","num":19},{"id":"bape-d-20","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 20","code":"BP-D20","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-20.jpg?v=2","num":20},{"id":"bape-d-21","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 21","code":"BP-D21","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-21.jpg?v=2","num":21},{"id":"bape-d-22","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 22","code":"BP-D22","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-22.jpg?v=2","num":22},{"id":"bape-d-23","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 23","code":"BP-D23","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-23.jpg?v=2","num":23},{"id":"bape-d-24","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 24","code":"BP-D24","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-24.jpg?v=2","num":24},{"id":"bape-d-25","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 25","code":"BP-D25","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-25.jpg?v=2","num":25},{"id":"bape-d-26","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 26","code":"BP-D26","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-26.jpg?v=2","num":26},{"id":"bape-d-27","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 27","code":"BP-D27","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-27.jpg?v=2","num":27},{"id":"bape-d-28","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 28","code":"BP-D28","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-28.jpg?v=2","num":28},{"id":"bape-d-29","brand":"BAPE","line":"DOUBLE HOODIE","name":"BAPE DOUBLE HOODIE 29","code":"BP-D29","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-d-29.jpg?v=2","num":29},{"id":"bape-sp-01","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL ALMOND BLOSSOM MINT","code":"BP-SP01","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-01.jpg?v=2","num":1},{"id":"bape-sp-02","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL SUNFLOWER YELLOW","code":"BP-SP02","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-02.jpg?v=2","num":2},{"id":"bape-sp-03","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL KUROMI BLACK CAMO","code":"BP-SP03","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-03.jpg?v=2","num":3},{"id":"bape-sp-04","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL HELLO KITTY PINK","code":"BP-SP04","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-04.jpg?v=2","num":4},{"id":"bape-sp-05","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL STAR CAMO PINK","code":"BP-SP05","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-05.jpg?v=2","num":5},{"id":"bape-sp-06","brand":"BAPE","line":"SPECIAL COLOR","name":"BAPE SPECIAL STAR CAMO GREEN","code":"BP-SP06","price":70000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/bape-sp-06.jpg?v=2","num":6},{"id":"thom-01","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 01","code":"TB-H01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-01.jpg?v=2","num":1},{"id":"thom-02","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 02","code":"TB-H02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-02.jpg?v=2","num":2},{"id":"thom-03","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 03","code":"TB-H03","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-03.jpg?v=2","num":3},{"id":"thom-04","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 04","code":"TB-H04","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-04.jpg?v=2","num":4},{"id":"thom-05","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 05","code":"TB-H05","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-05.jpg?v=2","num":5},{"id":"thom-06","brand":"THOM BROWNE","line":"HOODIE","name":"THOM BROWNE HOODIE 06","code":"TB-H06","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/thom-06.jpg?v=2","num":6},{"id":"ch-h-01","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS HOODIE 01","code":"CH-H01","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-h-01.jpg?v=2","num":1},{"id":"ch-h-02","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS HOODIE 02","code":"CH-H02","price":65000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-h-02.jpg?v=2","num":2},{"id":"ch-sky","brand":"CHROME HEARTS","line":"HOODIE","name":"CHROME HEARTS SKY HOODIE","code":"CH-H03","price":59000,"sizes":["S","M","L","XL","2XL","3XL"],"thumb":"thumbs/ch-sky.jpg?v=2","num":null},{"id":"ch-cap-01","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 01 BLACK","code":"CH-C01","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-01.jpg?v=2","num":1},{"id":"ch-cap-02","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 02 WHITE","code":"CH-C02","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-02.jpg?v=2","num":2},{"id":"ch-cap-03","brand":"CHROME HEARTS","line":"CAP","name":"CHROME HEARTS CAP 03 CAMO","code":"CH-C03","price":39000,"sizes":["FREE"],"thumb":"thumbs/ch-cap-03.jpg?v=2","num":3},{"id":"ch-r-01","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 01","code":"CH-R01","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-01.jpg?v=2","num":1},{"id":"ch-r-02","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 02","code":"CH-R02","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-02.jpg?v=2","num":2},{"id":"ch-r-03","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 03","code":"CH-R03","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-03.jpg?v=2","num":3},{"id":"ch-r-04","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 04","code":"CH-R04","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-04.jpg?v=2","num":4},{"id":"ch-r-05","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 05","code":"CH-R05","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-05.jpg?v=2","num":5},{"id":"ch-r-06","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 06","code":"CH-R06","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-06.jpg?v=2","num":6},{"id":"ch-r-07","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 07","code":"CH-R07","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-07.jpg?v=2","num":7},{"id":"ch-r-08","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 08","code":"CH-R08","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-08.jpg?v=2","num":8},{"id":"ch-r-09","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 09","code":"CH-R09","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-09.jpg?v=2","num":9},{"id":"ch-r-10","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 10","code":"CH-R10","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-10.jpg?v=2","num":10},{"id":"ch-r-11","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 11","code":"CH-R11","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-11.jpg?v=2","num":11},{"id":"ch-r-12","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 12","code":"CH-R12","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-12.jpg?v=2","num":12},{"id":"ch-r-13","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 13","code":"CH-R13","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-13.jpg?v=2","num":13},{"id":"ch-r-14","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 14","code":"CH-R14","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-14.jpg?v=2","num":14},{"id":"ch-r-15","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 15","code":"CH-R15","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-15.jpg?v=2","num":15},{"id":"ch-r-16","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 16","code":"CH-R16","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-16.jpg?v=2","num":16},{"id":"ch-r-17","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 17","code":"CH-R17","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-17.jpg?v=2","num":17},{"id":"ch-r-18","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 18","code":"CH-R18","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-18.jpg?v=2","num":18},{"id":"ch-r-19","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 19","code":"CH-R19","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-19.jpg?v=2","num":19},{"id":"ch-r-20","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 20","code":"CH-R20","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-20.jpg?v=2","num":20},{"id":"ch-r-21","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 21","code":"CH-R21","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-21.jpg?v=2","num":21},{"id":"ch-r-22","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 22","code":"CH-R22","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-22.jpg?v=2","num":22},{"id":"ch-r-23","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 23","code":"CH-R23","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-23.jpg?v=2","num":23},{"id":"ch-r-24","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 24","code":"CH-R24","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-24.jpg?v=2","num":24},{"id":"ch-r-25","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 25","code":"CH-R25","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-25.jpg?v=2","num":25},{"id":"ch-r-26","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 26","code":"CH-R26","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-26.jpg?v=2","num":26},{"id":"ch-r-27","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 27","code":"CH-R27","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-27.jpg?v=2","num":27},{"id":"ch-r-28","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 28","code":"CH-R28","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-28.jpg?v=2","num":28},{"id":"ch-r-29","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 29","code":"CH-R29","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-29.jpg?v=2","num":29},{"id":"ch-r-30","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 30","code":"CH-R30","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-30.jpg?v=2","num":30},{"id":"ch-r-31","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 31","code":"CH-R31","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-31.jpg?v=2","num":31},{"id":"ch-r-32","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 32","code":"CH-R32","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-32.jpg?v=2","num":32},{"id":"ch-r-33","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 33","code":"CH-R33","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-33.jpg?v=2","num":33},{"id":"ch-r-34","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 34","code":"CH-R34","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-34.jpg?v=2","num":34},{"id":"ch-r-35","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 35","code":"CH-R35","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-35.jpg?v=2","num":35},{"id":"ch-r-36","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 36","code":"CH-R36","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-36.jpg?v=2","num":36},{"id":"ch-r-37","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 37","code":"CH-R37","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-37.jpg?v=2","num":37},{"id":"ch-r-38","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 38","code":"CH-R38","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-38.jpg?v=2","num":38},{"id":"ch-r-39","brand":"CHROME HEARTS","line":"RING","name":"CHROME HEARTS RING 39","code":"CH-R39","price":35000,"sizes":["11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"],"thumb":"thumbs/ch-r-39.jpg?v=2","num":39},{"id":"denim-01","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 01","code":"DT-H01","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-01.jpg?v=2","num":1},{"id":"denim-02","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 02","code":"DT-H02","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-02.jpg?v=2","num":2},{"id":"denim-03","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 03","code":"DT-H03","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-03.jpg?v=2","num":3},{"id":"denim-04","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 04","code":"DT-H04","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-04.jpg?v=2","num":4},{"id":"denim-05","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 05","code":"DT-H05","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-05.jpg?v=2","num":5},{"id":"denim-06","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 06","code":"DT-H06","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-06.jpg?v=2","num":6},{"id":"denim-07","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 07","code":"DT-H07","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-07.jpg?v=2","num":7},{"id":"denim-08","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 08","code":"DT-H08","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-08.jpg?v=2","num":8},{"id":"denim-09","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 09","code":"DT-H09","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-09.jpg?v=2","num":9},{"id":"denim-10","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 10","code":"DT-H10","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-10.jpg?v=2","num":10},{"id":"denim-11","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 11","code":"DT-H11","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-11.jpg?v=2","num":11},{"id":"denim-12","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 12","code":"DT-H12","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-12.jpg?v=2","num":12},{"id":"denim-13","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 13","code":"DT-H13","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-13.jpg?v=2","num":13},{"id":"denim-14","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 14","code":"DT-H14","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-14.jpg?v=2","num":14},{"id":"denim-15","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 15","code":"DT-H15","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-15.jpg?v=2","num":15},{"id":"denim-16","brand":"DENIM TEARS","line":"HOODIE","name":"DENIM TEARS HOODIE 16","code":"DT-H16","price":65000,"sizes":["S","M","L","XL"],"thumb":"thumbs/denim-16.jpg?v=2","num":16}];
 const ADMIN_PW = '1415';
 
 /* ================= HELPERS ================= */
@@ -659,7 +733,8 @@ const state = {
   adminOpen:false, adminView:'orders', statusFilter:'ALL', adminQuery:'', selectedOrder:null,
   editingProduct:null, peImgData:null,
   lastOrder:null,
-  delArmed:null
+  delArmed:null,
+  svcMode:null, svcDone:null
 };
 
 function startEnter(){
@@ -1011,6 +1086,283 @@ $('coForm').addEventListener('submit', (e)=>{
   toast('주문이 접수되었습니다');
 });
 
+/* ================= REQUEST / INQUIRY (CUSTOMER) ================= */
+const FB_BASE = 'https://raidshop-store-default-rtdb.firebaseio.com';
+const INBOX_PATH = { requests: 'requests/showroomRequests', inquiries: 'inquiries/showroomInquiries' };
+const INBOX_LS = { requests: 'archive99_showroom_requests_v1', inquiries: 'archive99_showroom_inquiries_v1' };
+const svcBackdrop = $('svcBackdrop');
+const inbox = { requests: [], inquiries: [], loading: {requests:false, inquiries:false}, loaded: {requests:false, inquiries:false} };
+
+function lsArray(key){
+  try{ const a = JSON.parse(safeGet(key) || '[]'); return Array.isArray(a) ? a.filter(x=>x && typeof x==='object') : []; }catch(e){ return []; }
+}
+function lsPush(key, rec){ const a = lsArray(key); a.push(rec); safeSet(key, JSON.stringify(a)); }
+function lsUpdate(key, id, patch){
+  const a = lsArray(key); let hit=false;
+  for(let i=0;i<a.length;i++){ if(String(a[i].id)===String(id)){ a[i]=Object.assign({}, a[i], patch); hit=true; } }
+  if(hit) safeSet(key, JSON.stringify(a));
+  return hit;
+}
+function lsDelete(key, id){ safeSet(key, JSON.stringify(lsArray(key).filter(x=>String(x.id)!==String(id)))); }
+function newSvcId(prefix){ return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6); }
+
+function svcOpen(mode){
+  state.svcMode = mode === 'inquiry' ? 'inquiry' : 'request';
+  state.svcDone = null;
+  renderSvcModal();
+  svcBackdrop.classList.add('open');
+  document.body.classList.add('locked');
+  setTimeout(()=>{ const f = svcBackdrop.querySelector('input,textarea'); if(f) f.focus(); }, 60);
+}
+function svcClose(){
+  svcBackdrop.classList.remove('open');
+  state.svcMode = null; state.svcDone = null;
+  if(!$('cartDrawer').classList.contains('open') && !pmBackdrop.classList.contains('open') && !state.adminOpen) document.body.classList.remove('locked');
+}
+function renderSvcModal(){
+  const box = $('svcModal');
+  if(!state.svcMode){ box.innerHTML=''; return; }
+  const isReq = state.svcMode === 'request';
+  if(state.svcDone){
+    box.innerHTML =
+      '<button type="button" class="svc-close" id="svcClose" aria-label="닫기">✕</button>'+
+      '<div class="svc-done">'+
+        '<div class="confirm-mark">✓</div>'+
+        '<h3>'+(isReq?'상품 신청이 접수되었습니다. 확인 후 연락드리겠습니다.':'문의가 접수되었습니다. 확인 후 답변드리겠습니다.')+'</h3>'+
+        '<p>접수 번호 · '+esc(state.svcDone.id)+'</p>'+
+        '<button type="button" class="svc-submit" id="svcDoneClose">닫기</button>'+
+      '</div>';
+    return;
+  }
+  if(isReq){
+    box.innerHTML =
+      '<form id="svcForm" class="svc-form" novalidate>'+
+        '<button type="button" class="svc-close" id="svcClose" aria-label="닫기">✕</button>'+
+        '<p class="svc-kicker">REQUEST</p>'+
+        '<h2 class="svc-title">상품 신청하기</h2>'+
+        '<p class="svc-desc">원하시는 상품의 정보를 남겨주시면 확인 후 연락드리겠습니다.</p>'+
+        '<div class="svc-field"><label for="svcProduct">상품명 / 브랜드</label><input id="svcProduct" type="text" maxlength="80" placeholder="예: BAPE 스페셜 컬러 후드" autocomplete="off"></div>'+
+        '<div class="svc-row">'+
+          '<div class="svc-field"><label for="svcColor">원하는 색상</label><input id="svcColor" type="text" maxlength="40" placeholder="예: 민트" autocomplete="off"></div>'+
+          '<div class="svc-field"><label for="svcSize">원하는 사이즈</label><input id="svcSize" type="text" maxlength="20" placeholder="예: L" autocomplete="off"></div>'+
+        '</div>'+
+        '<div class="svc-row">'+
+          '<div class="svc-field"><label for="svcName">이름</label><input id="svcName" type="text" maxlength="40" placeholder="이름" autocomplete="name"></div>'+
+          '<div class="svc-field"><label for="svcPhone">전화번호</label><input id="svcPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-1234-5678" autocomplete="tel"></div>'+
+        '</div>'+
+        '<div class="svc-field"><label for="svcMemo">추가 메모 (선택)</label><textarea id="svcMemo" maxlength="500" placeholder="추가로 원하시는 내용을 적어주세요."></textarea></div>'+
+        '<p class="svc-err" id="svcErr" role="alert"></p>'+
+        '<button type="submit" class="svc-submit" id="svcSubmit">신청하기</button>'+
+      '</form>';
+  } else {
+    box.innerHTML =
+      '<form id="svcForm" class="svc-form" novalidate>'+
+        '<button type="button" class="svc-close" id="svcClose" aria-label="닫기">✕</button>'+
+        '<p class="svc-kicker">INQUIRY</p>'+
+        '<h2 class="svc-title">문의하기</h2>'+
+        '<p class="svc-desc">궁금한 점을 남겨주시면 확인 후 답변드리겠습니다.</p>'+
+        '<div class="svc-field"><label for="svcName">이름</label><input id="svcName" type="text" maxlength="40" placeholder="이름" autocomplete="name"></div>'+
+        '<div class="svc-field"><label for="svcContact">연락처 (전화번호/틱톡ID)</label><input id="svcContact" type="text" maxlength="60" placeholder="예: 010-0000-0000 · @archive__87" autocomplete="off"></div>'+
+        '<div class="svc-field"><label for="svcMessage">문의 내용</label><textarea id="svcMessage" maxlength="800" placeholder="궁금한 점이나 요청사항을 적어주세요."></textarea></div>'+
+        '<p class="svc-err" id="svcErr" role="alert"></p>'+
+        '<button type="submit" class="svc-submit" id="svcSubmit">문의 보내기</button>'+
+      '</form>';
+  }
+}
+function fbPutInbox(kind, rec){
+  const clean = Object.assign({}, rec); delete clean.synced;
+  return fetch(FB_BASE + '/' + INBOX_PATH[kind] + '/' + encodeURIComponent(rec.id) + '.json', {
+    method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(clean)
+  }).then(r=>{ if(r.ok){ lsUpdate(INBOX_LS[kind], rec.id, {synced:true}); return true; } return false; }).catch(()=>false);
+}
+function onSvcSubmit(e){
+  e.preventDefault();
+  if(!state.svcMode || state.svcDone) return;
+  const isReq = state.svcMode === 'request';
+  const err = $('svcErr');
+  svcBackdrop.querySelectorAll('.svc-field input,.svc-field textarea').forEach(el=>el.classList.remove('err'));
+  err.textContent='';
+  if(isReq){
+    const productEl=$('svcProduct'), nameEl=$('svcName'), phoneEl=$('svcPhone');
+    const product=productEl.value.trim(), color=$('svcColor').value.trim(), size=$('svcSize').value.trim();
+    const name=nameEl.value.trim(), phone=phoneEl.value.trim(), memo=$('svcMemo').value.trim();
+    if(!product){ productEl.classList.add('err'); err.textContent='상품명 / 브랜드를 입력해 주세요.'; productEl.focus(); return; }
+    if(!name){ nameEl.classList.add('err'); err.textContent='이름을 입력해 주세요.'; nameEl.focus(); return; }
+    if(!/^01[016789]\d{7,8}$/.test(phone.replace(/\D/g,''))){ phoneEl.classList.add('err'); err.textContent='전화번호를 정확히 입력해 주세요. (예: 010-1234-5678)'; phoneEl.focus(); return; }
+    const rec = { id: newSvcId('SR'), type:'request', product:product, color:color, size:size, name:name, phone:phone, memo:memo, ts: Date.now(), done:false };
+    lsPush(INBOX_LS.requests, rec);
+    fbPutInbox('requests', rec);
+    state.svcDone = { id: rec.id };
+    renderSvcModal();
+    loadInbox('requests');
+  } else {
+    const nameEl=$('svcName'), contactEl=$('svcContact'), msgEl=$('svcMessage');
+    const name=nameEl.value.trim(), contact=contactEl.value.trim(), message=msgEl.value.trim();
+    if(!name){ nameEl.classList.add('err'); err.textContent='이름을 입력해 주세요.'; nameEl.focus(); return; }
+    if(!contact){ contactEl.classList.add('err'); err.textContent='연락처를 입력해 주세요.'; contactEl.focus(); return; }
+    if(!message){ msgEl.classList.add('err'); err.textContent='문의 내용을 입력해 주세요.'; msgEl.focus(); return; }
+    const rec = { id: newSvcId('SQ'), type:'inquiry', name:name, contact:contact, message:message, ts: Date.now(), done:false };
+    lsPush(INBOX_LS.inquiries, rec);
+    fbPutInbox('inquiries', rec);
+    state.svcDone = { id: rec.id };
+    renderSvcModal();
+    loadInbox('inquiries');
+  }
+}
+$('svcModal').addEventListener('submit', onSvcSubmit);
+$('svcModal').addEventListener('click', (e)=>{
+  if(e.target.closest('#svcClose') || e.target.closest('#svcDoneClose')) svcClose();
+});
+svcBackdrop.addEventListener('click', (e)=>{ if(e.target === svcBackdrop) svcClose(); });
+document.addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-svc]'); if(!b) return;
+  svcOpen(b.dataset.svc);
+});
+
+/* ================= ADMIN INBOX (REQUESTS / INQUIRIES) ================= */
+function inboxLocal(kind){ return lsArray(INBOX_LS[kind]); }
+function normalizeInboxRec(kind, raw, key){
+  if(!raw || typeof raw !== 'object') return null;
+  const id = String(raw.id || key || ''); if(!id) return null;
+  const r = { id:id, name:String(raw.name||''), ts:Number(raw.ts)||0, done:!!raw.done, synced:true };
+  if(kind==='requests'){ r.type='request'; r.product=String(raw.product||''); r.color=String(raw.color||''); r.size=String(raw.size||''); r.phone=String(raw.phone||''); r.memo=String(raw.memo||''); }
+  else { r.type='inquiry'; r.contact=String(raw.contact||''); r.message=String(raw.message||''); }
+  return r;
+}
+function inboxMerge(kind, remoteObj){
+  const map = new Map();
+  inboxLocal(kind).forEach(x=>{ if(x && x.id) map.set(String(x.id), Object.assign({}, x, {id:String(x.id), ts:Number(x.ts)||0, done:!!x.done, synced:false})); });
+  if(remoteObj && typeof remoteObj === 'object'){
+    Object.keys(remoteObj).forEach(k=>{ const r = normalizeInboxRec(kind, remoteObj[k], k); if(r) map.set(r.id, r); });
+  }
+  const list = Array.from(map.values()).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  inbox[kind] = list;
+  inbox.loaded[kind] = true;
+  try{ safeSet(INBOX_LS[kind], JSON.stringify(list.map(x=>{ const c=Object.assign({},x); delete c.synced; return c; }))); }catch(e){}
+  updateInboxBadges();
+}
+function updateInboxBadges(){
+  ['requests','inquiries'].forEach(k=>{
+    const el = document.querySelector('#admNav [data-count="'+k+'"]'); if(!el) return;
+    const n = inbox[k].filter(x=>!x.done).length;
+    el.textContent = String(n); el.hidden = n<=0;
+  });
+}
+function loadInbox(kind){
+  const key = kind === 'inquiries' ? 'inquiries' : 'requests';
+  inbox.loading[key] = true;
+  if(state.adminOpen && state.adminView === key) renderAdminContent();
+  return fetch(FB_BASE + '/' + INBOX_PATH[key] + '.json?ts=' + Date.now(), {cache:'no-store'})
+    .then(r=> r.ok ? r.json() : null)
+    .catch(()=>null)
+    .then(data=>{
+      inbox.loading[key] = false;
+      inboxMerge(key, data);
+      if(state.adminOpen && state.adminView === key) renderAdminContent();
+    });
+}
+function persistInboxItem(kind, rec){
+  lsUpdate(INBOX_LS[kind], rec.id, rec);
+  const clean = Object.assign({}, rec); delete clean.synced;
+  return fetch(FB_BASE + '/' + INBOX_PATH[kind] + '/' + encodeURIComponent(rec.id) + '.json', {
+    method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(clean)
+  }).then(r=>{ if(r.ok){ rec.synced = true; } return r.ok; }).catch(()=>false);
+}
+function toggleInboxDone(kind, id){
+  const it = inbox[kind].find(x=>String(x.id)===String(id)); if(!it) return;
+  it.done = !it.done;
+  persistInboxItem(kind, it);
+  renderAdminContent();
+  toast(it.done ? '확인 완료로 표시했습니다' : '확인 완료를 취소했습니다');
+}
+function deleteInboxItem(kind, id){
+  inbox[kind] = inbox[kind].filter(x=>String(x.id)!==String(id));
+  lsDelete(INBOX_LS[kind], id);
+  fetch(FB_BASE + '/' + INBOX_PATH[kind] + '/' + encodeURIComponent(id) + '.json', {method:'DELETE'}).catch(()=>{});
+  updateInboxBadges();
+  renderAdminContent();
+  toast('삭제되었습니다');
+}
+function bindInboxActions(el, kind){
+  el.querySelectorAll('[data-inbox-done]').forEach(b=>b.addEventListener('click', ()=>toggleInboxDone(kind, b.dataset.inboxDone)));
+  el.querySelectorAll('[data-inbox-del]').forEach(b=>b.addEventListener('click', ()=>{
+    const id = b.dataset.inboxDel; const arm = kind + ':' + id;
+    if(state.delArmed === arm){ state.delArmed = null; deleteInboxItem(kind, id); }
+    else { state.delArmed = arm; b.textContent = 'Sure?'; setTimeout(()=>{ if(state.delArmed === arm){ state.delArmed = null; if(state.adminOpen) renderAdminContent(); } }, 3000); }
+  }));
+}
+function inboxFiltered(kind){
+  const q = state.adminQuery.trim().toLowerCase();
+  const list = inbox[kind];
+  if(!q) return list;
+  return list.filter(x=>{
+    const hay = kind==='requests' ? (x.product+' '+x.color+' '+x.size+' '+x.name+' '+x.phone+' '+x.memo) : (x.name+' '+x.contact+' '+x.message);
+    return hay.toLowerCase().includes(q);
+  });
+}
+function inboxActionCells(kind, r){
+  return '<td data-l=""><div class="row-actions"><button type="button" class="mini-btn'+(r.done?'':' ok')+'" data-inbox-done="'+esc(r.id)+'">'+(r.done?'완료 취소':'확인 완료')+'</button>'+
+    '<button type="button" class="mini-btn danger" data-inbox-del="'+esc(r.id)+'">'+(state.delArmed===kind+':'+r.id?'Sure?':'삭제')+'</button></div></td>';
+}
+function inboxHead(kind, title, total, pending){
+  const labels = kind==='requests' ? '상품 신청' : '문의';
+  return '<div class="panel-head"><div><h2>'+title+' <span class="h2-ko">'+labels+'</span></h2><p class="sub">'+total+' total · '+pending+' pending · '+labels+'</p></div>'+
+    '<button class="adm-btn" id="inboxRefresh" type="button">Refresh</button></div>';
+}
+function renderRequestsView(){
+  const el = $('admContent');
+  const list = inboxFiltered('requests');
+  const pending = inbox.requests.filter(x=>!x.done).length;
+  const loading = inbox.loading.requests && !inbox.loaded.requests;
+  let body;
+  if(loading){
+    body = '<div class="empty-state"><p>불러오는 중…</p><span>Firebase에서 상품 신청 내역을 가져오고 있습니다.</span></div>';
+  } else if(list.length){
+    body = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th>Color</th><th>Size</th><th>Name</th><th>Phone</th><th>Memo</th><th>Time</th><th></th></tr></thead><tbody>'+
+      list.map(r=>'<tr'+(r.done?' class="inbox-done"':'')+'>'+
+        '<td data-l="Product"><div class="p-name">'+esc(r.product||'—')+'</div></td>'+
+        '<td data-l="Color">'+esc(r.color||'—')+'</td>'+
+        '<td data-l="Size">'+esc(r.size||'—')+'</td>'+
+        '<td data-l="Name"><div class="cust"><span class="avatar">'+esc(initialOf(r.name))+'</span><b>'+esc(r.name||'—')+'</b></div></td>'+
+        '<td data-l="Phone" class="mono">'+esc(r.phone||'—')+'</td>'+
+        '<td data-l="Memo"><div class="addr" title="'+esc(r.memo||'')+'">'+esc(r.memo||'—')+'</div></td>'+
+        '<td data-l="Time"><div class="o-date">'+esc(fmtDateTime(r.ts))+'</div>'+(r.done?'<span class="badge st-완료 inbox-badge">확인 완료</span>':'')+'</td>'+
+        inboxActionCells('requests', r)+
+      '</tr>').join('')+'</tbody></table></div>'+
+      '<div class="tbl-foot"><span class="tbl-count">Showing '+list.length+' of '+inbox.requests.length+' requests</span></div>';
+  } else {
+    body = '<div class="empty-state"><p>접수된 상품 신청이 없습니다</p><span>'+(state.adminQuery?'조건에 맞는 신청이 없습니다.':'상품 신청이 접수되면 이곳에 표시됩니다.')+'</span></div>';
+  }
+  el.innerHTML = inboxHead('requests','Requests', inbox.requests.length, pending) + body;
+  bindInboxActions(el, 'requests');
+  const rf = el.querySelector('#inboxRefresh'); if(rf) rf.addEventListener('click', ()=>loadInbox('requests'));
+}
+function renderInquiriesView(){
+  const el = $('admContent');
+  const list = inboxFiltered('inquiries');
+  const pending = inbox.inquiries.filter(x=>!x.done).length;
+  const loading = inbox.loading.inquiries && !inbox.loaded.inquiries;
+  let body;
+  if(loading){
+    body = '<div class="empty-state"><p>불러오는 중…</p><span>Firebase에서 문의 내역을 가져오고 있습니다.</span></div>';
+  } else if(list.length){
+    body = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Contact</th><th>Message</th><th>Time</th><th></th></tr></thead><tbody>'+
+      list.map(r=>'<tr'+(r.done?' class="inbox-done"':'')+'>'+
+        '<td data-l="Name"><div class="cust"><span class="avatar">'+esc(initialOf(r.name))+'</span><b>'+esc(r.name||'—')+'</b></div></td>'+
+        '<td data-l="Contact" class="mono">'+esc(r.contact||'—')+'</td>'+
+        '<td data-l="Message"><div class="addr inbox-msg" title="'+esc(r.message||'')+'">'+esc(r.message||'—')+'</div></td>'+
+        '<td data-l="Time"><div class="o-date">'+esc(fmtDateTime(r.ts))+'</div>'+(r.done?'<span class="badge st-완료 inbox-badge">확인 완료</span>':'')+'</td>'+
+        inboxActionCells('inquiries', r)+
+      '</tr>').join('')+'</tbody></table></div>'+
+      '<div class="tbl-foot"><span class="tbl-count">Showing '+list.length+' of '+inbox.inquiries.length+' inquiries</span></div>';
+  } else {
+    body = '<div class="empty-state"><p>접수된 문의가 없습니다</p><span>'+(state.adminQuery?'조건에 맞는 문의가 없습니다.':'문의가 접수되면 이곳에 표시됩니다.')+'</span></div>';
+  }
+  el.innerHTML = inboxHead('inquiries','Inquiries', inbox.inquiries.length, pending) + body;
+  bindInboxActions(el, 'inquiries');
+  const rf = el.querySelector('#inboxRefresh'); if(rf) rf.addEventListener('click', ()=>loadInbox('inquiries'));
+}
+
 /* ================= PASSWORD DIALOG ================= */
 const pwBackdrop = $('pwBackdrop');
 function openPw(){
@@ -1041,6 +1393,7 @@ function openAdmin(){
   adminEl.classList.add('open');
   document.body.classList.add('locked');
   renderAdmin();
+  loadInbox('requests'); loadInbox('inquiries');
 }
 function closeAdmin(){
   state.adminOpen=false;
@@ -1056,6 +1409,7 @@ $('admNav').addEventListener('click', (e)=>{
   if(state.adminView==='orders') state.statusFilter='ALL';
   adminEl.classList.remove('side-open');
   renderAdmin();
+  if(state.adminView==='requests' || state.adminView==='inquiries') loadInbox(state.adminView);
 });
 adminEl.querySelector('.adm-side-foot').addEventListener('click', (e)=>{
   const b = e.target.closest('[data-action]'); if(!b) return;
@@ -1090,10 +1444,12 @@ function filteredOrders(){
 function renderAdmin(){
   if(!state.adminOpen) return;
   document.querySelectorAll('#admNav button').forEach(b=>b.classList.toggle('active', b.dataset.nav===state.adminView));
-  $('admTitle').textContent = {dashboard:'Dashboard', orders:'Orders', products:'Products', customers:'Customers'}[state.adminView];
-  $('admSearch').placeholder = state.adminView==='products' ? 'Search products...' : state.adminView==='customers' ? 'Search customers...' : 'Search orders...';
+  $('admTitle').textContent = {dashboard:'Dashboard', orders:'Orders', requests:'Requests', inquiries:'Inquiries', products:'Products', customers:'Customers'}[state.adminView] || 'Orders';
+  $('admSearch').placeholder = state.adminView==='products' ? 'Search products...' : state.adminView==='customers' ? 'Search customers...' : state.adminView==='requests' ? 'Search requests...' : state.adminView==='inquiries' ? 'Search inquiries...' : 'Search orders...';
+  const wide = state.adminView==='requests' || state.adminView==='inquiries';
+  $('admBody').classList.toggle('wide', wide);
   renderAdminContent();
-  renderAnalytics();
+  if(wide){ $('admAnalytics').innerHTML=''; } else { renderAnalytics(); }
   renderDetail();
 }
 function renderAdminContent(){
@@ -1101,6 +1457,8 @@ function renderAdminContent(){
   else if(state.adminView==='dashboard') renderDashboardView();
   else if(state.adminView==='products') renderProductsView();
   else if(state.adminView==='customers') renderCustomersView();
+  else if(state.adminView==='requests') renderRequestsView();
+  else if(state.adminView==='inquiries') renderInquiriesView();
 }
 function renderOrdersView(){
   const list = filteredOrders();
@@ -1158,7 +1516,7 @@ function renderProductsView(){
   const el = $('admContent');
   el.innerHTML =
     '<div class="panel-head"><div><h2>Products</h2><p class="sub">'+products.length+' products · '+brandList().length+' brands</p></div>'+
-    '<button class="adm-btn primary" id="prodAdd" type="button">+ Add Product</button></div>'+
+    '<div class="prod-actions"><button class="adm-btn" id="prodRestore" type="button" title="Restore Defaults">Restore Defaults (삭제한 상품 전체 복구)</button><button class="adm-btn primary" id="prodAdd" type="button">+ Add Product</button></div></div>'+
     (list.length ?
       '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Image</th><th>Product</th><th>Brand</th><th>Price</th><th>Sizes</th><th></th></tr></thead><tbody>'+
       list.map(p=>'<tr>'+
@@ -1172,6 +1530,7 @@ function renderProductsView(){
       '</tbody></table></div>'
       : '<div class="empty-state"><p>No products found</p><span>Try a different search.</span></div>');
   const addBtn = el.querySelector('#prodAdd'); if(addBtn) addBtn.addEventListener('click', ()=>openProductEditor(null));
+  const restoreBtn = el.querySelector('#prodRestore'); if(restoreBtn) restoreBtn.addEventListener('click', restoreDefaultProducts);
   el.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click', ()=>openProductEditor(findProduct(b.dataset.edit))));
   el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', ()=>{
     const id=b.dataset.del;
@@ -1337,6 +1696,15 @@ function exportCSV(){
 }
 
 /* ================= PRODUCT EDITOR (ADMIN) ================= */
+function restoreDefaultProducts(){
+  if(!window.confirm('삭제한 상품을 포함해 기본 상품 137개를 모두 복구할까요?\n주문·상품 신청·문의 내역은 그대로 유지됩니다.')) return false;
+  try{ localStorage.removeItem(LS.products); }catch(e){}
+  products = DEFAULT_PRODUCTS.map(p=>({...p, sizes:p.sizes.slice()}));
+  state.delArmed = null;
+  renderStorefront(); renderAdmin();
+  toast('기본 상품 137개를 복구했습니다');
+  return true;
+}
 function openProductEditor(p){
   state.editingProduct = p ? p.id : null;
   state.peImgData = null;
@@ -1406,6 +1774,7 @@ document.addEventListener('keydown', (e)=>{
   if(e.key !== 'Escape') return;
   if($('admModal').classList.contains('open')){ closeProductEditor(); return; }
   if(pwBackdrop.classList.contains('open')){ closePw(); return; }
+  if(svcBackdrop.classList.contains('open')){ svcClose(); return; }
   if(pmBackdrop.classList.contains('open')){ closeModal(); return; }
   if(cartDrawer.classList.contains('open')){ closeCart(); return; }
   if(state.adminOpen){
