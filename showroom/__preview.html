@@ -8,6 +8,7 @@
   var w = parseInt(p.get('w')||'1280',10), h = parseInt(p.get('h')||'800',10);
   var q = p.get('q')||'';
   var flow = p.get('flow')||'';
+  var scroll = p.get('scroll')||'';
   window.__errs = [];
   var f = document.createElement('iframe');
   f.width = w; f.height = h; f.style.width = w+'px'; f.style.height = h+'px';
@@ -40,6 +41,8 @@
           doc.getElementById('pwOk').click();
         }
       }
+      if(scroll === 'bottom'){ setInterval(function(){ try{ win.scrollTo(0, doc.documentElement.scrollHeight); }catch(e){} }, 250); }
+      if(scroll === 'admin-bottom'){ setInterval(function(){ try{ var b=doc.querySelector('.adm-body'); if(b) b.scrollTop = b.scrollHeight; }catch(e){} }, 250); }
     }catch(e){ window.__errs.push('flow: '+e.message); }
   });
   f.src = './index.html' + (q ? ('?'+q) : '');
