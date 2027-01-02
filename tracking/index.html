@@ -76,7 +76,7 @@ img{max-width:100%}
 .res-sec:last-of-type{border-bottom:none}
 .res-label{font-size:9.5px;letter-spacing:.24em;color:#888;text-transform:uppercase}
 .res-label .n{margin-left:6px;color:#999;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.status-badge{display:inline-block;margin-top:14px;background:#111;color:#fff;font-size:14px;font-weight:600;letter-spacing:.16em;text-indent:.16em;padding:8px 16px 8px 19px;border-radius:0;font-variant-numeric:tabular-nums;line-height:1.4}
+.status-badge{display:inline-block;max-width:100%;margin-top:14px;background:#111;color:#fff;font-size:14px;font-weight:600;letter-spacing:.16em;text-indent:.16em;padding:8px 16px 8px 19px;border-radius:0;font-variant-numeric:tabular-nums;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
 .tracker{list-style:none;margin:36px 0 0;padding:0;display:flex}
 .tstep{flex:1;position:relative;min-width:0}
 .tstep::before{content:"";position:absolute;left:16px;right:-1px;top:4px;height:1px;background:#E0E0E0}
@@ -104,14 +104,15 @@ img{max-width:100%}
 .r-item-meta b{font-weight:600;color:#111;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .r-item-meta .sep{margin:0 8px;color:#ccc}
 .r-item-status{margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
-.i-pill{display:inline-block;border:1px solid #111;background:#fff;color:#111;font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 7px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.i-pill{display:inline-block;max-width:100%;border:1px solid #111;background:#fff;color:#111;font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 7px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .i-note{font-size:11.5px;color:#555;line-height:1.55;word-break:keep-all}
 .i-track{display:flex;gap:2px;margin-top:9px;width:min(260px,100%)}
 .i-seg{flex:1;height:2px;background:#E5E5E5}
 .i-seg.on{background:#111}
 .res-items-empty{padding:18px 0 4px;font-size:12px;color:#888}
 .res-history{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #E5E5E5}
-.res-history li{display:grid;grid-template-columns:140px 100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EFEFEF;font-size:12px;align-items:baseline}
+.res-history li{display:grid;grid-template-columns:140px minmax(100px,200px) 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EFEFEF;font-size:12px;align-items:baseline}
+.h-status{overflow-wrap:anywhere}
 .res-history li.latest .h-status{font-weight:700}
 .h-time{color:#888;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .h-status{font-weight:600;color:#111;letter-spacing:.04em}
@@ -175,7 +176,7 @@ img{max-width:100%}
 .rec-sub{margin-top:7px;display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#888}
 .rec-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec-meta{white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
-.pill{display:inline-block;flex:0 0 auto;font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border:1px solid #E2E2E2;color:#333;background:#fff;border-radius:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;flex:0 1 auto;min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border:1px solid #E2E2E2;color:#333;background:#fff;border-radius:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rec-empty{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:12px;color:#888;letter-spacing:.04em;line-height:1.7}
 .ed-empty{padding:60px 24px;text-align:center;font-size:12px;color:#888;letter-spacing:.04em;line-height:1.7}
 .adm-editor{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff}
@@ -209,7 +210,8 @@ img{max-width:100%}
 .qty-sm button{width:26px;height:100%;border:none;background:#fff;font-size:13px;line-height:1}
 .qty-sm button:hover{background:#F5F5F5}
 .qty-sm span{min-width:24px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums}
-.it-status{height:28px;border:1px solid #D6D6D6;background:#fff;padding:0 6px;font-size:11px;border-radius:0;outline:none;font-variant-numeric:tabular-nums}
+.it-status{width:160px;max-width:100%;flex:0 1 160px;height:28px;border:1px solid #D6D6D6;background:#fff;padding:0 8px;font-size:11px;border-radius:0;outline:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.it-status::placeholder{color:#aaa}
 .it-status:focus{border-color:#111}
 .it-note{flex:1 1 170px;min-width:120px;height:28px;border:1px solid #D6D6D6;background:#fff;padding:0 8px;font-size:11px;border-radius:0;outline:none;letter-spacing:.01em}
 .it-note:focus{border-color:#111}
@@ -231,6 +233,10 @@ img{max-width:100%}
 .ed-save-row{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .ed-saved{font-size:10.5px;color:#888;font-variant-numeric:tabular-nums}
 .ed-history-empty{font-size:12px;color:#888;padding:8px 0}
+.status-fld{margin-top:0}
+.status-fld input{height:42px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.status-btns{margin-top:12px}
+.status-hint{margin:9px 0 0;font-size:10.5px;color:#888;letter-spacing:.01em;line-height:1.55;word-break:keep-all}
 
 /* ---------- ADMIN MODALS ---------- */
 .adm-modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.32);display:none;align-items:center;justify-content:center;padding:20px}
@@ -461,7 +467,12 @@ img{max-width:100%}
 
           <section class="ed-sec">
             <div class="sec-head"><h2>배송 상태 업데이트</h2></div>
-            <div id="statusBtns" class="status-btns" role="group" aria-label="배송 상태"></div>
+            <label class="fld status-fld" for="edStatusText"><span>현재 배송 상태 (직접 입력)</span>
+              <input id="edStatusText" type="text" list="statusPresets" placeholder="예: 세관 검수 대기 · 대전 터미널 이동 중 · 오늘 오후 도착 예정" maxlength="60" autocomplete="off">
+            </label>
+            <datalist id="statusPresets"></datalist>
+            <div id="statusBtns" class="status-btns" role="group" aria-label="배송 단계"></div>
+            <p class="status-hint">단계 버튼을 누르면 입력칸에 채워지고 진행 단계가 바뀝니다. 문구는 자유롭게 직접 입력할 수 있습니다.</p>
             <label class="fld" for="edNote"><span>현재 상태 메모 · 상세 배송상황</span>
               <textarea id="edNote" rows="2" placeholder="예: 해외창고에서 발송되었습니다 · 1/10 도착 예정"></textarea>
             </label>
@@ -582,6 +593,28 @@ var PMAP = {};
 PRODUCTS.forEach(function(p){ PMAP[p.id] = p; });
 var BRANDS = ['ALL','BAPE','THOM BROWNE','CHROME HEARTS','DENIM TEARS'];
 var STATUSES = ['입금확인','상품준비중','해외출고','통관진행','국내배송중','배송완료'];
+var STATUS_KEYWORDS = [
+  [5, ['배송완료','배송 완료','완료','수령']],
+  [4, ['국내','배송중','배송 중','배송출발','배송 출발','기사','터미널','허브','옥천','집하','도착 예정','도착예정','도착']],
+  [3, ['통관','세관']],
+  [2, ['해외출고','해외 출고','출고','해외','운송중','운송 중']],
+  [1, ['상품준비','상품 준비','준비','검수','포장']],
+  [0, ['입금']]
+];
+function inferStepIndex(text, fallbackIdx){
+  var fb = (typeof fallbackIdx === 'number' && fallbackIdx >= 0 && fallbackIdx < STATUSES.length) ? fallbackIdx : 0;
+  var t = String(text == null ? '' : text).trim();
+  if(!t) return fb;
+  var ex = STATUSES.indexOf(t);
+  if(ex >= 0) return ex;
+  for(var k = 0; k < STATUS_KEYWORDS.length; k++){
+    var words = STATUS_KEYWORDS[k][1];
+    for(var i = 0; i < words.length; i++){
+      if(t.indexOf(words[i]) >= 0) return STATUS_KEYWORDS[k][0];
+    }
+  }
+  return fb;
+}
 var CARRIERS = ['CJ대한통운','한진택배','롯데택배','로젠택배','우체국택배','기타'];
 var FB = 'https://raidshop-store-default-rtdb.firebaseio.com';
 var NODE = 'archive99Delivery';
@@ -645,6 +678,7 @@ function thumbUrl(pid){ return '../showroom/thumbs/' + encodeURIComponent(pid) +
 var records = {};
 var selectedKey = null;
 var draftStatus = null;
+var stepTouched = false;
 var deleteArmed = false;
 var deleteTimer = null;
 var picker = {brand:'ALL', q:'', selectedId:null, size:null, qty:1};
@@ -663,23 +697,32 @@ function writeLocal(){
 function normalizeRec(r, key){
   r = (r && typeof r === 'object') ? r : {};
   var code = normCode(r.code || key || '');
-  var status = STATUSES.indexOf(r.status) >= 0 ? r.status : '입금확인';
+  var rawStatus = String(r.status || '').trim();
+  var label = String(r.statusLabel || r.customStatus || r.statusText || '').trim();
+  var status = STATUSES.indexOf(rawStatus) >= 0 ? rawStatus : '';
+  if(!label) label = rawStatus || '입금확인';
+  if(!status) status = STATUSES[inferStepIndex(label, 0)];
+  var baseIdx = STATUSES.indexOf(status); if(baseIdx < 0) baseIdx = 0;
   var items = Array.isArray(r.items) ? r.items.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){
-    var ist = STATUSES.indexOf(x.status) >= 0 ? x.status : status;
+    var rawIst = String(x.status || '').trim();
+    var iLabel = String(x.statusLabel || x.customStatus || x.statusText || '').trim();
+    var ist = STATUSES.indexOf(rawIst) >= 0 ? rawIst : '';
+    if(!iLabel) iLabel = rawIst || label;
+    if(!ist) ist = STATUSES[inferStepIndex(iLabel, baseIdx)];
     return {
       pid: String(x.pid || ''), brand: String(x.brand || ''), line: String(x.line || ''),
       name: String(x.name || ''), size: String(x.size || ''), qty: Math.max(1, parseInt(x.qty, 10) || 1),
-      status: ist, note: String(x.note || '')
+      status: ist, statusLabel: iLabel, note: String(x.note || '')
     };
   }) : [];
   var history = Array.isArray(r.history) ? r.history.filter(function(h){ return h && typeof h === 'object'; }).map(function(h){
     return {status: String(h.status || ''), note: String(h.note || ''), at: String(h.at || '')};
   }) : [];
-  if(!history.length && (r.createdAt || r.updatedAt)) history.push({status: status, note: '', at: String(r.createdAt || r.updatedAt)});
+  if(!history.length && (r.createdAt || r.updatedAt)) history.push({status: label, note: '', at: String(r.createdAt || r.updatedAt)});
   return {
     code: code,
     name: String(r.name || ''), phone: String(r.phone || ''), memo: String(r.memo || ''),
-    status: status, statusNote: String(r.statusNote || ''),
+    status: status, statusLabel: label, statusNote: String(r.statusNote || ''),
     carrier: String(r.carrier || ''), trackingNo: String(r.trackingNo || ''),
     items: items, history: history,
     createdAt: String(r.createdAt || r.updatedAt || nowIso()),
@@ -774,6 +817,7 @@ function doLookup(raw){
 function showResult(rec){
   lookupView.hidden = true;
   resultView.hidden = false;
+  var statusLabel = rec.statusLabel || rec.status;
   var idx = STATUSES.indexOf(rec.status); if(idx < 0) idx = 0;
   var tracker = STATUSES.map(function(s, i){
     var cls = i < idx ? 'done' : (i === idx ? 'current' : '');
@@ -787,8 +831,9 @@ function showResult(rec){
   var shipHtml = shipBits.length ? '<div class="res-ship">' + shipBits.join('') + '</div>' : '';
   var items = rec.items || [];
   var itemsHtml = items.length ? '<ul class="res-items">' + items.map(function(it){
-    var iStatus = STATUSES.indexOf(it.status) >= 0 ? it.status : rec.status;
-    var iIdx = STATUSES.indexOf(iStatus); if(iIdx < 0) iIdx = 0;
+    var iLabel = it.statusLabel || it.status || statusLabel;
+    var iStep = STATUSES.indexOf(it.status) >= 0 ? it.status : rec.status;
+    var iIdx = STATUSES.indexOf(iStep); if(iIdx < 0) iIdx = 0;
     var segs = STATUSES.map(function(s, si){ return '<span class="i-seg' + (si <= iIdx ? ' on' : '') + '"></span>'; }).join('');
     return '<li class="r-item">' +
       '<div class="r-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt="' + esc(it.name) + '"></div>' +
@@ -796,7 +841,7 @@ function showResult(rec){
         '<div class="r-item-brand">' + esc(it.brand) + (it.line ? ' · ' + esc(it.line) : '') + '</div>' +
         '<div class="r-item-name">' + esc(it.name) + '</div>' +
         '<div class="r-item-meta">사이즈 <b>' + esc(sizeLabel(it.line, it.size)) + '</b><span class="sep">·</span>수량 <b>' + esc(String(it.qty)) + '</b></div>' +
-        '<div class="r-item-status"><span class="i-pill" data-item-status="' + esc(iStatus) + '">' + esc(iStatus) + '</span>' + (it.note ? '<span class="i-note">' + esc(it.note) + '</span>' : '') + '</div>' +
+        '<div class="r-item-status"><span class="i-pill" data-item-status="' + esc(iLabel) + '">' + esc(iLabel) + '</span>' + (it.note ? '<span class="i-note">' + esc(it.note) + '</span>' : '') + '</div>' +
         '<div class="i-track" aria-label="상품 배송 단계">' + segs + '</div>' +
       '</div>' +
     '</li>';
@@ -814,7 +859,7 @@ function showResult(rec){
     '</div>' +
     '<section class="res-sec">' +
       '<div class="res-label">현재 배송 상태</div>' +
-      '<div><span class="status-badge" data-status="' + esc(rec.status) + '">' + esc(rec.status) + '</span></div>' +
+      '<div><span class="status-badge" data-status="' + esc(statusLabel) + '">' + esc(statusLabel) + '</span></div>' +
       '<ol class="tracker" aria-label="배송 진행 단계">' + tracker + '</ol>' +
       noteHtml + shipHtml +
     '</section>' +
@@ -927,7 +972,7 @@ function renderList(){
   list.innerHTML = shown.map(function(k){
     var r = records[k];
     return '<button type="button" class="rec-row' + (k === selectedKey ? ' active' : '') + '" data-key="' + esc(k) + '">' +
-      '<div class="rec-top"><span class="rec-code">' + esc(r.code) + '</span><span class="pill">' + esc(r.status) + '</span></div>' +
+      '<div class="rec-top"><span class="rec-code">' + esc(r.code) + '</span><span class="pill">' + esc(r.statusLabel || r.status) + '</span></div>' +
       '<div class="rec-sub"><span class="rec-name">' + esc(r.name || r.memo || '—') + '</span><span class="rec-meta">상품 ' + r.items.length + ' · ' + esc(fmtDT(r.updatedAt)) + '</span></div>' +
     '</button>';
   }).join('');
@@ -963,6 +1008,7 @@ function fillCarrierSelect(sel, val){
   }).join('');
   sel.value = val || '';
 }
+$('statusPresets').innerHTML = STATUSES.map(function(s){ return '<option value="' + esc(s) + '"></option>'; }).join('');
 function renderStatusBtns(){
   $('statusBtns').innerHTML = STATUSES.map(function(s){
     return '<button type="button" class="st-btn' + (s === draftStatus ? ' active' : '') + '" data-status="' + esc(s) + '">' + esc(s) + '</button>';
@@ -971,7 +1017,14 @@ function renderStatusBtns(){
 $('statusBtns').addEventListener('click', function(e){
   var b = e.target.closest('.st-btn'); if(!b) return;
   draftStatus = b.getAttribute('data-status');
+  stepTouched = true;
+  var inp = $('edStatusText'); if(inp) inp.value = draftStatus;
   renderStatusBtns();
+});
+$('edStatusText').addEventListener('input', function(){
+  var v = String(this.value || '').trim();
+  var ex = STATUSES.indexOf(v);
+  if(ex >= 0){ draftStatus = v; stepTouched = false; renderStatusBtns(); }
 });
 
 function selectRecord(key){
@@ -983,6 +1036,8 @@ function selectRecord(key){
   $('edCode').textContent = rec.code;
   updateEdSub(rec);
   draftStatus = rec.status;
+  stepTouched = false;
+  $('edStatusText').value = rec.statusLabel || rec.status;
   renderStatusBtns();
   $('edNote').value = rec.statusNote || '';
   fillCarrierSelect($('edCarrier'), rec.carrier || '');
@@ -1020,9 +1075,6 @@ function renderItems(){
     var opts = sizes.map(function(s){
       return '<option value="' + esc(s) + '"' + (s === it.size ? ' selected' : '') + '>' + esc(sizeLabel(it.line, s)) + '</option>';
     }).join('');
-    var stOpts = STATUSES.map(function(s){
-      return '<option value="' + esc(s) + '"' + (s === it.status ? ' selected' : '') + '>' + esc(s) + '</option>';
-    }).join('');
     return '<div class="ed-item" data-idx="' + i + '">' +
       '<div class="ed-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt=""></div>' +
       '<div class="ed-item-info">' +
@@ -1031,7 +1083,7 @@ function renderItems(){
         '<div class="ed-item-ctrl">' +
           '<label class="mini"><span>사이즈</span><select class="it-size" aria-label="사이즈">' + opts + '</select></label>' +
           '<div class="qty-sm"><button type="button" class="it-minus" aria-label="수량 줄이기">−</button><span>' + it.qty + '</span><button type="button" class="it-plus" aria-label="수량 늘리기">+</button></div>' +
-          '<select class="it-status" aria-label="상품 배송 상태">' + stOpts + '</select>' +
+          '<input class="it-status" type="text" list="statusPresets" placeholder="상품 배송 상태 직접 입력" aria-label="상품 배송 상태" value="' + esc(it.statusLabel || it.status) + '" maxlength="40" autocomplete="off">' +
           '<input class="it-note" type="text" placeholder="상품 상태 메모 (선택)" value="' + esc(it.note || '') + '" aria-label="상품 상태 메모" maxlength="80">' +
         '</div>' +
       '</div>' +
@@ -1048,7 +1100,16 @@ $('edItems').addEventListener('change', function(e){
     rec.items[idx].size = t.value;
     persistCurrent().then(function(){ renderItems(); renderList(); toast('사이즈가 변경되었습니다'); });
   }else if(t.classList.contains('it-status')){
-    rec.items[idx].status = t.value;
+    var iv = String(t.value || '').trim();
+    var it = rec.items[idx];
+    var prevLabel = it.statusLabel || it.status;
+    if(!iv) iv = prevLabel;
+    t.value = iv;
+    if(iv === prevLabel) return;
+    var prevIdx = STATUSES.indexOf(it.status); if(prevIdx < 0) prevIdx = 0;
+    var nextIdx = STATUSES.indexOf(iv) >= 0 ? STATUSES.indexOf(iv) : inferStepIndex(iv, prevIdx);
+    it.statusLabel = iv;
+    it.status = STATUSES[nextIdx];
     persistCurrent().then(function(){ renderList(); toast('상품 배송 상태가 변경되었습니다'); });
   }else if(t.classList.contains('it-note')){
     rec.items[idx].note = t.value.trim();
@@ -1056,7 +1117,7 @@ $('edItems').addEventListener('change', function(e){
   }
 });
 $('edItems').addEventListener('keydown', function(e){
-  if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('it-note')){
+  if(e.key === 'Enter' && e.target && e.target.classList && (e.target.classList.contains('it-note') || e.target.classList.contains('it-status'))){
     e.preventDefault(); e.target.blur();
   }
 });
@@ -1109,10 +1170,20 @@ $('saveStatusBtn').addEventListener('click', function(){
   var note = $('edNote').value.trim();
   var carrier = $('edCarrier').value;
   var trackingNo = $('edTracking').value.trim();
-  var ns = draftStatus || rec.status;
-  var changed = (ns !== rec.status) || (note !== (rec.statusNote || '')) || (carrier !== (rec.carrier || '')) || (trackingNo !== (rec.trackingNo || ''));
-  rec.status = ns; rec.statusNote = note; rec.carrier = carrier; rec.trackingNo = trackingNo;
-  if(changed){ rec.history = rec.history || []; rec.history.push({status: ns, note: note, at: nowIso()}); }
+  var prevLabel = rec.statusLabel || rec.status;
+  var text = String($('edStatusText').value || '').trim();
+  if(!text) text = draftStatus || prevLabel || rec.status;
+  var prevIdx = STATUSES.indexOf(rec.status); if(prevIdx < 0) prevIdx = 0;
+  var ns;
+  if(STATUSES.indexOf(text) >= 0) ns = text;
+  else if(stepTouched && draftStatus) ns = draftStatus;
+  else ns = STATUSES[inferStepIndex(text, prevIdx)];
+  var changed = (text !== prevLabel) || (ns !== rec.status) || (note !== (rec.statusNote || '')) || (carrier !== (rec.carrier || '')) || (trackingNo !== (rec.trackingNo || ''));
+  rec.status = ns; rec.statusLabel = text; rec.statusNote = note; rec.carrier = carrier; rec.trackingNo = trackingNo;
+  if(changed){ rec.history = rec.history || []; rec.history.push({status: text, note: note, at: nowIso()}); }
+  draftStatus = ns; stepTouched = false;
+  $('edStatusText').value = text;
+  renderStatusBtns();
   persistCurrent().then(function(){ renderHistory(); renderList(); toast('상태가 저장되었습니다'); });
 });
 $('saveInfoBtn').addEventListener('click', function(){
@@ -1167,10 +1238,10 @@ createForm.addEventListener('submit', function(e){
   if(!/^[A-Z0-9가-힣_-]{2,24}$/.test(code)){ $('cErr').textContent = '영문, 숫자, - _ 만 사용해 2~24자로 입력해 주세요.'; $('cCode').focus(); return; }
   if(records[code]){ $('cErr').textContent = '이미 사용 중인 고유번호입니다.'; $('cCode').focus(); return; }
   var now = nowIso();
-  var status = $('cStatus').value;
+  var status = STATUSES.indexOf($('cStatus').value) >= 0 ? $('cStatus').value : '입금확인';
   var rec = {
     code: code, name: $('cName').value.trim(), phone: $('cPhone').value.trim(), memo: $('cMemo').value.trim(),
-    status: status, statusNote: '', carrier: $('cCarrier').value, trackingNo: $('cTracking').value.trim(),
+    status: status, statusLabel: status, statusNote: '', carrier: $('cCarrier').value, trackingNo: $('cTracking').value.trim(),
     items: [], history: [{status: status, note: '', at: now}], createdAt: now, updatedAt: now
   };
   records[code] = rec; writeLocal();
@@ -1283,7 +1354,7 @@ $('pkAttach').addEventListener('click', function(){
   if(!picker.selectedId || !picker.size) return;
   var rec = records[selectedKey]; if(!rec) return;
   var p = PMAP[picker.selectedId];
-  rec.items.push({pid: p.id, brand: p.brand, line: p.line, name: p.name, size: picker.size, qty: picker.qty, status: rec.status, note: ''});
+  rec.items.push({pid: p.id, brand: p.brand, line: p.line, name: p.name, size: picker.size, qty: picker.qty, status: rec.status, statusLabel: rec.statusLabel || rec.status, note: ''});
   persistCurrent().then(function(){ renderItems(); renderList(); });
   picker.selectedId = null; picker.size = null; picker.qty = 1;
   Array.prototype.forEach.call($('pkGrid').querySelectorAll('.pk-card.sel'), function(c){ c.classList.remove('sel'); });
