@@ -89,6 +89,8 @@ img{max-width:100%}
 .tstep.done .tstep-label{color:#555}
 .tstep.current .tstep-label{color:#111;font-weight:700}
 .res-note{margin-top:26px;background:#FAFAFA;border:1px solid #ECECEC;border-left:2px solid #111;padding:16px 18px}
+.res-note + .res-note{margin-top:10px}
+.res-note.res-memo{background:#fff;border-color:#E5E5E5;border-left:2px solid #111}
 .res-note .k{font-size:9.5px;letter-spacing:.24em;color:#888;text-transform:uppercase}
 .res-note p{margin:8px 0 0;font-size:14px;line-height:1.7;color:#111;letter-spacing:.01em;white-space:pre-wrap;word-break:keep-all}
 .res-ship{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px;font-size:12px;color:#666}
@@ -295,6 +297,23 @@ img{max-width:100%}
 .qty span{min-width:28px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums}
 .pk-bar .adm-btn{height:32px}
 
+/* ---------- CUSTOM ITEM (TEXT-ONLY TILE) ---------- */
+.typ-thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#F7F7F7;border:1px solid #E5E5E5;padding:4px;line-height:1.25;overflow:hidden}
+.typ-thumb .tt-main{display:block;font-weight:600;letter-spacing:.06em;color:#111;white-space:nowrap}
+.typ-thumb .tt-sub{display:block;margin-top:4px;letter-spacing:.01em;color:#777;white-space:nowrap}
+.pk-thumb.typ-thumb .tt-main{font-size:15px;letter-spacing:.12em;text-indent:.12em}
+.pk-thumb.typ-thumb .tt-sub{font-size:9.5px;margin-top:7px}
+.pk-sel-info .typ-thumb{width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #E5E5E5}
+.pk-sel-info .typ-thumb .tt-main{font-size:8px;letter-spacing:.04em;text-indent:.04em}
+.pk-sel-info .typ-thumb .tt-sub{display:none}
+.ed-item-img.typ-thumb{padding:2px}
+.ed-item-img.typ-thumb .tt-main{font-size:9px;letter-spacing:.02em}
+.ed-item-img.typ-thumb .tt-sub{font-size:6.5px;margin-top:2px;letter-spacing:0;color:#666;white-space:normal;word-break:keep-all;line-height:1.25}
+.r-item-img.typ-thumb{padding:5px}
+.r-item-img.typ-thumb .tt-main{font-size:14px;letter-spacing:.08em;text-indent:.08em}
+.r-item-img.typ-thumb .tt-sub{font-size:8.5px;margin-top:5px;letter-spacing:0}
+.ed-item-brand.cust,.r-item-brand.cust{letter-spacing:.08em}
+
 /* ---------- TOAST ---------- */
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,8px);background:#111;color:#fff;font-size:11.5px;letter-spacing:.06em;padding:11px 20px;border-radius:0;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:130;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -346,6 +365,8 @@ img{max-width:100%}
   .res-sec{padding:28px 0 26px}
   .r-item{gap:14px;padding:15px 0}
   .r-item-img{width:72px;height:72px;flex-basis:72px}
+  .r-item-img.typ-thumb{padding:3px}
+  .r-item-img.typ-thumb .tt-sub{font-size:8px;margin-top:3px}
   .r-item-name{font-size:12.5px}
   .tracker{display:block;margin-top:28px}
   .tstep{display:block;position:relative;padding:0 0 24px 26px}
@@ -591,6 +612,12 @@ var RAW = [["bape-s-01","BAPE","SINGLE HOODIE","BAPE SHARK HOODIE 01","BP-S01"],
 var PRODUCTS = RAW.map(function(r){ return {id:r[0], brand:r[1], line:r[2], name:r[3], code:r[4]}; });
 var PMAP = {};
 PRODUCTS.forEach(function(p){ PMAP[p.id] = p; });
+/* Special text-only item: 기타상품 / *고객 요청상품 (no photo; typographic tile) */
+var CUSTOM_PID = 'custom-item';
+var CUSTOM_SUB = '*고객 요청상품';
+var CUSTOM_PRODUCT = {id:CUSTOM_PID, brand:'ARCHIVE 99', line:'CUSTOM', name:'기타상품', code:'기타상품', custom:true, kw:'고객요청 고객요청상품 기타상품 고객 요청상품'};
+PMAP[CUSTOM_PID] = CUSTOM_PRODUCT;
+var PICKER_ITEMS = [CUSTOM_PRODUCT].concat(PRODUCTS);
 var BRANDS = ['ALL','BAPE','THOM BROWNE','CHROME HEARTS','DENIM TEARS'];
 var STATUSES = ['입금확인','상품준비중','해외출고','통관진행','국내배송중','배송완료'];
 var STATUS_KEYWORDS = [
@@ -638,6 +665,7 @@ function fmtDT(iso){
 }
 function sizesFor(p){
   if(!p) return [];
+  if(p.custom) return ['FREE','S','M','L','XL','2XL','3XL'];
   if(p.brand === 'DENIM TEARS') return ['S','M','L','XL'];
   if(p.line === 'RING'){ var a = []; for(var i = 11; i <= 25; i++) a.push(String(i)); return a; }
   if(p.line === 'CAP') return ['FREE'];
@@ -649,6 +677,12 @@ function sizeLabel(line, size){
   return String(size);
 }
 function thumbUrl(pid){ return '../showroom/thumbs/' + encodeURIComponent(pid) + '.jpg?v=2'; }
+function isCustomItem(it){ return !!(it && (it.pid === CUSTOM_PID || it.custom || it.line === 'CUSTOM')); }
+function customTile(cls){
+  return '<div class="' + (cls ? cls + ' ' : '') + 'typ-thumb" role="img" aria-label="' + esc(CUSTOM_PRODUCT.name + ' ' + CUSTOM_SUB) + '" data-custom-item="1">' +
+    '<span class="tt-main">' + esc(CUSTOM_PRODUCT.name) + '</span><span class="tt-sub">' + esc(CUSTOM_SUB) + '</span>' +
+  '</div>';
+}
 
 /* ============================================================
    INTRO SPLASH (3.0s, then fade ~0.9s; ?intro=0|hold|<ms>)
@@ -824,7 +858,11 @@ function showResult(rec){
     return '<li class="tstep ' + cls + '"' + (i === idx ? ' aria-current="step"' : '') + '><span class="dot"></span><span class="tstep-label">' + esc(s) + '</span></li>';
   }).join('');
   var nameHtml = rec.name ? '<div class="res-name">' + esc(rec.name) + '</div>' : '';
-  var noteHtml = rec.statusNote ? '<div class="res-note"><div class="k">안내</div><p>' + esc(rec.statusNote) + '</p></div>' : '';
+  var noteText = String(rec.statusNote || '').trim();
+  var memoText = String(rec.memo || '').trim();
+  var noteHtml = '';
+  if(noteText) noteHtml += '<div class="res-note" data-res-note="guide"><div class="k">안내</div><p>' + esc(noteText) + '</p></div>';
+  if(memoText && memoText !== noteText) noteHtml += '<div class="res-note res-memo" data-res-note="memo"><div class="k">메모</div><p>' + esc(memoText) + '</p></div>';
   var shipBits = [];
   if(rec.carrier) shipBits.push('<span>택배사<b>' + esc(rec.carrier) + '</b></span>');
   if(rec.trackingNo) shipBits.push('<span>송장번호<b>' + esc(rec.trackingNo) + '</b></span>');
@@ -835,11 +873,16 @@ function showResult(rec){
     var iStep = STATUSES.indexOf(it.status) >= 0 ? it.status : rec.status;
     var iIdx = STATUSES.indexOf(iStep); if(iIdx < 0) iIdx = 0;
     var segs = STATUSES.map(function(s, si){ return '<span class="i-seg' + (si <= iIdx ? ' on' : '') + '"></span>'; }).join('');
-    return '<li class="r-item">' +
-      '<div class="r-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt="' + esc(it.name) + '"></div>' +
+    var cust = isCustomItem(it);
+    var thumbHtml = cust ? customTile('r-item-img') : '<div class="r-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt="' + esc(it.name) + '"></div>';
+    var brandHtml = cust
+      ? '<div class="r-item-brand cust">' + esc(it.brand || CUSTOM_PRODUCT.brand) + ' · ' + esc(CUSTOM_SUB) + '</div>'
+      : '<div class="r-item-brand">' + esc(it.brand) + (it.line ? ' · ' + esc(it.line) : '') + '</div>';
+    return '<li class="r-item"' + (cust ? ' data-custom-item="1"' : '') + '>' +
+      thumbHtml +
       '<div class="r-item-info">' +
-        '<div class="r-item-brand">' + esc(it.brand) + (it.line ? ' · ' + esc(it.line) : '') + '</div>' +
-        '<div class="r-item-name">' + esc(it.name) + '</div>' +
+        brandHtml +
+        '<div class="r-item-name">' + esc(cust ? (it.name || CUSTOM_PRODUCT.name) : it.name) + '</div>' +
         '<div class="r-item-meta">사이즈 <b>' + esc(sizeLabel(it.line, it.size)) + '</b><span class="sep">·</span>수량 <b>' + esc(String(it.qty)) + '</b></div>' +
         '<div class="r-item-status"><span class="i-pill" data-item-status="' + esc(iLabel) + '">' + esc(iLabel) + '</span>' + (it.note ? '<span class="i-note">' + esc(it.note) + '</span>' : '') + '</div>' +
         '<div class="i-track" aria-label="상품 배송 단계">' + segs + '</div>' +
@@ -1075,11 +1118,16 @@ function renderItems(){
     var opts = sizes.map(function(s){
       return '<option value="' + esc(s) + '"' + (s === it.size ? ' selected' : '') + '>' + esc(sizeLabel(it.line, s)) + '</option>';
     }).join('');
-    return '<div class="ed-item" data-idx="' + i + '">' +
-      '<div class="ed-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt=""></div>' +
+    var cust = isCustomItem(it);
+    var thumbHtml = cust ? customTile('ed-item-img') : '<div class="ed-item-img"><img src="' + esc(thumbUrl(it.pid)) + '" alt=""></div>';
+    var brandHtml = cust
+      ? '<div class="ed-item-brand cust">' + esc(it.brand || CUSTOM_PRODUCT.brand) + ' · ' + esc(CUSTOM_SUB) + '</div>'
+      : '<div class="ed-item-brand">' + esc(it.brand) + (it.line ? ' · ' + esc(it.line) : '') + '</div>';
+    return '<div class="ed-item" data-idx="' + i + '"' + (cust ? ' data-custom-item="1"' : '') + '>' +
+      thumbHtml +
       '<div class="ed-item-info">' +
-        '<div class="ed-item-brand">' + esc(it.brand) + (it.line ? ' · ' + esc(it.line) : '') + '</div>' +
-        '<div class="ed-item-name">' + esc(it.name) + '</div>' +
+        brandHtml +
+        '<div class="ed-item-name">' + esc(cust ? (it.name || CUSTOM_PRODUCT.name) : it.name) + '</div>' +
         '<div class="ed-item-ctrl">' +
           '<label class="mini"><span>사이즈</span><select class="it-size" aria-label="사이즈">' + opts + '</select></label>' +
           '<div class="qty-sm"><button type="button" class="it-minus" aria-label="수량 줄이기">−</button><span>' + it.qty + '</span><button type="button" class="it-plus" aria-label="수량 늘리기">+</button></div>' +
@@ -1269,7 +1317,7 @@ $('pkClose').addEventListener('click', closePicker);
 pickerBackdrop.addEventListener('click', function(e){ if(e.target === pickerBackdrop) closePicker(); });
 
 function renderPkTabs(){
-  var counts = {ALL: PRODUCTS.length};
+  var counts = {ALL: PICKER_ITEMS.length};
   BRANDS.forEach(function(b){
     if(b !== 'ALL') counts[b] = PRODUCTS.filter(function(p){ return p.brand === b; }).length;
   });
@@ -1290,16 +1338,24 @@ $('pkSearch').addEventListener('input', function(){
 });
 function filteredProducts(){
   var q = String(picker.q || '').trim().toLowerCase();
-  return PRODUCTS.filter(function(p){
+  return PICKER_ITEMS.filter(function(p){
     if(picker.brand !== 'ALL' && p.brand !== picker.brand) return false;
     if(!q) return true;
-    return (p.name + ' ' + p.code + ' ' + p.brand + ' ' + p.line + ' ' + p.id).toLowerCase().indexOf(q) >= 0;
+    return (p.name + ' ' + p.code + ' ' + p.brand + ' ' + p.line + ' ' + p.id + ' ' + (p.kw || '')).toLowerCase().indexOf(q) >= 0;
   });
 }
 function renderPkGrid(){
   var list = filteredProducts();
   $('pkEmpty').hidden = list.length > 0;
   $('pkGrid').innerHTML = list.map(function(p){
+    if(p.custom){
+      return '<button type="button" class="pk-card pk-card-custom' + (picker.selectedId === p.id ? ' sel' : '') + '" data-pid="' + esc(p.id) + '" data-custom-item="1">' +
+        customTile('pk-thumb') +
+        '<div class="pk-brand">' + esc(p.brand) + '</div>' +
+        '<div class="pk-name">' + esc(p.name) + '</div>' +
+        '<div class="pk-line">' + esc(CUSTOM_SUB) + '</div>' +
+      '</button>';
+    }
     return '<button type="button" class="pk-card' + (picker.selectedId === p.id ? ' sel' : '') + '" data-pid="' + esc(p.id) + '">' +
       '<div class="pk-thumb"><img src="' + esc(thumbUrl(p.id)) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
       '<div class="pk-brand">' + esc(p.brand) + '</div>' +
@@ -1329,7 +1385,11 @@ function renderPkBar(){
     return;
   }
   var p = PMAP[picker.selectedId];
-  info.innerHTML = '<img src="' + esc(thumbUrl(p.id)) + '" alt=""><div class="t"><b>' + esc(p.name) + '</b><span>' + esc(p.brand) + ' · ' + esc(p.line) + '</span></div>';
+  if(p.custom){
+    info.innerHTML = customTile('pk-sel') + '<div class="t"><b>' + esc(p.name) + '</b><span>' + esc(CUSTOM_SUB) + '</span></div>';
+  }else{
+    info.innerHTML = '<img src="' + esc(thumbUrl(p.id)) + '" alt=""><div class="t"><b>' + esc(p.name) + '</b><span>' + esc(p.brand) + ' · ' + esc(p.line) + '</span></div>';
+  }
   var sizes = sizesFor(p);
   sizesEl.innerHTML = sizes.map(function(s){
     return '<button type="button" class="pk-size' + (picker.size === s ? ' active' : '') + '" data-size="' + esc(s) + '">' + esc(sizeLabel(p.line, s)) + '</button>';
