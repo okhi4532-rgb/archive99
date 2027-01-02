@@ -317,8 +317,8 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
       </div>
       <div class="chart-controls">
         <div class="seg" role="group" aria-label="그래프 종류">
-          <button type="button" data-mode="daily" aria-pressed="true">일별 매출</button>
-          <button type="button" data-mode="cum" aria-pressed="false">누적 매출</button>
+          <button type="button" data-mode="cum" aria-pressed="true">누적 매출</button>
+          <button type="button" data-mode="daily" aria-pressed="false">일별 매출</button>
         </div>
         <div class="seg" role="group" aria-label="기간">
           <button type="button" data-range="7" aria-pressed="false">7일</button>
@@ -526,7 +526,7 @@ var ARROW_BOTH='<svg viewBox="0 0 12 12" width="10" height="10" fill="currentCol
 
 /* ---------- state ---------- */
 var entries=[];
-var ui={ mode:'daily', range:'all', sortKey:'date', sortDir:'desc', editId:null, dupMode:'add', armedDel:null, armedTimer:null, confirmCb:null, calcOpen:false };
+var ui={ mode:'cum', range:'all', sortKey:'date', sortDir:'desc', editId:null, dupMode:'add', armedDel:null, armedTimer:null, confirmCb:null, calcOpen:false };
 var toastTimer=null, chartGeom=null, tipTimer=null, resizeTimer=null;
 
 /* ---------- storage ---------- */
