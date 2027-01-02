@@ -173,6 +173,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
 .calc-backdrop.open{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
 .calc-drawer{position:fixed;top:0;right:0;bottom:0;z-index:65;width:384px;max-width:100%;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--border);box-shadow:-12px 0 32px rgba(16,24,40,.08);transform:translateX(102%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
 .calc-drawer.open{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.calc-drawer:focus{outline:none}
 .calc-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px;flex-shrink:0}
 .calc-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
 .calc-body{flex:1;overflow-y:auto;padding:0 20px 20px;display:flex;flex-direction:column}
@@ -441,7 +442,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
 
 <!-- 계산기 -->
 <div class="calc-backdrop" id="calcBackdrop"></div>
-<aside class="calc-drawer" id="calcDrawer" role="dialog" aria-modal="true" aria-labelledby="calcTitle" aria-hidden="true">
+<aside class="calc-drawer" id="calcDrawer" role="dialog" aria-modal="true" aria-labelledby="calcTitle" aria-hidden="true" tabindex="-1">
   <div class="calc-head">
     <h2 id="calcTitle">계산기</h2>
     <button type="button" class="icon-btn" id="calcClose" aria-label="계산기 닫기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
@@ -693,7 +694,7 @@ function renderChart(){
   var wrap=$('chartWrap'), svg=$('chartSvg'), empty=$('chartEmpty');
   var et=$('emptyText'), ea=$('emptyAction');
   if(!entries.length){
-    svg.style.display='none'; empty.style.display='flex';
+    svg.style.display='none'; svg.innerHTML=''; empty.style.display='flex';
     et.textContent='아직 기록된 매출이 없습니다.';
     ea.textContent='매출 입력하기';
     chartGeom=null; hideTip();
@@ -701,7 +702,7 @@ function renderChart(){
   }
   var data=chartData();
   if(!data.pts.length){
-    svg.style.display='none'; empty.style.display='flex';
+    svg.style.display='none'; svg.innerHTML=''; empty.style.display='flex';
     et.textContent='선택한 기간에 기록이 없습니다.';
     ea.textContent='전체 기간 보기';
     chartGeom=null; hideTip();
@@ -743,7 +744,7 @@ function renderChart(){
   }
   s+='</g>';
 
-  var maxLabels=Math.max(2, Math.floor(plotW/62));
+  var maxLabels=Math.max(2, Math.floor(plotW/54));
   var idxs=[];
   if(n<=maxLabels){
     for(i=0;i<n;i++) idxs.push(i);
@@ -770,10 +771,14 @@ function renderChart(){
     s+='<path d="'+ap+'" fill="rgba(15,23,42,0.045)" stroke="none"/>';
     s+='<path class="ln" d="'+lp+'" fill="none" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
   }
+  var spacing=(n>1) ? (plotW-inset*2)/(n-1) : 0;
+  var dense=(n>1 && spacing<19);
+  var dotR=dense ? 2.1 : 3.2;
+  var dotSW=dense ? 1.2 : 1.6;
   if(n<=40){
     s+='<g class="dots">';
     for(i=0;i<n;i++){
-      s+='<circle class="pt" cx="'+xs[i].toFixed(2)+'" cy="'+ys[i].toFixed(2)+'" r="'+(n===1?4:3.2)+'" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>';
+      s+='<circle class="pt" cx="'+xs[i].toFixed(2)+'" cy="'+ys[i].toFixed(2)+'" r="'+(n===1?4:dotR)+'" fill="#FFFFFF" stroke="#0F172A" stroke-width="'+dotSW+'"/>';
     }
     s+='</g>';
   }
@@ -1410,7 +1415,7 @@ function openCalc(){
   syncScroll();
   renderCalc();
   renderHistory();
-  setTimeout(function(){ try{ $('calcClose').focus(); }catch(e){} }, 80);
+  setTimeout(function(){ try{ $('calcDrawer').focus(); }catch(e){} }, 80);
 }
 function closeCalc(){
   if(!ui.calcOpen) return;
@@ -1420,6 +1425,7 @@ function closeCalc(){
   $('calcDrawer').setAttribute('aria-hidden','true');
   $('calcBtn').setAttribute('aria-expanded','false');
   syncScroll();
+  try{ $('calcBtn').focus({ preventScroll:true }); }catch(e){}
 }
 
 /* ---------- render all ---------- */
