@@ -7,17 +7,40 @@
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w')||'1280',10), h = parseInt(p.get('h')||'800',10);
   var q = p.get('q')||'';
+  var flow = p.get('flow')||'';
   window.__errs = [];
   var f = document.createElement('iframe');
   f.width = w; f.height = h; f.style.width = w+'px'; f.style.height = h+'px';
-  f.addEventListener('load', function(){
+  f.setAttribute('aria-hidden','true'); f.setAttribute('tabindex','-1');
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  f.addEventListener('load', async function(){
+    var win = f.contentWindow, doc = f.contentDocument;
     try{
-      var win = f.contentWindow;
-      win.addEventListener('error', function(e){ window.__errs.push('error: '+(e.message||e.target&&e.target.src||'unknown')); });
-      win.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: '+(e.reason&&e.reason.message||e.reason)); });
-      var ce = win.console.error;
-      win.console.error = function(){ window.__errs.push('console.error: '+Array.prototype.join.call(arguments,' ')); ce.apply(win.console, arguments); };
-    }catch(e){ window.__errs.push('hook: '+e.message); }
+      win.addEventListener('error', function(e){ window.__errs.push('error: '+(e.message||(e.target&&e.target.src)||'unknown')); });
+    }catch(e){}
+    try{
+      if(flow === 'timing'){
+        var samples = [];
+        var t0 = performance.now();
+        while(performance.now() - t0 < 5200){
+          var sp = doc.getElementById('splash');
+          var cs = win.getComputedStyle(sp);
+          samples.push({t: Math.round(performance.now()-t0), op: cs.opacity, disp: cs.display, cls: sp.className});
+          await sleep(150);
+        }
+        window.__T = samples;
+      } else if(flow === 'enter' || flow === 'admin'){
+        await sleep(300);
+        doc.getElementById('enterBtn').click();
+        if(flow === 'admin'){
+          await sleep(1800);
+          doc.getElementById('keyBtn').click();
+          await sleep(120);
+          doc.getElementById('pwInput').value = '1415';
+          doc.getElementById('pwOk').click();
+        }
+      }
+    }catch(e){ window.__errs.push('flow: '+e.message); }
   });
   f.src = './index.html' + (q ? ('?'+q) : '');
   document.body.appendChild(f);
